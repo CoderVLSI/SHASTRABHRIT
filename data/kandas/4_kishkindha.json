@@ -1,0 +1,2029 @@
+{
+ "id": "kishkindha",
+ "number": 4,
+ "title": "Kishkindha Kanda",
+ "subtitle": "The Book of Kishkindha",
+ "scenes": [
+  {
+   "id": "kishkindha_hanuman_meets_rama",
+   "title": "The Envoy of Sugriva",
+   "source": {
+    "from": 3,
+    "to": 4
+   },
+   "environment": "lakeside",
+   "time": "day",
+   "weather": "clear",
+   "player": "Hanuman",
+   "cast": [
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180
+    },
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      -1.5,
+      -4
+     ],
+     "face": 0,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      1.5,
+      -4
+     ],
+     "face": 0,
+     "weapon": "lakshmana_bow"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.3",
+     "text": "Sugriva, watching from Rishyamuka, has sent Hanuman to the two armed strangers in the forest below. Hanuman lays aside his vanara form and goes to them."
+    },
+    {
+     "type": "act",
+     "ref": "4.3",
+     "objective": "Put on the dress of a wandering ascetic",
+     "prompt": "Change your form"
+    },
+    {
+     "type": "goto",
+     "ref": "4.3",
+     "to": [
+      0,
+      0
+     ],
+     "objective": "Go to the two strangers"
+    },
+    {
+     "type": "act",
+     "ref": "4.3",
+     "objective": "Greet them with respect",
+     "prompt": "Bow",
+     "anim": "bow_down"
+    },
+    {
+     "type": "say",
+     "ref": "4.3",
+     "who": "Hanuman",
+     "text": "You look like royal sages, or gods, though you wear the bark of ascetics. Your bows shine like Indra's. What brings you to this forest, brave ones?"
+    },
+    {
+     "type": "say",
+     "ref": "4.3",
+     "who": "Hanuman",
+     "text": "I speak to you, and you do not answer. A righteous chief of the vanaras, Sugriva, wanders in sorrow, driven out by his brother."
+    },
+    {
+     "type": "say",
+     "ref": "4.3",
+     "who": "Hanuman",
+     "text": "He has sent me. I am Hanuman, a vanara, son of the Wind and his minister. He wishes for your friendship."
+    },
+    {
+     "type": "say",
+     "ref": "4.3",
+     "who": "Rama",
+     "text": "This is the minister of the very Sugriva I am looking for. Answer him kindly, Lakshmana."
+    },
+    {
+     "type": "say",
+     "ref": "4.3",
+     "who": "Rama",
+     "text": "No one speaks so who has not studied the Rig, Yajur and Sama Vedas. He has heard all of grammar; in so many words there was not one fault."
+    },
+    {
+     "type": "say",
+     "ref": "4.3",
+     "who": "Rama",
+     "text": "Nothing in his face or brow was amiss. He was neither long nor halting, loud nor faint. Such speech would turn the heart of an enemy with sword raised."
+    },
+    {
+     "type": "say",
+     "ref": "4.3",
+     "who": "Lakshmana",
+     "text": "We know of Sugriva's virtues, learned one, and it is he whom we seek. What you say on his behalf, we shall do."
+    },
+    {
+     "type": "say",
+     "ref": "4.4",
+     "who": "Hanuman",
+     "text": "Why have you come to this hard forest, with your younger brother?"
+    },
+    {
+     "type": "say",
+     "ref": "4.4",
+     "who": "Lakshmana",
+     "text": "This is Rama, eldest son of Dasharatha. He left his kingdom to keep his father's word, and a rakshasa has stolen his wife. Danu told us that Sugriva may know who did it."
+    },
+    {
+     "type": "say",
+     "ref": "4.4",
+     "who": "Lakshmana",
+     "text": "He in whom all the world once found refuge now comes for refuge to Sugriva."
+    },
+    {
+     "type": "say",
+     "ref": "4.4",
+     "who": "Hanuman",
+     "text": "Sugriva too has lost his kingdom and his wife. He and all of us will help you search for Sita. Come, let us go to him."
+    },
+    {
+     "type": "act",
+     "ref": "4.4",
+     "objective": "Take your own form again",
+     "prompt": "Cast off the disguise"
+    },
+    {
+     "type": "hold",
+     "ref": "4.4",
+     "objective": "Carry the brothers to Sugriva",
+     "prompt": "Lift them to your shoulders and leap",
+     "seconds": 3
+    },
+    {
+     "type": "narration",
+     "ref": "4.4",
+     "text": "With both heroes on his back, Hanuman goes up to the mountain where Sugriva waits."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_oath_by_fire",
+   "title": "The Oath by Fire",
+   "source": {
+    "from": 5,
+    "to": 6
+   },
+   "environment": "mountain",
+   "time": "day",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      5
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      3,
+      6
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      3,
+      0
+     ],
+     "face": -60
+    },
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      0,
+      -1
+     ],
+     "face": 0
+    }
+   ],
+   "beats": [
+    {
+     "type": "say",
+     "ref": "4.5",
+     "who": "Hanuman",
+     "text": "This is Rama, true in valour. While he lived in the forest a rakshasa stole his wife, and he has come to you for shelter. Receive these brothers with honour."
+    },
+    {
+     "type": "say",
+     "ref": "4.5",
+     "who": "Sugriva",
+     "text": "It is my honour and my gain that you wish for friendship with a vanara. If it pleases you, here is my arm held out. Take my hand, and let the bond be firm."
+    },
+    {
+     "type": "act",
+     "ref": "4.5",
+     "objective": "Accept the friendship",
+     "prompt": "Clasp Sugriva's hand",
+     "anim": "embrace",
+     "target": "Sugriva"
+    },
+    {
+     "type": "anim",
+     "ref": "4.5",
+     "who": "Hanuman",
+     "anim": "kneel"
+    },
+    {
+     "type": "narration",
+     "ref": "4.5",
+     "text": "Hanuman kindles fire from two sticks, honours it with flowers, and sets it blazing between them."
+    },
+    {
+     "type": "goto",
+     "ref": "4.5",
+     "to": [
+      -3,
+      -1
+     ],
+     "objective": "Walk round the fire with Sugriva"
+    },
+    {
+     "type": "say",
+     "ref": "4.5",
+     "who": "Sugriva",
+     "text": "You are the friend of my heart. Our joy and our sorrow are one."
+    },
+    {
+     "type": "say",
+     "ref": "4.5",
+     "who": "Sugriva",
+     "text": "My brother wronged me and drove me out. He took my wife. I live on this mountain in fear of Vali. Free me from that fear."
+    },
+    {
+     "type": "say",
+     "ref": "4.5",
+     "who": "Rama",
+     "text": "I know that the fruit of friendship is help. I will kill that Vali who took your wife. These arrows do not fail. You will see him lie on the ground like a mountain split apart."
+    },
+    {
+     "type": "narration",
+     "ref": "4.5",
+     "text": "At that moment the left eye throbs in Sita, in Vali and in Ravana."
+    },
+    {
+     "type": "say",
+     "ref": "4.6",
+     "who": "Sugriva",
+     "text": "Give up your grief. Whether she is in the world below or in heaven, I will bring your wife back to you. This word of mine is true."
+    },
+    {
+     "type": "say",
+     "ref": "4.6",
+     "who": "Sugriva",
+     "text": "We were five on this peak when I saw a rakshasa carry a woman through the sky. She was writhing, and crying \"Rama! Lakshmana!\" She let fall her upper cloth and ornaments. We have kept them."
+    },
+    {
+     "type": "act",
+     "ref": "4.6",
+     "objective": "Look at the ornaments",
+     "prompt": "Take the bundle that Sugriva brings from the cave",
+     "anim": "grieve",
+     "target": "Sugriva"
+    },
+    {
+     "type": "say",
+     "ref": "4.6",
+     "who": "Rama",
+     "text": "Lakshmana, look. This is Sita's upper cloth, and these are her ornaments. She dropped them as she was carried away."
+    },
+    {
+     "type": "say",
+     "ref": "4.6",
+     "who": "Lakshmana",
+     "text": "I do not know the armlets, nor the earrings. I know the anklets, for I bowed at her feet every day."
+    },
+    {
+     "type": "say",
+     "ref": "4.6",
+     "who": "Rama",
+     "text": "Tell me, Sugriva, where does that rakshasa live? By stealing her he has opened the door of his own death."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_proof_of_strength",
+   "title": "The Bones of Dundubhi and the Sala Trees",
+   "source": {
+    "from": 11,
+    "to": 12
+   },
+   "environment": "forest",
+   "time": "day",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      6
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      3,
+      6
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      -2,
+      1
+     ],
+     "face": 20
+    },
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      -4,
+      2
+     ],
+     "face": 40
+    }
+   ],
+   "beats": [
+    {
+     "type": "say",
+     "ref": "4.11",
+     "who": "Sugriva",
+     "text": "Hear first of Vali's strength. Before the sun is up he goes from ocean to ocean and is not tired. He tosses mountain peaks like balls."
+    },
+    {
+     "type": "say",
+     "ref": "4.11",
+     "who": "Sugriva",
+     "text": "The buffalo demon Dundubhi came roaring to Kishkindha. Vali, wearing Indra's golden garland, killed him and hurled the body a yojana away."
+    },
+    {
+     "type": "say",
+     "ref": "4.11",
+     "who": "Sugriva",
+     "text": "Its blood fell on Matanga's hermitage. The sage laid a curse: if Vali enters here, he dies. That is why I am safe on Rishyamuka."
+    },
+    {
+     "type": "say",
+     "ref": "4.11",
+     "who": "Lakshmana",
+     "text": "What deed would make you believe that Rama can kill Vali?"
+    },
+    {
+     "type": "say",
+     "ref": "4.11",
+     "who": "Sugriva",
+     "text": "Vali has often pierced these sala trees. Let Rama split one with a single arrow, and send these buffalo bones two hundred bow-lengths with his foot."
+    },
+    {
+     "type": "goto",
+     "ref": "4.11",
+     "to": [
+      3,
+      -3
+     ],
+     "objective": "Go to the bones of Dundubhi"
+    },
+    {
+     "type": "act",
+     "ref": "4.11",
+     "objective": "Lift the skeleton with your toe",
+     "prompt": "Send it flying"
+    },
+    {
+     "type": "narration",
+     "ref": "4.11",
+     "text": "As if in play, Rama lifts the huge dry skeleton with his toe and throws it ten yojanas."
+    },
+    {
+     "type": "say",
+     "ref": "4.11",
+     "who": "Sugriva",
+     "text": "When my brother threw it, it was fresh and heavy with flesh, and he was weary. Now it is dry as grass. I mean no slight. Pierce one sala tree, and I shall know."
+    },
+    {
+     "type": "goto",
+     "ref": "4.12",
+     "to": [
+      0,
+      2
+     ],
+     "objective": "Face the seven sala trees"
+    },
+    {
+     "type": "hold",
+     "ref": "4.12",
+     "objective": "Draw the great bow",
+     "prompt": "Aim at the sala trees",
+     "seconds": 3
+    },
+    {
+     "type": "anim",
+     "ref": "4.12",
+     "who": "Rama",
+     "anim": "bow_shoot"
+    },
+    {
+     "type": "narration",
+     "ref": "4.12",
+     "text": "The golden arrow pierces all seven trees, the mountain and the earth beneath. In a moment it returns to the quiver."
+    },
+    {
+     "type": "anim",
+     "ref": "4.12",
+     "who": "Sugriva",
+     "anim": "bow_down"
+    },
+    {
+     "type": "say",
+     "ref": "4.12",
+     "who": "Sugriva",
+     "text": "You could strike down the gods with Indra at their head; what then is Vali? My grief is gone. For my sake, kill today that enemy who is called my brother."
+    },
+    {
+     "type": "act",
+     "ref": "4.12",
+     "objective": "Give your answer",
+     "prompt": "Embrace Sugriva",
+     "anim": "embrace",
+     "target": "Sugriva"
+    },
+    {
+     "type": "say",
+     "ref": "4.12",
+     "who": "Rama",
+     "text": "Let us go to Kishkindha now. Go ahead of us, Sugriva, and challenge him who is a brother only in name."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_first_duel",
+   "title": "Two Brothers Alike",
+   "source": {
+    "from": 12,
+    "to": 12
+   },
+   "environment": "forest",
+   "time": "day",
+   "weather": "dust",
+   "player": "Sugriva",
+   "cast": [
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180
+    },
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      12,
+      14
+     ],
+     "face": 200,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      14,
+      14
+     ],
+     "face": 200,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      10,
+      16
+     ],
+     "face": 200
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.12",
+     "text": "At Kishkindha the others hide themselves behind trees in the thick forest."
+    },
+    {
+     "type": "goto",
+     "ref": "4.12",
+     "to": [
+      0,
+      3
+     ],
+     "objective": "Go before the city of Kishkindha"
+    },
+    {
+     "type": "act",
+     "ref": "4.12",
+     "objective": "Challenge Vali",
+     "prompt": "Tighten your belt and roar",
+     "anim": "roar"
+    },
+    {
+     "type": "enter",
+     "ref": "4.12",
+     "actor": {
+      "id": "Vali",
+      "model": "Vali",
+      "at": [
+       0,
+       -12
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "4.12",
+     "text": "Mighty Vali hears his brother's roar and bursts out in anger, like the sun rushing from the edge of the mountain."
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Vali",
+     "to": [
+      0,
+      -1
+     ]
+    },
+    {
+     "type": "fight",
+     "ref": "4.12",
+     "objective": "Fight your brother",
+     "allies": [],
+     "weapons": [
+      "fists"
+     ],
+     "enemies": [
+      {
+       "id": "Vali",
+       "name": "Vali",
+       "model": "Vali",
+       "hp": 900,
+       "speed": 4.8,
+       "damage": 11,
+       "attack": "melee",
+       "weapon": "fists"
+      }
+     ],
+     "end": "fall"
+    },
+    {
+     "type": "narration",
+     "ref": "4.12",
+     "text": "They strike with palms like thunderbolts and fists like diamonds. Rama stands bow in hand, but the two are alike as the twin Ashvins. He cannot tell them apart, and he does not loose the arrow."
+    },
+    {
+     "type": "goto",
+     "ref": "4.12",
+     "to": [
+      16,
+      8
+     ],
+     "objective": "You are beaten. Flee to Rishyamuka"
+    },
+    {
+     "type": "say",
+     "ref": "4.12",
+     "who": "Vali",
+     "text": "You are spared!"
+    },
+    {
+     "type": "narration",
+     "ref": "4.12",
+     "text": "Vali follows to the edge of Matanga's wood, and turns back for fear of the curse."
+    },
+    {
+     "type": "exit",
+     "ref": "4.12",
+     "who": "Vali"
+    },
+    {
+     "type": "set",
+     "ref": "4.12",
+     "environment": "mountain"
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Rama",
+     "to": [
+      12,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Lakshmana",
+     "to": [
+      14,
+      5
+     ]
+    },
+    {
+     "type": "say",
+     "ref": "4.12",
+     "who": "Sugriva",
+     "text": "You showed me your strength and told me to challenge him. Then you let my enemy beat me. You should have told me truly that you would not kill Vali. I would not have gone."
+    },
+    {
+     "type": "say",
+     "ref": "4.12",
+     "who": "Rama",
+     "text": "Do not be angry; hear why I held my arrow. In ornament, dress, height and step, in voice and glance, you were the same. I feared to kill the very friend I had promised to protect."
+    },
+    {
+     "type": "say",
+     "ref": "4.12",
+     "who": "Rama",
+     "text": "Fight him once more, and wear a sign by which I can know you. Lakshmana, put this flowering gajapushpi creeper round his neck."
+    },
+    {
+     "type": "act",
+     "ref": "4.12",
+     "objective": "Receive the garland",
+     "prompt": "Bow your head to Lakshmana",
+     "anim": "bow_down",
+     "target": "Lakshmana"
+    },
+    {
+     "type": "narration",
+     "ref": "4.12",
+     "text": "With the garland of flowers Sugriva shines like an evening cloud ringed with cranes, and he sets out again with Rama for Kishkindha."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_second_duel",
+   "title": "The Garland and the Arrow",
+   "source": {
+    "from": 14,
+    "to": 16
+   },
+   "environment": "forest",
+   "time": "dusk",
+   "weather": "dust",
+   "player": "Sugriva",
+   "cast": [
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180
+    },
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      9,
+      9
+     ],
+     "face": 215,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      11,
+      10
+     ],
+     "face": 215,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      12,
+      12
+     ],
+     "face": 215
+    }
+   ],
+   "beats": [
+    {
+     "type": "say",
+     "ref": "4.14",
+     "who": "Sugriva",
+     "text": "We have come to Kishkindha. Now make good the promise you gave me, as the season brings fruit to a vine."
+    },
+    {
+     "type": "say",
+     "ref": "4.14",
+     "who": "Rama",
+     "text": "The garland marks you out. Today with one arrow I will free you from fear and from this enmity. I have never spoken an untruth, even in hardship. Now give the cry that will bring Vali out."
+    },
+    {
+     "type": "act",
+     "ref": "4.14",
+     "objective": "Challenge Vali again",
+     "prompt": "Roar at the gates",
+     "anim": "roar"
+    },
+    {
+     "type": "enter",
+     "ref": "4.15",
+     "actor": {
+      "id": "Vali",
+      "model": "Vali",
+      "at": [
+       0,
+       -14
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "4.15",
+     "actor": {
+      "id": "Tara",
+      "model": "Tara",
+      "at": [
+       2,
+       -14
+      ],
+      "face": -90
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.15",
+     "who": "Tara",
+     "text": "Do not go in this anger. He was beaten, and he has come back so soon. He must have a helper. Angada has heard that Rama, son of Dasharatha, is now his friend."
+    },
+    {
+     "type": "say",
+     "ref": "4.15",
+     "who": "Tara",
+     "text": "Put away this quarrel. Make Sugriva your heir, and make peace with Rama. He is your brother. I say this for your good."
+    },
+    {
+     "type": "say",
+     "ref": "4.16",
+     "who": "Vali",
+     "text": "How should I bear his roaring challenge? Do not fear Rama for my sake. He knows dharma; how would he do a wrong? Go back. I will break Sugriva's pride, but I will not kill him."
+    },
+    {
+     "type": "narration",
+     "ref": "4.16",
+     "text": "Weeping, Tara embraces him, walks round him, and speaks a blessing for his victory. Then she goes in with the women."
+    },
+    {
+     "type": "exit",
+     "ref": "4.16",
+     "who": "Tara"
+    },
+    {
+     "type": "move",
+     "ref": "4.16",
+     "who": "Vali",
+     "to": [
+      0,
+      -1
+     ]
+    },
+    {
+     "type": "say",
+     "ref": "4.16",
+     "who": "Vali",
+     "text": "This fist, tightly closed, will take your life away!"
+    },
+    {
+     "type": "fight",
+     "ref": "4.16",
+     "objective": "Fight Vali until your strength fails",
+     "allies": [],
+     "weapons": [
+      "fists",
+      "gada"
+     ],
+     "enemies": [
+      {
+       "id": "Vali",
+       "name": "Vali",
+       "model": "Vali",
+       "hp": 900,
+       "speed": 4.8,
+       "damage": 11,
+       "attack": "melee",
+       "weapon": "fists"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "Vali",
+       "hp_below": 0.8,
+       "ref": "4.16",
+       "attack": "tree_throw"
+      },
+      {
+       "enemy": "Vali",
+       "hp_below": 0.55,
+       "ref": "4.16",
+       "attack": "melee"
+      }
+     ],
+     "end": "fall"
+    },
+    {
+     "type": "narration",
+     "ref": "4.16",
+     "text": "Struck with a sala tree, Vali reels like a laden ship at sea. They fight on with trees, peaks, nails, fists and knees. But Sugriva is failing, and he looks about him again and again."
+    },
+    {
+     "type": "act",
+     "ref": "4.16",
+     "objective": "Look for Raghava",
+     "prompt": "Look to the trees where Rama stands"
+    },
+    {
+     "type": "anim",
+     "ref": "4.16",
+     "who": "Rama",
+     "anim": "bow_draw"
+    },
+    {
+     "type": "narration",
+     "ref": "4.16",
+     "text": "Rama sees his friend's distress. He sets an arrow like a serpent on the string and draws. The bowstring sounds like thunder, and birds and beasts flee."
+    },
+    {
+     "type": "anim",
+     "ref": "4.16",
+     "who": "Rama",
+     "anim": "bow_shoot"
+    },
+    {
+     "type": "anim",
+     "ref": "4.16",
+     "who": "Vali",
+     "anim": "fall"
+    },
+    {
+     "type": "narration",
+     "ref": "4.16",
+     "text": "The arrow strikes Vali in the chest. He falls to the earth like the banner of Indra when the festival is over."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_fall_of_vali",
+   "title": "Vali's Accusation and Rama's Answer",
+   "source": {
+    "from": 17,
+    "to": 18
+   },
+   "environment": "forest",
+   "time": "dusk",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      4,
+      9
+     ],
+     "face": 205,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      6,
+      10
+     ],
+     "face": 205,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Vali",
+     "model": "Vali",
+     "at": [
+      0,
+      -1
+     ],
+     "face": 0
+    },
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      -4,
+      1
+     ],
+     "face": 110
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.17",
+     "text": "Vali lies on the ground, but Indra's golden garland still holds his life and his splendour."
+    },
+    {
+     "type": "goto",
+     "ref": "4.17",
+     "to": [
+      0,
+      3
+     ],
+     "objective": "Go to the fallen king with honour"
+    },
+    {
+     "type": "say",
+     "ref": "4.17",
+     "who": "Vali",
+     "text": "You are a famous prince. What merit have you won by striking one who was not facing you? I was fighting another man when your arrow found me."
+    },
+    {
+     "type": "say",
+     "ref": "4.17",
+     "who": "Vali",
+     "text": "I thought: he will not strike me while I fight another and am off my guard. I did not know you for a well covered with grass, a wrongdoer in the dress of the good, like fire under ash."
+    },
+    {
+     "type": "say",
+     "ref": "4.17",
+     "who": "Vali",
+     "text": "I did no harm in your land or your city. I live in the forest on fruit and roots. My skin, my bones, my flesh are forbidden to men like you. Why have you killed me?"
+    },
+    {
+     "type": "say",
+     "ref": "4.17",
+     "who": "Vali",
+     "text": "Had you fought me face to face, you would be dead today. I was killed by one unseen, as a snake bites a sleeping man. Was it to please Sugriva? I could have brought Maithili back to you in one day."
+    },
+    {
+     "type": "say",
+     "ref": "4.17",
+     "who": "Vali",
+     "text": "That Sugriva should have the kingdom when I am gone is right. That you killed me against dharma is not right. Think, and give me a fitting answer."
+    },
+    {
+     "type": "hold",
+     "ref": "4.17",
+     "objective": "His mouth is dry with pain, and he falls silent, looking at you",
+     "prompt": "Hear his words to the end",
+     "seconds": 3
+    },
+    {
+     "type": "say",
+     "ref": "4.18",
+     "who": "Rama",
+     "text": "You blame me without knowing dharma. This earth, with its woods and hills, belongs to the Ikshvakus, who may punish and spare. Bharata rules it, and we carry out his law."
+    },
+    {
+     "type": "say",
+     "ref": "4.18",
+     "who": "Rama",
+     "text": "While great Sugriva lives you have taken Ruma, his wife, who should be as a daughter-in-law to you. For one who takes a daughter, a sister, or a younger brother's wife, the law lays down death."
+    },
+    {
+     "type": "say",
+     "ref": "4.18",
+     "who": "Rama",
+     "text": "Sugriva is to me as Lakshmana is. Before the vanaras I gave him my promise; how can I break it? Manu says that one whom the king has punished is made pure, and goes to heaven like the good."
+    },
+    {
+     "type": "say",
+     "ref": "4.18",
+     "who": "Rama",
+     "text": "And hear this also. Men take beasts with snares and hidden traps, watchful or not, even those facing away. Royal sages hunt. You are a creature of the branches; so I shot you, fighting me or not."
+    },
+    {
+     "type": "say",
+     "ref": "4.18",
+     "who": "Vali",
+     "text": "What you say is so, best of men; I doubt it no more. Forgive the harsh words I spoke in pain. I grieve not for myself, but for Angada, my only son. Guard him. Look on him and Sugriva alike."
+    },
+    {
+     "type": "say",
+     "ref": "4.18",
+     "who": "Rama",
+     "text": "Do not grieve for them, nor for yourself. You have borne your punishment, and are free of the stain. Angada will be to Sugriva, and to me, as he was to you."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_tara_grief",
+   "title": "Tara's Grief and the Death of Vali",
+   "source": {
+    "from": 20,
+    "to": 24
+   },
+   "environment": "forest",
+   "time": "dusk",
+   "weather": "mist",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      5,
+      8
+     ],
+     "face": 205,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      7,
+      9
+     ],
+     "face": 205,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Vali",
+     "model": "Vali",
+     "at": [
+      0,
+      -1
+     ],
+     "face": 0
+    },
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      -4,
+      1
+     ],
+     "face": 110
+    },
+    {
+     "id": "Tara",
+     "model": "Tara",
+     "at": [
+      1.5,
+      -2
+     ],
+     "face": -60
+    },
+    {
+     "id": "Angada",
+     "model": "Angada",
+     "at": [
+      2.5,
+      -3.5
+     ],
+     "face": -35
+    }
+   ],
+   "beats": [
+    {
+     "type": "anim",
+     "ref": "4.20",
+     "who": "Vali",
+     "anim": "fall"
+    },
+    {
+     "type": "narration",
+     "ref": "4.20",
+     "text": "Tara comes to where her husband lies struck by Rama's arrow. She puts her arms about him, and the vanara women weep around Angada."
+    },
+    {
+     "type": "say",
+     "ref": "4.20",
+     "who": "Tara",
+     "text": "Rise, my lord; the bare ground is no bed for a king. Why do you not speak to me? You took Sugriva's wife and drove him out, and this is its fruit."
+    },
+    {
+     "type": "say",
+     "ref": "4.20",
+     "who": "Tara",
+     "text": "I told you what was for your good, and you brushed me aside. What will become of my Angada now?"
+    },
+    {
+     "type": "say",
+     "ref": "4.20",
+     "who": "Tara",
+     "text": "Rama killed you while you were fighting another. It was a deed to be blamed, and he feels no sorrow for it."
+    },
+    {
+     "type": "say",
+     "ref": "4.22",
+     "who": "Vali",
+     "text": "Sugriva, do not hold my faults against me. Fate did not give us brotherhood and kingdom together. Take the realm, and this golden garland. Care for Angada as your own, and trust Tara's counsel."
+    },
+    {
+     "type": "say",
+     "ref": "4.22",
+     "who": "Vali",
+     "text": "Angada, know the time and the place. Bear what is pleasant and what is not, and be obedient to Sugriva."
+    },
+    {
+     "type": "narration",
+     "ref": "4.22",
+     "text": "Then Vali dies. The vanaras cry out, and Tara falls with her arms about her lord."
+    },
+    {
+     "type": "say",
+     "ref": "4.24",
+     "who": "Sugriva",
+     "text": "You have done as you promised, Rama, but my heart turns from the kingdom. He would say, \"I do not wish to kill you; go.\" That was worthy of him. To have him killed was my part. Let me enter the fire."
+    },
+    {
+     "type": "narration",
+     "ref": "4.24",
+     "text": "Hearing this, Rama is troubled, and for a while his eyes are filled with tears. Then he looks toward Tara."
+    },
+    {
+     "type": "goto",
+     "ref": "4.24",
+     "to": [
+      3,
+      1.5
+     ],
+     "objective": "Go to Tara"
+    },
+    {
+     "type": "say",
+     "ref": "4.24",
+     "who": "Tara",
+     "text": "You are beyond measure, master of yourself, and patient as the earth. With the arrow that killed my husband, kill me too. He will have no joy in heaven without me."
+    },
+    {
+     "type": "say",
+     "ref": "4.24",
+     "who": "Rama",
+     "text": "Wife of a hero, do not let your mind go astray. The Creator has ordered all this world, and joy and sorrow in it. Your son will be heir to the kingdom. The wives of heroes do not mourn so."
+    },
+    {
+     "type": "act",
+     "ref": "4.24",
+     "objective": "Console Tara",
+     "prompt": "Speak gently to her",
+     "anim": "pray",
+     "target": "Tara"
+    },
+    {
+     "type": "narration",
+     "ref": "4.24",
+     "text": "Comforted by Rama, Tara ceases her lament."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_rains_and_anger",
+   "title": "The End of the Rains and Lakshmana's Anger",
+   "source": {
+    "from": 30,
+    "to": 36
+   },
+   "environment": "mountain",
+   "time": "day",
+   "weather": "clear",
+   "player": "Lakshmana",
+   "cast": [
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      0,
+      6
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      0
+     ],
+     "face": 0,
+     "weapon": "rama_bow"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.30",
+     "text": "The rains have ended and the autumn sky is clear. On the mountain Rama grieves for Sita, and for a moment he loses his senses."
+    },
+    {
+     "type": "say",
+     "ref": "4.30",
+     "who": "Lakshmana",
+     "text": "Why give way to sorrow, noble one? Hold your mind steady, and turn to the work. With you as her lord, Janaka's daughter cannot be won by another; she is a flame that burns whoever comes near."
+    },
+    {
+     "type": "say",
+     "ref": "4.30",
+     "who": "Rama",
+     "text": "Four months of rain have been like a hundred years to me. It is the season when kings march, and I see no effort from Sugriva. He has gained his end, and forgets the time he himself set."
+    },
+    {
+     "type": "say",
+     "ref": "4.30",
+     "who": "Rama",
+     "text": "Go to Kishkindha and tell him: the road by which Vali went is not closed. Keep your word, Sugriva. Vali I killed alone; you I will kill with all your kin if you leave the truth."
+    },
+    {
+     "type": "exit",
+     "ref": "4.30",
+     "who": "Rama"
+    },
+    {
+     "type": "set",
+     "ref": "4.33",
+     "environment": "palace_hall"
+    },
+    {
+     "type": "narration",
+     "ref": "4.33",
+     "text": "Lakshmana goes through splendid Kishkindha and enters the palace. He hears music, and the anklets of women. Ashamed to go further, he stands aside, full of anger for Rama's sake."
+    },
+    {
+     "type": "hold",
+     "ref": "4.33",
+     "objective": "Let Sugriva know that you have come",
+     "prompt": "Sound your bowstring",
+     "seconds": 2
+    },
+    {
+     "type": "enter",
+     "ref": "4.33",
+     "actor": {
+      "id": "Tara",
+      "model": "Tara",
+      "at": [
+       0,
+       2
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.33",
+     "who": "Tara",
+     "text": "Prince, what has made you angry? Who has not obeyed your word?"
+    },
+    {
+     "type": "say",
+     "ref": "4.33",
+     "who": "Lakshmana",
+     "text": "Your husband is lost in drink and pleasure. The four months are over and he does not know it. He forgets dharma, and he forgets the friends who helped him."
+    },
+    {
+     "type": "say",
+     "ref": "4.33",
+     "who": "Tara",
+     "text": "This is not the time for anger. Forgive him as you would a brother. Long ago he gave the order, and vanaras are coming in hundreds, thousands and millions. Come in."
+    },
+    {
+     "type": "enter",
+     "ref": "4.34",
+     "actor": {
+      "id": "Sugriva",
+      "model": "Sugriva",
+      "at": [
+       2.5,
+       1
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.34",
+     "who": "Lakshmana",
+     "text": "A king who breaks his word to friends who helped him is the cruelest of men. For other sins the good have named an atonement; for ingratitude there is none."
+    },
+    {
+     "type": "say",
+     "ref": "4.34",
+     "who": "Lakshmana",
+     "text": "Rama did not know you for a serpent that croaks like a frog. Keep to your pledge, Sugriva. Do not follow the path of Vali."
+    },
+    {
+     "type": "narration",
+     "ref": "4.36",
+     "text": "Tara's words soften him. Sugriva tears off the great bright garland at his neck, and his mind is clear."
+    },
+    {
+     "type": "say",
+     "ref": "4.36",
+     "who": "Sugriva",
+     "text": "My fortune, my fame and my kingdom were lost, and by Rama's grace I have them again. Who could repay him? He will win Sita by his own might; I shall only follow."
+    },
+    {
+     "type": "say",
+     "ref": "4.36",
+     "who": "Sugriva",
+     "text": "If I have crossed a line, from trust or from affection, forgive a servant. There is no one who does no wrong."
+    },
+    {
+     "type": "say",
+     "ref": "4.36",
+     "who": "Lakshmana",
+     "text": "With you, my brother has a protector. Come out with me now and comfort your friend. And forgive the hard words that I spoke when I saw Rama's grief."
+    },
+    {
+     "type": "act",
+     "ref": "4.36",
+     "objective": "Be reconciled",
+     "prompt": "Embrace Sugriva",
+     "anim": "embrace",
+     "target": "Sugriva"
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_ring",
+   "title": "The Search Party and the Ring",
+   "source": {
+    "from": 41,
+    "to": 44
+   },
+   "environment": "mountain",
+   "time": "day",
+   "weather": "clear",
+   "player": "Hanuman",
+   "cast": [
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180
+    },
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      -1.5,
+      -1
+     ],
+     "face": 0
+    },
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      1.5,
+      -1
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      4,
+      0
+     ],
+     "face": -20,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Angada",
+     "model": "Angada",
+     "at": [
+      -4,
+      6
+     ],
+     "face": 160
+    },
+    {
+     "id": "Jambavan",
+     "model": "Jambavan",
+     "at": [
+      4,
+      7
+     ],
+     "face": 190
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.41",
+     "text": "Sugriva has sent a great vanara force to the east. Now he calls for those he will send to the south."
+    },
+    {
+     "type": "say",
+     "ref": "4.41",
+     "who": "Sugriva",
+     "text": "Angada shall lead you: Hanuman, Jambavan, Nila and others of proven strength. Search the Vindhya, the Godavari, the Kaveri, and Mahendra by the sea."
+    },
+    {
+     "type": "say",
+     "ref": "4.41",
+     "who": "Sugriva",
+     "text": "Beyond the shore is an island a hundred yojanas wide. Search there above all for Sita. It is the home of Ravana, who has earned his death."
+    },
+    {
+     "type": "say",
+     "ref": "4.41",
+     "who": "Sugriva",
+     "text": "Whoever comes back within the month and says \"Sita is seen\" shall share my fortune, and be dearer to me than life."
+    },
+    {
+     "type": "say",
+     "ref": "4.44",
+     "who": "Sugriva",
+     "text": "Hanuman, I see nothing that can stop you, on earth or in the sky or in water. You have your father's speed. No being on earth is your equal in splendour."
+    },
+    {
+     "type": "say",
+     "ref": "4.44",
+     "who": "Sugriva",
+     "text": "In you there are strength and wisdom and courage, and the knowledge of time and place. Think how Sita may be found."
+    },
+    {
+     "type": "narration",
+     "ref": "4.44",
+     "text": "Rama sees that Sugriva trusts Hanuman above all, and that Hanuman trusts himself. He feels as glad as if the work were already done."
+    },
+    {
+     "type": "goto",
+     "ref": "4.44",
+     "to": [
+      1.5,
+      2
+     ],
+     "objective": "Come to Rama"
+    },
+    {
+     "type": "say",
+     "ref": "4.44",
+     "who": "Rama",
+     "text": "Take this ring, marked with my name. By it Janaka's daughter will know that you come from me, and she will look on you without fear."
+    },
+    {
+     "type": "say",
+     "ref": "4.44",
+     "who": "Rama",
+     "text": "Your resolve, your courage and Sugriva's charge tell me that you will succeed."
+    },
+    {
+     "type": "act",
+     "ref": "4.44",
+     "objective": "Receive the ring",
+     "prompt": "Take it in both hands",
+     "anim": "kneel",
+     "target": "Rama"
+    },
+    {
+     "type": "act",
+     "ref": "4.44",
+     "objective": "Honour the gift",
+     "prompt": "Lift the ring to your head and bow at Rama's feet",
+     "anim": "bow_down",
+     "target": "Rama"
+    },
+    {
+     "type": "hold",
+     "ref": "4.44",
+     "objective": "Set out with the vanara host",
+     "prompt": "Gather yourself and leap",
+     "seconds": 2
+    },
+    {
+     "type": "anim",
+     "ref": "4.44",
+     "who": "Hanuman",
+     "anim": "leap"
+    },
+    {
+     "type": "say",
+     "ref": "4.44",
+     "who": "Rama",
+     "text": "I rely on your strength, son of the Wind. Do all that you can, so that Sita may be found."
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_svayamprabha",
+   "title": "The Cave of Svayamprabha",
+   "source": {
+    "from": 52,
+    "to": 52
+   },
+   "environment": "cave",
+   "time": "day",
+   "weather": "clear",
+   "player": "Hanuman",
+   "cast": [
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      0,
+      3
+     ],
+     "face": 180
+    },
+    {
+     "id": "Angada",
+     "model": "Angada",
+     "at": [
+      -3,
+      5
+     ],
+     "face": 170
+    },
+    {
+     "id": "Jambavan",
+     "model": "Jambavan",
+     "at": [
+      3,
+      5
+     ],
+     "face": 190
+    },
+    {
+     "id": "Svayamprabha",
+     "model": "Shabari",
+     "at": [
+      0,
+      -2
+     ],
+     "face": 0,
+     "name": "Svayamprabha",
+     "standin": true,
+     "tint": "#ffe6b8"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.52",
+     "text": "The southern party is deep inside a dark cave. The holy woman Svayamprabha, who lives there in penance, has given them fruit and roots, and they have rested."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Svayamprabha",
+     "text": "If the fruit has taken away your weariness, vanaras, and if I may hear it, I wish to know your story."
+    },
+    {
+     "type": "act",
+     "ref": "4.52",
+     "objective": "Answer her truly",
+     "prompt": "Join your palms",
+     "anim": "pray",
+     "target": "Svayamprabha"
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Hanuman",
+     "text": "Rama, son of Dasharatha, came to the Dandaka forest with his brother Lakshmana and his wife Sita. Ravana carried her off by force from Janasthana."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Hanuman",
+     "text": "Rama's friend, King Sugriva, sent us with Angada at our head to search the south for Sita, and for Ravana. We searched it all, and sat down under a tree, starving and lost in care."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Hanuman",
+     "text": "Then we saw this cave, covered with creepers and dark. Swans and cranes came out of it with water on their wings. I said, \"Let us go in.\" We held one another by the hand and came down into the darkness."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Hanuman",
+     "text": "We were nearly dead of hunger, and you have saved us. Tell us what the vanaras can do for you in return."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Svayamprabha",
+     "text": "I am pleased with you all. I follow my dharma, and there is nothing I need from anyone."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Hanuman",
+     "text": "Then we ask your shelter. The time Sugriva set for us has passed while we were in this cave, and our work is not done. Please bring us out of it."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Svayamprabha",
+     "text": "It is hard for one who enters here to leave alive. By the power of my penance I will bring you all out. Close your eyes; no one can go out with eyes open."
+    },
+    {
+     "type": "hold",
+     "ref": "4.52",
+     "objective": "Trust her word",
+     "prompt": "Cover your eyes with your hands",
+     "seconds": 3
+    },
+    {
+     "type": "set",
+     "ref": "4.52",
+     "environment": "seashore"
+    },
+    {
+     "type": "narration",
+     "ref": "4.52",
+     "text": "In the space of a blink they stand outside the cave."
+    },
+    {
+     "type": "say",
+     "ref": "4.52",
+     "who": "Svayamprabha",
+     "text": "There is the Vindhya with its trees, there is Prasravana, and there is the great ocean. May all be well with you. I go to my home."
+    },
+    {
+     "type": "exit",
+     "ref": "4.52",
+     "who": "Svayamprabha"
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_sampati",
+   "title": "Sampati",
+   "source": {
+    "from": 56,
+    "to": 63
+   },
+   "environment": "mountain",
+   "time": "day",
+   "weather": "clear",
+   "player": "Angada",
+   "cast": [
+    {
+     "id": "Angada",
+     "model": "Angada",
+     "at": [
+      0,
+      5
+     ],
+     "face": 180
+    },
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      3,
+      6
+     ],
+     "face": 200
+    },
+    {
+     "id": "Jambavan",
+     "model": "Jambavan",
+     "at": [
+      -3,
+      6
+     ],
+     "face": 160
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.56",
+     "text": "The vanaras have not found Sita. On a slope of the mountain they have sat down to fast until death."
+    },
+    {
+     "type": "act",
+     "ref": "4.56",
+     "objective": "Sit among your people",
+     "prompt": "Sit down in the fast",
+     "anim": "sit"
+    },
+    {
+     "type": "enter",
+     "ref": "4.56",
+     "actor": {
+      "id": "Sampati",
+      "model": "Sampati",
+      "at": [
+       0,
+       -10
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.56",
+     "who": "Sampati",
+     "text": "Fate brings each creature its due. After so long, food has come to me of itself. I will eat these vanaras one after another."
+    },
+    {
+     "type": "say",
+     "ref": "4.56",
+     "who": "Angada",
+     "text": "Look, Hanuman: Death himself has come in the shape of a vulture. We have done neither Rama's work nor our king's command."
+    },
+    {
+     "type": "say",
+     "ref": "4.56",
+     "who": "Angada",
+     "text": "Even the birds and beasts give up their lives to please Rama. Jatayu was the fortunate one. He was killed by Ravana for Sita's sake, and went to the highest place."
+    },
+    {
+     "type": "say",
+     "ref": "4.56",
+     "who": "Sampati",
+     "text": "Who speaks of the death of Jatayu, my brother, dearer to me than life? It shakes my heart. The sun has burned my wings. Help me down from this mountain; I wish to hear it."
+    },
+    {
+     "type": "goto",
+     "ref": "4.58",
+     "to": [
+      0,
+      -7
+     ],
+     "objective": "Go close to the old vulture"
+    },
+    {
+     "type": "say",
+     "ref": "4.58",
+     "who": "Sampati",
+     "text": "He was my younger brother. I must hear this and bear it, for I am old and have no wings. Long ago we two flew toward the sun, each to outdo the other."
+    },
+    {
+     "type": "say",
+     "ref": "4.58",
+     "who": "Sampati",
+     "text": "When the noon sun was scorching him I covered him with my wings. They were burned, and I fell here on the Vindhya. I never had news of him until now."
+    },
+    {
+     "type": "say",
+     "ref": "4.58",
+     "who": "Angada",
+     "text": "If you are Jatayu's brother, tell us: do you know where that rakshasa lives, near or far?"
+    },
+    {
+     "type": "say",
+     "ref": "4.58",
+     "who": "Sampati",
+     "text": "I saw a young woman carried off by Ravana. She was crying \"Rama! Lakshmana!\" and throwing down her ornaments. By that name I know her for Sita."
+    },
+    {
+     "type": "say",
+     "ref": "4.58",
+     "who": "Sampati",
+     "text": "He is the son of Vishravas and the brother of Kubera. A hundred yojanas from here, on an island in the sea, is Lanka, built by Vishvakarma."
+    },
+    {
+     "type": "say",
+     "ref": "4.58",
+     "who": "Sampati",
+     "text": "Sita is there, in Ravana's inner rooms, guarded by rakshasis. We of the eagle's line see far; from here I see Ravana and Janaki. Find a way to cross the salt sea."
+    },
+    {
+     "type": "set",
+     "ref": "4.58",
+     "environment": "seashore"
+    },
+    {
+     "type": "act",
+     "ref": "4.58",
+     "objective": "Carry Sampati to the shore, for the water offering to his brother",
+     "prompt": "Stand by him as he offers water",
+     "anim": "pray",
+     "target": "Sampati"
+    },
+    {
+     "type": "say",
+     "ref": "4.63",
+     "who": "Sampati",
+     "text": "The sage Nishakara bade me wait for you. More than a hundred years have gone by, and I have kept his words in my heart."
+    },
+    {
+     "type": "narration",
+     "ref": "4.63",
+     "text": "As he speaks, wings with red feathers spring from his sides before the eyes of the vanaras."
+    },
+    {
+     "type": "say",
+     "ref": "4.63",
+     "who": "Sampati",
+     "text": "Make every effort. You will surely find Sita. Let these wings of mine be your proof."
+    },
+    {
+     "type": "anim",
+     "ref": "4.63",
+     "who": "Sampati",
+     "anim": "leap"
+    }
+   ]
+  },
+  {
+   "id": "kishkindha_hanuman_reminded",
+   "title": "Hanuman Reminded of His Strength",
+   "source": {
+    "from": 65,
+    "to": 67
+   },
+   "environment": "seashore",
+   "time": "dawn",
+   "weather": "clear",
+   "player": "Hanuman",
+   "cast": [
+    {
+     "id": "Hanuman",
+     "model": "Hanuman",
+     "at": [
+      8,
+      10
+     ],
+     "face": 220
+    },
+    {
+     "id": "Angada",
+     "model": "Angada",
+     "at": [
+      -1,
+      2
+     ],
+     "face": 20
+    },
+    {
+     "id": "Jambavan",
+     "model": "Jambavan",
+     "at": [
+      1.5,
+      2
+     ],
+     "face": 20
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.65",
+     "text": "Lanka lies a hundred yojanas over the sea. One by one the vanaras say how far they can leap: Gaja ten, Gavaksha twenty, and so on, up to ninety for old Jambavan, who in his youth walked round Vishnu as he strode over the three worlds."
+    },
+    {
+     "type": "say",
+     "ref": "4.65",
+     "who": "Angada",
+     "text": "I could cross the hundred yojanas. Whether I could come back, I am not sure."
+    },
+    {
+     "type": "say",
+     "ref": "4.65",
+     "who": "Jambavan",
+     "text": "You are our leader, and the root of this work; you are to be guarded, not sent. I will rouse the one who can do it."
+    },
+    {
+     "type": "say",
+     "ref": "4.66",
+     "who": "Jambavan",
+     "text": "Hanuman, hero of the vanara people, why do you sit alone and silent? You are the equal of Sugriva, and of Rama and Lakshmana, in splendour and strength."
+    },
+    {
+     "type": "say",
+     "ref": "4.66",
+     "who": "Jambavan",
+     "text": "Your mother is Anjana, wife of Kesari, once an apsara. The god of the Wind gave you to her, and promised her a son who would equal him in leaping."
+    },
+    {
+     "type": "say",
+     "ref": "4.66",
+     "who": "Jambavan",
+     "text": "As a child you saw the rising sun, thought it a fruit, and sprang into the sky. Indra's thunderbolt broke your left jaw; so you are called Hanuman."
+    },
+    {
+     "type": "say",
+     "ref": "4.66",
+     "who": "Jambavan",
+     "text": "Then the Wind ceased to blow, until the gods made peace with him. Brahma granted that no weapon should kill you; Indra, that death should come only when you wish it."
+    },
+    {
+     "type": "say",
+     "ref": "4.66",
+     "who": "Jambavan",
+     "text": "I am old now. You are in the fullness of your powers. The whole vanara host longs to see your might. Arise, lion of the vanaras! Leap over the great ocean!"
+    },
+    {
+     "type": "hold",
+     "ref": "4.67",
+     "objective": "Remember your strength",
+     "prompt": "Grow in size and power",
+     "seconds": 5
+    },
+    {
+     "type": "anim",
+     "ref": "4.67",
+     "who": "Hanuman",
+     "anim": "roar"
+    },
+    {
+     "type": "narration",
+     "ref": "4.67",
+     "text": "Hanuman grows, lashing his tail with joy, and shines like a fire without smoke. The vanaras gaze at him in wonder and delight."
+    },
+    {
+     "type": "act",
+     "ref": "4.67",
+     "objective": "Rise among the elders",
+     "prompt": "Bow to them",
+     "anim": "bow_down",
+     "target": "Jambavan"
+    },
+    {
+     "type": "say",
+     "ref": "4.67",
+     "who": "Hanuman",
+     "text": "I am the son of the Wind, and his equal in leaping. I could circle Meru a thousand times. My mind tells me that I shall see Vaidehi. Rejoice, vanaras!"
+    },
+    {
+     "type": "say",
+     "ref": "4.67",
+     "who": "Jambavan",
+     "text": "Son, you have ended the great grief of your people. With the blessing of the sages and our elders, leap the ocean. We shall stand on one foot until you return."
+    },
+    {
+     "type": "say",
+     "ref": "4.67",
+     "who": "Hanuman",
+     "text": "The earth here will not bear the force of my leap. The firm peaks of Mahendra will."
+    },
+    {
+     "type": "set",
+     "ref": "4.67",
+     "environment": "mountain"
+    },
+    {
+     "type": "goto",
+     "ref": "4.67",
+     "to": [
+      0,
+      -12
+     ],
+     "objective": "Climb Mount Mahendra"
+    },
+    {
+     "type": "narration",
+     "ref": "4.67",
+     "text": "Pressed by his hands and feet, the great mountain cries out. Springs burst from it, and its birds, beasts and serpents flee."
+    },
+    {
+     "type": "act",
+     "ref": "4.67",
+     "objective": "Fix your mind",
+     "prompt": "Turn your thought to Lanka"
+    },
+    {
+     "type": "narration",
+     "ref": "4.67",
+     "text": "Steady, swift and great of heart, Hanuman has already gone to Lanka in his mind."
+    }
+   ]
+  }
+ ]
+}

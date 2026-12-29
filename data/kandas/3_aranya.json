@@ -1,0 +1,3176 @@
+{
+ "id": "aranya",
+ "number": 3,
+ "title": "Aranya Kanda",
+ "subtitle": "The Book of the Forest",
+ "scenes": [
+  {
+   "id": "aranya_viradha",
+   "title": "Viradha of the Deep Forest",
+   "source": {
+    "from": 3,
+    "to": 4
+   },
+   "environment": "forest_dark",
+   "time": "dusk",
+   "weather": "dust",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      5
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      3,
+      6
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      -1,
+      0
+     ],
+     "face": 0
+    },
+    {
+     "id": "Viradha",
+     "model": "Kumbhakarna",
+     "at": [
+      0,
+      -1
+     ],
+     "face": 0,
+     "name": "Viradha",
+     "standin": true,
+     "weapon": "spear",
+     "scale": 1.8,
+     "tint": "#6b4a3a"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.3",
+     "text": "Deep in the Dandaka forest a huge man-eating rakshasa bars the way. Sita is in his grasp."
+    },
+    {
+     "type": "say",
+     "ref": "3.3",
+     "who": "Viradha",
+     "text": "Who are you two, and where are you going in my forest?"
+    },
+    {
+     "type": "say",
+     "ref": "3.3",
+     "who": "Rama",
+     "text": "We are Kshatriyas who keep to right conduct, living in this forest. Now say who you are."
+    },
+    {
+     "type": "say",
+     "ref": "3.3",
+     "who": "Viradha",
+     "text": "I am Viradha, son of Java and Shatahrada. By Brahma's boon no weapon can cut, pierce or kill me. Leave the woman, and run back the way you came."
+    },
+    {
+     "type": "say",
+     "ref": "3.3",
+     "who": "Rama",
+     "text": "You are seeking your own death, and you shall find it. Stand. You will not go from me alive."
+    },
+    {
+     "type": "anim",
+     "ref": "3.3",
+     "who": "Viradha",
+     "anim": "roar"
+    },
+    {
+     "type": "fight",
+     "ref": "3.3",
+     "objective": "Meet Viradha's charge. The arrows pass through him and fall",
+     "allies": [
+      "Lakshmana"
+     ],
+     "weapons": [
+      "bow",
+      "sword"
+     ],
+     "enemies": [
+      {
+       "id": "Viradha",
+       "name": "Viradha",
+       "model": "Kumbhakarna",
+       "standin": true,
+       "scale": 1.8,
+       "tint": "#6b4a3a",
+       "hp": 800,
+       "speed": 4.5,
+       "damage": 10,
+       "attack": "charge",
+       "weapon": "spear"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "Viradha",
+       "hp_below": 0.85,
+       "ref": "3.3",
+       "attack": "melee",
+       "who": "Rama",
+       "text": "Two arrows for the spear. It is cut in mid-air."
+      }
+     ],
+     "seconds": 45,
+     "end": "survive"
+    },
+    {
+     "type": "narration",
+     "ref": "3.3",
+     "text": "Viradha laughs and yawns, and the arrows drop from his body. He seizes both brothers and lifts them to his shoulders as if they were children."
+    },
+    {
+     "type": "say",
+     "ref": "3.3",
+     "who": "Rama",
+     "text": "Let him carry us, Lakshmana. The way he goes is our way too."
+    },
+    {
+     "type": "set",
+     "ref": "3.4",
+     "environment": "forest_dark",
+     "time": "night"
+    },
+    {
+     "type": "say",
+     "ref": "3.4",
+     "who": "Sita",
+     "text": "Take me, best of rakshasas, and let them go! I bow to you."
+    },
+    {
+     "type": "fight",
+     "ref": "3.4",
+     "objective": "Break Viradha's arms",
+     "allies": [
+      "Lakshmana"
+     ],
+     "weapons": [
+      "fists",
+      "sword"
+     ],
+     "enemies": [
+      {
+       "id": "Viradha",
+       "name": "Viradha",
+       "model": "Kumbhakarna",
+       "standin": true,
+       "scale": 1.8,
+       "tint": "#6b4a3a",
+       "hp": 350,
+       "speed": 3.5,
+       "damage": 9,
+       "attack": "grab",
+       "weapon": "fists"
+      }
+     ],
+     "finisher": {
+      "weapon": "fists",
+      "text": "Lakshmana breaks the left arm and Rama the right. Viradha falls like a mountain, yet he does not die.",
+      "ref": "3.4"
+     },
+     "end": "subdue"
+    },
+    {
+     "type": "say",
+     "ref": "3.4",
+     "who": "Rama",
+     "text": "His penance keeps him from death by weapons. We must bury him. Dig a wide pit, Lakshmana, as if for an elephant."
+    },
+    {
+     "type": "act",
+     "ref": "3.4",
+     "objective": "Hold Viradha down",
+     "prompt": "Set your foot on his throat",
+     "target": "Viradha"
+    },
+    {
+     "type": "say",
+     "ref": "3.4",
+     "who": "Viradha",
+     "text": "I did not know you till now. You are Rama, Kausalya's son. I was the gandharva Tumburu, cursed by Kubera until Dasharatha's son should strike me down."
+    },
+    {
+     "type": "say",
+     "ref": "3.4",
+     "who": "Viradha",
+     "text": "A yojana and a half from here lives the great sage Sharabhanga. Go to him; he will do you good. Lay me in the pit. That is the old custom for rakshasas."
+    },
+    {
+     "type": "act",
+     "ref": "3.4",
+     "objective": "Help bury Viradha",
+     "prompt": "Lower him into the pit",
+     "anim": "throw"
+    },
+    {
+     "type": "exit",
+     "ref": "3.4",
+     "who": "Viradha"
+    },
+    {
+     "type": "narration",
+     "ref": "3.4",
+     "text": "They cast him roaring into the pit and cover it with stones. Then, with Sita safe, they go on through the forest like the sun and moon in the sky."
+    }
+   ]
+  },
+  {
+   "id": "aranya_sages",
+   "title": "The Sages' Plea",
+   "source": {
+    "from": 5,
+    "to": 6
+   },
+   "environment": "ashram",
+   "time": "day",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      7
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      2,
+      8
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      -2,
+      8
+     ],
+     "face": 180
+    },
+    {
+     "id": "Sharabhanga",
+     "model": "Vasistha",
+     "at": [
+      0,
+      0
+     ],
+     "face": 0,
+     "name": "Sharabhanga",
+     "standin": true,
+     "tint": "#f2e6d0"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.5",
+     "text": "Near Sharabhanga's hermitage Rama sees Indra, shining, his chariot standing above the ground, in talk with the sage. The god departs as Rama draws near."
+    },
+    {
+     "type": "goto",
+     "ref": "3.5",
+     "to": [
+      0,
+      3
+     ],
+     "objective": "Approach the sage Sharabhanga"
+    },
+    {
+     "type": "act",
+     "ref": "3.5",
+     "objective": "Honour the sage",
+     "prompt": "Bow at his feet",
+     "anim": "bow_down",
+     "target": "Sharabhanga"
+    },
+    {
+     "type": "say",
+     "ref": "3.5",
+     "who": "Sharabhanga",
+     "text": "Indra came to lead me to Brahma's world. I knew you were near, and I would not go until I had seen so dear a guest."
+    },
+    {
+     "type": "say",
+     "ref": "3.5",
+     "who": "Sharabhanga",
+     "text": "Go to Sutikshna; he will show you where to live. Now watch me a little while, as I leave this worn body."
+    },
+    {
+     "type": "anim",
+     "ref": "3.5",
+     "who": "Sharabhanga",
+     "anim": "pray"
+    },
+    {
+     "type": "exit",
+     "ref": "3.5",
+     "who": "Sharabhanga"
+    },
+    {
+     "type": "narration",
+     "ref": "3.5",
+     "text": "The sage enters the fire he has kindled. He rises from it young and radiant, and ascends to the world of Brahma."
+    },
+    {
+     "type": "enter",
+     "ref": "3.6",
+     "actor": {
+      "id": "Sage1",
+      "model": "Valmiki",
+      "at": [
+       -1.5,
+       -2
+      ],
+      "face": 0,
+      "name": "Vaikhanasa sage",
+      "standin": true,
+      "tint": "#d8b48a"
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "3.6",
+     "actor": {
+      "id": "Sage2",
+      "model": "Vishvamitra",
+      "at": [
+       1.5,
+       -2
+      ],
+      "face": 0,
+      "name": "Valakhilya sage",
+      "standin": true,
+      "tint": "#c79a70"
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "3.6",
+     "text": "Then sages of many orders gather: some who live on leaves, some who pound grain with stones, some who pray standing in water."
+    },
+    {
+     "type": "say",
+     "ref": "3.6",
+     "who": "Sage1",
+     "text": "A king who takes his sixth share and does not guard his people as his sons does a great wrong. He who protects them earns a fourth of the merit of the sages."
+    },
+    {
+     "type": "say",
+     "ref": "3.6",
+     "who": "Sage2",
+     "text": "Come and see the bodies of holy men slain by rakshasas, by the Pampa, by the Mandakini, at Chitrakuta. We have no other refuge. Protect us, Rama."
+    },
+    {
+     "type": "act",
+     "ref": "3.6",
+     "objective": "Answer the sages",
+     "prompt": "Join your palms",
+     "anim": "pray"
+    },
+    {
+     "type": "say",
+     "ref": "3.6",
+     "who": "Rama",
+     "text": "Do not plead with me; command me. I entered the forest at my father's word, and by that same coming I shall serve your need."
+    },
+    {
+     "type": "say",
+     "ref": "3.6",
+     "who": "Rama",
+     "text": "I mean to meet these rakshasas in battle. Let the sages see my strength, and my brother's."
+    },
+    {
+     "type": "narration",
+     "ref": "3.6",
+     "text": "Having given his word to the sages, Rama sets out with them, with Lakshmana and Sita, for the hermitage of Sutikshna."
+    }
+   ]
+  },
+  {
+   "id": "aranya_agastya",
+   "title": "Agastya's Weapons and Panchavati",
+   "source": {
+    "from": 12,
+    "to": 15
+   },
+   "environment": "ashram",
+   "time": "day",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      9
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      2,
+      10
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      -2,
+      10
+     ],
+     "face": 180
+    },
+    {
+     "id": "Agastya",
+     "model": "Vasistha",
+     "at": [
+      0,
+      0
+     ],
+     "face": 0,
+     "name": "Agastya",
+     "standin": true,
+     "tint": "#e0b080"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.12",
+     "text": "Lakshmana sends word by a disciple. The sage Agastya answers that his heart has long wished for this visit; why were they not brought in at once?"
+    },
+    {
+     "type": "goto",
+     "ref": "3.12",
+     "to": [
+      0,
+      3
+     ],
+     "objective": "Pass the shrines and the quiet deer to Agastya"
+    },
+    {
+     "type": "act",
+     "ref": "3.12",
+     "objective": "Greet the sage",
+     "prompt": "Touch Agastya's feet",
+     "anim": "bow_down",
+     "target": "Agastya"
+    },
+    {
+     "type": "say",
+     "ref": "3.12",
+     "who": "Agastya",
+     "text": "You are king of all the world, steadfast in dharma, and a most welcome guest. First the fire is honoured, then the guest."
+    },
+    {
+     "type": "say",
+     "ref": "3.12",
+     "who": "Agastya",
+     "text": "This great bow is Vishnu's, worked in gold and diamond by Vishvakarma. This unfailing arrow, bright as the sun, was given by Brahma."
+    },
+    {
+     "type": "say",
+     "ref": "3.12",
+     "who": "Agastya",
+     "text": "These two quivers, never empty, were given by Indra. Here too is a sword in a golden sheath. Take them for victory, as Indra takes the thunderbolt."
+    },
+    {
+     "type": "act",
+     "ref": "3.12",
+     "objective": "Accept the weapons",
+     "prompt": "Receive the bow of Vishnu",
+     "anim": "kneel",
+     "target": "Agastya"
+    },
+    {
+     "type": "exit",
+     "ref": "3.12",
+     "who": "Agastya"
+    },
+    {
+     "type": "set",
+     "ref": "3.14",
+     "environment": "forest",
+     "time": "day"
+    },
+    {
+     "type": "enter",
+     "ref": "3.14",
+     "actor": {
+      "id": "Jatayu",
+      "model": "Jatayu",
+      "at": [
+       0,
+       -3
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "3.14",
+     "text": "On the road to Panchavati they meet a mighty bird and take him for a rakshasa. They ask him who he is."
+    },
+    {
+     "type": "say",
+     "ref": "3.14",
+     "who": "Jatayu",
+     "text": "Child, know me as your father's friend. I am Jatayu, and Sampati is my brother. When you and Lakshmana are away, I will watch over Sita."
+    },
+    {
+     "type": "act",
+     "ref": "3.14",
+     "objective": "Honour your father's friend",
+     "prompt": "Embrace Jatayu",
+     "anim": "embrace",
+     "target": "Jatayu"
+    },
+    {
+     "type": "set",
+     "ref": "3.15",
+     "environment": "river"
+    },
+    {
+     "type": "say",
+     "ref": "3.15",
+     "who": "Lakshmana",
+     "text": "While you live, brother, though it be a hundred years, I am yours to command. Choose the place yourself, and tell me to build."
+    },
+    {
+     "type": "say",
+     "ref": "3.15",
+     "who": "Rama",
+     "text": "This ground is level and lovely, with flowering trees. Here is a lake of lotuses, and there the Godavari, as Agastya told us. Let us live here, with this bird."
+    },
+    {
+     "type": "narration",
+     "ref": "3.15",
+     "text": "Lakshmana builds a wide hut of earth, bamboo and leaves. He bathes in the river, brings lotuses, and makes the offering of flowers for the new house."
+    },
+    {
+     "type": "say",
+     "ref": "3.15",
+     "who": "Rama",
+     "text": "You have done a great work. I have only this embrace to give you for it. While you are with me, our father is not lost."
+    },
+    {
+     "type": "act",
+     "ref": "3.15",
+     "objective": "Thank your brother",
+     "prompt": "Embrace Lakshmana",
+     "anim": "embrace",
+     "target": "Lakshmana"
+    }
+   ]
+  },
+  {
+   "id": "aranya_shurpanakha",
+   "title": "Shurpanakha",
+   "source": {
+    "from": 17,
+    "to": 18
+   },
+   "environment": "ashram",
+   "time": "day",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      4
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      3,
+      4
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      -2,
+      5
+     ],
+     "face": 180
+    },
+    {
+     "id": "Shurpanakha",
+     "model": "Shurpanakha",
+     "at": [
+      0,
+      -3
+     ],
+     "face": 0
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.17",
+     "text": "As Rama sits talking with Sita and Lakshmana at the leaf hut, a rakshasi comes upon them. She sees Rama and is seized by desire."
+    },
+    {
+     "type": "say",
+     "ref": "3.17",
+     "who": "Shurpanakha",
+     "text": "You wear matted hair, yet you carry a bow. Why have you come to this land of rakshasas? Tell me truly."
+    },
+    {
+     "type": "say",
+     "ref": "3.17",
+     "who": "Rama",
+     "text": "I am Rama, eldest son of King Dasharatha. This is my brother Lakshmana, and this is my wife Sita. I am here by my father's command. Who are you?"
+    },
+    {
+     "type": "say",
+     "ref": "3.17",
+     "who": "Shurpanakha",
+     "text": "I am Shurpanakha. Ravana is my brother, and Kumbhakarna, and Vibhishana, and Khara and Dushana, famed in war. Be my husband. What is this Sita to you?"
+    },
+    {
+     "type": "act",
+     "ref": "3.18",
+     "objective": "Answer her",
+     "prompt": "Smile, and reply"
+    },
+    {
+     "type": "say",
+     "ref": "3.18",
+     "who": "Rama",
+     "text": "Lady, I am married, and this is my dear wife. My younger brother here is handsome and strong."
+    },
+    {
+     "type": "move",
+     "ref": "3.18",
+     "who": "Shurpanakha",
+     "to": [
+      2,
+      0
+     ]
+    },
+    {
+     "type": "say",
+     "ref": "3.18",
+     "who": "Lakshmana",
+     "text": "I am only his servant. Would you be a servant's wife? Be the younger wife of my noble brother."
+    },
+    {
+     "type": "narration",
+     "ref": "3.18",
+     "text": "She takes the jest for earnest. Then she turns her blazing eyes upon Sita."
+    },
+    {
+     "type": "say",
+     "ref": "3.18",
+     "who": "Shurpanakha",
+     "text": "It is for this woman that you scorn me. I will devour her now, before your eyes, and have you with no rival."
+    },
+    {
+     "type": "move",
+     "ref": "3.18",
+     "who": "Shurpanakha",
+     "to": [
+      -1,
+      3
+     ]
+    },
+    {
+     "type": "act",
+     "ref": "3.18",
+     "objective": "Shield Sita",
+     "prompt": "Hold Shurpanakha back",
+     "target": "Shurpanakha"
+    },
+    {
+     "type": "say",
+     "ref": "3.18",
+     "who": "Rama",
+     "text": "One should never jest with the cruel. See, Lakshmana, Sita is hardly alive with fear. This rakshasi must be marked."
+    },
+    {
+     "type": "anim",
+     "ref": "3.18",
+     "who": "Lakshmana",
+     "anim": "mace_swing"
+    },
+    {
+     "type": "narration",
+     "ref": "3.18",
+     "text": "Lakshmana draws his sword and cuts off her ears and her nose."
+    },
+    {
+     "type": "anim",
+     "ref": "3.18",
+     "who": "Shurpanakha",
+     "anim": "grieve"
+    },
+    {
+     "type": "exit",
+     "ref": "3.18",
+     "who": "Shurpanakha"
+    },
+    {
+     "type": "narration",
+     "ref": "3.18",
+     "text": "Screaming, she flees through the forest to her brother Khara in Janasthana, and falls before him."
+    }
+   ]
+  },
+  {
+   "id": "aranya_fourteen",
+   "title": "The Fourteen Rakshasas",
+   "source": {
+    "from": 20,
+    "to": 20
+   },
+   "environment": "forest",
+   "time": "day",
+   "weather": "dust",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      6
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      -4,
+      9
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      -6,
+      9
+     ],
+     "face": 180
+    },
+    {
+     "id": "Shurpanakha",
+     "model": "Shurpanakha",
+     "at": [
+      0,
+      -12
+     ],
+     "face": 0
+    },
+    {
+     "id": "RakshasaA",
+     "model": "Maricha",
+     "at": [
+      -2,
+      -9
+     ],
+     "face": 0,
+     "name": "Rakshasa of Janasthana",
+     "standin": true,
+     "weapon": "spear",
+     "tint": "#5a4038"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.20",
+     "text": "Shurpanakha leads fourteen rakshasas, slayers of brahmins, to the leaf hut. She points out the brothers and Sita."
+    },
+    {
+     "type": "say",
+     "ref": "3.20",
+     "who": "Rama",
+     "text": "Stay beside Sita for a moment, Lakshmana, while I deal with those who have come in her track."
+    },
+    {
+     "type": "hold",
+     "ref": "3.20",
+     "objective": "Make ready",
+     "prompt": "String the great bow",
+     "seconds": 2
+    },
+    {
+     "type": "say",
+     "ref": "3.20",
+     "who": "Rama",
+     "text": "We are Dasharatha's sons, living here on fruit and roots. Why do you mean us harm? At the sages' asking I have come with this bow."
+    },
+    {
+     "type": "say",
+     "ref": "3.20",
+     "who": "Rama",
+     "text": "Stand there if you wish for battle. If you value your lives, turn back."
+    },
+    {
+     "type": "say",
+     "ref": "3.20",
+     "who": "RakshasaA",
+     "text": "You have angered our lord Khara, and you will die for it today. What can you do alone, in battle, against so many of us?"
+    },
+    {
+     "type": "fight",
+     "ref": "3.20",
+     "objective": "Defeat the fourteen rakshasas",
+     "allies": [],
+     "weapons": [
+      "bow"
+     ],
+     "enemies": [
+      {
+       "id": "RakshasaA",
+       "name": "Rakshasa of Janasthana",
+       "model": "Maricha",
+       "standin": true,
+       "tint": "#5a4038",
+       "count": 7,
+       "hp": 35,
+       "speed": 3.6,
+       "damage": 6,
+       "attack": "ranged",
+       "weapon": "spear"
+      },
+      {
+       "id": "RakshasaB",
+       "name": "Rakshasa of Janasthana",
+       "model": "Indrajit",
+       "standin": true,
+       "tint": "#5a4038",
+       "count": 7,
+       "hp": 35,
+       "speed": 3.8,
+       "damage": 6,
+       "attack": "charge",
+       "weapon": "spear"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "RakshasaA",
+       "hp_below": 0.5,
+       "ref": "3.20",
+       "who": "Rama",
+       "text": "Fourteen arrows for fourteen spears."
+      }
+     ],
+     "finisher": {
+      "weapon": "bow",
+      "text": "Fourteen iron arrows pierce fourteen hearts, and the rakshasas fall like trees cut at the root.",
+      "ref": "3.20"
+     },
+     "end": "defeat"
+    },
+    {
+     "type": "anim",
+     "ref": "3.20",
+     "who": "Shurpanakha",
+     "anim": "grieve"
+    },
+    {
+     "type": "exit",
+     "ref": "3.20",
+     "who": "Shurpanakha"
+    },
+    {
+     "type": "narration",
+     "ref": "3.20",
+     "text": "Seeing them dead, Shurpanakha runs back in terror to Khara, falls down before him, and tells him that all are slain."
+    }
+   ]
+  },
+  {
+   "id": "aranya_khara_army",
+   "title": "The March of the Fourteen Thousand",
+   "source": {
+    "from": 24,
+    "to": 26
+   },
+   "environment": "battlefield",
+   "time": "day",
+   "weather": "storm",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      4
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      2,
+      6
+     ],
+     "face": 220,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      -2,
+      6
+     ],
+     "face": 140
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.24",
+     "text": "Khara comes against Rama's hermitage with the army of Janasthana. War drums and the roar of rakshasas are heard, and dreadful omens fill the sky."
+    },
+    {
+     "type": "say",
+     "ref": "3.24",
+     "who": "Rama",
+     "text": "See these clouds that rain blood, Lakshmana. My arrows smoke as if eager for war, and my right arm throbs. Battle is close, and it is we who shall win it."
+    },
+    {
+     "type": "say",
+     "ref": "3.24",
+     "who": "Rama",
+     "text": "Take your bow and arrows, and take Sita to the mountain cave that is hidden by trees and hard to reach."
+    },
+    {
+     "type": "say",
+     "ref": "3.24",
+     "who": "Rama",
+     "text": "I do not doubt that you could kill them all. But I wish to do it myself. By my feet, I ask you: go without delay."
+    },
+    {
+     "type": "act",
+     "ref": "3.24",
+     "objective": "Send them to safety",
+     "prompt": "Bid Lakshmana go",
+     "target": "Lakshmana"
+    },
+    {
+     "type": "move",
+     "ref": "3.24",
+     "who": "Lakshmana",
+     "to": [
+      16,
+      14
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "3.24",
+     "who": "Sita",
+     "to": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "exit",
+     "ref": "3.24",
+     "who": "Lakshmana"
+    },
+    {
+     "type": "exit",
+     "ref": "3.24",
+     "who": "Sita"
+    },
+    {
+     "type": "act",
+     "ref": "3.24",
+     "objective": "Prepare for battle",
+     "prompt": "Put on the armour bright as fire"
+    },
+    {
+     "type": "hold",
+     "ref": "3.24",
+     "objective": "Let the quarters hear you",
+     "prompt": "Draw and sound the bowstring",
+     "seconds": 3
+    },
+    {
+     "type": "narration",
+     "ref": "3.24",
+     "text": "Gods, gandharvas and sages gather in the sky. Fourteen thousand on one side, Rama alone on the other: how will this battle go?"
+    },
+    {
+     "type": "fight",
+     "ref": "3.26",
+     "objective": "Stand alone against the army of Janasthana",
+     "allies": [],
+     "weapons": [
+      "bow"
+     ],
+     "enemies": [
+      {
+       "id": "Host",
+       "name": "Rakshasa of Janasthana",
+       "model": "Maricha",
+       "standin": true,
+       "tint": "#5a4038",
+       "count": 10,
+       "waves": 5,
+       "hp": 25,
+       "speed": 3.6,
+       "damage": 5,
+       "attack": "melee",
+       "weapon": "sword"
+      },
+      {
+       "id": "Archers",
+       "name": "Rakshasa archer",
+       "model": "Indrajit",
+       "standin": true,
+       "tint": "#4a3a3a",
+       "count": 4,
+       "waves": 5,
+       "hp": 25,
+       "speed": 3,
+       "damage": 4,
+       "attack": "ranged",
+       "weapon": "rama_bow"
+      }
+     ],
+     "finisher": {
+      "weapon": "bow",
+      "text": "Rama's arrows strike from every side, and the front of the army is broken.",
+      "ref": "3.26"
+     },
+     "end": "defeat"
+    },
+    {
+     "type": "narration",
+     "ref": "3.26",
+     "text": "Dushana, commander of the host, sees his own force shattered."
+    }
+   ]
+  },
+  {
+   "id": "aranya_dushana_trishiras",
+   "title": "Dushana and Trishiras",
+   "source": {
+    "from": 26,
+    "to": 27
+   },
+   "environment": "battlefield",
+   "time": "day",
+   "weather": "dust",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Khara",
+     "model": "Indrajit",
+     "at": [
+      -8,
+      -24
+     ],
+     "face": 20,
+     "name": "Khara",
+     "standin": true,
+     "weapon": "rama_bow",
+     "scale": 1.35,
+     "tint": "#8a2f22"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.26",
+     "text": "Dushana sends forward five thousand rakshasas who have never turned back from battle. Rocks and trees rain upon Rama."
+    },
+    {
+     "type": "fight",
+     "ref": "3.26",
+     "objective": "Break the attack, then face Dushana",
+     "allies": [],
+     "weapons": [
+      "bow"
+     ],
+     "enemies": [
+      {
+       "id": "Five",
+       "name": "Rakshasa of the five thousand",
+       "model": "Maricha",
+       "standin": true,
+       "tint": "#5a4038",
+       "count": 8,
+       "waves": 3,
+       "hp": 25,
+       "speed": 3.6,
+       "damage": 5,
+       "attack": "tree_throw",
+       "weapon": "fists"
+      },
+      {
+       "id": "Dushana",
+       "name": "Dushana",
+       "model": "Kumbhakarna",
+       "standin": true,
+       "scale": 1.5,
+       "tint": "#7a4a2e",
+       "hp": 380,
+       "speed": 4,
+       "damage": 11,
+       "attack": "ranged",
+       "weapon": "rama_bow"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "Dushana",
+       "hp_below": 0.6,
+       "ref": "3.26",
+       "attack": "charge",
+       "who": "Rama",
+       "text": "His bow is cut, his horses are down, his driver is slain. Now he comes with the spiked mace."
+      }
+     ],
+     "finisher": {
+      "weapon": "bow",
+      "text": "As Dushana charges with his mace, two arrows cut off both his arms, and he falls dead. The onlookers cry, \"Well done!\"",
+      "ref": "3.26"
+     },
+     "end": "defeat"
+    },
+    {
+     "type": "narration",
+     "ref": "3.26",
+     "text": "Three captains rush in together: Mahakapala with a spear, Sthulaksha with a blade, Pramathi with an axe."
+    },
+    {
+     "type": "fight",
+     "ref": "3.26",
+     "objective": "Defeat the three captains",
+     "allies": [],
+     "weapons": [
+      "bow"
+     ],
+     "enemies": [
+      {
+       "id": "Mahakapala",
+       "name": "Mahakapala",
+       "model": "Indrajit",
+       "standin": true,
+       "scale": 1.2,
+       "tint": "#5b3b30",
+       "hp": 110,
+       "speed": 4,
+       "damage": 8,
+       "attack": "charge",
+       "weapon": "spear"
+      },
+      {
+       "id": "Sthulaksha",
+       "name": "Sthulaksha",
+       "model": "Kumbhakarna",
+       "standin": true,
+       "scale": 1.2,
+       "tint": "#465040",
+       "hp": 110,
+       "speed": 3.6,
+       "damage": 8,
+       "attack": "melee",
+       "weapon": "sword"
+      },
+      {
+       "id": "Pramathi",
+       "name": "Pramathi",
+       "model": "Maricha",
+       "standin": true,
+       "scale": 1.2,
+       "tint": "#5e4a5e",
+       "hp": 110,
+       "speed": 4,
+       "damage": 8,
+       "attack": "melee",
+       "weapon": "gada"
+      }
+     ],
+     "finisher": {
+      "weapon": "bow",
+      "text": "Mahakapala's head is struck off, Pramathi falls under countless arrows, and Sthulaksha's eyes are filled with shafts.",
+      "ref": "3.26"
+     },
+     "end": "defeat"
+    },
+    {
+     "type": "narration",
+     "ref": "3.26",
+     "text": "Khara orders his twelve commanders on with what remains of the host. They too are slain. Alone and on foot, Rama has destroyed the army. Only Khara and Trishiras stand among the great fighters."
+    },
+    {
+     "type": "enter",
+     "ref": "3.27",
+     "actor": {
+      "id": "Trishiras",
+      "model": "Indrajit",
+      "at": [
+       -4,
+       -10
+      ],
+      "face": 0,
+      "name": "Trishiras",
+      "standin": true,
+      "weapon": "rama_bow",
+      "scale": 1.5,
+      "tint": "#4d5a3a"
+     }
+    },
+    {
+     "type": "say",
+     "ref": "3.27",
+     "who": "Trishiras",
+     "text": "Do not go yourself, my lord. I swear on my weapon that I will kill Rama, or he will be my death. Then go home in joy, or go to battle."
+    },
+    {
+     "type": "say",
+     "ref": "3.27",
+     "who": "Khara",
+     "text": "Go, and fight Rama."
+    },
+    {
+     "type": "narration",
+     "ref": "3.27",
+     "text": "Three-headed Trishiras drives his chariot against Rama, and three arrows strike Rama on the brow."
+    },
+    {
+     "type": "say",
+     "ref": "3.27",
+     "who": "Rama",
+     "text": "So this is the strength of a rakshasa hero! Your arrows touch my forehead like flowers. Now take the arrows of my bow."
+    },
+    {
+     "type": "fight",
+     "ref": "3.27",
+     "objective": "Defeat the three-headed Trishiras",
+     "allies": [],
+     "weapons": [
+      "bow"
+     ],
+     "enemies": [
+      {
+       "id": "Trishiras",
+       "name": "Trishiras",
+       "model": "Indrajit",
+       "standin": true,
+       "scale": 1.5,
+       "tint": "#4d5a3a",
+       "hp": 380,
+       "speed": 4.2,
+       "damage": 10,
+       "attack": "ranged",
+       "weapon": "rama_bow"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "Trishiras",
+       "hp_below": 0.5,
+       "ref": "3.27",
+       "attack": "charge"
+      }
+     ],
+     "finisher": {
+      "weapon": "bow",
+      "text": "Horses, driver and banner fall. As Trishiras leaps from the chariot arrows pierce his heart, and three more bring down his three heads.",
+      "ref": "3.27"
+     },
+     "end": "defeat"
+    },
+    {
+     "type": "narration",
+     "ref": "3.27",
+     "text": "The rakshasas who are left run like deer from a hunter. Khara turns them back in anger, and rushes at Rama himself."
+    },
+    {
+     "type": "move",
+     "ref": "3.27",
+     "who": "Khara",
+     "to": [
+      0,
+      -6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aranya_khara",
+   "title": "The Fall of Khara",
+   "source": {
+    "from": 28,
+    "to": 30
+   },
+   "environment": "battlefield",
+   "time": "dusk",
+   "weather": "dust",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      7
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Khara",
+     "model": "Indrajit",
+     "at": [
+      0,
+      -8
+     ],
+     "face": 0,
+     "name": "Khara",
+     "standin": true,
+     "weapon": "rama_bow",
+     "scale": 1.35,
+     "tint": "#8a2f22"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.28",
+     "text": "Seeing Dushana and Trishiras dead, Khara is shaken. Still he comes on in his chariot, and his arrows hide the sky."
+    },
+    {
+     "type": "narration",
+     "ref": "3.28",
+     "text": "Khara cuts Rama's bow at the grip. Seven more arrows strike, and Rama's armour, bright as the sun, falls to the ground."
+    },
+    {
+     "type": "hold",
+     "ref": "3.28",
+     "objective": "Take up another bow",
+     "prompt": "String the bow of Vishnu that Agastya gave",
+     "seconds": 3
+    },
+    {
+     "type": "fight",
+     "ref": "3.28",
+     "objective": "Bring down Khara's chariot",
+     "allies": [],
+     "weapons": [
+      "bow"
+     ],
+     "enemies": [
+      {
+       "id": "Khara",
+       "name": "Khara",
+       "model": "Indrajit",
+       "standin": true,
+       "scale": 1.35,
+       "tint": "#8a2f22",
+       "hp": 420,
+       "speed": 3.8,
+       "damage": 11,
+       "attack": "ranged",
+       "weapon": "rama_bow"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "Khara",
+       "hp_below": 0.6,
+       "ref": "3.28",
+       "who": "Rama",
+       "text": "His golden banner is down."
+      }
+     ],
+     "finisher": {
+      "weapon": "bow",
+      "text": "Thirteen arrows fly: yoke, horses, driver, shafts, axle and bow are all cut, and the last strikes Khara. He leaps down, mace in hand.",
+      "ref": "3.28"
+     },
+     "end": "subdue"
+    },
+    {
+     "type": "say",
+     "ref": "3.29",
+     "who": "Rama",
+     "text": "With this great army behind you, you did cruel deeds. No one who torments living beings lasts. He reaps his act in its season, as a tree bears its flower."
+    },
+    {
+     "type": "say",
+     "ref": "3.29",
+     "who": "Rama",
+     "text": "What did you gain by killing sages who lived by dharma in the Dandaka? I have come to end the lives of such sinners. Today you will follow those you devoured."
+    },
+    {
+     "type": "say",
+     "ref": "3.29",
+     "who": "Khara",
+     "text": "You have killed common rakshasas; why praise yourself? The brave do not boast. I stand here mace in hand, like Death with his noose."
+    },
+    {
+     "type": "say",
+     "ref": "3.29",
+     "who": "Khara",
+     "text": "There is much I could say, but the sun is setting and would end our battle. Fourteen thousand are dead by you. Today I will wipe away the tears of their kin."
+    },
+    {
+     "type": "hold",
+     "ref": "3.29",
+     "objective": "The burning mace is thrown. Break it in the air",
+     "prompt": "Draw and shatter the mace",
+     "seconds": 2
+    },
+    {
+     "type": "say",
+     "ref": "3.30",
+     "who": "Rama",
+     "text": "Is this all your strength? Your promise to dry their tears was empty. From today the sages will walk in Janasthana without fear."
+    },
+    {
+     "type": "say",
+     "ref": "3.30",
+     "who": "Khara",
+     "text": "You are proud, and you do not know what to say and what to leave unsaid. So it is with those already in the noose of Time."
+    },
+    {
+     "type": "fight",
+     "ref": "3.30",
+     "objective": "Defeat Khara",
+     "allies": [],
+     "weapons": [
+      "bow",
+      "aindra"
+     ],
+     "enemies": [
+      {
+       "id": "Khara",
+       "name": "Khara",
+       "model": "Indrajit",
+       "standin": true,
+       "scale": 1.35,
+       "tint": "#8a2f22",
+       "hp": 320,
+       "speed": 4.6,
+       "damage": 12,
+       "attack": "tree_throw",
+       "weapon": "fists"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "Khara",
+       "hp_below": 0.5,
+       "ref": "3.30",
+       "attack": "charge",
+       "who": "Khara",
+       "text": "You are slain!"
+      }
+     ],
+     "finisher": {
+      "weapon": "aindra",
+      "text": "Rama steps back two or three paces and looses the fire-like arrow that came from Indra. It strikes Khara's chest, and he falls, burning.",
+      "ref": "3.30"
+     },
+     "end": "defeat"
+    },
+    {
+     "type": "narration",
+     "ref": "3.30",
+     "text": "Drums sound in the sky and flowers fall. In little more than an hour Rama alone has slain the fourteen thousand."
+    },
+    {
+     "type": "enter",
+     "ref": "3.30",
+     "actor": {
+      "id": "Agastya",
+      "model": "Vasistha",
+      "at": [
+       -4,
+       2
+      ],
+      "face": 0,
+      "name": "Agastya",
+      "standin": true,
+      "tint": "#e0b080"
+     }
+    },
+    {
+     "type": "say",
+     "ref": "3.30",
+     "who": "Agastya",
+     "text": "It was for this that Indra came to Sharabhanga's hermitage, and for this the sages brought you here. Now they can live by dharma in the Dandaka."
+    },
+    {
+     "type": "enter",
+     "ref": "3.30",
+     "actor": {
+      "id": "Lakshmana",
+      "model": "Lakshmana",
+      "at": [
+       5,
+       9
+      ],
+      "face": 180,
+      "weapon": "lakshmana_bow"
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "3.30",
+     "actor": {
+      "id": "Sita",
+      "model": "Sita",
+      "at": [
+       3,
+       9
+      ],
+      "face": 180
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "3.30",
+     "text": "Lakshmana returns with Sita from the mountain cave and honours his brother. Sita sees that Rama is unhurt."
+    },
+    {
+     "type": "move",
+     "ref": "3.30",
+     "who": "Sita",
+     "to": [
+      1.5,
+      7.5
+     ]
+    },
+    {
+     "type": "act",
+     "ref": "3.30",
+     "objective": "Welcome Sita",
+     "prompt": "Embrace Sita",
+     "anim": "embrace",
+     "target": "Sita"
+    }
+   ]
+  },
+  {
+   "id": "aranya_maricha",
+   "title": "Ravana and Maricha",
+   "source": {
+    "from": 36,
+    "to": 41
+   },
+   "environment": "ashram",
+   "time": "dusk",
+   "weather": "clear",
+   "player": "Maricha",
+   "cast": [
+    {
+     "id": "Maricha",
+     "model": "Maricha",
+     "at": [
+      0,
+      2
+     ],
+     "face": 180
+    },
+    {
+     "id": "Ravana",
+     "model": "Ravana",
+     "at": [
+      0,
+      -3
+     ],
+     "face": 0,
+     "weapon": "sword"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.36",
+     "text": "Ravana, king of the rakshasas, has come to Maricha to ask for his help."
+    },
+    {
+     "type": "say",
+     "ref": "3.36",
+     "who": "Ravana",
+     "text": "I am in distress, Maricha, and you are my refuge. One man, on foot, has killed Khara, Dushana, Trishiras and fourteen thousand. He had my sister maimed. I will carry off his wife from Janasthana by force."
+    },
+    {
+     "type": "say",
+     "ref": "3.36",
+     "who": "Ravana",
+     "text": "Become a golden deer with silver spots, and pass before Sita. She will ask Rama and Lakshmana to catch you. When they are gone, I will take her as Rahu takes the light of the moon."
+    },
+    {
+     "type": "narration",
+     "ref": "3.36",
+     "text": "At the name of Rama, Maricha's mouth goes dry. He stares without blinking, like one half dead."
+    },
+    {
+     "type": "act",
+     "ref": "3.36",
+     "objective": "Speak for his good and your own",
+     "prompt": "Join your palms before Ravana",
+     "anim": "pray",
+     "target": "Ravana"
+    },
+    {
+     "type": "say",
+     "ref": "3.37",
+     "who": "Maricha",
+     "text": "Those who say pleasant things are easy to find, O king. One who speaks a bitter truth that heals is rare, and so is one who will hear it."
+    },
+    {
+     "type": "say",
+     "ref": "3.37",
+     "who": "Maricha",
+     "text": "Rama is dharma in a body, good, and true in valour. He is king of all the world, as Indra is of the gods. Do not walk into the blazing fire that is Rama."
+    },
+    {
+     "type": "act",
+     "ref": "3.37",
+     "objective": "Plead with Ravana",
+     "prompt": "Beg him to turn back",
+     "anim": "pray",
+     "target": "Ravana"
+    },
+    {
+     "type": "say",
+     "ref": "3.37",
+     "who": "Maricha",
+     "text": "If you wish to keep your life, your joys and your kingdom, do nothing against him. Take counsel with your ministers, with Vibhishana at their head."
+    },
+    {
+     "type": "narration",
+     "ref": "3.41",
+     "text": "Ravana will not hear it. Perverse, and speaking as a king, he orders Maricha to do the deed."
+    },
+    {
+     "type": "act",
+     "ref": "3.41",
+     "objective": "Answer the command without fear",
+     "prompt": "Tell Ravana the truth",
+     "target": "Ravana"
+    },
+    {
+     "type": "say",
+     "ref": "3.41",
+     "who": "Maricha",
+     "text": "Who taught you this ruin of yourself, your sons, your kingdom and your ministers? Ministers who do not hold you back deserve death. Your people are like goats guarded by a fox."
+    },
+    {
+     "type": "say",
+     "ref": "3.41",
+     "who": "Maricha",
+     "text": "Rama will kill me, and soon after he will kill you. Better that I die by an enemy's hand than by yours. The moment he sees me, count me dead."
+    },
+    {
+     "type": "say",
+     "ref": "3.41",
+     "who": "Maricha",
+     "text": "If you bring Sita away, you will not remain, nor I, nor Lanka, nor the rakshasas. I hold you back because I wish you well."
+    },
+    {
+     "type": "narration",
+     "ref": "3.41",
+     "text": "A man near his end will not take the good counsel of a friend. So Ravana does not take Maricha's."
+    }
+   ]
+  },
+  {
+   "id": "aranya_golden_deer",
+   "title": "The Golden Deer",
+   "source": {
+    "from": 43,
+    "to": 44
+   },
+   "environment": "ashram",
+   "time": "day",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      6
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      3,
+      6
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      -2,
+      3
+     ],
+     "face": 180
+    },
+    {
+     "id": "GoldenDeer",
+     "model": "GoldenDeer",
+     "at": [
+      -3,
+      -6
+     ],
+     "face": 60
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.43",
+     "text": "Sita is gathering flowers near the hut when she sees a wonderful deer, golden on one flank and silver on the other."
+    },
+    {
+     "type": "say",
+     "ref": "3.43",
+     "who": "Sita",
+     "text": "My lord, come quickly, and bring your brother! Look at this deer!"
+    },
+    {
+     "type": "say",
+     "ref": "3.43",
+     "who": "Lakshmana",
+     "text": "I believe this is Maricha himself. He has killed many kings at their hunting in such disguises. There is no jewelled deer in all the world. This is illusion."
+    },
+    {
+     "type": "say",
+     "ref": "3.43",
+     "who": "Sita",
+     "text": "It has stolen my heart. Bring it, and it will be our companion here, and a wonder in the palace. If it cannot be caught alive, I would sit with you on its golden skin."
+    },
+    {
+     "type": "say",
+     "ref": "3.43",
+     "who": "Rama",
+     "text": "Whose mind would not wonder at such a form? If it is a deer, she shall have it. If it is Maricha, as you say, then I must kill him, for he has slain many sages."
+    },
+    {
+     "type": "say",
+     "ref": "3.43",
+     "who": "Rama",
+     "text": "Stay here armed, and guard Sita. Be watchful at every moment, together with strong and wise Jatayu."
+    },
+    {
+     "type": "set",
+     "ref": "3.44",
+     "environment": "forest_dark"
+    },
+    {
+     "type": "exit",
+     "ref": "3.44",
+     "who": "Lakshmana"
+    },
+    {
+     "type": "exit",
+     "ref": "3.44",
+     "who": "Sita"
+    },
+    {
+     "type": "move",
+     "ref": "3.44",
+     "who": "GoldenDeer",
+     "to": [
+      6,
+      -16
+     ]
+    },
+    {
+     "type": "goto",
+     "ref": "3.44",
+     "to": [
+      4,
+      -8
+     ],
+     "objective": "Follow the deer deeper into the forest"
+    },
+    {
+     "type": "narration",
+     "ref": "3.44",
+     "text": "It shows itself and vanishes, now near, now far, like the moon behind torn clouds, and so it draws Rama a long way from the hut."
+    },
+    {
+     "type": "move",
+     "ref": "3.44",
+     "who": "GoldenDeer",
+     "to": [
+      -8,
+      -22
+     ]
+    },
+    {
+     "type": "hold",
+     "ref": "3.44",
+     "objective": "End the pursuit",
+     "prompt": "Fix and draw the blazing arrow made by Brahma",
+     "seconds": 3
+    },
+    {
+     "type": "exit",
+     "ref": "3.44",
+     "who": "GoldenDeer"
+    },
+    {
+     "type": "enter",
+     "ref": "3.44",
+     "actor": {
+      "id": "Maricha",
+      "model": "Maricha",
+      "at": [
+       -8,
+       -22
+      ],
+      "face": 30
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "3.44",
+     "who": "Maricha",
+     "anim": "fall"
+    },
+    {
+     "type": "say",
+     "ref": "3.44",
+     "who": "Maricha",
+     "text": "Ha, Sita! Ha, Lakshmana!"
+    },
+    {
+     "type": "narration",
+     "ref": "3.44",
+     "text": "He cries out in Rama's own voice, and dies in his own vast shape. Rama remembers Lakshmana's warning. Fearing what Sita will think, he takes other game and hurries toward Janasthana."
+    }
+   ]
+  },
+  {
+   "id": "aranya_sita_lakshmana",
+   "title": "The Cry in the Forest",
+   "source": {
+    "from": 45,
+    "to": 45
+   },
+   "environment": "ashram",
+   "time": "day",
+   "weather": "mist",
+   "player": "Lakshmana",
+   "cast": [
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      0,
+      4
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      0,
+      0
+     ],
+     "face": 0
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.45",
+     "text": "From the forest comes a cry in Rama's voice."
+    },
+    {
+     "type": "say",
+     "ref": "3.45",
+     "who": "Sita",
+     "text": "That is your brother's voice, and he is calling in distress. My heart is not in its place. Run to him!"
+    },
+    {
+     "type": "narration",
+     "ref": "3.45",
+     "text": "Lakshmana remembers his brother's command, and does not move."
+    },
+    {
+     "type": "say",
+     "ref": "3.45",
+     "who": "Sita",
+     "text": "You are an enemy who wears the face of a friend. You wish him lost because you want me. That is why you stand here."
+    },
+    {
+     "type": "act",
+     "ref": "3.45",
+     "objective": "Answer her gently",
+     "prompt": "Join your palms",
+     "anim": "pray",
+     "target": "Sita"
+    },
+    {
+     "type": "say",
+     "ref": "3.45",
+     "who": "Lakshmana",
+     "text": "No one in the three worlds can defeat Rama. That was not his voice. It is the trick of a rakshasa. You were left in my trust, and I cannot leave you alone."
+    },
+    {
+     "type": "say",
+     "ref": "3.45",
+     "who": "Sita",
+     "text": "Cruel and base! You followed us alone into the forest for my sake, or Bharata sent you. It shall not be. I will die in front of you; without Rama I will not live a moment."
+    },
+    {
+     "type": "say",
+     "ref": "3.45",
+     "who": "Lakshmana",
+     "text": "You are a goddess to me; I cannot answer you. But your words are like heated iron arrows in my ears. Let all who live in this forest be my witnesses."
+    },
+    {
+     "type": "say",
+     "ref": "3.45",
+     "who": "Lakshmana",
+     "text": "I spoke what was right, and I was keeping my elder's order. I will go to Rama. May the gods of the forest guard you. The omens are terrible. Shall I see you again when I return with him?"
+    },
+    {
+     "type": "say",
+     "ref": "3.45",
+     "who": "Sita",
+     "text": "If I lose Rama I will enter the Godavari, or take poison, or walk into fire. I will never touch any man but Raghava."
+    },
+    {
+     "type": "anim",
+     "ref": "3.45",
+     "who": "Sita",
+     "anim": "grieve"
+    },
+    {
+     "type": "act",
+     "ref": "3.45",
+     "objective": "Take leave of Sita",
+     "prompt": "Bow to her",
+     "anim": "bow_down",
+     "target": "Sita"
+    },
+    {
+     "type": "goto",
+     "ref": "3.45",
+     "to": [
+      10,
+      14
+     ],
+     "objective": "Go to Rama, looking back again and again"
+    },
+    {
+     "type": "narration",
+     "ref": "3.45",
+     "text": "Angry, unwilling, and looking back many times, Lakshmana goes to find his brother."
+    }
+   ]
+  },
+  {
+   "id": "aranya_abduction",
+   "title": "The False Mendicant",
+   "source": {
+    "from": 46,
+    "to": 49
+   },
+   "environment": "ashram",
+   "time": "day",
+   "weather": "mist",
+   "player": "Sita",
+   "cast": [
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      0,
+      2
+     ],
+     "face": 180
+    },
+    {
+     "id": "Mendicant",
+     "model": "Vishvamitra",
+     "at": [
+      0,
+      -12
+     ],
+     "face": 0,
+     "name": "Wandering mendicant",
+     "standin": true,
+     "tint": "#c8733a"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.46",
+     "text": "When both brothers are gone, Ravana comes in the dress of a holy wanderer, with ochre robe, staff and water pot, reciting the Veda. The trees grow still, and the Godavari slows in fear."
+    },
+    {
+     "type": "move",
+     "ref": "3.46",
+     "who": "Mendicant",
+     "to": [
+      0,
+      -2
+     ]
+    },
+    {
+     "type": "say",
+     "ref": "3.46",
+     "who": "Mendicant",
+     "text": "Who are you, radiant one? How do you live alone in this forest of wild beasts and rakshasas?"
+    },
+    {
+     "type": "narration",
+     "ref": "3.46",
+     "text": "He praises her body as no holy man would. Yet he has come in the dress of a brahmin, and Sita gives him what is due to a guest. She looks for Rama, and sees only the green forest."
+    },
+    {
+     "type": "act",
+     "ref": "3.46",
+     "objective": "Honour the guest as is right for a brahmin",
+     "prompt": "Offer a seat, water and food",
+     "anim": "bow_down",
+     "target": "Mendicant"
+    },
+    {
+     "type": "say",
+     "ref": "3.47",
+     "who": "Sita",
+     "text": "I am Sita, daughter of Janaka and wife of Rama. He gave up the throne to keep his father's word. Rest a while; my husband will soon return. And who are you?"
+    },
+    {
+     "type": "say",
+     "ref": "3.47",
+     "who": "Mendicant",
+     "text": "I am Ravana, king of the rakshasas, at whom the worlds tremble. Be first among my queens in Lanka, my city in the midst of the sea."
+    },
+    {
+     "type": "say",
+     "ref": "3.47",
+     "who": "Sita",
+     "text": "I am vowed to Rama, who is firm as a mountain and deep as the ocean. You are a jackal wanting a lioness. You would pull the fang from the mouth of a hungry lion."
+    },
+    {
+     "type": "say",
+     "ref": "3.47",
+     "who": "Sita",
+     "text": "You wish to carry a blazing fire away in a cloth. Even if you steal me you cannot keep me and live, when Rama stands in battle with his bow."
+    },
+    {
+     "type": "exit",
+     "ref": "3.49",
+     "who": "Mendicant"
+    },
+    {
+     "type": "enter",
+     "ref": "3.49",
+     "actor": {
+      "id": "Ravana",
+      "model": "Ravana",
+      "at": [
+       0,
+       -1.5
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "3.49",
+     "text": "He claps his hands together and casts off the gentle disguise. The king of the rakshasas stands there with ten faces and twenty arms, dark as a storm cloud, his eyes red."
+    },
+    {
+     "type": "say",
+     "ref": "3.49",
+     "who": "Ravana",
+     "text": "If you want a husband known in the three worlds, turn to me. Give up your love for a man who lost his kingdom at a woman's word."
+    },
+    {
+     "type": "narration",
+     "ref": "3.49",
+     "text": "Maddened by desire, he seizes Sita by the hair and beneath the thighs. The gods of the forest flee at the sight. He lifts her into his golden chariot, drawn by mules, and it rises into the sky."
+    },
+    {
+     "type": "set",
+     "ref": "3.49",
+     "environment": "sky_chariot"
+    },
+    {
+     "type": "act",
+     "ref": "3.49",
+     "objective": "Call for help",
+     "prompt": "Cry out to Rama and Lakshmana",
+     "anim": "grieve"
+    },
+    {
+     "type": "say",
+     "ref": "3.49",
+     "who": "Sita",
+     "text": "Ha, Lakshmana, strong of arm! Ha, Rama! You gave up everything for dharma. Do you not see me carried off against all dharma?"
+    },
+    {
+     "type": "say",
+     "ref": "3.49",
+     "who": "Sita",
+     "text": "Flowering trees of Janasthana, river Godavari, gods of the wood, all you birds and beasts: tell Rama quickly that Ravana is stealing Sita!"
+    },
+    {
+     "type": "say",
+     "ref": "3.49",
+     "who": "Sita",
+     "text": "Ravana, the fruit of a deed is not seen at once; it ripens in time, like grain. For this you will meet an end at Rama's hands."
+    },
+    {
+     "type": "say",
+     "ref": "3.49",
+     "who": "Sita",
+     "text": "Noble Jatayu, there on your tree, see how this cruel king carries me away! You cannot stop him; he is strong and armed. Tell Rama. Tell Lakshmana. Tell them all of it."
+    }
+   ]
+  },
+  {
+   "id": "aranya_jatayu",
+   "title": "Jatayu Bars the Way",
+   "source": {
+    "from": 50,
+    "to": 52
+   },
+   "environment": "forest",
+   "time": "day",
+   "weather": "dust",
+   "player": "Jatayu",
+   "cast": [
+    {
+     "id": "Jatayu",
+     "model": "Jatayu",
+     "at": [
+      0,
+      7
+     ],
+     "face": 180
+    },
+    {
+     "id": "Ravana",
+     "model": "Ravana",
+     "at": [
+      0,
+      -5
+     ],
+     "face": 0,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      3,
+      -7
+     ],
+     "face": 0
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.50",
+     "text": "Jatayu, asleep upon his tree, wakes at Sita's cry."
+    },
+    {
+     "type": "say",
+     "ref": "3.50",
+     "who": "Jatayu",
+     "text": "Ravana, I am Jatayu, king of the eagles, and I keep to the ancient dharma. This is the lawful wife of Rama. How can a king lay hands on another man's wife?"
+    },
+    {
+     "type": "say",
+     "ref": "3.50",
+     "who": "Jatayu",
+     "text": "Carry only the load that will not crush you. Khara attacked first and was killed. What wrong has Rama done you?"
+    },
+    {
+     "type": "say",
+     "ref": "3.50",
+     "who": "Jatayu",
+     "text": "I am sixty thousand years old. You are young, armoured, with bow and chariot. Even so, you will not take Sita safely while I look on."
+    },
+    {
+     "type": "say",
+     "ref": "3.50",
+     "who": "Jatayu",
+     "text": "I must do what is dear to Rama and to Dasharatha, though it cost my life. Stop, Ravana! I will throw you from that chariot like fruit from its stalk."
+    },
+    {
+     "type": "hold",
+     "ref": "3.51",
+     "objective": "Meet the storm of arrows",
+     "prompt": "Shake off the arrows with your wings",
+     "seconds": 2
+    },
+    {
+     "type": "fight",
+     "ref": "3.51",
+     "objective": "Fight for Sita as long as you have strength",
+     "allies": [],
+     "weapons": [
+      "fists"
+     ],
+     "enemies": [
+      {
+       "id": "Ravana",
+       "name": "Ravana",
+       "model": "Ravana",
+       "hp": 900,
+       "speed": 4.5,
+       "damage": 12,
+       "attack": "ranged",
+       "weapon": "rama_bow"
+      }
+     ],
+     "phases": [
+      {
+       "enemy": "Ravana",
+       "hp_below": 0.85,
+       "ref": "3.51",
+       "who": "Jatayu",
+       "text": "Your bow is broken, Ravana!"
+      },
+      {
+       "enemy": "Ravana",
+       "hp_below": 0.7,
+       "ref": "3.51",
+       "attack": "melee",
+       "who": "Jatayu",
+       "text": "There lie your armour, your mules, your chariot and its driver."
+      },
+      {
+       "enemy": "Ravana",
+       "hp_below": 0.5,
+       "ref": "3.51",
+       "attack": "melee",
+       "who": "Jatayu",
+       "text": "You steal her while they are away. That is a thief's road, not a hero's."
+      }
+     ],
+     "end": "fall"
+    },
+    {
+     "type": "narration",
+     "ref": "3.51",
+     "text": "Ten of Ravana's arms are torn away, and they grow again. The old bird is weary. Ravana draws his sword and cuts off his wings, his feet and his sides."
+    },
+    {
+     "type": "anim",
+     "ref": "3.51",
+     "who": "Jatayu",
+     "anim": "fall"
+    },
+    {
+     "type": "move",
+     "ref": "3.51",
+     "who": "Sita",
+     "to": [
+      1.5,
+      5
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "3.51",
+     "who": "Sita",
+     "anim": "embrace"
+    },
+    {
+     "type": "narration",
+     "ref": "3.51",
+     "text": "Jatayu lies on the ground, close to death. Sita runs to him and holds him, weeping as for one of her own family."
+    },
+    {
+     "type": "say",
+     "ref": "3.52",
+     "who": "Sita",
+     "text": "Rama, this bird came in his mercy to save me, and by my ill fortune he lies here torn. Rama! Lakshmana! Save me now!"
+    },
+    {
+     "type": "narration",
+     "ref": "3.52",
+     "text": "Ravana runs at her. She clings to a great tree, crying \"Rama! Rama!\" He shouts at her to let go, seizes her by the hair, and rises into the sky. The wind drops and the sun is dim. In his heaven Brahma says: it is done."
+    },
+    {
+     "type": "exit",
+     "ref": "3.52",
+     "who": "Sita"
+    },
+    {
+     "type": "exit",
+     "ref": "3.52",
+     "who": "Ravana"
+    }
+   ]
+  },
+  {
+   "id": "aranya_ornaments",
+   "title": "The Ornaments Fall",
+   "source": {
+    "from": 54,
+    "to": 54
+   },
+   "environment": "sky_chariot",
+   "time": "day",
+   "weather": "clear",
+   "player": "Sita",
+   "cast": [
+    {
+     "id": "Sita",
+     "model": "Sita",
+     "at": [
+      0,
+      3
+     ],
+     "face": 180
+    },
+    {
+     "id": "Ravana",
+     "model": "Ravana",
+     "at": [
+      0,
+      -2
+     ],
+     "face": 180
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.54",
+     "text": "Carried through the sky, Sita sees no one who can help her. Then, on the peak of a mountain, she sees five great vanaras."
+    },
+    {
+     "type": "goto",
+     "ref": "3.54",
+     "to": [
+      3,
+      3
+     ],
+     "objective": "Move to the edge and look down at the mountain"
+    },
+    {
+     "type": "act",
+     "ref": "3.54",
+     "objective": "Leave a sign for Rama",
+     "prompt": "Wrap your ornaments in your golden silk cloth"
+    },
+    {
+     "type": "narration",
+     "ref": "3.54",
+     "text": "Perhaps, she thinks, they will tell Rama."
+    },
+    {
+     "type": "act",
+     "ref": "3.54",
+     "objective": "Drop the bundle among the vanaras",
+     "prompt": "Let it fall",
+     "anim": "throw"
+    },
+    {
+     "type": "narration",
+     "ref": "3.54",
+     "text": "In his haste Ravana does not notice. The vanaras look up with unblinking tawny eyes at the lady who is crying aloud."
+    },
+    {
+     "type": "set",
+     "ref": "3.54",
+     "environment": "ocean_sky",
+     "time": "dusk"
+    },
+    {
+     "type": "narration",
+     "ref": "3.54",
+     "text": "He passes over the Pampa, over rivers, mountains and lakes, and comes to the ocean. The waves grow still. The heavenly beings say to one another: this is the end of Ravana."
+    },
+    {
+     "type": "set",
+     "ref": "3.54",
+     "environment": "palace_chamber",
+     "time": "night"
+    },
+    {
+     "type": "anim",
+     "ref": "3.54",
+     "who": "Sita",
+     "anim": "grieve"
+    },
+    {
+     "type": "say",
+     "ref": "3.54",
+     "who": "Ravana",
+     "text": "Let no man or woman see Sita without my leave. Whoever speaks a harsh word to her, knowingly or not, does not value life."
+    },
+    {
+     "type": "narration",
+     "ref": "3.54",
+     "text": "Ravana then sends eight strong rakshasas to Janasthana to watch Rama. He believes, in his folly, that he has done well."
+    }
+   ]
+  },
+  {
+   "id": "aranya_search",
+   "title": "The Empty Hut",
+   "source": {
+    "from": 60,
+    "to": 65
+   },
+   "environment": "ashram",
+   "time": "dusk",
+   "weather": "mist",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      2,
+      9
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    }
+   ],
+   "beats": [
+    {
+     "type": "goto",
+     "ref": "3.60",
+     "to": [
+      0,
+      0
+     ],
+     "objective": "Go to the leaf hut"
+    },
+    {
+     "type": "narration",
+     "ref": "3.60",
+     "text": "The hut is empty. Deerskins, sacred grass and mats lie scattered. Rama goes like one distracted from tree to tree, asking each of them for Sita."
+    },
+    {
+     "type": "say",
+     "ref": "3.60",
+     "who": "Rama",
+     "text": "Kadamba, she loved your blossoms: have you seen her? Deer, do you know where the fawn-eyed one has gone?"
+    },
+    {
+     "type": "set",
+     "ref": "3.64",
+     "environment": "river"
+    },
+    {
+     "type": "act",
+     "ref": "3.64",
+     "objective": "Ask the river",
+     "prompt": "Call Sita's name"
+    },
+    {
+     "type": "narration",
+     "ref": "3.64",
+     "text": "The Godavari does not answer. She is afraid, remembering Ravana and his deeds."
+    },
+    {
+     "type": "say",
+     "ref": "3.64",
+     "who": "Rama",
+     "text": "What shall I say to Janaka when I meet him, or to my mother, without her? Lakshmana, these deer keep looking at me as if they wish to speak. Where is Sita?"
+    },
+    {
+     "type": "narration",
+     "ref": "3.64",
+     "text": "The deer rise at once. They turn to the south, lift their faces to the sky, run a little way, and look back at Rama."
+    },
+    {
+     "type": "say",
+     "ref": "3.64",
+     "who": "Lakshmana",
+     "text": "They are showing us the southern way, brother. Let us go that way; we may find some trace of her, or Sita herself."
+    },
+    {
+     "type": "goto",
+     "ref": "3.64",
+     "to": [
+      0,
+      -14
+     ],
+     "objective": "Follow the deer to the south"
+    },
+    {
+     "type": "say",
+     "ref": "3.64",
+     "who": "Rama",
+     "text": "I know these flowers. I gave them to her in the forest, and she put them in her hair. Sun, wind and earth have kept them fresh to help me."
+    },
+    {
+     "type": "act",
+     "ref": "3.64",
+     "objective": "Search the ground",
+     "prompt": "Look at the footprints"
+    },
+    {
+     "type": "narration",
+     "ref": "3.64",
+     "text": "Beside Sita's running footprints are the huge tracks of a rakshasa. There lie scraps of her garlands, drops of blood, a jewelled bow, golden armour, dead mules, and a broken chariot with its driver."
+    },
+    {
+     "type": "say",
+     "ref": "3.64",
+     "who": "Rama",
+     "text": "They have carried her off, or killed her. Dharma did not protect her. Because I have been gentle, the gods think me weak. Now they will see me otherwise."
+    },
+    {
+     "type": "hold",
+     "ref": "3.64",
+     "objective": "Rama's grief turns to wrath",
+     "prompt": "Set a deadly arrow on the bow",
+     "seconds": 3
+    },
+    {
+     "type": "say",
+     "ref": "3.64",
+     "who": "Rama",
+     "text": "If the gods do not give my Sita back to me as she was, I will overturn the whole world, with its gods and men and mountains."
+    },
+    {
+     "type": "say",
+     "ref": "3.65",
+     "who": "Lakshmana",
+     "text": "You were ever self-controlled, and devoted to the good of all. Do not destroy the worlds for the crime of one. I see the marks of a single fighter here, and no army."
+    },
+    {
+     "type": "say",
+     "ref": "3.65",
+     "who": "Lakshmana",
+     "text": "Let us search the mountains, the rivers and the oceans until we find who has taken her. If after that she is not given back, then do what the time requires."
+    }
+   ]
+  },
+  {
+   "id": "aranya_jatayu_rites",
+   "title": "The Death of Jatayu",
+   "source": {
+    "from": 67,
+    "to": 68
+   },
+   "environment": "forest",
+   "time": "dusk",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      2,
+      9
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Jatayu",
+     "model": "Jatayu",
+     "at": [
+      0,
+      -3
+     ],
+     "face": 0,
+     "tint": "#a86a5a"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.67",
+     "text": "Rama takes his brother's good counsel, lowers his bow, and searches on. He sees a great bird on the ground, covered in blood."
+    },
+    {
+     "type": "anim",
+     "ref": "3.67",
+     "who": "Jatayu",
+     "anim": "fall"
+    },
+    {
+     "type": "say",
+     "ref": "3.67",
+     "who": "Rama",
+     "text": "This is some rakshasa in the shape of a vulture. He has eaten Sita."
+    },
+    {
+     "type": "goto",
+     "ref": "3.67",
+     "to": [
+      0,
+      1
+     ],
+     "objective": "Go nearer"
+    },
+    {
+     "type": "say",
+     "ref": "3.67",
+     "who": "Jatayu",
+     "text": "The lady you are seeking as one seeks a healing herb, and my own life: Ravana has taken both. Do not kill one who is already killed."
+    },
+    {
+     "type": "say",
+     "ref": "3.67",
+     "who": "Jatayu",
+     "text": "I fought him for her. There is his broken bow, his chariot, his driver. When I grew tired he cut off my wings, took Sita, and went up into the sky."
+    },
+    {
+     "type": "act",
+     "ref": "3.67",
+     "objective": "Lay down the great bow",
+     "prompt": "Embrace Jatayu",
+     "anim": "embrace",
+     "target": "Jatayu"
+    },
+    {
+     "type": "say",
+     "ref": "3.67",
+     "who": "Rama",
+     "text": "My kingdom is lost, I live in the forest, Sita is gone, and now this bird is dying for me. Such fortune as mine could burn even fire."
+    },
+    {
+     "type": "say",
+     "ref": "3.68",
+     "who": "Rama",
+     "text": "Jatayu, if you can speak: how was Sita taken? What does he look like? Where does he live?"
+    },
+    {
+     "type": "say",
+     "ref": "3.68",
+     "who": "Jatayu",
+     "text": "He raised wind and cloud by his craft and went toward the south. The hour was Vinda: what is lost in it soon comes back to its owner. You will kill him, and be with her again."
+    },
+    {
+     "type": "say",
+     "ref": "3.68",
+     "who": "Jatayu",
+     "text": "He is the son of Vishravas, and the brother of Kubera..."
+    },
+    {
+     "type": "narration",
+     "ref": "3.68",
+     "text": "\"Speak, speak!\" Rama says with joined palms. But the breath has left the bird."
+    },
+    {
+     "type": "say",
+     "ref": "3.68",
+     "who": "Rama",
+     "text": "The loss of Sita does not hurt me so much as this death for my sake. He is to be honoured as King Dasharatha is. Bring wood, Lakshmana. I will kindle the fire."
+    },
+    {
+     "type": "set",
+     "ref": "3.68",
+     "environment": "cremation_ground"
+    },
+    {
+     "type": "act",
+     "ref": "3.68",
+     "objective": "Perform the rites of a kinsman",
+     "prompt": "Light the pyre",
+     "anim": "kneel"
+    },
+    {
+     "type": "say",
+     "ref": "3.68",
+     "who": "Rama",
+     "text": "Go, by my leave, to the highest worlds: those of men who sacrifice, who tend the fire, who do not turn back in battle, who give land."
+    },
+    {
+     "type": "exit",
+     "ref": "3.68",
+     "who": "Jatayu"
+    },
+    {
+     "type": "set",
+     "ref": "3.68",
+     "environment": "river"
+    },
+    {
+     "type": "act",
+     "ref": "3.68",
+     "objective": "Give the water offering at the Godavari",
+     "prompt": "Offer water",
+     "anim": "pray"
+    },
+    {
+     "type": "narration",
+     "ref": "3.68",
+     "text": "So the king of birds, who did a glorious and difficult deed, is honoured like a sage. The brothers fix their minds on finding Sita, and go on."
+    }
+   ]
+  },
+  {
+   "id": "aranya_kabandha",
+   "title": "Kabandha",
+   "source": {
+    "from": 69,
+    "to": 72
+   },
+   "environment": "forest_dark",
+   "time": "dusk",
+   "weather": "mist",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      6
+     ],
+     "face": 180,
+     "weapon": "sword"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      3,
+      6
+     ],
+     "face": 180,
+     "weapon": "sword"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.69",
+     "text": "Beyond the Krauncha forest, evil omens appear and a great noise fills the wood. The brothers come upon a giant with no head or neck, a mouth in his belly, one eye in his chest, and arms a yojana long."
+    },
+    {
+     "type": "enter",
+     "ref": "3.69",
+     "actor": {
+      "id": "Kabandha",
+      "model": "Kumbhakarna",
+      "at": [
+       0,
+       -6
+      ],
+      "face": 0,
+      "name": "Kabandha",
+      "standin": true,
+      "scale": 2.2,
+      "tint": "#4b5566"
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "3.69",
+     "text": "He stretches out his arms and grips them both."
+    },
+    {
+     "type": "say",
+     "ref": "3.69",
+     "who": "Lakshmana",
+     "text": "I am helpless in his hold. Leave me to him as an offering, and escape. You will soon find Sita. When you have your kingdom again, remember me."
+    },
+    {
+     "type": "say",
+     "ref": "3.69",
+     "who": "Rama",
+     "text": "Do not lose heart, brave one. A man like you does not despair."
+    },
+    {
+     "type": "say",
+     "ref": "3.69",
+     "who": "Kabandha",
+     "text": "Who are you two, with shoulders like bulls and great swords and bows? You have come here as my food, and I am hungry."
+    },
+    {
+     "type": "say",
+     "ref": "3.70",
+     "who": "Lakshmana",
+     "text": "Before he draws us to his mouth, let us quickly cut off his arms with our swords."
+    },
+    {
+     "type": "fight",
+     "ref": "3.70",
+     "objective": "Cut through the giant's arms",
+     "allies": [
+      "Lakshmana"
+     ],
+     "weapons": [
+      "sword"
+     ],
+     "enemies": [
+      {
+       "id": "Kabandha",
+       "name": "Kabandha",
+       "model": "Kumbhakarna",
+       "standin": true,
+       "scale": 2.2,
+       "tint": "#4b5566",
+       "hp": 420,
+       "speed": 1.5,
+       "damage": 11,
+       "attack": "grab",
+       "weapon": "fists"
+      }
+     ],
+     "finisher": {
+      "weapon": "sword",
+      "text": "Rama cuts off the right arm and Lakshmana the left. The giant falls with a roar that fills earth and sky.",
+      "ref": "3.70"
+     },
+     "end": "subdue"
+    },
+    {
+     "type": "say",
+     "ref": "3.70",
+     "who": "Kabandha",
+     "text": "Who are you?"
+    },
+    {
+     "type": "say",
+     "ref": "3.70",
+     "who": "Lakshmana",
+     "text": "This is Rama, heir of the Ikshvakus, and I am Lakshmana, his younger brother. His wife was carried off from the lonely forest. Who are you, in such a shape?"
+    },
+    {
+     "type": "say",
+     "ref": "3.70",
+     "who": "Kabandha",
+     "text": "Welcome! It is by good fortune that I see you, and that my arms are cut. Hear how my pride brought me this form."
+    },
+    {
+     "type": "say",
+     "ref": "3.71",
+     "who": "Kabandha",
+     "text": "In a dreadful shape I used to frighten the sages of the forest, until Sthulashiras cursed me to keep it. Then Indra's thunderbolt drove my head and thighs into my body."
+    },
+    {
+     "type": "say",
+     "ref": "3.71",
+     "who": "Kabandha",
+     "text": "Burn me before the sun goes down. When I have my own form again I will name a friend who can help you."
+    },
+    {
+     "type": "act",
+     "ref": "3.72",
+     "objective": "Lay him in a cleft of the mountain",
+     "prompt": "Light the fire with Lakshmana",
+     "anim": "kneel"
+    },
+    {
+     "type": "exit",
+     "ref": "3.72",
+     "who": "Kabandha"
+    },
+    {
+     "type": "enter",
+     "ref": "3.72",
+     "actor": {
+      "id": "Danu",
+      "model": "Shatrughna",
+      "at": [
+       0,
+       -7
+      ],
+      "face": 0,
+      "name": "Kabandha, freed",
+      "standin": true,
+      "tint": "#ffe9b0"
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "3.72",
+     "text": "From the fire rises a shining being in spotless garments, and he stands in a chariot drawn by swans."
+    },
+    {
+     "type": "say",
+     "ref": "3.72",
+     "who": "Danu",
+     "text": "Rama, seek a friend who suffers as you do. Sugriva, son of the Sun, was driven out by his brother Vali. He lives with four vanaras on Rishyamuka, by the Pampa."
+    },
+    {
+     "type": "say",
+     "ref": "3.72",
+     "who": "Danu",
+     "text": "Make him your friend with fire as witness, and do not slight him as a vanara. He knows every place the sun shines on. Though she were on Meru or in the world below, he will find her."
+    }
+   ]
+  },
+  {
+   "id": "aranya_shabari",
+   "title": "Shabari",
+   "source": {
+    "from": 74,
+    "to": 74
+   },
+   "environment": "ashram",
+   "time": "dawn",
+   "weather": "clear",
+   "player": "Rama",
+   "cast": [
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      0,
+      8
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      2,
+      9
+     ],
+     "face": 180,
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "id": "Shabari",
+     "model": "Shabari",
+     "at": [
+      0,
+      0
+     ],
+     "face": 0
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.74",
+     "text": "On the western shore of the Pampa, among many trees, stands Shabari's lovely hermitage."
+    },
+    {
+     "type": "goto",
+     "ref": "3.74",
+     "to": [
+      0,
+      3
+     ],
+     "objective": "Go to the hermitage"
+    },
+    {
+     "type": "anim",
+     "ref": "3.74",
+     "who": "Shabari",
+     "anim": "bow_down"
+    },
+    {
+     "type": "narration",
+     "ref": "3.74",
+     "text": "The old ascetic rises with joined palms, takes hold of the feet of Rama and of wise Lakshmana, and gives them water as is right for guests."
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Rama",
+     "text": "You whose wealth is penance: are all obstacles overcome? Are your vows fulfilled, and is your mind at peace? Has your service to your teachers borne its fruit?"
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Shabari",
+     "text": "Today, in seeing you, my penance is fulfilled. Today my birth has its fruit, and my teachers have been truly served."
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Shabari",
+     "text": "When you came to Chitrakuta, the sages I served went up to heaven. They told me: Rama will come here with Lakshmana. Receive him; when you have seen him you will go to the undying worlds."
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Shabari",
+     "text": "I have gathered for you many kinds of forest food that grow by the Pampa."
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Rama",
+     "text": "From Danu I have heard of the greatness of your teachers. If you are willing, I wish to see it with my own eyes."
+    },
+    {
+     "type": "move",
+     "ref": "3.74",
+     "who": "Shabari",
+     "to": [
+      -3,
+      -5
+     ]
+    },
+    {
+     "type": "goto",
+     "ref": "3.74",
+     "to": [
+      -1,
+      -3
+     ],
+     "objective": "Follow Shabari through Matanga's wood"
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Shabari",
+     "text": "Here my teachers made their offerings with sacred verses. At this altar their hands shook with age as they laid down flowers, and still it lights every side."
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Shabari",
+     "text": "They were too weak to travel, so at a thought the seven seas came to them here. The bark cloths they hung on these trees are not yet dry, and their garlands have not faded."
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Rama",
+     "text": "This is a wonder."
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Shabari",
+     "text": "You have seen the wood, and heard all there is to hear. Give me leave to put off this body. I wish to go to those sages, whose servant I am."
+    },
+    {
+     "type": "act",
+     "ref": "3.74",
+     "objective": "Give her leave",
+     "prompt": "Speak your blessing",
+     "target": "Shabari"
+    },
+    {
+     "type": "say",
+     "ref": "3.74",
+     "who": "Rama",
+     "text": "You have honoured me well, gracious lady. Go in happiness to the world you desire."
+    },
+    {
+     "type": "anim",
+     "ref": "3.74",
+     "who": "Shabari",
+     "anim": "pray"
+    },
+    {
+     "type": "exit",
+     "ref": "3.74",
+     "who": "Shabari"
+    },
+    {
+     "type": "narration",
+     "ref": "3.74",
+     "text": "In matted hair, bark and deerskin, she offers herself into the fire. She rises radiant as flame, in heavenly garments, lighting that place like lightning, and goes to where her teachers dwell."
+    }
+   ]
+  }
+ ]
+}
