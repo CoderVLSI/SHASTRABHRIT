@@ -1,0 +1,362 @@
+[
+  {
+    "name": "Rama",
+    "triangles": 35754,
+    "joints": 56,
+    "height": 1.984,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Lakshmana",
+    "triangles": 35746,
+    "joints": 56,
+    "height": 1.903,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Sita",
+    "triangles": 35778,
+    "joints": 56,
+    "height": 1.679,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Bharata",
+    "triangles": 39086,
+    "joints": 56,
+    "height": 1.917,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Shatrughna",
+    "triangles": 36322,
+    "joints": 56,
+    "height": 1.764,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Urmila",
+    "triangles": 36290,
+    "joints": 56,
+    "height": 1.655,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Ravana",
+    "triangles": 157812,
+    "joints": 65,
+    "height": 2.8,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Kumbhakarna",
+    "triangles": 37486,
+    "joints": 56,
+    "height": 4.123,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Indrajit",
+    "triangles": 39178,
+    "joints": 56,
+    "height": 2.042,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Vibhishana",
+    "triangles": 38818,
+    "joints": 56,
+    "height": 1.956,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Mandodari",
+    "triangles": 38394,
+    "joints": 56,
+    "height": 1.824,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Shurpanakha",
+    "triangles": 35136,
+    "joints": 56,
+    "height": 1.837,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Maricha",
+    "triangles": 34946,
+    "joints": 56,
+    "height": 1.874,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Hanuman",
+    "triangles": 40200,
+    "joints": 65,
+    "height": 2.222,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Sugriva",
+    "triangles": 40032,
+    "joints": 65,
+    "height": 2.022,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Vali",
+    "triangles": 40032,
+    "joints": 65,
+    "height": 2.24,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Angada",
+    "triangles": 36104,
+    "joints": 65,
+    "height": 1.738,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Jambavan",
+    "triangles": 31564,
+    "joints": 56,
+    "height": 2.225,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Nala",
+    "triangles": 34768,
+    "joints": 65,
+    "height": 1.714,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Nila",
+    "triangles": 35140,
+    "joints": 65,
+    "height": 1.777,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Dasharatha",
+    "triangles": 40978,
+    "joints": 56,
+    "height": 1.942,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Kaushalya",
+    "triangles": 36526,
+    "joints": 56,
+    "height": 1.706,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Kaikeyi",
+    "triangles": 38130,
+    "joints": 56,
+    "height": 1.784,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Sumitra",
+    "triangles": 35514,
+    "joints": 56,
+    "height": 1.683,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Janaka",
+    "triangles": 40978,
+    "joints": 56,
+    "height": 1.901,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Vishvamitra",
+    "triangles": 31240,
+    "joints": 56,
+    "height": 1.984,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Vasistha",
+    "triangles": 31124,
+    "joints": 56,
+    "height": 1.873,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Shabari",
+    "triangles": 28000,
+    "joints": 56,
+    "height": 1.501,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Lava",
+    "triangles": 35350,
+    "joints": 56,
+    "height": 1.443,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Kusha",
+    "triangles": 35350,
+    "joints": 56,
+    "height": 1.476,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Valmiki",
+    "triangles": 31240,
+    "joints": 56,
+    "height": 1.867,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Parashurama",
+    "triangles": 36092,
+    "joints": 56,
+    "height": 2.1,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Tara",
+    "triangles": 40826,
+    "joints": 65,
+    "height": 1.848,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Ahalya",
+    "triangles": 35630,
+    "joints": 56,
+    "height": 1.675,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Manthara",
+    "triangles": 30884,
+    "joints": 56,
+    "height": 1.401,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  },
+  {
+    "name": "Trijata",
+    "triangles": 32976,
+    "joints": 56,
+    "height": 1.884,
+    "clips": [
+      "Idle",
+      "Grip"
+    ]
+  }
+]

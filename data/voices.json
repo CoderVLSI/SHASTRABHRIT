@@ -1,0 +1,23 @@
+{
+  "model": "eleven_multilingual_v2",
+  "voices": {
+    "Narrator": "KlhjbO6ojVZPbMdaYohO",
+    "Rama": "HqRQSXEwwdjbY3dgUSzb",
+    "Lakshmana": "QO77Jm7ZRjzxGeGXwFuo",
+    "Sita": "OnEBeQazKx29cIsjC5EQ",
+    "Hanuman": "8WmSvG0bwxybNvWVamWH",
+    "Ravana": "VBv8HlWLOm4a3AlDyI0b",
+    "Vishvamitra": "BWV4IRlW1UOtjFu9XL20",
+    "Dasharatha": "HaMFsXI8UkXH6YBJ1YXy",
+    "Valmiki": "g2tKE8zoQNVS5flc4PQY",
+    "Bharata": "5gLmwAt5f6ds5Lk8THRi",
+    "Indrajit": "DDavU0DewxVhl2DCyu3L",
+    "Vibhishana": "uMLEXQ5wQsPNBV2zP5Gz",
+    "Sugriva": "ZKLMo7Hivg10TWXRJJCi",
+    "Vali": "HaMFsXI8UkXH6YBJ1YXy",
+    "Jambavan": "IIOE45USi5crFJ4BAoJh",
+    "Jatayu": "IIOE45USi5crFJ4BAoJh"
+  },
+  "fallback": {"male": "uMLEXQ5wQsPNBV2zP5Gz", "female": "QCzL5yD6UcwZgNMhRj6G"},
+  "female": ["Sita", "Kaikeyi", "Kaushalya", "Sumitra", "Manthara", "Tataka", "Ahalya", "Shurpanakha", "Shabari", "Tara", "Mandodari", "Trijata", "Urmila", "Anasuya", "Surasa", "Simhika", "Lanka", "Svayamprabha", "Sarama"]
+}

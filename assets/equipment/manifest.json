@@ -1,0 +1,146 @@
+{
+  "Rama_Kodanda.glb": {
+    "role": "Recurved bow",
+    "pivot": "Grip",
+    "dimensionsXYZ_m": [
+      0.3328,
+      1.6984,
+      0.0856
+    ],
+    "triangles": 27620,
+    "shoot_axis": "-X",
+    "string_center_X_m": [
+      0.174,
+      0.704
+    ],
+    "morph": "Draw 0..1"
+  },
+  "Lakshmana_Bow.glb": {
+    "role": "Recurved bow",
+    "pivot": "Grip",
+    "dimensionsXYZ_m": [
+      0.2842,
+      1.4504,
+      0.0731
+    ],
+    "triangles": 27620,
+    "shoot_axis": "-X",
+    "string_center_X_m": [
+      0.1486,
+      0.60122
+    ],
+    "morph": "Draw 0..1"
+  },
+  "Arrow.glb": {
+    "role": "Ordinary broadhead arrow",
+    "pivot": "Nock",
+    "dimensionsXYZ_m": [
+      0.0776,
+      0.792,
+      0.0698
+    ],
+    "triangles": 2946,
+    "travel_axis": "+Y"
+  },
+  "Quiver.glb": {
+    "role": "Empty quiver with strap",
+    "pivot": "Body center",
+    "dimensionsXYZ_m": [
+      0.2499,
+      0.6405,
+      0.2077
+    ],
+    "triangles": 13036,
+    "opening_center_m": [
+      0,
+      0.321,
+      0
+    ],
+    "opening_radius_m": 0.081
+  },
+  "Hanuman_Gada.glb": {
+    "role": "Lotus mace",
+    "pivot": "Grip",
+    "dimensionsXYZ_m": [
+      0.4304,
+      1.1614,
+      0.4905
+    ],
+    "triangles": 22336
+  },
+  "Chandrahasa.glb": {
+    "role": "Crescent sword",
+    "pivot": "Grip",
+    "dimensionsXYZ_m": [
+      0.2762,
+      1.0984,
+      0.0722
+    ],
+    "triangles": 14396
+  },
+  "Shakti_Spear.glb": {
+    "role": "Lance",
+    "pivot": "Grip",
+    "dimensionsXYZ_m": [
+      0.186,
+      1.9164,
+      0.1019
+    ],
+    "triangles": 17228
+  },
+  "Agneyastra.glb": {
+    "role": "Fire",
+    "pivot": "Nock",
+    "dimensionsXYZ_m": [
+      0.1662,
+      0.9601,
+      0.0741
+    ],
+    "triangles": 8090,
+    "travel_axis": "+Y"
+  },
+  "Varunastra.glb": {
+    "role": "Water",
+    "pivot": "Nock",
+    "dimensionsXYZ_m": [
+      0.1531,
+      0.949,
+      0.0741
+    ],
+    "triangles": 7890,
+    "travel_axis": "+Y"
+  },
+  "Vayavyastra.glb": {
+    "role": "Wind",
+    "pivot": "Nock",
+    "dimensionsXYZ_m": [
+      0.2064,
+      0.9251,
+      0.0741
+    ],
+    "triangles": 10974,
+    "travel_axis": "+Y"
+  },
+  "Nagastra.glb": {
+    "role": "Serpent",
+    "pivot": "Nock",
+    "dimensionsXYZ_m": [
+      0.1663,
+      0.956,
+      0.0795
+    ],
+    "triangles": 7802,
+    "travel_axis": "+Y"
+  },
+  "Brahmastra.glb": {
+    "role": "Divine radiance",
+    "pivot": "Nock",
+    "dimensionsXYZ_m": [
+      0.2859,
+      0.95,
+      0.0741
+    ],
+    "triangles": 15178,
+    "travel_axis": "+Y"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Jatayu",
+    "triangles": 28900,
+    "joints": 16,
+    "height": 2.071,
+    "clips": [
+      "Look",
+      "Wingbeat"
+    ]
+  },
+  {
+    "name": "Sampati",
+    "triangles": 28148,
+    "joints": 16,
+    "height": 1.58,
+    "clips": [
+      "Look",
+      "Wingbeat"
+    ]
+  },
+  {
+    "name": "GoldenDeer",
+    "triangles": 16484,
+    "joints": 20,
+    "height": 1.644,
+    "clips": [
+      "Listen",
+      "Bow"
+    ]
+  }
+]
