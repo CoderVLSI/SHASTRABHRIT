@@ -91,7 +91,7 @@ func _setup(spec: Dictionary) -> void:
 	var imported: AnimationPlayer = _visual.get_node("AnimationPlayer")
 	_creature = skeleton.find_bone("Hips") < 0
 	if _creature:
-		radius = 0.42 * factor
+		radius = clampf(height * 0.23, 0.1, 0.9)
 		_lower = _player(CreatureLibrary.for_model(model, skeleton, imported))
 	else:
 		_poses = PoseLibrary.for_model(model, skeleton, imported)
@@ -174,8 +174,6 @@ func strike(anim: String, speed: float) -> float:
 	_reported = false
 	_lower_clip = ""
 	_upper_clip = ""
-	if not _creature:
-		_poses.need(anim)
 	var length: float = _lower.get_animation(CreatureLibrary.clip_for(anim)).length if _creature else _poses.length(anim)
 	_action_left = length / speed
 	if anim != "bow_draw":
@@ -268,8 +266,6 @@ func _stride() -> float:
 func _start(player: AnimationPlayer, clip: String, is_lower: bool) -> void:
 	if clip == (_lower_clip if is_lower else _upper_clip):
 		return
-	if not _creature:
-		_poses.need(clip)
 	var again := player.current_animation == clip
 	player.play(clip, 0.0 if player.current_animation == "" else (0.09 if clip in ["hit", "dodge", "bow_shoot"] else 0.16))
 	if again:
@@ -419,6 +415,10 @@ func walk_to(p: Vector3, speed := 3.0) -> void:
 
 func stop() -> void:
 	drive = Vector3.ZERO
+	_walk_goal = Vector3.INF
+
+
+func cancel_walk() -> void:
 	_walk_goal = Vector3.INF
 
 

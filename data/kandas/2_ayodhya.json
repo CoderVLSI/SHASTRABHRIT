@@ -899,9 +899,21 @@
      "target": "Kaikeyi"
     },
     {
+     "type": "dress",
+     "ref": "2.37",
+     "who": "Rama",
+     "model": "RamaForest"
+    },
+    {
      "type": "narration",
      "ref": "2.37",
      "text": "Before their father's eyes Lakshmana too lays aside his bright clothes and puts on the dress of an ascetic."
+    },
+    {
+     "type": "dress",
+     "ref": "2.37",
+     "who": "Lakshmana",
+     "model": "LakshmanaForest"
     },
     {
      "type": "say",
@@ -979,22 +991,54 @@
     {
      "type": "set",
      "ref": "2.40.1",
-     "environment": "city"
+     "environment": "city",
+     "props": [
+      {
+       "model": "chariot_chassis",
+       "at": [
+        2,
+        16
+       ],
+       "face": 0
+      },
+      {
+       "model": "royal_chariot_body",
+       "at": [
+        2,
+        16
+       ],
+       "face": 0
+      },
+      {
+       "model": "horse",
+       "at": [
+        1.45,
+        19.6
+       ],
+       "face": 0
+      },
+      {
+       "model": "horse",
+       "at": [
+        2.55,
+        19.6
+       ],
+       "face": 0
+      }
+     ]
     },
     {
      "type": "enter",
      "ref": "2.40.1",
      "actor": {
       "id": "Sumantra",
-      "model": "Vasistha",
+      "model": "Sumantra",
       "at": [
        4,
        14
       ],
       "face": 214,
-      "name": "Sumantra",
-      "standin": true,
-      "tint": "#c98f4e"
+      "name": "Sumantra"
      }
     },
     {
@@ -1032,22 +1076,24 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       8
      ],
-     "face": 180
+     "face": 180,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       7
      ],
      "face": 288,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -1060,15 +1106,13 @@
     },
     {
      "id": "Sumantra",
-     "model": "Vasistha",
+     "model": "Sumantra",
      "at": [
       5,
       10
      ],
      "face": 248,
-     "name": "Sumantra",
-     "standin": true,
-     "tint": "#c98f4e"
+     "name": "Sumantra"
     }
    ],
    "beats": [
@@ -1190,6 +1234,40 @@
      "ref": "2.46",
      "text": "Sumantra does as he is asked and returns. Rama, Sita and Lakshmana mount the chariot again, and it carries them toward the forest."
     }
+   ],
+   "props": [
+    {
+     "model": "chariot_chassis",
+     "at": [
+      9,
+      9
+     ],
+     "face": 200
+    },
+    {
+     "model": "royal_chariot_body",
+     "at": [
+      9,
+      9
+     ],
+     "face": 200
+    },
+    {
+     "model": "horse",
+     "at": [
+      8.29,
+      5.43
+     ],
+     "face": 200
+    },
+    {
+     "model": "horse",
+     "at": [
+      7.25,
+      5.81
+     ],
+     "face": 200
+    }
    ]
   },
   {
@@ -1206,12 +1284,13 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       9
      ],
-     "face": 180
+     "face": 180,
+     "name": "Rama"
     },
     {
      "id": "Sita",
@@ -1224,37 +1303,34 @@
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2.5,
       9
      ],
      "face": 196,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sumantra",
-     "model": "Vasistha",
+     "model": "Sumantra",
      "at": [
       5,
       11
      ],
      "face": 248,
-     "name": "Sumantra",
-     "standin": true,
-     "tint": "#c98f4e"
+     "name": "Sumantra"
     },
     {
      "id": "Guha",
-     "model": "Janaka",
+     "model": "Guha",
      "at": [
       0,
       -6
      ],
      "face": 0,
-     "name": "Guha",
-     "standin": true,
-     "tint": "#9c6b45"
+     "name": "Guha"
     }
    ],
    "beats": [
@@ -1389,6 +1465,48 @@
      "ref": "2.52",
      "text": "On the far bank Sumantra weeps, and gazes after them until they are lost to sight."
     }
+   ],
+   "props": [
+    {
+     "model": "chariot_chassis",
+     "at": [
+      9,
+      12
+     ],
+     "face": 20
+    },
+    {
+     "model": "royal_chariot_body",
+     "at": [
+      9,
+      12
+     ],
+     "face": 20
+    },
+    {
+     "model": "horse",
+     "at": [
+      9.71,
+      15.57
+     ],
+     "face": 20
+    },
+    {
+     "model": "horse",
+     "at": [
+      10.75,
+      15.19
+     ],
+     "face": 20
+    },
+    {
+     "model": "river_boat",
+     "at": [
+      -3,
+      -14
+     ],
+     "face": 90
+    }
    ]
   },
   {
@@ -1405,22 +1523,24 @@
    "cast": [
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       0,
       10
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       5
      ],
-     "face": 0
+     "face": 0,
+     "name": "Rama"
     },
     {
      "id": "Sita",
@@ -1628,7 +1748,7 @@
      "ref": "2.63",
      "actor": {
       "id": "Hermit",
-      "model": "Valmiki",
+      "model": "HermitSage",
       "at": [
        -1,
        -10
@@ -1935,15 +2055,13 @@
     },
     {
      "id": "Guha",
-     "model": "Janaka",
+     "model": "Guha",
      "at": [
       -2.5,
       6
      ],
      "face": 40,
-     "name": "Guha",
-     "standin": true,
-     "tint": "#9c6b45"
+     "name": "Guha"
     },
     {
      "id": "Kaushalya",
@@ -2074,12 +2192,13 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       6
      ],
-     "face": 180
+     "face": 180,
+     "name": "Rama"
     },
     {
      "id": "Sita",
@@ -2092,13 +2211,14 @@
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2.5,
       5
      ],
      "face": 292,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     }
    ],
    "beats": [
@@ -2230,12 +2350,13 @@
    "cast": [
     {
      "id": "Bharata",
-     "model": "Bharata",
+     "model": "BharataAscetic",
      "at": [
       0,
       18
      ],
-     "face": 180
+     "face": 180,
+     "name": "Bharata"
     },
     {
      "id": "Shatrughna",
@@ -2248,12 +2369,13 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       -6
      ],
-     "face": 0
+     "face": 0,
+     "name": "Rama"
     },
     {
      "id": "Sita",
@@ -2266,12 +2388,13 @@
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2.5,
       -7
      ],
-     "face": 351
+     "face": 351,
+     "name": "Lakshmana"
     }
    ],
    "beats": [
@@ -2387,21 +2510,23 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       -2
      ],
-     "face": 0
+     "face": 0,
+     "name": "Rama"
     },
     {
      "id": "Bharata",
-     "model": "Bharata",
+     "model": "BharataAscetic",
      "at": [
       0,
       1.5
      ],
-     "face": 180
+     "face": 180,
+     "name": "Bharata"
     },
     {
      "id": "Shatrughna",
@@ -2414,12 +2539,13 @@
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       -3
      ],
-     "face": 288
+     "face": 288,
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -2432,15 +2558,13 @@
     },
     {
      "id": "Sumantra",
-     "model": "Vasistha",
+     "model": "Sumantra",
      "at": [
       -3,
       3
      ],
      "face": 149,
-     "name": "Sumantra",
-     "standin": true,
-     "tint": "#c98f4e"
+     "name": "Sumantra"
     }
    ],
    "beats": [
@@ -2594,12 +2718,13 @@
    "cast": [
     {
      "id": "Bharata",
-     "model": "Bharata",
+     "model": "BharataAscetic",
      "at": [
       0,
       2
      ],
-     "face": 180
+     "face": 180,
+     "name": "Bharata"
     },
     {
      "id": "Shatrughna",
@@ -2612,12 +2737,13 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       -6
      ],
-     "face": 0
+     "face": 0,
+     "name": "Rama"
     },
     {
      "id": "Sita",
@@ -2630,12 +2756,13 @@
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2.5,
       -7
      ],
-     "face": 351
+     "face": 351,
+     "name": "Lakshmana"
     }
    ],
    "beats": [
@@ -2832,7 +2959,17 @@
     {
      "type": "set",
      "ref": "2.115",
-     "environment": "nandigrama"
+     "environment": "nandigrama",
+     "props": [
+      {
+       "model": "sandal_pedestal",
+       "at": [
+        0,
+        -1
+       ],
+       "face": 0
+      }
+     ]
     },
     {
      "type": "narration",
@@ -2862,6 +2999,29 @@
      "anim": "bow_down"
     },
     {
+     "type": "set",
+     "ref": "2.115",
+     "props": [
+      {
+       "model": "sandal_pedestal",
+       "at": [
+        0,
+        -1
+       ],
+       "face": 0
+      },
+      {
+       "model": "sandals",
+       "at": [
+        0,
+        -1
+       ],
+       "face": 0,
+       "y": 0.45
+      }
+     ]
+    },
+    {
      "type": "say",
      "ref": "2.115",
      "who": "Bharata",
@@ -2873,6 +3033,12 @@
      "objective": "Put on bark and mat your hair",
      "prompt": "Take the ascetic's dress",
      "anim": "kneel"
+    },
+    {
+     "type": "dress",
+     "ref": "2.115",
+     "who": "Bharata",
+     "model": "BharataAscetic"
     },
     {
      "type": "hold",
@@ -2923,22 +3089,24 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       9,
       8
      ],
-     "face": 228
+     "face": 228,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       11,
       9
      ],
      "face": 231,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     }
    ],
    "beats": [

@@ -1,9 +1,9 @@
 extends SceneTree
 ## Plays scenes from start to finish on autopilot.
-## godot --headless --path . -s tests/test_story.gd -- [--kanda=<id>]
+## godot --headless --path . -s tests/test_story.gd -- [--kanda=<id>] [--part=1/3]
 ## Fails if a scene stalls, or if any story file is missing.
 
-const STALL_SECONDS := 90.0
+const STALL_SECONDS := 60.0
 
 
 func _initialize() -> void:
@@ -15,6 +15,12 @@ func _run() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--kanda="):
 			only = arg.trim_prefix("--kanda=")
+	var part := 0
+	var parts := 1
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--part="):
+			part = int(arg.trim_prefix("--part=").get_slice("/", 0)) - 1
+			parts = int(arg.get_slice("/", 1))
 	var story: Node = root.get_node("Story")
 	if story.kandas.size() != 6:
 		printerr("FAIL: %d of 6 kandas loaded" % story.kandas.size())
@@ -30,6 +36,8 @@ func _run() -> void:
 	for i: int in story.scenes.size():
 		var scene: Dictionary = story.scenes[i]
 		if only != "" and scene["kanda"]["id"] != only:
+			continue
+		if i % parts != part:
 			continue
 		var done := [""]
 		var listener := func(id: String) -> void: done[0] = id

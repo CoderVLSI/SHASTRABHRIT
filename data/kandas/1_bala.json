@@ -27,7 +27,7 @@
     },
     {
      "id": "Bharadvaja",
-     "model": "Vishvamitra",
+     "model": "HermitageResident",
      "at": [
       2.5,
       5.5
@@ -172,21 +172,23 @@
    "cast": [
     {
      "id": "Kusha",
-     "model": "Kusha",
+     "model": "KushaHermit",
      "at": [
       -1,
       3.6
      ],
-     "face": 159
+     "face": 159,
+     "name": "Kusha"
     },
     {
      "id": "Lava",
-     "model": "Lava",
+     "model": "LavaHermit",
      "at": [
       1.5,
       3.6
      ],
-     "face": 210
+     "face": 210,
+     "name": "Lava"
     },
     {
      "id": "Valmiki",
@@ -277,12 +279,13 @@
      "ref": "1.4",
      "actor": {
       "id": "Rama",
-      "model": "Rama",
+      "model": "RamaCoronation",
       "at": [
        0,
        -12
       ],
-      "face": 0
+      "face": 0,
+      "name": "Rama"
      }
     },
     {
@@ -662,13 +665,14 @@
      "ref": "1.18",
      "actor": {
       "id": "Rama",
-      "model": "Rama",
+      "model": "YoungRama",
       "at": [
        -1.5,
        -3
       ],
       "face": 9,
-      "weapon": "rama_bow"
+      "weapon": "rama_bow",
+      "name": "Rama"
      }
     },
     {
@@ -676,13 +680,14 @@
      "ref": "1.18",
      "actor": {
       "id": "Lakshmana",
-      "model": "Lakshmana",
+      "model": "YoungLakshmana",
       "at": [
        -3.5,
        -3
       ],
       "face": 21,
-      "weapon": "lakshmana_bow"
+      "weapon": "lakshmana_bow",
+      "name": "Lakshmana"
      }
     },
     {
@@ -690,12 +695,13 @@
      "ref": "1.18",
      "actor": {
       "id": "Bharata",
-      "model": "Bharata",
+      "model": "YoungBharata",
       "at": [
        1.5,
        -3
       ],
-      "face": 351
+      "face": 351,
+      "name": "Bharata"
      }
     },
     {
@@ -703,12 +709,13 @@
      "ref": "1.18",
      "actor": {
       "id": "Shatrughna",
-      "model": "Shatrughna",
+      "model": "YoungShatrughna",
       "at": [
        3.5,
        -3
       ],
-      "face": 339
+      "face": 339,
+      "name": "Shatrughna"
      }
     },
     {
@@ -864,13 +871,15 @@
      "ref": "1.22",
      "actor": {
       "id": "Rama",
-      "model": "Rama",
+      "model": "YoungRama",
       "at": [
        -3,
        -4
       ],
       "face": 18,
-      "weapon": "rama_bow"
+      "weapon": "rama_bow",
+      "scale": 1.2,
+      "name": "Rama"
      }
     },
     {
@@ -878,13 +887,15 @@
      "ref": "1.22",
      "actor": {
       "id": "Lakshmana",
-      "model": "Lakshmana",
+      "model": "YoungLakshmana",
       "at": [
        -5,
        -3
       ],
       "face": 32,
-      "weapon": "lakshmana_bow"
+      "weapon": "lakshmana_bow",
+      "scale": 1.2,
+      "name": "Lakshmana"
      }
     },
     {
@@ -971,23 +982,27 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "YoungRama",
      "at": [
       0,
       9
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "scale": 1.2,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "YoungLakshmana",
      "at": [
       2.5,
       9
      ],
      "face": 196,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "scale": 1.2,
+     "name": "Lakshmana"
     },
     {
      "id": "Vishvamitra",
@@ -1123,23 +1138,27 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "YoungRama",
      "at": [
       0,
       9
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "scale": 1.2,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "YoungLakshmana",
      "at": [
       3,
       9.5
      ],
      "face": 198,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "scale": 1.2,
+     "name": "Lakshmana"
     },
     {
      "id": "Vishvamitra",
@@ -1224,10 +1243,8 @@
       {
        "id": "Tataka",
        "name": "Tataka",
-       "model": "Shurpanakha",
-       "standin": true,
-       "scale": 2.2,
-       "tint": "#6b5a4a",
+       "model": "Tataka",
+       "scale": 1.65,
        "count": 1,
        "hp": 420,
        "speed": 4,
@@ -1291,10 +1308,8 @@
       {
        "id": "Tataka",
        "name": "Tataka",
-       "model": "Shurpanakha",
-       "standin": true,
-       "scale": 2.2,
-       "tint": "#6b5a4a",
+       "model": "Tataka",
+       "scale": 1.65,
        "count": 1,
        "hp": 360,
        "speed": 5,
@@ -1378,23 +1393,27 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "YoungRama",
      "at": [
       0,
       8
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "scale": 1.2,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "YoungLakshmana",
      "at": [
       3.5,
       9
      ],
      "face": 201,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "scale": 1.2,
+     "name": "Lakshmana"
     },
     {
      "id": "Vishvamitra",
@@ -1531,23 +1550,27 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "YoungRama",
      "at": [
       0,
       9
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "scale": 1.2,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "YoungLakshmana",
      "at": [
       3,
       8.5
      ],
      "face": 199,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "scale": 1.2,
+     "name": "Lakshmana"
     },
     {
      "id": "Vishvamitra",
@@ -1560,15 +1583,13 @@
     },
     {
      "id": "Rishi",
-     "model": "Valmiki",
+     "model": "HermitageResident",
      "at": [
       -4,
       4
      ],
      "face": 45,
-     "name": "Hermit of Siddhashrama",
-     "standin": true,
-     "tint": "#d9c7a0"
+     "name": "Hermit of Siddhashrama"
     }
    ],
    "beats": [
@@ -1706,16 +1727,14 @@
       {
        "id": "Subahu",
        "name": "Subahu",
-       "scale": 1.6,
-       "tint": "#7a2e2e",
+       "scale": 1.25,
        "count": 1,
        "hp": 320,
        "speed": 4.5,
        "damage": 12,
        "attack": "charge",
        "weapon": "fists",
-       "model": "Maricha",
-       "standin": true
+       "model": "Subahu"
       }
      ],
      "finisher": {
@@ -1739,8 +1758,7 @@
       {
        "id": "Follower",
        "name": "Rakshasa",
-       "scale": 1.15,
-       "tint": "#4d4a3f",
+       "scale": 1.1,
        "count": 6,
        "hp": 30,
        "speed": 3.5,
@@ -1748,8 +1766,7 @@
        "attack": "ranged",
        "weapon": "fists",
        "waves": 2,
-       "model": "Maricha",
-       "standin": true
+       "model": "RakshasaSoldier"
       }
      ],
      "finisher": {
@@ -1952,23 +1969,27 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "YoungRama",
      "at": [
       0,
       10
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "scale": 1.2,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "YoungLakshmana",
      "at": [
       2.5,
       10.5
      ],
      "face": 193,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "scale": 1.2,
+     "name": "Lakshmana"
     },
     {
      "id": "Vishvamitra",
@@ -2084,15 +2105,13 @@
      "ref": "1.49",
      "actor": {
       "id": "Gautama",
-      "model": "Vasistha",
+      "model": "Gautama",
       "at": [
        2.5,
        -1.5
       ],
       "face": 324,
-      "name": "Gautama",
-      "standin": true,
-      "tint": "#e0c9a6"
+      "name": "Gautama"
      }
     },
     {
@@ -2129,21 +2148,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "YoungRama",
      "at": [
       -2,
       9
      ],
-     "face": 167
+     "face": 167,
+     "scale": 1.2,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "YoungLakshmana",
      "at": [
       -4.5,
       9
      ],
-     "face": 153
+     "face": 153,
+     "scale": 1.2,
+     "name": "Lakshmana"
     },
     {
      "id": "Vishvamitra",
@@ -2188,6 +2211,29 @@
      "ref": "1.66",
      "who": "Janaka",
      "text": "I vowed that valour alone would win her. Kings came and could not lift or even hold the bow. In anger they besieged Mithila for a year, until the gods sent me an army. If Rama strings the bow, I will give him Sita."
+    },
+    {
+     "type": "set",
+     "ref": "1.66",
+     "props": [
+      {
+       "model": "bow_platform",
+       "at": [
+        0,
+        -1.2
+       ],
+       "face": 90
+      },
+      {
+       "model": "bow_chest",
+       "at": [
+        0,
+        -1.2
+       ],
+       "face": 90,
+       "y": 0.9
+      }
+     ]
     },
     {
      "type": "narration",
@@ -2257,6 +2303,40 @@
      "seconds": 5
     },
     {
+     "type": "set",
+     "ref": "1.67",
+     "props": [
+      {
+       "model": "bow_platform",
+       "at": [
+        0,
+        -1.2
+       ],
+       "face": 90
+      },
+      {
+       "model": "shiva_bow_left",
+       "at": [
+        -0.9,
+        0.6
+       ],
+       "face": 70,
+       "scale": 1,
+       "y": 0.1
+      },
+      {
+       "model": "shiva_bow_right",
+       "at": [
+        1.1,
+        0.4
+       ],
+       "face": 110,
+       "scale": 1,
+       "y": 0.1
+      }
+     ]
+    },
+    {
      "type": "narration",
      "ref": "1.67",
      "text": "He lifts it as if in play, strings it, and draws. The bow breaks in the middle. The sound is like a thunderbolt, and the earth shakes as if a mountain had burst. All fall senseless but Vishvamitra, Janaka and the two brothers."
@@ -2303,12 +2383,13 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaWedding",
      "at": [
       0,
       12
      ],
-     "face": 180
+     "face": 180,
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
@@ -2397,12 +2478,13 @@
      "ref": "1.73",
      "actor": {
       "id": "Sita",
-      "model": "Sita",
+      "model": "SitaWedding",
       "at": [
        -3,
        4.5
       ],
-      "face": 72
+      "face": 72,
+      "name": "Sita"
      }
     },
     {
@@ -2423,15 +2505,13 @@
      "ref": "1.73",
      "actor": {
       "id": "Mandavi",
-      "model": "Urmila",
+      "model": "Mandavi",
       "at": [
        -7.5,
        7.5
       ],
       "face": 101,
-      "name": "Mandavi",
-      "standin": true,
-      "tint": "#d98ea0"
+      "name": "Mandavi"
      }
     },
     {
@@ -2439,15 +2519,13 @@
      "ref": "1.73",
      "actor": {
       "id": "Shrutakirti",
-      "model": "Urmila",
+      "model": "Shrutakirti",
       "at": [
        -9,
        9
       ],
       "face": 108,
-      "name": "Shrutakirti",
-      "standin": true,
-      "tint": "#8fb8c9"
+      "name": "Shrutakirti"
      }
     },
     {

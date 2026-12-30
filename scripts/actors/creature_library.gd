@@ -1,12 +1,15 @@
 class_name CreatureLibrary
 extends RefCounted
-## Clips for the two vultures and the golden deer, whose rigs differ from the humanoid one.
+## Clips for birds and four-footed animals, whose rigs differ from the humanoid one.
 ## Every contract animation name maps to one of a few clips.
 
 const MAP := {"walk": "move", "run": "move", "strafe": "move", "leap": "move", "bow_draw": "threat", "roar": "threat",
 	"bow_shoot": "strike", "mace_swing": "strike", "slash": "strike", "punch": "strike", "punch_l": "strike", "throw": "strike",
 	"dodge": "strike", "hit": "flinch", "fall": "fall", "bow_down": "bow", "pray": "bow", "embrace": "bow",
 	"kneel": "rest", "sit": "rest", "grieve": "grieve", "speak": "speak", "bound": "flinch", "idle": "idle"}
+
+const BIRD_LEG := 0.675
+const DEER_LEG := 0.7285
 
 static var _cache := {}
 
@@ -17,12 +20,18 @@ static func clip_for(anim: String) -> String:
 
 static func for_model(model: String, skeleton: Skeleton3D, imported: AnimationPlayer) -> AnimationLibrary:
 	if not _cache.has(model):
-		_cache[model] = _deer(skeleton, imported) if model == "GoldenDeer" else _bird(skeleton, imported)
+		_cache[model] = _bird(skeleton, imported) if skeleton.find_bone("Breast") >= 0 else _deer(skeleton, imported)
 	return _cache[model]
 
 
-static func _copy(imported: AnimationPlayer, clip: String, looped: bool) -> Animation:
-	var animation := imported.get_animation(clip).duplicate(true) as Animation
+## The first of the named clips that the model has, or the one it does have.
+static func _copy(imported: AnimationPlayer, clips: Array, looped: bool) -> Animation:
+	var found := imported.get_animation_list()[0]
+	for clip: String in clips:
+		if imported.has_animation(clip):
+			found = clip
+			break
+	var animation := imported.get_animation(found).duplicate(true) as Animation
 	animation.loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
 	return animation
 
@@ -48,6 +57,20 @@ static func _track(animation: Animation, path: NodePath, type: int) -> int:
 	return track
 
 
+## Horses, cattle and elephants name their legs differently from the golden deer.
+static func _named(skeleton: Skeleton3D, bone: String) -> String:
+	if skeleton.find_bone(bone) >= 0:
+		return bone
+	return bone.replace("Front", "Fore").replace("Leg", "Upper").replace("Shin", "Lower")
+
+
+## Leg length against the vultures' or the golden deer's, for which the offsets were written.
+static func _size(skeleton: Skeleton3D) -> float:
+	var bird := skeleton.find_bone("Breast") >= 0
+	var bone := skeleton.find_bone("Leg.L" if bird else _named(skeleton, "HindLeg.L"))
+	return skeleton.get_bone_global_rest(bone).origin.y / (BIRD_LEG if bird else DEER_LEG) if bone >= 0 else 1.0
+
+
 ## `keys` holds [time, {bone: degrees}, root offset].
 static func _posed(skeleton: Skeleton3D, length: float, looped: bool, keys: Array) -> Animation:
 	var animation := Animation.new()
@@ -56,15 +79,16 @@ static func _posed(skeleton: Skeleton3D, length: float, looped: bool, keys: Arra
 	var bones := {}
 	for key: Array in keys:
 		for bone: String in key[1]:
-			bones[bone] = true
+			if skeleton.find_bone(_named(skeleton, bone)) >= 0:
+				bones[bone] = true
 	for bone: String in bones:
-		var track := _track(animation, NodePath("Skeleton3D:" + bone), Animation.TYPE_ROTATION_3D)
+		var track := _track(animation, NodePath("Skeleton3D:" + _named(skeleton, bone)), Animation.TYPE_ROTATION_3D)
 		for key: Array in keys:
 			var degrees: Vector3 = key[1].get(bone, Vector3.ZERO)
 			animation.rotation_track_insert_key(track, key[0], Quaternion.from_euler(degrees * (PI / 180.0)))
 	var root := _track(animation, ^"Skeleton3D:Root", Animation.TYPE_POSITION_3D)
 	for key: Array in keys:
-		animation.position_track_insert_key(root, key[0], key[2] if key.size() > 2 else Vector3.ZERO)
+		animation.position_track_insert_key(root, key[0], (key[2] if key.size() > 2 else Vector3.ZERO) * _size(skeleton))
 	return _hold_rest(animation, skeleton)
 
 
@@ -75,10 +99,10 @@ static func _both(pose: Dictionary, bone: String, degrees: Vector3) -> void:
 
 static func _bird(skeleton: Skeleton3D, imported: AnimationPlayer) -> AnimationLibrary:
 	var library := AnimationLibrary.new()
-	library.add_animation("idle", _hold_rest(_copy(imported, "Look", true), skeleton))
-	library.add_animation("speak", _hold_rest(_copy(imported, "Look", false), skeleton))
-	library.add_animation("move", _hold_rest(_copy(imported, "Wingbeat", true), skeleton, 0.9))
-	library.add_animation("threat", _hold_rest(_copy(imported, "Wingbeat", false), skeleton, 0.25))
+	library.add_animation("idle", _hold_rest(_copy(imported, ["Look"], true), skeleton))
+	library.add_animation("speak", _hold_rest(_copy(imported, ["Look"], false), skeleton))
+	library.add_animation("move", _hold_rest(_copy(imported, ["Wingbeat", "Display"], true), skeleton, 0.9 * _size(skeleton)))
+	library.add_animation("threat", _hold_rest(_copy(imported, ["Wingbeat", "Display"], false), skeleton, 0.25 * _size(skeleton)))
 	var back := {"Breast": Vector3(-25, 0, 0), "Neck": Vector3(-20, 0, 0)}
 	_both(back, "Wing", Vector3(0, 25, 45))
 	_both(back, "Leg", Vector3(-30, 0, 0))
@@ -113,9 +137,9 @@ static func _bird(skeleton: Skeleton3D, imported: AnimationPlayer) -> AnimationL
 
 static func _deer(skeleton: Skeleton3D, imported: AnimationPlayer) -> AnimationLibrary:
 	var library := AnimationLibrary.new()
-	library.add_animation("idle", _hold_rest(_copy(imported, "Listen", true), skeleton))
-	library.add_animation("speak", _hold_rest(_copy(imported, "Listen", false), skeleton))
-	library.add_animation("bow", _hold_rest(_copy(imported, "Bow", false), skeleton))
+	library.add_animation("idle", _hold_rest(_copy(imported, ["Listen", "Idle"], true), skeleton))
+	library.add_animation("speak", _hold_rest(_copy(imported, ["Listen", "Idle"], false), skeleton))
+	library.add_animation("bow", _hold_rest(_copy(imported, ["Bow", "Nod", "Salute"], false), skeleton))
 	# A bounding run: the front and hind pairs work in turn.
 	var keys: Array = []
 	for i in 9:

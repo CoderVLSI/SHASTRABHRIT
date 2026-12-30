@@ -27,23 +27,25 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       -1.5,
       -4
      ],
      "face": 0,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       1.5,
       -4
      ],
      "face": 0,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     }
    ],
    "beats": [
@@ -57,6 +59,12 @@
      "ref": "4.3",
      "objective": "Put on the dress of a wandering ascetic",
      "prompt": "Change your form"
+    },
+    {
+     "type": "dress",
+     "ref": "4.3",
+     "who": "Hanuman",
+     "model": "HanumanMendicant"
     },
     {
      "type": "goto",
@@ -147,6 +155,12 @@
      "prompt": "Cast off the disguise"
     },
     {
+     "type": "dress",
+     "ref": "4.4",
+     "who": "Hanuman",
+     "model": "Hanuman"
+    },
+    {
      "type": "hold",
      "ref": "4.4",
      "objective": "Carry the brothers to Sugriva",
@@ -174,23 +188,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       5
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       6
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Hanuman",
@@ -286,6 +302,21 @@
      "ref": "4.6",
      "who": "Sugriva",
      "text": "We were five on this peak when I saw a rakshasa carry a woman through the sky. She was writhing, and crying \"Rama! Lakshmana!\" She let fall her upper cloth and ornaments. We have kept them."
+    },
+    {
+     "type": "set",
+     "ref": "4.6",
+     "props": [
+      {
+       "model": "ornament_bundle",
+       "at": [
+        0,
+        0.8
+       ],
+       "face": 0,
+       "scale": 1.5
+      }
+     ]
     },
     {
      "type": "act",
@@ -471,13 +502,14 @@
      "ref": "4.10",
      "actor": {
       "id": "Rama",
-      "model": "Rama",
+      "model": "RamaForest",
       "at": [
        0,
        0
       ],
       "face": 0,
-      "weapon": "rama_bow"
+      "weapon": "rama_bow",
+      "name": "Rama"
      }
     },
     {
@@ -502,23 +534,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       6
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       6
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sugriva",
@@ -591,6 +625,20 @@
      "text": "As if in play, Rama lifts the huge dry skeleton with his toe and throws it ten yojanas."
     },
     {
+     "type": "set",
+     "ref": "4.11",
+     "props": [
+      {
+       "model": "sala_trees",
+       "at": [
+        -10,
+        -14
+       ],
+       "face": 0
+      }
+     ]
+    },
+    {
      "type": "say",
      "ref": "4.11",
      "who": "Sugriva",
@@ -649,6 +697,24 @@
      "who": "Rama",
      "text": "Let us go to Kishkindha now. Go ahead of us, Sugriva, and challenge him who is a brother only in name."
     }
+   ],
+   "props": [
+    {
+     "model": "dundubhi_bones",
+     "at": [
+      4,
+      -6
+     ],
+     "face": 20
+    },
+    {
+     "model": "sala_trees",
+     "at": [
+      -10,
+      -14
+     ],
+     "face": 0
+    }
    ]
   },
   {
@@ -674,23 +740,25 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       12,
       14
      ],
      "face": 200,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       14,
       14
      ],
      "face": 200,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Hanuman",
@@ -882,23 +950,25 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       9,
       9
      ],
      "face": 215,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       11,
       10
      ],
      "face": 215,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Hanuman",
@@ -1091,23 +1161,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       4,
       9
      ],
      "face": 205,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       6,
       10
      ],
      "face": 205,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Vali",
@@ -1232,23 +1304,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       5,
       8
      ],
      "face": 205,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       7,
       9
      ],
      "face": 205,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Vali",
@@ -1431,23 +1505,25 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       1,
       6
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3.5,
       6
      ],
      "face": 195,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     }
    ],
    "beats": [
@@ -1591,23 +1667,25 @@
    "cast": [
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       0,
       6
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       0
      ],
      "face": 0,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     }
    ],
    "beats": [
@@ -1776,23 +1854,25 @@
     },
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       1.5,
       -1
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       4,
       0
      ],
      "face": -20,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Angada",
@@ -1986,15 +2066,13 @@
      "ref": "4.50",
      "actor": {
       "id": "Svayamprabha",
-      "model": "Shabari",
+      "model": "Svayamprabha",
       "at": [
        0,
        -2
       ],
       "face": 0,
-      "name": "Svayamprabha",
-      "standin": true,
-      "tint": "#ffe6b8"
+      "name": "Svayamprabha"
      }
     },
     {

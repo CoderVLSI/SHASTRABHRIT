@@ -32,10 +32,11 @@ Cast entry: `id`, `model` (a file in assets/characters without .glb), `at` [x,z]
 radius 35 around the origin), `face` degrees (0 looks toward +Z, 180 toward -Z).
 Optional: `name` (display), `weapon`, `scale`, `tint` "#rrggbb", `standin`: true.
 A character without a model uses the closest model with `standin`:true plus `name`, and scale/tint.
-Models: Ahalya Angada Bharata Dasharatha GoldenDeer Hanuman Indrajit Jambavan Janaka Jatayu Kaikeyi Kaushalya
-Kumbhakarna Kusha Lakshmana Lava Mandodari Manthara Maricha Nala Nila Parashurama Rama Ravana Sampati Shabari
-Shatrughna Shurpanakha Sita Sugriva Sumitra Tara Trijata Urmila Vali Valmiki Vasistha Vibhishana Vishvamitra
+Models: every GLB in assets/characters. docs/CASTING.md says who wears what, and why.
 Weapons: rama_bow lakshmana_bow gada sword spear fists
+
+Props, on a scene or a `set` beat: `"props":[{"model":"indra_chariot","at":[x,z],"face":0,"scale":1,"y":0}]`, from
+assets/props. They are scenery for that scene only, without collision.
 
 ### Beats (each has `type` and `ref`)
 | type | fields |
@@ -49,7 +50,8 @@ Weapons: rama_bow lakshmana_bow gada sword spear fists
 | enter | a cast entry in `actor` |
 | exit | `who` |
 | anim | `who`, `anim` |
-| set | any of `environment`, `time`, `weather` |
+| dress | `who`, `model` : the same person changes costume or form where they stand |
+| set | any of `environment`, `time`, `weather`, `props` (a new environment clears the old props) |
 | fight | below |
 
 Anims: idle walk run bow_draw bow_shoot mace_swing punch throw hit fall bow_down kneel sit pray speak leap grieve embrace roar

@@ -89,6 +89,16 @@ func _label(size: int, color := IVORY, align := HORIZONTAL_ALIGNMENT_LEFT) -> La
 	return label
 
 
+## A dark plate that hugs the text, so it reads over any scenery.
+func _back(label: Label) -> void:
+	var box := _box(Color(0.03, 0.025, 0.07, 0.72), 6)
+	box.content_margin_left = 18
+	box.content_margin_right = 18
+	box.content_margin_top = 6
+	box.content_margin_bottom = 8
+	label.add_theme_stylebox_override("normal", box)
+
+
 func _place(node: Control, left: float, top: float, right: float, bottom: float) -> void:
 	node.anchor_left = left
 	node.anchor_top = top
@@ -107,8 +117,8 @@ func _bar(color: Color) -> ProgressBar:
 
 func _build_play_ui() -> void:
 	_objective = _label(28, GOLD)
-	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_place(_objective, 0.03, 0.04, 0.4, 0.15)
+	_back(_objective)
+	_place(_objective, 0.02, 0.035, 0.02, 0.035)
 	_bosses = VBoxContainer.new()
 	_place(_bosses, 0.32, 0.12, 0.68, 0.3)
 	_clock = _label(34, IVORY, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -122,7 +132,10 @@ func _build_play_ui() -> void:
 	_crosshair.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_place(_crosshair, 0.45, 0.45, 0.55, 0.55)
 	_prompt = _label(30, IVORY, HORIZONTAL_ALIGNMENT_CENTER)
-	_place(_prompt, 0.2, 0.68, 0.8, 0.73)
+	_back(_prompt)
+	_prompt.visible = false
+	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_place(_prompt, 0.5, 0.67, 0.5, 0.67)
 	_hold = _bar(GOLD)
 	_place(_hold, 0.4, 0.735, 0.6, 0.75)
 
@@ -135,7 +148,7 @@ func _build_play_ui() -> void:
 	_speaker = _label(26, GOLD)
 	_text = _label(32)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_citation = _label(19, Color(IVORY, 0.6), HORIZONTAL_ALIGNMENT_RIGHT)
+	_citation = _label(21, Color(GOLD, 0.8), HORIZONTAL_ALIGNMENT_RIGHT)
 	for label: Label in [_speaker, _text, _citation]:
 		column.add_child(label)
 	clear_play()
@@ -188,10 +201,18 @@ func hide_line_if(text: String) -> void:
 
 func set_objective(text: String) -> void:
 	_objective.text = text
+	_objective.visible = text != ""
+	_objective.size = Vector2.ZERO
 
 
 func set_prompt(text: String) -> void:
+	if _prompt.text == text:
+		return
 	_prompt.text = text
+	_prompt.visible = text != ""
+	# Shrink back round a shorter text, still centred.
+	_prompt.offset_left = 0
+	_prompt.offset_right = 0
 
 
 func set_hold(ratio: float) -> void:
@@ -259,6 +280,17 @@ func open_menu(heading: String, subheading: String, entries: Array[Dictionary], 
 	_menu = ColorRect.new()
 	(_menu as ColorRect).color = Color(0.03, 0.025, 0.07, dim)
 	_place(_menu, 0, 0, 1, 1)
+	# A darker left side keeps the text readable over bright scenery.
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(0.03, 0.025, 0.07, 0.9))
+	gradient.set_color(1, Color(0.03, 0.025, 0.07, 0.0))
+	var shade := TextureRect.new()
+	shade.texture = GradientTexture2D.new()
+	(shade.texture as GradientTexture2D).gradient = gradient
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.anchor_right = 0.75
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_menu.add_child(shade)
 	var column := VBoxContainer.new()
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	column.anchor_left = 0.08

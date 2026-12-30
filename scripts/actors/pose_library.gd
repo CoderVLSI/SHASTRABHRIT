@@ -46,6 +46,9 @@ static func for_model(model: String, skeleton: Skeleton3D, imported: AnimationPl
 	if not _cache.has(model):
 		var library := PoseLibrary.new()
 		library._read(skeleton, imported)
+		# All at once: adding to a library that a player is blending from crashes Godot 4.6.
+		for clip: String in _clips():
+			library._bake(clip)
 		_cache[model] = library
 	return _cache[model]
 
@@ -54,14 +57,7 @@ static func names() -> Array:
 	return _clips().keys()
 
 
-## Clips are baked on first use; one costs a few milliseconds.
-func need(clip: String) -> void:
-	if not lower.has_animation(clip):
-		_bake(clip)
-
-
 func length(clip: String) -> float:
-	need(clip)
 	return lower.get_animation(clip).length
 
 
@@ -77,6 +73,8 @@ func _read(skeleton: Skeleton3D, imported: AnimationPlayer) -> void:
 			_tail.append(i)
 	size = _at("Hips").y / 0.87
 	for bone: String in CONTACTS:
+		if not _index.has(bone):
+			continue
 		_contact_bones.append(_index[bone])
 		var on_sole := bone.begins_with("Foot") or bone.begins_with("Toes")
 		_contact_clear.append(_at(bone).y if on_sole else float(CONTACTS[bone]) * size)
@@ -184,6 +182,9 @@ func _solve(pose: Dictionary) -> Array[Quaternion]:
 		local[_index["UpperArm." + side]] = chest.inverse() * g_upper
 		local[_index["Forearm." + side]] = g_upper.inverse() * g_fore
 		local[_index["Hand." + side]] = g_fore.inverse() * g_hand
+	# Surasa stands on serpent coils.
+	if not _index.has("Thigh.L"):
+		return local
 	var ground := hips if pose.get("legs_follow", false) else Quaternion.IDENTITY
 	for side: String in ["L", "R"]:
 		var mirror := Vector3(1.0 if side == "L" else -1.0, 1, 1)
@@ -204,6 +205,8 @@ func _solve(pose: Dictionary) -> Array[Quaternion]:
 
 ## How far the hips must move so that the lowest contact rests on the ground.
 func _ground(local: Array[Quaternion]) -> float:
+	if not _index.has("Thigh.L") and local[_index["Hips"]].get_angle() < PI / 4.0:
+		return 0.0
 	var rotations: Array[Quaternion] = []
 	rotations.resize(local.size())
 	var places := PackedVector3Array()
@@ -233,6 +236,8 @@ func _bake(clip: String) -> void:
 	var tracks := {}
 	for part in 2:
 		for bone: String in (LOWER_BONES if part == 0 else UPPER_BONES):
+			if not _index.has(bone):
+				continue
 			var track := animations[part].add_track(Animation.TYPE_ROTATION_3D)
 			animations[part].track_set_path(track, NodePath("Skeleton3D:" + bone))
 			tracks[_index[bone]] = track
@@ -439,7 +444,7 @@ static func _clips() -> Dictionary:
 		"leg_r": [Vector3(0.3, -1, 0.28), Vector3(0.1, -1, -0.3), null]}
 	_table["fall"] = {"length": 1.15, "keys": [[0.0, stand], [0.4, buckle], [0.95, lying], [1.15, lying]]}
 
-	var folded := {"reach": Vector3(0.035, 0.06, 0.3), "pole": Vector3(1, -0.9, 0), "fingers": Vector3(-0.05, 1, 0.25), "index": Vector3(0, -0.25, 1)}
+	var folded := {"reach": Vector3(0.0, 0.06, 0.3), "pole": Vector3(1, -0.9, 0), "fingers": Vector3(-0.05, 1, 0.25), "index": Vector3(0, -0.25, 1)}
 	var pray := {"arm_l": folded, "arm_r": folded, "head": Vector3(10, 0, 0), "chest": Vector3(3, 0, 0)}
 	_table["pray"] = {"length": 0.7, "keys": [[0.0, stand], [0.6, pray], [0.7, pray]]}
 	var bent_leg := [Vector3(0.12, -1, -0.1), Vector3(0.1, -1, -0.16), 0.0]

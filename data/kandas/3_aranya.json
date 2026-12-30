@@ -18,23 +18,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       5
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       6
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -47,17 +49,15 @@
     },
     {
      "id": "Viradha",
-     "model": "Kumbhakarna",
+     "model": "Viradha",
      "at": [
       0,
       -1
      ],
      "face": 0,
      "name": "Viradha",
-     "standin": true,
      "weapon": "spear",
-     "scale": 1.8,
-     "tint": "#6b4a3a"
+     "scale": 2.25
     }
    ],
    "beats": [
@@ -111,10 +111,8 @@
       {
        "id": "Viradha",
        "name": "Viradha",
-       "model": "Kumbhakarna",
-       "standin": true,
-       "scale": 1.8,
-       "tint": "#6b4a3a",
+       "model": "Viradha",
+       "scale": 2.25,
        "hp": 800,
        "speed": 4.5,
        "damage": 10,
@@ -173,10 +171,8 @@
       {
        "id": "Viradha",
        "name": "Viradha",
-       "model": "Kumbhakarna",
-       "standin": true,
-       "scale": 1.8,
-       "tint": "#6b4a3a",
+       "model": "Viradha",
+       "scale": 2.25,
        "hp": 350,
        "speed": 3.5,
        "damage": 9,
@@ -249,23 +245,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       7
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2,
       8
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -278,7 +276,7 @@
     },
     {
      "id": "Sharabhanga",
-     "model": "Vasistha",
+     "model": "HermitSage",
      "at": [
       0,
       0
@@ -345,7 +343,7 @@
      "ref": "3.6",
      "actor": {
       "id": "Sage1",
-      "model": "Valmiki",
+      "model": "HermitSage",
       "at": [
        -1.5,
        -2
@@ -361,7 +359,7 @@
      "ref": "3.6",
      "actor": {
       "id": "Sage2",
-      "model": "Vishvamitra",
+      "model": "HermitageResident",
       "at": [
        1.5,
        -2
@@ -429,23 +427,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       9
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2,
       10
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -458,15 +458,13 @@
     },
     {
      "id": "Agastya",
-     "model": "Vasistha",
+     "model": "Agastya",
      "at": [
       0,
       0
      ],
      "face": 0,
-     "name": "Agastya",
-     "standin": true,
-     "tint": "#e0b080"
+     "name": "Agastya"
     }
    ],
    "beats": [
@@ -613,23 +611,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       4
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       4
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -777,23 +777,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       6
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       -4,
       9
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -815,16 +817,14 @@
     },
     {
      "id": "RakshasaA",
-     "model": "Maricha",
+     "model": "RakshasaSoldier",
      "at": [
       -2,
       -9
      ],
      "face": 0,
      "name": "Rakshasa of Janasthana",
-     "standin": true,
-     "weapon": "spear",
-     "tint": "#5a4038"
+     "weapon": "spear"
     }
    ],
    "beats": [
@@ -876,9 +876,7 @@
       {
        "id": "RakshasaA",
        "name": "Rakshasa of Janasthana",
-       "model": "Maricha",
-       "standin": true,
-       "tint": "#5a4038",
+       "model": "RakshasaSoldier",
        "count": 7,
        "hp": 35,
        "speed": 3.6,
@@ -889,9 +887,7 @@
       {
        "id": "RakshasaB",
        "name": "Rakshasa of Janasthana",
-       "model": "Indrajit",
-       "standin": true,
-       "tint": "#5a4038",
+       "model": "RakshasaHeavy",
        "count": 7,
        "hp": 35,
        "speed": 3.8,
@@ -948,23 +944,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       4
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2,
       6
      ],
      "face": 220,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -992,17 +990,15 @@
      "ref": "3.23",
      "actor": {
       "id": "Khara",
-      "model": "Indrajit",
+      "model": "Khara",
       "at": [
        0,
        -20
       ],
       "face": 0,
       "name": "Khara",
-      "standin": true,
       "weapon": "rama_bow",
-      "scale": 1.35,
-      "tint": "#8a2f22"
+      "scale": 1.2
      }
     },
     {
@@ -1109,9 +1105,7 @@
       {
        "id": "Host",
        "name": "Rakshasa of Janasthana",
-       "model": "Maricha",
-       "standin": true,
-       "tint": "#5a4038",
+       "model": "RakshasaSoldier",
        "count": 10,
        "waves": 5,
        "hp": 25,
@@ -1123,9 +1117,7 @@
       {
        "id": "Archers",
        "name": "Rakshasa archer",
-       "model": "Indrajit",
-       "standin": true,
-       "tint": "#4a3a3a",
+       "model": "ForestArcher",
        "count": 4,
        "waves": 5,
        "hp": 25,
@@ -1163,27 +1155,26 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       8
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Khara",
-     "model": "Indrajit",
+     "model": "Khara",
      "at": [
       -8,
       -24
      ],
      "face": 20,
      "name": "Khara",
-     "standin": true,
      "weapon": "rama_bow",
-     "scale": 1.35,
-     "tint": "#8a2f22"
+     "scale": 1.2
     }
    ],
    "beats": [
@@ -1204,9 +1195,7 @@
       {
        "id": "Five",
        "name": "Rakshasa of the five thousand",
-       "model": "Maricha",
-       "standin": true,
-       "tint": "#5a4038",
+       "model": "RakshasaSoldier",
        "count": 8,
        "waves": 3,
        "hp": 25,
@@ -1218,10 +1207,8 @@
       {
        "id": "Dushana",
        "name": "Dushana",
-       "model": "Kumbhakarna",
-       "standin": true,
-       "scale": 1.5,
-       "tint": "#7a4a2e",
+       "model": "Dushana",
+       "scale": 2.65,
        "hp": 380,
        "speed": 4,
        "damage": 11,
@@ -1263,9 +1250,8 @@
       {
        "id": "Mahakapala",
        "name": "Mahakapala",
-       "model": "Indrajit",
+       "model": "RakshasaHeavy",
        "standin": true,
-       "scale": 1.2,
        "tint": "#5b3b30",
        "hp": 110,
        "speed": 4,
@@ -1276,9 +1262,9 @@
       {
        "id": "Sthulaksha",
        "name": "Sthulaksha",
-       "model": "Kumbhakarna",
+       "model": "RakshasaHeavy",
        "standin": true,
-       "scale": 1.2,
+       "scale": 2.15,
        "tint": "#465040",
        "hp": 110,
        "speed": 3.6,
@@ -1289,9 +1275,8 @@
       {
        "id": "Pramathi",
        "name": "Pramathi",
-       "model": "Maricha",
+       "model": "PalaceSentinel",
        "standin": true,
-       "scale": 1.2,
        "tint": "#5e4a5e",
        "hp": 110,
        "speed": 4,
@@ -1317,17 +1302,15 @@
      "ref": "3.27",
      "actor": {
       "id": "Trishiras",
-      "model": "Indrajit",
+      "model": "Trishiras",
       "at": [
        -4,
        -10
       ],
       "face": 0,
       "name": "Trishiras",
-      "standin": true,
       "weapon": "rama_bow",
-      "scale": 1.5,
-      "tint": "#4d5a3a"
+      "scale": 1.2
      }
     },
     {
@@ -1365,10 +1348,8 @@
       {
        "id": "Trishiras",
        "name": "Trishiras",
-       "model": "Indrajit",
-       "standin": true,
-       "scale": 1.5,
-       "tint": "#4d5a3a",
+       "model": "Trishiras",
+       "scale": 1.2,
        "hp": 380,
        "speed": 4.2,
        "damage": 10,
@@ -1421,27 +1402,26 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       7
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Khara",
-     "model": "Indrajit",
+     "model": "Khara",
      "at": [
       0,
       -8
      ],
      "face": 0,
      "name": "Khara",
-     "standin": true,
      "weapon": "rama_bow",
-     "scale": 1.35,
-     "tint": "#8a2f22"
+     "scale": 1.2
     }
    ],
    "beats": [
@@ -1474,10 +1454,8 @@
       {
        "id": "Khara",
        "name": "Khara",
-       "model": "Indrajit",
-       "standin": true,
-       "scale": 1.35,
-       "tint": "#8a2f22",
+       "model": "Khara",
+       "scale": 1.2,
        "hp": 420,
        "speed": 3.8,
        "damage": 11,
@@ -1557,10 +1535,8 @@
       {
        "id": "Khara",
        "name": "Khara",
-       "model": "Indrajit",
-       "standin": true,
-       "scale": 1.35,
-       "tint": "#8a2f22",
+       "model": "Khara",
+       "scale": 1.2,
        "hp": 320,
        "speed": 4.6,
        "damage": 12,
@@ -1595,15 +1571,13 @@
      "ref": "3.30",
      "actor": {
       "id": "Agastya",
-      "model": "Vasistha",
+      "model": "Agastya",
       "at": [
        -4,
        2
       ],
       "face": 0,
-      "name": "Agastya",
-      "standin": true,
-      "tint": "#e0b080"
+      "name": "Agastya"
      }
     },
     {
@@ -1617,13 +1591,14 @@
      "ref": "3.30",
      "actor": {
       "id": "Lakshmana",
-      "model": "Lakshmana",
+      "model": "LakshmanaForest",
       "at": [
        5,
        9
       ],
       "face": 180,
-      "weapon": "lakshmana_bow"
+      "weapon": "lakshmana_bow",
+      "name": "Lakshmana"
      }
     },
     {
@@ -1687,15 +1662,13 @@
     },
     {
      "id": "Akampana",
-     "model": "Maricha",
+     "model": "Akampana",
      "at": [
       0,
       2
      ],
      "face": 180,
-     "name": "Akampana",
-     "standin": true,
-     "tint": "#6e5a48"
+     "name": "Akampana"
     }
    ],
    "beats": [
@@ -1976,23 +1949,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       6
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       6
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -2154,13 +2129,14 @@
    "cast": [
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       0,
       4
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Sita",
@@ -2286,15 +2262,13 @@
     },
     {
      "id": "Mendicant",
-     "model": "Vishvamitra",
+     "model": "RavanaMendicant",
      "at": [
       0,
       -12
      ],
      "face": 0,
-     "name": "Wandering mendicant",
-     "standin": true,
-     "tint": "#c8733a"
+     "name": "Wandering mendicant"
     }
    ],
    "beats": [
@@ -2365,12 +2339,13 @@
      "ref": "3.49",
      "actor": {
       "id": "Ravana",
-      "model": "Ravana",
+      "model": "RavanaTwentyArms",
       "at": [
        0,
        -1.5
       ],
-      "face": 0
+      "face": 0,
+      "name": "Ravana"
      }
     },
     {
@@ -2450,13 +2425,14 @@
     },
     {
      "id": "Ravana",
-     "model": "Ravana",
+     "model": "RavanaTwentyArms",
      "at": [
       0,
       -5
      ],
      "face": 0,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Ravana"
     },
     {
      "id": "Sita",
@@ -2517,7 +2493,7 @@
       {
        "id": "Ravana",
        "name": "Ravana",
-       "model": "Ravana",
+       "model": "RavanaTwentyArms",
        "hp": 900,
        "speed": 4.5,
        "damage": 12,
@@ -2553,9 +2529,29 @@
      "end": "fall"
     },
     {
+     "type": "set",
+     "ref": "3.51",
+     "props": [
+      {
+       "model": "chariot_wreck",
+       "at": [
+        4,
+        -5
+       ],
+       "face": 30
+      }
+     ]
+    },
+    {
      "type": "narration",
      "ref": "3.51",
      "text": "Ten of Ravana's arms are torn away, and they grow again. The old bird is weary. Ravana draws his sword and cuts off his wings, his feet and his sides."
+    },
+    {
+     "type": "dress",
+     "ref": "3.51",
+     "who": "Jatayu",
+     "model": "JatayuInjured"
     },
     {
      "type": "anim",
@@ -2629,12 +2625,13 @@
     },
     {
      "id": "Ravana",
-     "model": "Ravana",
+     "model": "RavanaTwentyArms",
      "at": [
       0,
       -2
      ],
-     "face": 180
+     "face": 180,
+     "name": "Ravana"
     }
    ],
    "beats": [
@@ -2725,23 +2722,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       8
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2,
       9
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     }
    ],
    "beats": [
@@ -2871,33 +2870,36 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       8
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2,
       9
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Jatayu",
-     "model": "Jatayu",
+     "model": "JatayuInjured",
      "at": [
       0,
       -3
      ],
      "face": 0,
-     "tint": "#a86a5a"
+     "tint": "#a86a5a",
+     "name": "Jatayu"
     }
    ],
    "beats": [
@@ -3038,23 +3040,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       6
      ],
      "face": 180,
-     "weapon": "sword"
+     "weapon": "sword",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       3,
       6
      ],
      "face": 180,
-     "weapon": "sword"
+     "weapon": "sword",
+     "name": "Lakshmana"
     }
    ],
    "beats": [
@@ -3068,16 +3072,14 @@
      "ref": "3.69",
      "actor": {
       "id": "Kabandha",
-      "model": "Kumbhakarna",
+      "model": "Kabandha",
       "at": [
        0,
        -6
       ],
       "face": 0,
       "name": "Kabandha",
-      "standin": true,
-      "scale": 2.2,
-      "tint": "#4b5566"
+      "scale": 4.2
      }
     },
     {
@@ -3123,10 +3125,8 @@
       {
        "id": "Kabandha",
        "name": "Kabandha",
-       "model": "Kumbhakarna",
-       "standin": true,
-       "scale": 2.2,
-       "tint": "#4b5566",
+       "model": "Kabandha",
+       "scale": 4.2,
        "hp": 420,
        "speed": 1.5,
        "damage": 11,
@@ -3232,23 +3232,25 @@
    "cast": [
     {
      "id": "Rama",
-     "model": "Rama",
+     "model": "RamaForest",
      "at": [
       0,
       8
      ],
      "face": 180,
-     "weapon": "rama_bow"
+     "weapon": "rama_bow",
+     "name": "Rama"
     },
     {
      "id": "Lakshmana",
-     "model": "Lakshmana",
+     "model": "LakshmanaForest",
      "at": [
       2,
       9
      ],
      "face": 180,
-     "weapon": "lakshmana_bow"
+     "weapon": "lakshmana_bow",
+     "name": "Lakshmana"
     },
     {
      "id": "Shabari",
@@ -3386,6 +3388,16 @@
      "type": "narration",
      "ref": "3.74",
      "text": "In matted hair, bark and deerskin, she offers herself into the fire. She rises radiant as flame, in heavenly garments, lighting that place like lightning, and goes to where her teachers dwell."
+    }
+   ],
+   "props": [
+    {
+     "model": "fruit_bowl",
+     "at": [
+      1.2,
+      0.6
+     ],
+     "face": 0
     }
    ]
   }

@@ -18,6 +18,7 @@ var cast := {}
 var specs := {}
 
 var _stage := Node3D.new()
+var _props := Node3D.new()
 var _lens := Camera3D.new()
 var _fight: FightController
 var _marker: MeshInstance3D
@@ -29,6 +30,7 @@ var _playing := false
 
 func _ready() -> void:
 	add_child(_stage)
+	add_child(_props)
 	add_child(_lens)
 	_lens.fov = 42.0
 	world = EnvironmentBuilder.new()
@@ -44,12 +46,14 @@ func _ready() -> void:
 	add_child(_marker)
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
+	# Automated runs set autopilot before this node enters the tree, or pass the argument.
 	var start := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--autopilot":
 			autopilot = true
 		elif arg.begins_with("--scene="):
 			start = arg.trim_prefix("--scene=")
+	Story.saving = Story.saving and not autopilot
 	if start != "":
 		play_from(maxi(0, Story.index_of(start)))
 	else:
@@ -70,7 +74,7 @@ func _title_screen() -> void:
 	_lens.make_current()
 	_lens.global_position = Vector3(0, 2.2, 9)
 	_lens.look_at(Vector3(-2, 1.6, 0))
-	var figure := Actor.create({"id": "Rama", "model": "Rama", "at": [2, 3], "face": 20, "weapon": "rama_bow"})
+	var figure := Actor.create({"id": "Rama", "model": "Rama", "at": [1.7, 3.4], "face": -12, "weapon": "rama_bow"})
 	_stage.add_child(figure)
 	var entries: Array[Dictionary] = []
 	if Story.reached > 0:
@@ -142,6 +146,7 @@ func _clear_stage() -> void:
 	_fight = null
 	controller.enabled = false
 	player = null
+	_dress_stage([])
 	cast.clear()
 	specs.clear()
 	for child in _stage.get_children():
@@ -171,6 +176,7 @@ func _play_scene(scene: Dictionary, run: int) -> void:
 	_clear_stage()
 	_setting = {"environment": scene["environment"], "time": scene["time"], "weather": scene["weather"]}
 	world.build(_setting["environment"], _setting["time"], _setting["weather"])
+	_dress_stage(scene.get("props", []))
 	for spec: Dictionary in scene["cast"]:
 		_spawn(spec)
 	_take_control(cast[scene["player"]])
@@ -193,6 +199,36 @@ func _spawn(spec: Dictionary) -> void:
 	_stage.add_child(actor)
 	cast[spec["id"]] = actor
 	specs[spec["id"]] = spec
+
+
+## The same person in another costume or form, standing where they stood.
+func _redress(beat: Dictionary) -> void:
+	var id: String = beat["who"]
+	var old := cast[id] as Actor
+	var spec: Dictionary = (specs[id] as Dictionary).duplicate()
+	spec["model"] = beat["model"]
+	spec["at"] = [old.global_position.x, old.global_position.z]
+	spec["face"] = rad_to_deg(old.rotation.y)
+	old.free()
+	_spawn(spec)
+	if player == null or not is_instance_valid(player):
+		_take_control(cast[id])
+
+
+## Story objects that belong to one scene, such as a chariot. They have no collision.
+func _dress_stage(props: Array) -> void:
+	for child in _props.get_children():
+		child.free()
+	for spec: Dictionary in props:
+		var prop := (load("res://assets/props/%s.glb" % spec["model"]) as PackedScene).instantiate() as Node3D
+		prop.position = Vector3(spec["at"][0], spec.get("y", 0.0), spec["at"][1])
+		prop.rotation_degrees.y = spec.get("face", 0.0)
+		prop.scale = Vector3.ONE * float(spec.get("scale", 1.0))
+		_props.add_child(prop)
+		var motion := prop.get_node_or_null("AnimationPlayer") as AnimationPlayer
+		if motion and motion.has_animation("Idle"):
+			motion.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+			motion.play("Idle")
 
 
 func _take_control(actor: Actor) -> void:
@@ -256,7 +292,11 @@ func _play_beat(beat: Dictionary, run: int) -> void:
 				return
 			_setting.merge(beat, true)
 			world.build(_setting["environment"], _setting["time"], _setting["weather"])
+			if beat.has("props") or beat.has("environment"):
+				_dress_stage(beat.get("props", []))
 			await hud.fade(0.0, _time(0.5))
+		"dress":
+			_redress(beat)
 		"fight":
 			await _play_fight(beat, run)
 
@@ -452,8 +492,33 @@ func _wide_shot() -> void:
 	ahead.y = 0.0
 	if ahead.length() < 0.5:
 		ahead = player.global_basis.z
-	var side := ahead.normalized().rotated(Vector3.UP, PI * 0.38)
-	_aim_lens(centre + side * spread + Vector3.UP * (1.8 + spread * 0.12), centre + Vector3.UP * 1.1)
+	# Try a ring of angles, the preferred one first, and keep the one with the clearest view.
+	var best := Vector3.ZERO
+	var least := INF
+	for turn: float in [0.38, -0.38, 0.6, -0.6, 0.2, -0.2, 0.85, -0.85]:
+		var side := ahead.normalized().rotated(Vector3.UP, PI * turn)
+		var from := centre + side * spread + Vector3.UP * (1.8 + spread * 0.12)
+		var cost := _blocked(from, centre) + absf(turn) * 0.1
+		if cost < least:
+			least = cost
+			best = from
+	_aim_lens(best, centre + Vector3.UP * 1.1)
+
+
+## How much stands close in front of a camera at `from` that looks at `at`.
+func _blocked(from: Vector3, at: Vector3) -> float:
+	var things: Array[Node3D] = []
+	things.assign(cast.values())
+	things.append_array(_props.get_children())
+	var line := Vector2(at.x - from.x, at.z - from.z)
+	var cost := 0.0
+	for thing in things:
+		var reach := 0.9 if thing is Actor else 3.0
+		var offset := Vector2(thing.global_position.x - from.x, thing.global_position.z - from.z)
+		var along := offset.dot(line.normalized())
+		if along > -reach and along < line.length() * 0.55 and absf(offset.cross(line.normalized())) < reach + along * 0.25:
+			cost += 1.0
+	return cost
 
 
 func _close_shot(id: String) -> void:

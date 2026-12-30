@@ -6,6 +6,7 @@ SARGAS = {1: 77, 2: 119, 3: 75, 4: 67, 5: 68, 6: 128}
 FILES = {1: "bala", 2: "ayodhya", 3: "aranya", 4: "kishkindha", 5: "sundara", 6: "yuddha"}
 S = lambda s: set(s.split())
 MODELS = {os.path.basename(p)[:-4] for p in glob.glob(ROOT + "/assets/characters/*.glb")}
+PROPS = {os.path.basename(p)[:-4] for p in glob.glob(ROOT + "/assets/props/*.glb")}
 HELD = S("rama_bow lakshmana_bow gada sword spear fists")
 PLAYER_WEAPONS = S("bow gada fists sword agneya varuna vayavya naga brahma manava aindra")
 ATTACKS = S("melee charge ranged stone_rain dust fire_arrows serpent_arrows tree_throw grab")
@@ -15,7 +16,7 @@ TIMES, WEATHER = S("dawn day dusk night"), S("clear dust rain storm mist")
 ENDS = S("defeat flee survive fall subdue")
 NEED = {"narration": ["text"], "say": ["who", "text"], "goto": ["to", "objective"], "act": ["objective", "prompt"],
         "hold": ["objective", "prompt", "seconds"], "move": ["who", "to"], "enter": ["actor"], "exit": ["who"],
-        "anim": ["who", "anim"], "set": [], "fight": ["objective", "enemies", "weapons", "end"]}
+        "anim": ["who", "anim"], "set": [], "dress": ["who", "model"], "fight": ["objective", "enemies", "weapons", "end"]}
 BANNED = [r"lakshmana.?rekha", r"ahiravana", r"mahiravana", r"\bnavel\b", r"squirrel", r"maya sita", r"chaya sita"]
 errors, ids = [], set()
 
@@ -50,6 +51,11 @@ def check(path):
             if a.get("model") not in MODELS: err(w, f"unknown model {a.get('model')}")
             if a.get("weapon", "fists") not in HELD: err(w, f"unknown held weapon {a['weapon']}")
             if a.get("model") != a.get("id") and "name" not in a: err(w, f"{a.get('id')} needs a display name")
+        def props(x, w):
+            for a in x.get("props", []):
+                if a.get("model") not in PROPS: err(w, f"unknown prop {a.get('model')}")
+                pos(a.get("at"), w)
+        props(sc, sid)
         for a in sc["cast"]:
             actor(a, sid); pos(a.get("at"), sid); cast.add(a["id"])
         if sc.get("player") not in cast: err(sid, "player is not in the cast")
@@ -66,7 +72,8 @@ def check(path):
             if "to" in b: pos(b["to"], w)
             if "anim" in b and b["anim"] not in ANIMS: err(w, f"unknown anim {b['anim']}")
             if t == "exit": cast.discard(b.get("who"))
-            if t == "set": envcheck(b, w)
+            if t == "set": envcheck(b, w); props(b, w)
+            if t == "dress" and b.get("model") not in MODELS: err(w, f"unknown model {b.get('model')}")
             limit = {"narration": 320, "say": 280}.get(t)
             if limit and len(b.get("text", "")) > limit: err(w, f"text is {len(b['text'])} chars, max {limit}")
             if t == "fight":

@@ -10,6 +10,8 @@ var scenes: Array[Dictionary] = []
 ## Index of the furthest scene reached.
 var reached := 0
 var current := 0
+## Off for automated runs, which must not overwrite a player's progress.
+var saving := true
 
 
 func _ready() -> void:
@@ -57,6 +59,8 @@ func citation(ref: String) -> String:
 
 
 func _save() -> void:
+	if not saving:
+		return
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify({"current": scenes[current]["id"], "reached": scenes[reached]["id"]}))
