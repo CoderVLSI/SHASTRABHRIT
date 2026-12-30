@@ -6,17 +6,18 @@ SARGAS = {1: 77, 2: 119, 3: 75, 4: 67, 5: 68, 6: 128}
 FILES = {1: "bala", 2: "ayodhya", 3: "aranya", 4: "kishkindha", 5: "sundara", 6: "yuddha"}
 S = lambda s: set(s.split())
 MODELS = {os.path.basename(p)[:-4] for p in glob.glob(ROOT + "/assets/characters/*.glb")}
-PROPS = {os.path.basename(p)[:-4] for p in glob.glob(ROOT + "/assets/props/*.glb")}
-HELD = S("rama_bow lakshmana_bow gada sword spear fists")
+PROPS = {os.path.basename(p)[:-4] for p in glob.glob(ROOT + "/assets/props/*.glb") + glob.glob(ROOT + "/assets/world/*.glb")} | {"couch"}
+HELD = S("rama_bow lakshmana_bow gada sword spear parashu fists")
+MOODS = S("calm joy love sorrow weep anger scorn fear surprise resolve pain closed")
 PLAYER_WEAPONS = S("bow gada fists sword agneya varuna vayavya naga brahma manava aindra")
 ATTACKS = S("melee charge ranged stone_rain dust fire_arrows serpent_arrows tree_throw grab")
-ANIMS = S("idle walk run bow_draw bow_shoot mace_swing punch throw hit fall bow_down kneel sit pray speak leap grieve embrace roar")
+ANIMS = S("idle walk run bow_draw bow_shoot mace_swing punch throw hit fall sleep bow_down kneel sit pray speak leap grieve embrace roar")
 ENVS = S("ashram palace_hall palace_chamber city forest forest_dark river lakeside mountain cave seashore ocean_sky causeway sky_chariot sacrifice_ground cremation_ground nandigrama lanka_city lanka_hall ashoka_grove battlefield")
 TIMES, WEATHER = S("dawn day dusk night"), S("clear dust rain storm mist")
 ENDS = S("defeat flee survive fall subdue")
 NEED = {"narration": ["text"], "say": ["who", "text"], "goto": ["to", "objective"], "act": ["objective", "prompt"],
         "hold": ["objective", "prompt", "seconds"], "move": ["who", "to"], "enter": ["actor"], "exit": ["who"],
-        "anim": ["who", "anim"], "set": [], "dress": ["who", "model"], "fight": ["objective", "enemies", "weapons", "end"]}
+        "anim": ["who", "anim"], "set": [], "dress": ["who"], "turn": ["who", "to"], "fight": ["objective", "enemies", "weapons", "end"]}
 BANNED = [r"lakshmana.?rekha", r"ahiravana", r"mahiravana", r"\bnavel\b", r"squirrel", r"maya sita", r"chaya sita"]
 errors, ids = [], set()
 
@@ -49,9 +50,10 @@ def check(path):
             if not (isinstance(p, list) and len(p) == 2 and p[0]**2 + p[1]**2 <= 35**2): err(w, f"bad position {p}")
         def actor(a, w):
             if a.get("model") not in MODELS: err(w, f"unknown model {a.get('model')}")
-            if a.get("weapon", "fists") not in HELD: err(w, f"unknown held weapon {a['weapon']}")
+            for k in ("weapon", "back"):
+                if (a.get(k) or "fists") not in HELD: err(w, f"unknown held weapon {a[k]}")
             for x in a.get("carry", []):
-                if x not in PROPS: err(w, f"unknown prop {x}")
+                if x.removesuffix("@head") not in PROPS: err(w, f"unknown prop {x}")
             if a.get("model") != a.get("id") and "name" not in a: err(w, f"{a.get('id')} needs a display name")
         def props(x, w):
             for a in x.get("props", []):
@@ -71,13 +73,29 @@ def check(path):
             if t == "enter" and "actor" in b: actor(b["actor"], w); pos(b["actor"].get("at"), w); cast.add(b["actor"]["id"])
             for k in ("who", "target"):
                 if k in b and b[k] not in cast: err(w, f"{b[k]} is not on stage")
-            if "to" in b: pos(b["to"], w)
+            if t in ("turn", "move") and isinstance(b.get("to"), str):
+                if b["to"] not in cast: err(w, f"{b['to']} is not on stage")
+            elif t == "say" and "to" in b:
+                if b["to"] and b["to"] not in cast: err(w, f"{b['to']} is not on stage")
+            elif "to" in b: pos(b["to"], w)
+            for a, m in b.get("faces", {}).items():
+                if a not in cast: err(w, f"{a} is not on stage")
+                if m not in MOODS: err(w, f"unknown mood {m}")
+            if len(b.get("look", [])) > 4: err(w, "look takes at most 4")
+            for a in b.get("look", []):
+                if a not in cast: err(w, f"{a} is not on stage")
             if "anim" in b and b["anim"] not in ANIMS: err(w, f"unknown anim {b['anim']}")
             if t == "exit": cast.discard(b.get("who"))
-            if t == "set": envcheck(b, w); props(b, w)
-            if t == "dress" and b.get("model") not in MODELS: err(w, f"unknown model {b.get('model')}")
+            if t == "set":
+                envcheck(b, w); props(b, w)
+                for x, p in b.get("place", {}).items():
+                    if x not in cast: err(w, f"{x} is placed but not on stage")
+                    pos(p.get("at"), w)
+            if t == "dress" and "model" in b and b["model"] not in MODELS: err(w, f"unknown model {b.get('model')}")
             for x in b.get("carry", []):
                 if x not in PROPS: err(w, f"unknown prop {x}")
+            for k in ("weapon", "back"):
+                if t == "dress" and (b.get(k) or "fists") not in HELD: err(w, f"unknown held weapon {b[k]}")
             limit = {"narration": 320, "say": 280}.get(t)
             if limit and len(b.get("text", "")) > limit: err(w, f"text is {len(b['text'])} chars, max {limit}")
             if t == "fight":

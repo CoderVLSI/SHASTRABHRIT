@@ -12,9 +12,11 @@ signal died
 const DIR := "res://assets/characters/"
 const GRAVITY := 22.0
 ## Actions that need the whole body even while the actor is moving.
-const FULL_BODY: Array[String] = ["fall", "kneel", "sit", "grieve", "leap", "dodge", "bow_down", "bound", "roar", "embrace"]
+const FULL_BODY: Array[String] = ["fall", "sleep", "kneel", "sit", "grieve", "leap", "dodge", "bow_down", "bound", "roar", "embrace"]
 ## Both hands are wanted, so whatever they hold is put away.
-const EMPTY_HANDED: Array[String] = ["pray", "embrace", "bow_down", "grieve", "sit"]
+const EMPTY_HANDED: Array[String] = ["sleep", "pray", "embrace", "bow_down", "grieve", "sit"]
+## The head hangs or lies in these, so it follows nobody.
+const UNSEEING: Array[String] = ["sleep", "fall", "grieve", "bow_down", "embrace", "leap", "dodge", "bow_draw", "bow_shoot"]
 const LOCOMOTION: Array[String] = ["idle", "walk", "run"]
 
 var id := ""
@@ -33,18 +35,30 @@ var facing := Vector3.ZERO
 var turn_speed := 11.0
 ## Height and body radius in metres, after scaling.
 var height := 1.9
+## How far the body, its wings or many arms reach to either side.
+var breadth := 0.3
 var radius := 0.35
+## Lying on something raised, such as a couch: nothing pulls them to the ground.
+var perched := false
 var skeleton: Skeleton3D
+## Null for creatures.
+var face: Face
+## Whom the head and eyes follow, if anyone.
+var regard: Actor
 ## 0 to 1, how far the bow is drawn.
 var draw := 0.0
 
 var _visual: Node3D
+var _model := ""
 var _mesh: MeshInstance3D
 var _poses: PoseLibrary
 var _creature := false
 var _lower: AnimationPlayer
 var _upper: AnimationPlayer
 var _aim: AimModifier
+var _gaze: GazeModifier
+var _slung: Node3D
+var _borne: Array[Node3D] = []
 var _action := ""
 var _action_speed := 1.0
 var _action_left := 0.0
@@ -82,14 +96,22 @@ func _setup(spec: Dictionary) -> void:
 	if not ResourceLoader.exists(DIR + model + ".glb"):
 		push_error("No character model: " + model)
 		model = "Rama"
+	_model = model
 	var factor := float(spec.get("scale", 1.0))
 	_visual = (load(DIR + model + ".glb") as PackedScene).instantiate()
 	_visual.scale = Vector3.ONE * factor
 	add_child(_visual)
 	skeleton = _visual.get_node("Skeleton3D")
-	_mesh = skeleton.get_child(0)
+	for child in skeleton.get_children():
+		if child is MeshInstance3D and child.name != "Face":
+			_mesh = child
+	face = Face.of(skeleton)
+	if face:
+		add_child(face)
+		face.show_mood(str(spec.get("mood", "calm")), true)
 	var box := _mesh.get_aabb()
 	height = box.end.y * factor
+	breadth = height * float({"RavanaTwentyArms": 0.42, "Jatayu": 0.45, "JatayuInjured": 0.45, "Sampati": 0.45, "Garuda": 0.45, "GoldenDeer": 0.4}.get(model, 0.158))
 	var imported: AnimationPlayer = _visual.get_node("AnimationPlayer")
 	_creature = skeleton.find_bone("Hips") < 0
 	if _creature:
@@ -103,6 +125,8 @@ func _setup(spec: Dictionary) -> void:
 		_aim = AimModifier.new()
 		_aim.active = false
 		skeleton.add_child(_aim)
+		_gaze = GazeModifier.new()
+		skeleton.add_child(_gaze)
 	_visual.remove_child(imported)
 	imported.free()
 
@@ -119,10 +143,12 @@ func _setup(spec: Dictionary) -> void:
 	if spec.has("tint"):
 		_tint(Color.from_string(str(spec["tint"]), Color.WHITE))
 	if spec.has("at"):
-		position = Vector3(float(spec["at"][0]), 0, float(spec["at"][1]))
+		position = Vector3(float(spec["at"][0]), float(spec.get("y", 0.0)), float(spec["at"][1]))
+		perched = position.y > 0.0
 	rotation.y = deg_to_rad(float(spec.get("face", 0.0)))
 	equip(str(spec["weapon"]) if spec.get("weapon") != null else "")
-	_bear(spec.get("carry", []))
+	sling(str(spec.get("back", "")))
+	bear(spec.get("carry", []))
 	_animate()
 
 
@@ -146,6 +172,9 @@ func _tint(tint: Color) -> void:
 			copy.albedo_color = source.albedo_color * lifted
 			_tints[key] = copy
 		_mesh.set_surface_override_material(surface, _tints[key])
+		# The face shares the first material, which is that of skin and cloth.
+		if surface == 0 and face:
+			(skeleton.get_node("Face") as MeshInstance3D).set_surface_override_material(0, _tints[key])
 
 
 # --- Animation ---------------------------------------------------------------
@@ -157,8 +186,14 @@ func play(anim: String) -> void:
 ## Like play(), at another speed. Returns the seconds until the blow lands or the clip ends.
 func strike(anim: String, speed: float) -> float:
 	# The fallen, the kneeling and the seated can speak without getting up.
-	if anim == "speak" and _action in PoseLibrary.HOLDS and _action != "bow_draw":
-		return 0.0
+	if anim.begins_with("speak"):
+		if _action in PoseLibrary.HOLDS and _action != "bow_draw":
+			return 0.0
+		if not _creature and PoseLibrary.names().has(anim + "_bow"):
+			if WeaponRack.is_bow(weapon):
+				anim += "_bow"
+			elif weapon != "" and weapon != "fists":
+				anim += "_armed"
 	if anim in LOCOMOTION:
 		_loop = "" if anim == "idle" else anim
 		_action = ""
@@ -167,6 +202,9 @@ func strike(anim: String, speed: float) -> float:
 		if _reported:
 			anim_done.emit.call_deferred(anim)
 		_animate()
+		return 0.0
+	# Already down.
+	if anim == _action and anim in ["fall", "sleep"]:
 		return 0.0
 	if not PoseLibrary.names().has(anim):
 		push_warning("Unknown animation: " + anim)
@@ -184,8 +222,59 @@ func strike(anim: String, speed: float) -> float:
 		if anim == "bow_shoot":
 			_set_draw(0.0)
 	_show_held(not anim in EMPTY_HANDED)
+	if anim in ["fall", "sleep"]:
+		get_tree().call_group("world", "flatten", global_position, height * 0.75 + 0.9)
 	_animate()
 	return float(PoseLibrary.IMPACT.get(anim, length)) / speed
+
+
+## Seconds that a clip takes at its own speed.
+func length_of(anim: String) -> float:
+	if anim in LOCOMOTION or not PoseLibrary.names().has(anim):
+		return 0.0
+	return _lower.get_animation(CreatureLibrary.clip_for(anim)).length if _creature else _poses.length(anim)
+
+
+## Jumps to the end of the pose now being taken, for a stage set in the dark.
+func settle() -> void:
+	for player in [_lower, _upper]:
+		if player and player.current_animation != "":
+			player.advance(player.current_animation_length)
+	_action_left = 0.0
+	if face:
+		face.show_mood(face.mood, true)
+
+
+## Shown at an earlier size first, then growing or shrinking to its own.
+func grow_from(factor: float) -> void:
+	var full := _visual.scale
+	_visual.scale = Vector3.ONE * factor
+	create_tween().tween_property(_visual, "scale", full, 1.6).set_trans(Tween.TRANS_SINE)
+
+
+func halt() -> void:
+	_walk_goal = Vector3.INF
+
+
+## Set down elsewhere at once, for a change of place while the stage is dark.
+func put(spec: Dictionary) -> void:
+	_walk_goal = Vector3.INF
+	global_position = Vector3(float(spec["at"][0]), float(spec.get("y", 0.0)), float(spec["at"][1]))
+	perched = global_position.y > 0.0
+	velocity = Vector3.ZERO
+	if spec.has("face"):
+		rotation.y = deg_to_rad(float(spec["face"]))
+		facing = Vector3.ZERO
+
+
+## Off the couch, feet first.
+func step_down() -> void:
+	if not perched:
+		return
+	perched = false
+	var floor_at := global_position + global_basis.z.normalized() * 2.0
+	floor_at.y = 0.0
+	create_tween().tween_property(self, "global_position", floor_at, 0.9).set_trans(Tween.TRANS_SINE)
 
 
 func is_acting(anim: String) -> bool:
@@ -313,6 +402,7 @@ func equip(to: String) -> void:
 		_socket("Grip." + side).add_child(thing)
 		_held.append(thing)
 		if side == "L":
+			WeaponRack.suit_bow(thing, _model)
 			_bow_mesh = thing.get_child(0) as MeshInstance3D
 			_add_quiver()
 	_set_draw(0.0)
@@ -321,10 +411,20 @@ func equip(to: String) -> void:
 
 
 ## A vessel or a child held before the chest in both hands; two go side by side.
-func _bear(things: Array) -> void:
-	_bearing = not things.is_empty() and not _creature
-	if not _bearing:
+func bear(things: Array) -> void:
+	for thing in _borne:
+		thing.queue_free()
+	_borne.clear()
+	if _creature:
 		return
+	for what: String in things.filter(func(x: String) -> bool: return x.ends_with("@head")):
+		var burden := (load("res://assets/props/%s.glb" % what.trim_suffix("@head")) as PackedScene).instantiate() as Node3D
+		burden.position = Vector3(0, _mesh.get_aabb().end.y - _rest("Head").y - 0.02 * _poses.size, 0)
+		burden.scale = Vector3.ONE * _poses.size
+		_socket("Head").add_child(burden)
+		_borne.append(burden)
+	things = things.filter(func(x: String) -> bool: return not x.ends_with("@head"))
+	_bearing = not things.is_empty()
 	for i in things.size():
 		var thing := (load("res://assets/props/%s.glb" % things[i]) as PackedScene).instantiate() as Node3D
 		var bounds := (thing.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_aabb()
@@ -332,6 +432,25 @@ func _bear(things: Array) -> void:
 		thing.position = (PoseLibrary.CARRY + Vector3(aside, -0.03 - bounds.position.y, 0)) * _poses.size
 		thing.scale = Vector3.ONE * _poses.size
 		_socket("Chest").add_child(thing)
+		_borne.append(thing)
+
+
+## A weapon carried on the back, slantwise; an empty name takes it off.
+func sling(what: String) -> void:
+	if _slung:
+		_slung.queue_free()
+		_slung = null
+	if what == "" or _creature:
+		return
+	_slung = WeaponRack.model(what)
+	if _slung == null:
+		return
+	if WeaponRack.is_bow(what):
+		WeaponRack.suit_bow(_slung, _model)
+	var centre := 0.0 if WeaponRack.is_bow(what) else 0.28
+	var turn := Basis.from_euler(Vector3(deg_to_rad(6), PI if WeaponRack.is_bow(what) else 0.0, deg_to_rad(-32)))
+	_slung.transform = Transform3D(turn.scaled(Vector3.ONE * _poses.size), (Vector3(0, 0.16, -0.15) - turn * Vector3(0, centre, 0)) * _poses.size)
+	_socket("BackSocket").add_child(_slung)
 
 
 func _add_quiver() -> void:
@@ -417,6 +536,32 @@ func muzzle() -> Vector3:
 	return global_position + Vector3(0, height * 0.75, 0) + global_basis.z * radius
 
 
+func eyes() -> Vector3:
+	var bone := skeleton.find_bone("Head")
+	if bone < 0:
+		return global_position + Vector3.UP * height * 0.85
+	return skeleton.global_transform * (skeleton.get_bone_global_pose(bone) * Vector3(0, 0.14 * (1.0 if _creature else _poses.size), 0.05))
+
+
+## Boxes round what is held in the hands, in the world.
+func arms() -> Array[AABB]:
+	var boxes: Array[AABB] = []
+	if _held.is_empty() or not _held[0].is_visible_in_tree():
+		return boxes
+	for mesh: MeshInstance3D in _held[0].find_children("*", "MeshInstance3D", true, false):
+		boxes.append(mesh.global_transform * mesh.get_aabb())
+	return boxes
+
+
+## Set while the story, not the player, moves this actor.
+func is_walking() -> bool:
+	return _walk_goal != Vector3.INF
+
+
+func action() -> String:
+	return _action
+
+
 func chest() -> Vector3:
 	return global_position + Vector3(0, height * 0.62, 0)
 
@@ -475,9 +620,9 @@ func _physics_process(delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y, atan2(facing.x, facing.z), 1.0 - exp(-turn_speed * delta))
 	velocity.x = move_toward(velocity.x, wanted.x + shove.x, 60.0 * delta)
 	velocity.z = move_toward(velocity.z, wanted.z + shove.z, 60.0 * delta)
-	velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
+	velocity.y = 0.0 if perched or is_on_floor() else velocity.y - GRAVITY * delta
 	shove = shove.move_toward(Vector3.ZERO, (6.0 + shove.length() * 2.5) * delta)
-	if velocity.length_squared() > 0.0001 or not is_on_floor():
+	if velocity.length_squared() > 0.0001 or not (perched or is_on_floor()):
 		move_and_slide()
 	if global_position.y < -3.0:
 		global_position.y = 0.0
@@ -488,6 +633,11 @@ func _physics_process(delta: float) -> void:
 	elif _action != "bow_draw" and draw > 0.0:
 		_set_draw(0.0)
 		nock("")
+	if _gaze:
+		var seen := is_instance_valid(regard) and regard != self and hp > 0.0 and not _action in UNSEEING
+		_gaze.point = regard.eyes() if seen else Vector3.INF
+		if face:
+			face.glance = _gaze.rest
 	_animate()
 
 
@@ -498,8 +648,12 @@ func take_damage(amount: float, _from: Node) -> void:
 		return
 	hp = maxf(0.0, hp - amount)
 	_flash_white()
+	if face:
+		face.wince()
 	damaged.emit(amount)
 	if hp <= 0.0:
+		if face:
+			face.show_mood("closed")
 		died.emit()
 
 

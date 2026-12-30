@@ -21,7 +21,7 @@
      "model": "Valmiki",
      "at": [
       0,
-      8
+      11
      ],
      "face": 180
     },
@@ -29,10 +29,10 @@
      "id": "Bharadvaja",
      "model": "HermitageResident",
      "at": [
-      2.5,
-      5.5
+      1.8,
+      11.6
      ],
-     "face": 225,
+     "face": 180,
      "name": "Bharadvaja",
      "standin": true,
      "tint": "#d8b98a"
@@ -40,9 +40,39 @@
    ],
    "beats": [
     {
+     "type": "move",
+     "ref": "1.2",
+     "who": "Valmiki",
+     "to": [
+      0,
+      7
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
+     "type": "move",
+     "ref": "1.2",
+     "who": "Bharadvaja",
+     "to": [
+      1.8,
+      5.6
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
      "type": "narration",
      "ref": "1.2",
-     "text": "Narada has told the story of Rama and gone back to heaven. The sage Valmiki walks with his pupil to the bank of the Tamasa, not far from the Ganga."
+     "text": "Narada has told the story of Rama and gone back to heaven. The sage Valmiki walks with his pupil to the bank of the Tamasa, not far from the Ganga.",
+     "faces": {
+      "Valmiki": "calm",
+      "Bharadvaja": "calm"
+     },
+     "look": [
+      "Valmiki",
+      "Bharadvaja"
+     ]
     },
     {
      "type": "goto",
@@ -77,14 +107,67 @@
      "objective": "Wander along the wooded bank"
     },
     {
-     "type": "narration",
+     "type": "move",
      "ref": "1.2",
-     "text": "Close by, a pair of krauncha birds move together without fear, calling sweetly."
+     "who": "Bharadvaja",
+     "to": [
+      -4.6,
+      -0.8
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "narration",
      "ref": "1.2",
-     "text": "As the sage watches, a hunter kills the male. It rolls on the ground, its body bloodied. The hen, parted from the red-crested mate who never left her, cries out in grief."
+     "text": "Close by, a pair of krauncha birds move together without fear, calling sweetly.",
+     "faces": {
+      "Valmiki": "joy",
+      "Bharadvaja": "joy"
+     },
+     "look": [
+      "Valmiki",
+      "Bharadvaja"
+     ]
+    },
+    {
+     "type": "enter",
+     "ref": "1.2",
+     "actor": {
+      "id": "Hunter",
+      "model": "Guha",
+      "at": [
+       -11,
+       -7
+      ],
+      "face": 30,
+      "name": "The Hunter",
+      "standin": true,
+      "tint": "#8a6a4a",
+      "weapon": "lakshmana_bow"
+     },
+     "faces": {
+      "Hunter": "calm"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.2",
+     "who": "Hunter",
+     "anim": "bow_shoot"
+    },
+    {
+     "type": "narration",
+     "ref": "1.2",
+     "text": "As the sage watches, a hunter kills the male. It rolls on the ground, its body bloodied. The hen, parted from the red-crested mate who never left her, cries out in grief.",
+     "faces": {
+      "Valmiki": "sorrow",
+      "Bharadvaja": "sorrow"
+     },
+     "look": [
+      "Valmiki",
+      "Hunter"
+     ]
     },
     {
      "type": "act",
@@ -94,16 +177,68 @@
      "anim": "grieve"
     },
     {
-     "type": "say",
+     "type": "turn",
      "ref": "1.2",
      "who": "Valmiki",
-     "text": "Hunter, may you find no lasting rest through the endless years, for you have struck down one of a pair while it was lost in love."
+     "to": "Hunter"
     },
     {
      "type": "say",
      "ref": "1.2",
      "who": "Valmiki",
-     "text": "What have I spoken in my sorrow for this bird? Its lines are measured, its syllables even, fit to be sung with strings. Born of grief, shoka, let it be called shloka."
+     "text": "Hunter, may you find no lasting rest through the endless years, for you have struck down one of a pair while it was lost in love.",
+     "faces": {
+      "Hunter": "fear"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.2",
+     "who": "Hunter",
+     "to": [
+      -15,
+      -11.5
+     ],
+     "wait": false,
+     "speed": 2
+    },
+    {
+     "type": "turn",
+     "ref": "1.2",
+     "who": "Bharadvaja",
+     "to": "Valmiki"
+    },
+    {
+     "type": "anim",
+     "ref": "1.2",
+     "who": "Valmiki",
+     "anim": "idle"
+    },
+    {
+     "type": "say",
+     "ref": "1.2",
+     "who": "Valmiki",
+     "to": "Bharadvaja",
+     "text": "What have I spoken in my sorrow for this bird? Its lines are measured, its syllables even, fit to be sung with strings. Born of grief, shoka, let it be called shloka.",
+     "faces": {
+      "Bharadvaja": "joy"
+     }
+    },
+    {
+     "type": "exit",
+     "ref": "1.2",
+     "who": "Hunter"
+    },
+    {
+     "type": "move",
+     "ref": "1.2",
+     "who": "Bharadvaja",
+     "to": [
+      2.4,
+      4.6
+     ],
+     "wait": false,
+     "speed": 2.5
     },
     {
      "type": "goto",
@@ -119,13 +254,27 @@
      "ref": "1.2",
      "objective": "Bathe in the Tamasa, the verse still in your mind",
      "prompt": "Bathe",
-     "seconds": 2
+     "seconds": 2,
+     "faces": {
+      "Valmiki": "calm",
+      "Bharadvaja": "calm"
+     },
+     "anim": "kneel"
     },
     {
      "type": "set",
      "ref": "1.2",
      "environment": "ashram",
      "time": "day"
+    },
+    {
+     "type": "anim",
+     "ref": "1.2",
+     "who": "Valmiki",
+     "anim": "sit",
+     "faces": {
+      "Valmiki": "sorrow"
+     }
     },
     {
      "type": "enter",
@@ -141,9 +290,36 @@
      }
     },
     {
+     "type": "turn",
+     "ref": "1.2",
+     "who": "Valmiki",
+     "to": "Brahma"
+    },
+    {
+     "type": "turn",
+     "ref": "1.2",
+     "who": "Bharadvaja",
+     "to": "Brahma"
+    },
+    {
+     "type": "anim",
+     "ref": "1.2",
+     "who": "Valmiki",
+     "anim": "pray",
+     "faces": {
+      "Valmiki": "surprise",
+      "Bharadvaja": "surprise",
+      "Brahma": "calm"
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.2",
-     "text": "At the hermitage his thoughts keep returning to the bird. Then Brahma, the four-faced maker of the worlds, comes to him of his own will. Valmiki rises in wonder and stands with joined palms."
+     "text": "At the hermitage his thoughts keep returning to the bird. Then Brahma, the four-faced maker of the worlds, comes to him of his own will. Valmiki rises in wonder and stands with joined palms.",
+     "look": [
+      "Brahma",
+      "Valmiki"
+     ]
     },
     {
      "type": "act",
@@ -151,17 +327,34 @@
      "objective": "Honour Brahma with water and a seat",
      "prompt": "Bow to Brahma",
      "anim": "bow_down",
-     "target": "Brahma"
+     "target": "Brahma",
+     "faces": {
+      "Valmiki": "calm"
+     }
     },
     {
      "type": "narration",
      "ref": "1.2",
-     "text": "Brahma smiles. What you uttered is indeed a verse, he says, and it came by my wish. Tell the whole story of Rama as you heard it from Narada. What is still unknown to you will be made known, and no word of yours will be false."
+     "text": "Brahma smiles. What you uttered is indeed a verse, he says, and it came by my wish. Tell the whole story of Rama as you heard it from Narada. What is still unknown to you will be made known, and no word of yours will be false.",
+     "faces": {
+      "Brahma": "joy",
+      "Valmiki": "joy",
+      "Bharadvaja": "joy"
+     },
+     "look": [
+      "Brahma",
+      "Valmiki"
+     ]
     },
     {
      "type": "narration",
      "ref": "1.2",
-     "text": "While mountains stand and rivers run on the earth, Brahma promises, the story of Rama will be told among people. Then he is gone, and the pupils sing the verse again and again."
+     "text": "While mountains stand and rivers run on the earth, Brahma promises, the story of Rama will be told among people. Then he is gone, and the pupils sing the verse again and again.",
+     "look": [
+      "Brahma",
+      "Valmiki",
+      "Bharadvaja"
+     ]
     },
     {
      "type": "exit",
@@ -173,7 +366,11 @@
      "ref": "1.2",
      "objective": "Resolve to compose the Ramayana in such verses",
      "prompt": "Contemplate",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Valmiki": "closed"
+     },
+     "anim": "sit"
     }
    ]
   },
@@ -223,7 +420,17 @@
     {
      "type": "narration",
      "ref": "1.4",
-     "text": "Valmiki has composed the story of Rama in twenty-four thousand verses. Now he wonders who will be able to carry it into the world."
+     "text": "Valmiki has composed the story of Rama in twenty-four thousand verses. Now he wonders who will be able to carry it into the world.",
+     "faces": {
+      "Valmiki": "calm",
+      "Kusha": "calm",
+      "Lava": "calm"
+     },
+     "look": [
+      "Valmiki",
+      "Kusha",
+      "Lava"
+     ]
     },
     {
      "type": "act",
@@ -234,21 +441,79 @@
      "target": "Valmiki"
     },
     {
+     "type": "anim",
+     "ref": "1.4",
+     "who": "Lava",
+     "anim": "bow_down"
+    },
+    {
      "type": "narration",
      "ref": "1.4",
-     "text": "He sees before him two princes in hermit's dress, sweet of voice and learned in the Veda. To them he teaches the whole poem, the great story of Sita and the slaying of Ravana."
+     "text": "He sees before him two princes in hermit's dress, sweet of voice and learned in the Veda. To them he teaches the whole poem, the great story of Sita and the slaying of Ravana.",
+     "faces": {
+      "Valmiki": "joy",
+      "Kusha": "joy",
+      "Lava": "joy"
+     },
+     "look": [
+      "Kusha",
+      "Lava",
+      "Valmiki"
+     ]
     },
     {
      "type": "hold",
      "ref": "1.4",
      "objective": "Learn the poem by heart, without a fault",
      "prompt": "Recite",
-     "seconds": 4
+     "seconds": 4,
+     "anim": "speak"
+    },
+    {
+     "type": "enter",
+     "ref": "1.4",
+     "actor": {
+      "id": "HermitA",
+      "model": "HermitSage",
+      "at": [
+       -3,
+       1.4
+      ],
+      "face": 56,
+      "name": "Hermit"
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "1.4",
+     "actor": {
+      "id": "HermitB",
+      "model": "HermitageResident",
+      "at": [
+       3.2,
+       1.4
+      ],
+      "face": 309,
+      "name": "Hermit"
+     }
     },
     {
      "type": "narration",
      "ref": "1.4",
-     "text": "Lava and Kusha, alike as two reflections of one form, sing before a gathering of sages. The eyes of the hermits fill with tears. What happened long ago, they say, seems to pass before us now."
+     "text": "Lava and Kusha, alike as two reflections of one form, sing before a gathering of sages. The eyes of the hermits fill with tears. What happened long ago, they say, seems to pass before us now.",
+     "faces": {
+      "HermitA": "weep",
+      "HermitB": "weep",
+      "Valmiki": "love",
+      "Kusha": "calm",
+      "Lava": "calm"
+     },
+     "look": [
+      "Kusha",
+      "Lava",
+      "HermitA",
+      "HermitB"
+     ]
     },
     {
      "type": "act",
@@ -260,12 +525,35 @@
     {
      "type": "narration",
      "ref": "1.4",
-     "text": "One gives a water jar, one a bark robe, another a black deerskin, a girdle of munja grass, an axe, a bundle of firewood. Others give blessings and long life."
+     "text": "One gives a water jar, one a bark robe, another a black deerskin, a girdle of munja grass, an axe, a bundle of firewood. Others give blessings and long life.",
+     "faces": {
+      "HermitA": "joy",
+      "HermitB": "joy",
+      "Valmiki": "joy",
+      "Kusha": "joy",
+      "Lava": "joy"
+     },
+     "look": [
+      "HermitA",
+      "Kusha",
+      "Lava",
+      "HermitB"
+     ]
     },
     {
      "type": "exit",
      "ref": "1.4",
      "who": "Valmiki"
+    },
+    {
+     "type": "exit",
+     "ref": "1.4",
+     "who": "HermitA"
+    },
+    {
+     "type": "exit",
+     "ref": "1.4",
+     "who": "HermitB"
     },
     {
      "type": "set",
@@ -276,7 +564,22 @@
     {
      "type": "narration",
      "ref": "1.4",
-     "text": "They sing in the streets and on the king's roads of Ayodhya, and there Rama sees them."
+     "text": "They sing in the streets and on the king's roads of Ayodhya, and there Rama sees them.",
+     "look": [
+      "Kusha",
+      "Lava"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.4",
+     "who": "Lava",
+     "to": [
+      1.4,
+      -3
+     ],
+     "wait": false,
+     "speed": 2.5
     },
     {
      "type": "goto",
@@ -305,6 +608,9 @@
       ],
       "face": 0,
       "name": "Rama"
+     },
+     "faces": {
+      "Rama": "calm"
      }
     },
     {
@@ -340,35 +646,87 @@
       "id": "Shatrughna",
       "model": "Shatrughna",
       "at": [
-       5.5,
-       -10
+       4.6,
+       -9.6
       ],
-      "face": 317
+      "face": 300
      }
+    },
+    {
+     "type": "move",
+     "ref": "1.4",
+     "who": "Kusha",
+     "to": [
+      -0.8,
+      -8.6
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "1.4",
+     "who": "Lava",
+     "to": [
+      0.8,
+      -8.6
+     ]
     },
     {
      "type": "say",
      "ref": "1.4",
      "who": "Rama",
-     "text": "Brothers, listen to these two, who shine like gods. Their song is rich in word and meaning."
+     "to": "Lakshmana",
+     "text": "Brothers, listen to these two, who shine like gods. Their song is rich in word and meaning.",
+     "faces": {
+      "Kusha": "calm",
+      "Lava": "calm",
+      "Lakshmana": "joy",
+      "Bharata": "joy",
+      "Shatrughna": "joy"
+     }
     },
     {
      "type": "hold",
      "ref": "1.4",
      "objective": "Sing the Ramayana before Rama",
      "prompt": "Sing",
-     "seconds": 5
+     "seconds": 5,
+     "faces": {
+      "Rama": "love"
+     },
+     "anim": "speak"
     },
     {
      "type": "say",
      "ref": "1.4",
      "who": "Rama",
-     "text": "These two are hermits, yet they bear the marks of kings. This telling brings good fortune to me also. Hear the great story they sing."
+     "to": "Lakshmana",
+     "text": "These two are hermits, yet they bear the marks of kings. This telling brings good fortune to me also. Hear the great story they sing.",
+     "faces": {
+      "Lakshmana": "surprise",
+      "Bharata": "love",
+      "Shatrughna": "love"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.4",
+     "who": "Rama",
+     "anim": "sit"
     },
     {
      "type": "narration",
      "ref": "1.4",
-     "text": "So the two sing on in the high style, and Rama, seated in the assembly, slowly gives his whole heart to the tale."
+     "text": "So the two sing on in the high style, and Rama, seated in the assembly, slowly gives his whole heart to the tale.",
+     "faces": {
+      "Rama": "love",
+      "Lakshmana": "love"
+     },
+     "look": [
+      "Rama",
+      "Kusha",
+      "Lava"
+     ]
     }
    ]
   },
@@ -403,7 +761,7 @@
       "model": "Vishnu",
       "at": [
        0,
-       1.4
+       -0.6
       ],
       "face": 0
      }
@@ -416,7 +774,7 @@
       "model": "Brahma",
       "at": [
        -2.4,
-       2.4
+       0.4
       ],
       "face": 50
      }
@@ -429,15 +787,32 @@
       "model": "Indra",
       "at": [
        2.4,
-       2.4
+       0.4
       ],
       "face": 310
      }
     },
     {
+     "type": "anim",
+     "ref": "1.15",
+     "who": "Indra",
+     "anim": "pray",
+     "faces": {
+      "Indra": "fear",
+      "Brahma": "sorrow",
+      "Vishnu": "calm",
+      "Dasharatha": "sorrow"
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.15",
-     "text": "Brahma's boon guards Ravana, tormentor of the worlds, from every being but man, whom he scorned to name. The gods beg Vishnu to be born a man and slay him. He chooses as father Dasharatha, a king without a son, who at that hour is sacrificing to obtain sons."
+     "text": "Brahma's boon guards Ravana, tormentor of the worlds, from every being but man, whom he scorned to name. The gods beg Vishnu to be born a man and slay him. He chooses as father Dasharatha, a king without a son, who at that hour is sacrificing to obtain sons.",
+     "look": [
+      "Vishnu",
+      "Brahma",
+      "Indra"
+     ]
     },
     {
      "type": "exit",
@@ -459,7 +834,7 @@
      "ref": "1.16",
      "to": [
       0,
-      4
+      2.9
      ],
      "objective": "Approach the sacrificial fire"
     },
@@ -468,7 +843,10 @@
      "ref": "1.16",
      "objective": "Make your offering for the birth of sons",
      "prompt": "Offer into the fire",
-     "anim": "pray"
+     "anim": "pray",
+     "faces": {
+      "Dasharatha": "calm"
+     }
     },
     {
      "type": "enter",
@@ -491,13 +869,24 @@
     {
      "type": "narration",
      "ref": "1.16",
-     "text": "Out of the fire rises a being of matchless splendour, robed in black and red, his voice deep as a drum, his hair like a lion's mane. In both hands he bears a great golden vessel with a silver lid."
+     "text": "Out of the fire rises a being of matchless splendour, robed in black and red, his voice deep as a drum, his hair like a lion's mane. In both hands he bears a great golden vessel with a silver lid.",
+     "faces": {
+      "Prajapatya": "calm",
+      "Dasharatha": "surprise"
+     },
+     "look": [
+      "Prajapatya",
+      "Dasharatha"
+     ]
     },
     {
      "type": "say",
      "ref": "1.16",
      "who": "Prajapatya",
-     "text": "King, I have come from Prajapati. Your worship has won you this payasa, prepared by the gods, which gives children and health. Give it to your worthy wives to eat, and through them you will have the sons for whom you sacrifice."
+     "text": "King, I have come from Prajapati. Your worship has won you this payasa, prepared by the gods, which gives children and health. Give it to your worthy wives to eat, and through them you will have the sons for whom you sacrifice.",
+     "faces": {
+      "Dasharatha": "joy"
+     }
     },
     {
      "type": "act",
@@ -528,7 +917,53 @@
      "ref": "1.16",
      "objective": "Walk around the being in reverence",
      "prompt": "Circle him",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Prajapatya": "joy"
+     },
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "1.16",
+     "who": "Dasharatha",
+     "to": [
+      -2.5,
+      0.6
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.16",
+     "who": "Dasharatha",
+     "to": [
+      0,
+      -2.3
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.16",
+     "who": "Dasharatha",
+     "to": [
+      2.5,
+      0.6
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.16",
+     "who": "Dasharatha",
+     "to": [
+      0,
+      3.4
+     ]
+    },
+    {
+     "type": "turn",
+     "ref": "1.16",
+     "who": "Dasharatha",
+     "to": "Prajapatya"
     },
     {
      "type": "exit",
@@ -538,7 +973,13 @@
     {
      "type": "narration",
      "ref": "1.16",
-     "text": "His task done, the shining being vanishes. The king is as glad as a poor man who has come upon wealth."
+     "text": "His task done, the shining being vanishes. The king is as glad as a poor man who has come upon wealth.",
+     "faces": {
+      "Dasharatha": "joy"
+     },
+     "look": [
+      "Dasharatha"
+     ]
     },
     {
      "type": "set",
@@ -590,7 +1031,13 @@
      "type": "say",
      "ref": "1.16",
      "who": "Dasharatha",
-     "text": "Kausalya, take this payasa, so that you may bear a son."
+     "text": "Kausalya, take this payasa, so that you may bear a son.",
+     "faces": {
+      "Dasharatha": "love",
+      "Kaushalya": "calm",
+      "Sumitra": "calm",
+      "Kaikeyi": "calm"
+     }
     },
     {
      "type": "act",
@@ -598,7 +1045,10 @@
      "objective": "Give half of the payasa to Kausalya",
      "prompt": "Give Kausalya her share",
      "anim": "bow_down",
-     "target": "Kaushalya"
+     "target": "Kaushalya",
+     "faces": {
+      "Kaushalya": "joy"
+     }
     },
     {
      "type": "act",
@@ -606,7 +1056,10 @@
      "objective": "Give half of what remains to Sumitra",
      "prompt": "Give Sumitra her share",
      "anim": "bow_down",
-     "target": "Sumitra"
+     "target": "Sumitra",
+     "faces": {
+      "Sumitra": "joy"
+     }
     },
     {
      "type": "act",
@@ -614,7 +1067,10 @@
      "objective": "Give half of what is left to Kaikeyi",
      "prompt": "Give Kaikeyi her share",
      "anim": "bow_down",
-     "target": "Kaikeyi"
+     "target": "Kaikeyi",
+     "faces": {
+      "Kaikeyi": "joy"
+     }
     },
     {
      "type": "act",
@@ -634,7 +1090,29 @@
     {
      "type": "narration",
      "ref": "1.16",
-     "text": "The queens rejoice in the honour, and soon each carries a child bright as fire and the sun. The king's heart is whole again."
+     "text": "The queens rejoice in the honour, and soon each carries a child bright as fire and the sun. The king's heart is whole again.",
+     "faces": {
+      "Dasharatha": "joy",
+      "Kaushalya": "love",
+      "Sumitra": "love",
+      "Kaikeyi": "love"
+     },
+     "look": [
+      "Kaushalya",
+      "Sumitra",
+      "Kaikeyi",
+      "Dasharatha"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "model": "altar",
+     "at": [
+      0,
+      1.5
+     ],
+     "face": 0
     }
    ]
   },
@@ -705,7 +1183,18 @@
     {
      "type": "narration",
      "ref": "1.18",
-     "text": "Six seasons have passed since the sacrifice. On the ninth day of Chaitra, under the star Punarvasu, with five planets high, Kausalya bears Rama, whom all the worlds revere, the joy of the line of Ikshvaku."
+     "text": "Six seasons have passed since the sacrifice. On the ninth day of Chaitra, under the star Punarvasu, with five planets high, Kausalya bears Rama, whom all the worlds revere, the joy of the line of Ikshvaku.",
+     "faces": {
+      "Kaushalya": "love",
+      "Dasharatha": "joy",
+      "Vasistha": "calm",
+      "Kaikeyi": "joy",
+      "Sumitra": "joy"
+     },
+     "look": [
+      "Kaushalya",
+      "Dasharatha"
+     ]
     },
     {
      "type": "goto",
@@ -722,7 +1211,10 @@
      "objective": "Look upon your firstborn",
      "prompt": "Greet Kausalya",
      "anim": "bow_down",
-     "target": "Kaushalya"
+     "target": "Kaushalya",
+     "faces": {
+      "Dasharatha": "love"
+     }
     },
     {
      "type": "dress",
@@ -746,17 +1238,54 @@
     {
      "type": "narration",
      "ref": "1.18",
-     "text": "Kaikeyi bears Bharata, whose strength is truth. Sumitra bears two sons, Lakshmana and Shatrughna, brave and skilled in every weapon."
+     "text": "Kaikeyi bears Bharata, whose strength is truth. Sumitra bears two sons, Lakshmana and Shatrughna, brave and skilled in every weapon.",
+     "faces": {
+      "Kaikeyi": "love",
+      "Sumitra": "love"
+     },
+     "look": [
+      "Kaikeyi",
+      "Sumitra"
+     ]
     },
     {
      "type": "narration",
      "ref": "1.18",
-     "text": "The gandharvas sing, the apsarases dance, drums sound in heaven and flowers fall. The streets of Ayodhya are packed with singers, dancers and rejoicing people."
+     "text": "The gandharvas sing, the apsarases dance, drums sound in heaven and flowers fall. The streets of Ayodhya are packed with singers, dancers and rejoicing people.",
+     "faces": {
+      "Dasharatha": "joy"
+     },
+     "look": [
+      "Dasharatha",
+      "Kaushalya",
+      "Kaikeyi",
+      "Sumitra"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.18",
+     "who": "Vasistha",
+     "to": [
+      1.4,
+      2.8
+     ],
+     "wait": false,
+     "speed": 1.6
     },
     {
      "type": "narration",
      "ref": "1.18",
-     "text": "When eleven days have gone by, Vasishtha names the princes: Rama the eldest, Bharata the son of Kaikeyi, Lakshmana and Shatrughna the sons of Sumitra."
+     "text": "When eleven days have gone by, Vasishtha names the princes: Rama the eldest, Bharata the son of Kaikeyi, Lakshmana and Shatrughna the sons of Sumitra.",
+     "faces": {
+      "Vasistha": "joy"
+     },
+     "look": [
+      "Vasistha",
+      "Kaushalya",
+      "Kaikeyi",
+      "Sumitra"
+     ]
     },
     {
      "type": "set",
@@ -840,12 +1369,30 @@
     {
      "type": "narration",
      "ref": "1.18",
-     "text": "They grow learned in the Veda, brave, and devoted to the good of all. From childhood Lakshmana is like Rama's own life outside his body. Rama will not sleep or eat without him, and when Rama rides out Lakshmana follows with his bow."
+     "text": "They grow learned in the Veda, brave, and devoted to the good of all. From childhood Lakshmana is like Rama's own life outside his body. Rama will not sleep or eat without him, and when Rama rides out Lakshmana follows with his bow.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "love",
+      "Bharata": "calm",
+      "Shatrughna": "love",
+      "Dasharatha": "joy"
+     },
+     "look": [
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "narration",
      "ref": "1.18",
-     "text": "In the same way Shatrughna is dear to Bharata, dearer than breath."
+     "text": "In the same way Shatrughna is dear to Bharata, dearer than breath.",
+     "faces": {
+      "Bharata": "love"
+     },
+     "look": [
+      "Shatrughna",
+      "Bharata"
+     ]
     },
     {
      "type": "goto",
@@ -854,7 +1401,10 @@
       0,
       1
      ],
-     "objective": "Look upon your four sons"
+     "objective": "Look upon your four sons",
+     "faces": {
+      "Dasharatha": "love"
+     }
     },
     {
      "type": "move",
@@ -874,9 +1424,46 @@
      "target": "Vasistha"
     },
     {
+     "type": "enter",
+     "ref": "1.18",
+     "actor": {
+      "id": "Doorkeeper",
+      "model": "PalaceGuard",
+      "at": [
+       3,
+       13
+      ],
+      "face": 190,
+      "name": "Doorkeeper"
+     },
+     "faces": {
+      "Doorkeeper": "surprise"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.18",
+     "who": "Doorkeeper",
+     "to": [
+      1.4,
+      4.6
+     ],
+     "wait": false,
+     "speed": 3.2
+    },
+    {
      "type": "narration",
      "ref": "1.18",
-     "text": "While the king speaks of this among his priests and ministers, the doorkeepers come running. The great sage Vishvamitra, son of Gadhi, stands at the gate."
+     "text": "While the king speaks of this among his priests and ministers, the doorkeepers come running. The great sage Vishvamitra, son of Gadhi, stands at the gate.",
+     "faces": {
+      "Dasharatha": "surprise",
+      "Vasistha": "calm"
+     },
+     "look": [
+      "Doorkeeper",
+      "Dasharatha",
+      "Vasistha"
+     ]
     }
    ]
   },
@@ -923,13 +1510,28 @@
    ],
    "beats": [
     {
+     "type": "move",
+     "ref": "1.18",
+     "who": "Vasistha",
+     "to": [
+      2.6,
+      6.2
+     ],
+     "wait": false
+    },
+    {
      "type": "goto",
      "ref": "1.18",
      "to": [
       0,
       5
      ],
-     "objective": "Go out to meet Vishvamitra"
+     "objective": "Go out to meet Vishvamitra",
+     "faces": {
+      "Dasharatha": "joy",
+      "Vishvamitra": "calm",
+      "Vasistha": "calm"
+     }
     },
     {
      "type": "act",
@@ -943,47 +1545,108 @@
      "type": "say",
      "ref": "1.18",
      "who": "Dasharatha",
-     "text": "Your coming is to me like nectar to a mortal, like rain on parched land, like a son to a childless man. Tell me what brings you. Whatever it is, I will see it done. You are as a god to me."
+     "to": "Vishvamitra",
+     "text": "Your coming is to me like nectar to a mortal, like rain on parched land, like a son to a childless man. Tell me what brings you. Whatever it is, I will see it done. You are as a god to me.",
+     "faces": {
+      "Vishvamitra": "joy",
+      "Vasistha": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "1.19",
      "who": "Vishvamitra",
-     "text": "Those words become you, king. Now be true to them. I have taken a vow of sacrifice, and two rakshasas who change shape at will, Maricha and Subahu, pour flesh and blood on my altar when the rite is almost complete."
+     "text": "Those words become you, king. Now be true to them. I have taken a vow of sacrifice, and two rakshasas who change shape at will, Maricha and Subahu, pour flesh and blood on my altar when the rite is almost complete.",
+     "faces": {
+      "Dasharatha": "surprise",
+      "Vasistha": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "1.19",
      "who": "Vishvamitra",
-     "text": "While under the vow I may not loose my anger in a curse. Give me your eldest son, Rama, true in his valour. Guarded by me, and by his own splendour, he is able to destroy them. No one else can."
+     "text": "While under the vow I may not loose my anger in a curse. Give me your eldest son, Rama, true in his valour. Guarded by me, and by his own splendour, he is able to destroy them. No one else can.",
+     "faces": {
+      "Dasharatha": "fear",
+      "Vasistha": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "1.19",
      "who": "Vishvamitra",
-     "text": "I know the greatness of Rama, and so does Vasishtha, and so do all these ascetics. Ask for no more than ten nights. Do not give your heart over to grief."
+     "text": "I know the greatness of Rama, and so does Vasishtha, and so do all these ascetics. Ask for no more than ten nights. Do not give your heart over to grief.",
+     "faces": {
+      "Dasharatha": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.19",
+     "who": "Dasharatha",
+     "anim": "fall",
+     "faces": {
+      "Dasharatha": "pain",
+      "Vishvamitra": "calm"
+     }
     },
     {
      "type": "narration",
      "ref": "1.19",
-     "text": "The words tear the king's heart. He trembles and faints, and when he wakes he sinks down in dread."
+     "text": "The words tear the king's heart. He trembles and faints, and when he wakes he sinks down in dread.",
+     "look": [
+      "Dasharatha",
+      "Vishvamitra"
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "1.20",
+     "who": "Dasharatha",
+     "anim": "kneel",
+     "faces": {
+      "Dasharatha": "fear"
+     }
     },
     {
      "type": "say",
      "ref": "1.20",
      "who": "Dasharatha",
-     "text": "My lotus-eyed Rama is not yet sixteen, and I see no readiness in him to fight rakshasas. I will come myself, bow in hand, with my whole army, and guard your rite while I live. Do not take Rama."
+     "text": "My lotus-eyed Rama is not yet sixteen, and I see no readiness in him to fight rakshasas. I will come myself, bow in hand, with my whole army, and guard your rite while I live. Do not take Rama.",
+     "faces": {
+      "Vishvamitra": "anger"
+     }
     },
     {
      "type": "narration",
      "ref": "1.21",
-     "text": "You promised, and now you go back on it, says Vishvamitra. This does not befit the line of Raghu. At his anger the whole earth trembles, and the gods are afraid."
+     "text": "You promised, and now you go back on it, says Vishvamitra. This does not befit the line of Raghu. At his anger the whole earth trembles, and the gods are afraid.",
+     "faces": {
+      "Vasistha": "fear"
+     },
+     "look": [
+      "Vishvamitra",
+      "Dasharatha"
+     ]
     },
     {
      "type": "say",
      "ref": "1.21",
      "who": "Vasistha",
-     "text": "You are known in the three worlds for your truth, king. Do not break your word. Trained in arms or not, Rama cannot be harmed while Vishvamitra guards him. The sage could destroy them himself. It is for your son's good that he has come. Let Rama go."
+     "text": "You are known in the three worlds for your truth, king. Do not break your word. Trained in arms or not, Rama cannot be harmed while Vishvamitra guards him. The sage could destroy them himself. It is for your son's good that he has come. Let Rama go.",
+     "faces": {
+      "Dasharatha": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.22",
+     "who": "Dasharatha",
+     "anim": "idle",
+     "faces": {
+      "Dasharatha": "calm"
+     }
     },
     {
      "type": "enter",
@@ -992,10 +1655,10 @@
       "id": "Rama",
       "model": "YoungRama",
       "at": [
-       -3,
+       -6,
        -4
       ],
-      "face": 18,
+      "face": 35,
       "weapon": "rama_bow",
       "scale": 1.2,
       "name": "Rama"
@@ -1008,10 +1671,10 @@
       "id": "Lakshmana",
       "model": "YoungLakshmana",
       "at": [
-       -5,
-       -3
+       -7.5,
+       -4.5
       ],
-      "face": 32,
+      "face": 35,
       "weapon": "lakshmana_bow",
       "scale": 1.2,
       "name": "Lakshmana"
@@ -1024,24 +1687,67 @@
       "id": "Kaushalya",
       "model": "Kaushalya",
       "at": [
-       -4,
-       -8
+       -4.6,
+       -5
       ],
-      "face": 14,
+      "face": 30,
       "name": "Kausalya"
      }
     },
     {
+     "type": "move",
+     "ref": "1.22",
+     "who": "Rama",
+     "to": [
+      -3.4,
+      2.6
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "1.22",
+     "who": "Lakshmana",
+     "to": [
+      -5,
+      1.8
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "1.22",
+     "who": "Kaushalya",
+     "to": [
+      -2,
+      1
+     ]
+    },
+    {
      "type": "narration",
      "ref": "1.22",
-     "text": "Glad at heart, the king himself has called Rama and Lakshmana. Kausalya and Dasharatha bless Rama for the journey, and Vasishtha speaks over him the hymns that bring good fortune."
+     "text": "Glad at heart, the king himself has called Rama and Lakshmana. Kausalya and Dasharatha bless Rama for the journey, and Vasishtha speaks over him the hymns that bring good fortune.",
+     "faces": {
+      "Dasharatha": "joy",
+      "Vishvamitra": "joy",
+      "Vasistha": "joy",
+      "Rama": "calm",
+      "Lakshmana": "joy",
+      "Kaushalya": "love"
+     },
+     "look": [
+      "Rama",
+      "Dasharatha",
+      "Kaushalya",
+      "Vasistha"
+     ]
     },
     {
      "type": "goto",
      "ref": "1.22",
      "to": [
-      -3,
-      -1.5
+      -2.4,
+      3.8
      ],
      "objective": "Go to Rama"
     },
@@ -1051,7 +1757,11 @@
      "objective": "Kiss your son's forehead and give him into the sage's care",
      "prompt": "Bless Rama",
      "anim": "embrace",
-     "target": "Rama"
+     "target": "Rama",
+     "faces": {
+      "Dasharatha": "love",
+      "Rama": "love"
+     }
     },
     {
      "type": "move",
@@ -1059,8 +1769,10 @@
      "who": "Vishvamitra",
      "to": [
       0,
-      16
-     ]
+      23
+     ],
+     "wait": false,
+     "speed": 1.5
     },
     {
      "type": "move",
@@ -1068,22 +1780,36 @@
      "who": "Rama",
      "to": [
       0,
-      13
-     ]
+      19.6
+     ],
+     "wait": false,
+     "speed": 1.5
     },
     {
      "type": "move",
      "ref": "1.22",
      "who": "Lakshmana",
      "to": [
-      0,
-      10
-     ]
+      0.6,
+      17
+     ],
+     "wait": false,
+     "speed": 1.5
     },
     {
      "type": "narration",
      "ref": "1.22",
-     "text": "A soft, dustless wind blows and flowers fall from the sky. The sage walks first, then Rama with his bow, then Lakshmana with his."
+     "text": "A soft, dustless wind blows and flowers fall from the sky. The sage walks first, then Rama with his bow, then Lakshmana with his.",
+     "faces": {
+      "Rama": "joy",
+      "Lakshmana": "joy",
+      "Kaushalya": "sorrow"
+     },
+     "look": [
+      "Vishvamitra",
+      "Rama",
+      "Lakshmana"
+     ]
     }
    ]
   },
@@ -1104,7 +1830,7 @@
      "model": "YoungRama",
      "at": [
       0,
-      9
+      11
      ],
      "face": 180,
      "weapon": "rama_bow",
@@ -1115,10 +1841,10 @@
      "id": "Lakshmana",
      "model": "YoungLakshmana",
      "at": [
-      2.5,
-      9
+      1.6,
+      12.6
      ],
-     "face": 196,
+     "face": 180,
      "weapon": "lakshmana_bow",
      "scale": 1.2,
      "name": "Lakshmana"
@@ -1128,16 +1854,59 @@
      "model": "Vishvamitra",
      "at": [
       0,
-      3
+      8
      ],
-     "face": 0
+     "face": 180
     }
    ],
    "beats": [
     {
+     "type": "move",
+     "ref": "1.22",
+     "who": "Vishvamitra",
+     "to": [
+      0,
+      3
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
+     "type": "move",
+     "ref": "1.22",
+     "who": "Rama",
+     "to": [
+      0,
+      7.6
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
+     "type": "move",
+     "ref": "1.22",
+     "who": "Lakshmana",
+     "to": [
+      2,
+      8.4
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
      "type": "narration",
      "ref": "1.22",
-     "text": "They have gone a yojana and a half and come to the bank of the Sarayu."
+     "text": "They have gone a yojana and a half and come to the bank of the Sarayu.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Vishvamitra": "calm"
+     },
+     "look": [
+      "Vishvamitra",
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
@@ -1150,7 +1919,7 @@
      "ref": "1.22",
      "to": [
       0,
-      5.5
+      4.6
      ],
      "objective": "Come to Vishvamitra"
     },
@@ -1165,19 +1934,54 @@
      "type": "say",
      "ref": "1.22",
      "who": "Vishvamitra",
-     "text": "With these you will feel neither weariness nor fever. No rakshasa will surprise you asleep or unready. Hunger and thirst will not trouble you, and none in the three worlds will be your equal."
+     "text": "With these you will feel neither weariness nor fever. No rakshasa will surprise you asleep or unready. Hunger and thirst will not trouble you, and none in the three worlds will be your equal.",
+     "faces": {
+      "Lakshmana": "joy"
+     }
     },
     {
      "type": "hold",
      "ref": "1.22",
      "objective": "Receive Bala and Atibala",
      "prompt": "Receive the teachings",
-     "seconds": 4
+     "seconds": 4,
+     "anim": "pray"
+    },
+    {
+     "type": "set",
+     "ref": "1.22",
+     "time": "night"
+    },
+    {
+     "type": "anim",
+     "ref": "1.22",
+     "who": "Lakshmana",
+     "anim": "sleep",
+     "faces": {
+      "Lakshmana": "closed"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.22",
+     "who": "Rama",
+     "anim": "sleep",
+     "faces": {
+      "Rama": "closed"
+     }
     },
     {
      "type": "narration",
      "ref": "1.22",
-     "text": "Rama shines like the autumn sun with its thousand rays. He serves his teacher as a pupil should, and the three pass the night gladly by the river, the brothers on a bed of grass."
+     "text": "Rama shines like the autumn sun with its thousand rays. He serves his teacher as a pupil should, and the three pass the night gladly by the river, the brothers on a bed of grass.",
+     "faces": {
+      "Vishvamitra": "joy"
+     },
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Vishvamitra"
+     ]
     },
     {
      "type": "set",
@@ -1197,17 +2001,129 @@
      "ref": "1.23",
      "objective": "Rise and worship the dawn",
      "prompt": "Worship the dawn",
-     "anim": "pray"
+     "anim": "pray",
+     "faces": {
+      "Rama": "calm"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.23",
+     "who": "Lakshmana",
+     "anim": "pray",
+     "faces": {
+      "Lakshmana": "calm"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.23",
+     "who": "Vishvamitra",
+     "to": [
+      0,
+      -3
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
+     "type": "move",
+     "ref": "1.23",
+     "who": "Rama",
+     "to": [
+      0,
+      1
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
+     "type": "move",
+     "ref": "1.23",
+     "who": "Lakshmana",
+     "to": [
+      1.8,
+      2.4
+     ],
+     "wait": false,
+     "speed": 1.3
     },
     {
      "type": "narration",
      "ref": "1.23",
-     "text": "They walk on to the meeting of the Sarayu and the Ganga, and spend a night in the hermitage where Shiva once burned Kama, the god of love, with his third eye, and left him without a body."
+     "text": "They walk on to the meeting of the Sarayu and the Ganga, and spend a night in the hermitage where Shiva once burned Kama, the god of love, with his third eye, and left him without a body.",
+     "faces": {
+      "Vishvamitra": "calm"
+     },
+     "look": [
+      "Vishvamitra",
+      "Rama",
+      "Lakshmana"
+     ]
+    },
+    {
+     "type": "set",
+     "ref": "1.24",
+     "time": "day",
+     "weather": "clear",
+     "props": [
+      {
+       "model": "river_boat",
+       "at": [
+        3.2,
+        -23.5
+       ],
+       "face": 90,
+       "y": -0.25
+      }
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.24",
+     "who": "Vishvamitra",
+     "to": [
+      1.2,
+      -17.4
+     ],
+     "wait": false,
+     "speed": 2.4
+    },
+    {
+     "type": "move",
+     "ref": "1.24",
+     "who": "Rama",
+     "to": [
+      -0.4,
+      -15.6
+     ],
+     "wait": false,
+     "speed": 2.4
+    },
+    {
+     "type": "move",
+     "ref": "1.24",
+     "who": "Lakshmana",
+     "to": [
+      -2.2,
+      -16.4
+     ],
+     "wait": false,
+     "speed": 2.4
     },
     {
      "type": "narration",
      "ref": "1.24",
-     "text": "In the clear morning the sages of that hermitage bring a good boat, and Vishvamitra takes the princes out upon the Ganga."
+     "text": "In the clear morning the sages of that hermitage bring a good boat, and Vishvamitra takes the princes out upon the Ganga.",
+     "faces": {
+      "Rama": "joy",
+      "Lakshmana": "joy"
+     },
+     "look": [
+      "Vishvamitra",
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "act",
@@ -1221,13 +2137,20 @@
      "type": "say",
      "ref": "1.24",
      "who": "Rama",
-     "text": "What is this great sound, as if the waters were being split apart?"
+     "text": "What is this great sound, as if the waters were being split apart?",
+     "faces": {
+      "Lakshmana": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "1.24",
      "who": "Vishvamitra",
-     "text": "Brahma made a lake on Kailasa by his mind alone, and from that lake flows the Sarayu, which passes Ayodhya. The roar is her water meeting the Ganga. Bow to them both, Rama."
+     "text": "Brahma made a lake on Kailasa by his mind alone, and from that lake flows the Sarayu, which passes Ayodhya. The roar is her water meeting the Ganga. Bow to them both, Rama.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "calm"
+     }
     },
     {
      "type": "act",
@@ -1237,9 +2160,24 @@
      "anim": "bow_down"
     },
     {
+     "type": "anim",
+     "ref": "1.24",
+     "who": "Lakshmana",
+     "anim": "bow_down"
+    },
+    {
      "type": "narration",
      "ref": "1.24",
-     "text": "The brothers honour both rivers and step ashore on the southern bank, where a dark and pathless forest begins."
+     "text": "The brothers honour both rivers and step ashore on the southern bank, where a dark and pathless forest begins.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "surprise"
+     },
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Vishvamitra"
+     ]
     }
    ]
   },
@@ -1294,19 +2232,34 @@
      "type": "say",
      "ref": "1.24",
      "who": "Rama",
-     "text": "How dreadful this forest is, loud with crickets, with birds of prey and savage beasts. Whose is it?"
+     "to": "Vishvamitra",
+     "text": "How dreadful this forest is, loud with crickets, with birds of prey and savage beasts. Whose is it?",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "surprise",
+      "Vishvamitra": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "1.24",
      "who": "Vishvamitra",
-     "text": "These were once the rich lands of Malada and Karusha. A yakshini has laid them waste: Tataka, who changes shape at will and has the strength of a thousand elephants. She is the mother of Maricha."
+     "text": "These were once the rich lands of Malada and Karusha. A yakshini has laid them waste: Tataka, who changes shape at will and has the strength of a thousand elephants. She is the mother of Maricha.",
+     "faces": {
+      "Rama": "calm",
+      "Vishvamitra": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "1.24",
      "who": "Vishvamitra",
-     "text": "No one can enter here now. Trust in the strength of your own arm, Rama, and by my command make this land free of its thorn."
+     "text": "No one can enter here now. Trust in the strength of your own arm, Rama, and by my command make this land free of its thorn.",
+     "faces": {
+      "Rama": "resolve",
+      "Lakshmana": "resolve",
+      "Vishvamitra": "calm"
+     }
     },
     {
      "type": "say",
@@ -1331,9 +2284,57 @@
      "seconds": 2
     },
     {
+     "type": "enter",
+     "ref": "1.26",
+     "actor": {
+      "id": "Tataka",
+      "model": "Tataka",
+      "at": [
+       1,
+       -13
+      ],
+      "face": 0,
+      "name": "Tataka",
+      "scale": 1.65,
+      "weapon": "fists"
+     },
+     "faces": {
+      "Tataka": "anger"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.26",
+     "who": "Tataka",
+     "to": [
+      0.5,
+      -5.5
+     ],
+     "wait": false,
+     "speed": 3.5
+    },
+    {
+     "type": "move",
+     "ref": "1.26",
+     "who": "Lakshmana",
+     "to": [
+      2.4,
+      5.2
+     ],
+     "wait": false
+    },
+    {
      "type": "narration",
      "ref": "1.26",
-     "text": "The clang fills every quarter. The forest dwellers start in fear. Tataka is stunned, then furious, and comes running toward the sound."
+     "text": "The clang fills every quarter. The forest dwellers start in fear. Tataka is stunned, then furious, and comes running toward the sound.",
+     "faces": {
+      "Rama": "resolve"
+     },
+     "look": [
+      "Tataka",
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
@@ -1398,20 +2399,37 @@
     {
      "type": "narration",
      "ref": "1.26",
-     "text": "Armless and spent, she still roars close at hand. Lakshmana, in anger, cuts off her ears and the tip of her nose. She takes one form after another, then vanishes from sight, and stones pour down on every side."
+     "text": "Armless and spent, she still roars close at hand. Lakshmana, in anger, cuts off her ears and the tip of her nose. She takes one form after another, then vanishes from sight, and stones pour down on every side.",
+     "faces": {
+      "Lakshmana": "anger",
+      "Rama": "sorrow",
+      "Vishvamitra": "resolve"
+     },
+     "look": [
+      "Lakshmana",
+      "Rama",
+      "Vishvamitra"
+     ]
     },
     {
      "type": "say",
      "ref": "1.26",
      "who": "Vishvamitra",
-     "text": "Enough of your pity, Rama! She is wicked, a breaker of sacrifices, and her sorcery will soon make her strong again. The sun is setting. Kill her before dusk, for in the twilight rakshasas are hard to overcome."
+     "text": "Enough of your pity, Rama! She is wicked, a breaker of sacrifices, and her sorcery will soon make her strong again. The sun is setting. Kill her before dusk, for in the twilight rakshasas are hard to overcome.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "hold",
      "ref": "1.26",
      "objective": "Listen for her and take aim by sound",
      "prompt": "Listen",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Rama": "resolve"
+     }
     },
     {
      "type": "fight",
@@ -1487,7 +2505,18 @@
     {
      "type": "narration",
      "ref": "1.26",
-     "text": "Indra and the gods praise Rama. They ask Vishvamitra to give him the divine weapons, for this prince has a great work of the gods to accomplish."
+     "text": "Indra and the gods praise Rama. They ask Vishvamitra to give him the divine weapons, for this prince has a great work of the gods to accomplish.",
+     "faces": {
+      "Indra": "joy",
+      "Vishvamitra": "joy",
+      "Rama": "calm",
+      "Lakshmana": "joy"
+     },
+     "look": [
+      "Indra",
+      "Rama",
+      "Vishvamitra"
+     ]
     },
     {
      "type": "exit",
@@ -1507,12 +2536,23 @@
      "type": "say",
      "ref": "1.26",
      "who": "Vishvamitra",
-     "text": "I am pleased with you, Rama. We will rest here tonight, and in the morning go to my hermitage."
+     "text": "I am pleased with you, Rama. We will rest here tonight, and in the morning go to my hermitage.",
+     "faces": {
+      "Rama": "joy"
+     }
     },
     {
      "type": "narration",
      "ref": "1.26",
-     "text": "Freed that same day from its curse, the forest of Tataka shines like the garden of Kubera."
+     "text": "Freed that same day from its curse, the forest of Tataka shines like the garden of Kubera.",
+     "faces": {
+      "Vishvamitra": "joy"
+     },
+     "look": [
+      "Rama",
+      "Vishvamitra",
+      "Lakshmana"
+     ]
     }
    ]
   },
@@ -1533,7 +2573,7 @@
      "model": "YoungRama",
      "at": [
       0,
-      8
+      5.6
      ],
      "face": 180,
      "weapon": "rama_bow",
@@ -1544,8 +2584,8 @@
      "id": "Lakshmana",
      "model": "YoungLakshmana",
      "at": [
-      3.5,
-      9
+      2.6,
+      6.4
      ],
      "face": 201,
      "weapon": "lakshmana_bow",
@@ -1566,20 +2606,43 @@
     {
      "type": "narration",
      "ref": "1.27",
-     "text": "The night in Tataka's forest is over. Vishvamitra smiles and speaks gently to Rama."
+     "text": "The night in Tataka's forest is over. Vishvamitra smiles and speaks gently to Rama.",
+     "faces": {
+      "Vishvamitra": "joy",
+      "Rama": "calm",
+      "Lakshmana": "calm"
+     },
+     "look": [
+      "Vishvamitra",
+      "Rama"
+     ]
     },
     {
      "type": "say",
      "ref": "1.27",
      "who": "Vishvamitra",
-     "text": "I am well content with you, prince. Gladly I give you all the divine weapons, by which you may master even gods, asuras, gandharvas and nagas in battle."
+     "text": "I am well content with you, prince. Gladly I give you all the divine weapons, by which you may master even gods, asuras, gandharvas and nagas in battle.",
+     "faces": {
+      "Rama": "joy",
+      "Lakshmana": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.27",
+     "who": "Lakshmana",
+     "to": [
+      2.4,
+      4
+     ],
+     "wait": false
     },
     {
      "type": "goto",
      "ref": "1.27",
      "to": [
       0,
-      4
+      2.4
      ],
      "objective": "Come before Vishvamitra"
     },
@@ -1587,7 +2650,11 @@
      "type": "say",
      "ref": "1.27",
      "who": "Vishvamitra",
-     "text": "Take the discs of Danda, Dharma, Kala, Vishnu and Indra. Take the thunderbolt, Shiva's trident, Brahmashiras, Aishika and the matchless Brahma weapon."
+     "text": "Take the discs of Danda, Dharma, Kala, Vishnu and Indra. Take the thunderbolt, Shiva's trident, Brahmashiras, Aishika and the matchless Brahma weapon.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "surprise"
+     }
     },
     {
      "type": "say",
@@ -1620,17 +2687,37 @@
      "ref": "1.27",
      "objective": "Receive the mantras of the astras",
      "prompt": "Receive the mantras",
-     "seconds": 5
+     "seconds": 5,
+     "faces": {
+      "Rama": "closed",
+      "Vishvamitra": "closed"
+     },
+     "anim": "pray"
     },
     {
      "type": "narration",
      "ref": "1.27",
-     "text": "As the sage murmurs the mantras, hard even for the gods to hold complete, the weapons themselves come and stand before Rama in shining form."
+     "text": "As the sage murmurs the mantras, hard even for the gods to hold complete, the weapons themselves come and stand before Rama in shining form.",
+     "faces": {
+      "Rama": "surprise",
+      "Lakshmana": "surprise",
+      "Vishvamitra": "calm"
+     },
+     "look": [
+      "Rama",
+      "Vishvamitra"
+     ]
     },
     {
      "type": "narration",
      "ref": "1.27",
-     "text": "With joined palms they say: We are your servants, noble Raghava. Whatever you wish, we will do."
+     "text": "With joined palms they say: We are your servants, noble Raghava. Whatever you wish, we will do.",
+     "faces": {
+      "Rama": "calm"
+     },
+     "look": [
+      "Rama"
+     ]
     },
     {
      "type": "act",
@@ -1643,7 +2730,12 @@
      "type": "say",
      "ref": "1.27",
      "who": "Rama",
-     "text": "Be present in my mind, and come when I call upon you."
+     "to": "",
+     "text": "Be present in my mind, and come when I call upon you.",
+     "faces": {
+      "Vishvamitra": "joy",
+      "Lakshmana": "joy"
+     }
     },
     {
      "type": "say",
@@ -1656,12 +2748,24 @@
      "ref": "1.28",
      "objective": "Receive the mantras of withdrawal",
      "prompt": "Learn the withdrawal",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Rama": "closed"
+     },
+     "anim": "pray"
     },
     {
      "type": "narration",
      "ref": "1.28",
-     "text": "These too stand before him in radiant bodies, some like fire, some like smoke, some like the sun and moon. Rama bids them stay in his memory and help him in time of need. They walk around him in reverence and depart."
+     "text": "These too stand before him in radiant bodies, some like fire, some like smoke, some like the sun and moon. Rama bids them stay in his memory and help him in time of need. They walk around him in reverence and depart.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "surprise"
+     },
+     "look": [
+      "Rama",
+      "Vishvamitra"
+     ]
     },
     {
      "type": "act",
@@ -1722,10 +2826,10 @@
      "id": "Rishi",
      "model": "HermitageResident",
      "at": [
-      -4,
-      4
+      -2.4,
+      6.2
      ],
-     "face": 45,
+     "face": 40,
      "name": "Hermit of Siddhashrama"
     }
    ],
@@ -1733,26 +2837,61 @@
     {
      "type": "narration",
      "ref": "1.29",
-     "text": "This is Siddhashrama. Here Vishnu himself once practised austerity, and here, born as the dwarf Vamana, he won back the three worlds from Bali in three strides. As it is mine, Vishvamitra has told Rama, so it is yours."
+     "text": "This is Siddhashrama. Here Vishnu himself once practised austerity, and here, born as the dwarf Vamana, he won back the three worlds from Bali in three strides. As it is mine, Vishvamitra has told Rama, so it is yours.",
+     "faces": {
+      "Vishvamitra": "calm",
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Rishi": "calm"
+     },
+     "look": [
+      "Vishvamitra",
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
      "ref": "1.30",
      "who": "Rama",
+     "to": "Vishvamitra",
      "text": "Holy one, tell us at what hour the night-rangers come, so that the moment does not pass us by."
+    },
+    {
+     "type": "anim",
+     "ref": "1.30",
+     "who": "Vishvamitra",
+     "anim": "sit",
+     "faces": {
+      "Vishvamitra": "closed"
+     }
     },
     {
      "type": "say",
      "ref": "1.30",
      "who": "Rishi",
-     "text": "The sage has taken his vow and will keep silence. From today, sons of Dasharatha, guard the sacrifice for six days and nights."
+     "text": "The sage has taken his vow and will keep silence. From today, sons of Dasharatha, guard the sacrifice for six days and nights.",
+     "faces": {
+      "Rama": "resolve",
+      "Lakshmana": "resolve"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.30",
+     "who": "Lakshmana",
+     "to": [
+      -1.8,
+      0.6
+     ],
+     "wait": false
     },
     {
      "type": "goto",
      "ref": "1.30",
      "to": [
-      6,
-      0
+      3,
+      0.6
      ],
      "objective": "Keep watch beside the altar"
     },
@@ -1766,12 +2905,18 @@
      "ref": "1.30",
      "objective": "Stay awake through the nights",
      "prompt": "Keep vigil",
-     "seconds": 5
+     "seconds": 5,
+     "anim": "idle"
     },
     {
      "type": "narration",
      "ref": "1.30",
-     "text": "For six days and nights the brothers do not sleep. They stand near the altar with their great bows and guard Vishvamitra."
+     "text": "For six days and nights the brothers do not sleep. They stand near the altar with their great bows and guard Vishvamitra.",
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Vishvamitra"
+     ]
     },
     {
      "type": "set",
@@ -1783,12 +2928,25 @@
      "type": "say",
      "ref": "1.30",
      "who": "Rama",
-     "text": "Be ready, son of Sumitra. Be watchful."
+     "to": "Lakshmana",
+     "text": "Be ready, son of Sumitra. Be watchful.",
+     "faces": {
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "narration",
      "ref": "1.30",
-     "text": "The altar fire blazes up. As the hymns go forward, a fearful cry sounds in the sky. Maricha and Subahu come with their followers, spreading their sorcery like storm clouds, and pour streams of blood toward the altar."
+     "text": "The altar fire blazes up. As the hymns go forward, a fearful cry sounds in the sky. Maricha and Subahu come with their followers, spreading their sorcery like storm clouds, and pour streams of blood toward the altar.",
+     "faces": {
+      "Rishi": "fear",
+      "Rama": "resolve"
+     },
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Rishi"
+     ]
     },
     {
      "type": "goto",
@@ -1803,7 +2961,10 @@
      "type": "say",
      "ref": "1.30",
      "who": "Rama",
-     "text": "Watch, Lakshmana. I will scatter these eaters of flesh with the weapon of Manu, as the wind scatters clouds."
+     "text": "Watch, Lakshmana. I will scatter these eaters of flesh with the weapon of Manu, as the wind scatters clouds.",
+     "faces": {
+      "Lakshmana": "anger"
+     }
     },
     {
      "type": "fight",
@@ -1848,7 +3009,10 @@
      "type": "say",
      "ref": "1.30",
      "who": "Rama",
-     "text": "See, Lakshmana, the cool weapon of Manu. It stuns him and carries him away, yet does not take his life. But these others I will kill, for they are pitiless drinkers of blood who ruin the sacrifice."
+     "text": "See, Lakshmana, the cool weapon of Manu. It stuns him and carries him away, yet does not take his life. But these others I will kill, for they are pitiless drinkers of blood who ruin the sacrifice.",
+     "faces": {
+      "Lakshmana": "surprise"
+     }
     },
     {
      "type": "fight",
@@ -1920,15 +3084,47 @@
      "weather": "clear"
     },
     {
+     "type": "anim",
+     "ref": "1.30",
+     "who": "Vishvamitra",
+     "anim": "idle",
+     "faces": {
+      "Vishvamitra": "joy",
+      "Rishi": "joy",
+      "Rama": "calm",
+      "Lakshmana": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.30",
+     "who": "Vishvamitra",
+     "to": [
+      2.2,
+      1.6
+     ],
+     "wait": false,
+     "speed": 2
+    },
+    {
      "type": "narration",
      "ref": "1.30",
-     "text": "The sages honour Rama as Indra was once honoured for his victory. The sacrifice is complete, and no trouble remains on any side."
+     "text": "The sages honour Rama as Indra was once honoured for his victory. The sacrifice is complete, and no trouble remains on any side.",
+     "look": [
+      "Rishi",
+      "Rama",
+      "Vishvamitra",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
      "ref": "1.30",
      "who": "Vishvamitra",
-     "text": "My purpose is fulfilled, strong-armed Rama. You have kept your teacher's word, and made the name of this Siddhashrama true."
+     "text": "My purpose is fulfilled, strong-armed Rama. You have kept your teacher's word, and made the name of this Siddhashrama true.",
+     "faces": {
+      "Rama": "joy"
+     }
     },
     {
      "type": "act",
@@ -1936,6 +3132,16 @@
      "objective": "Join the sage in the evening prayer",
      "prompt": "Worship the twilight",
      "anim": "pray"
+    }
+   ],
+   "props": [
+    {
+     "model": "altar",
+     "at": [
+      0,
+      -0.9
+     ],
+     "face": 0
     }
    ]
   },
@@ -1966,7 +3172,13 @@
     {
      "type": "narration",
      "ref": "1.42",
-     "text": "On the road Vishvamitra tells Rama of his forefather Bhagiratha, who gave his kingdom into the care of his ministers and did penance for long ages, to bring Ganga down from heaven upon the ashes of the sons of Sagara."
+     "text": "On the road Vishvamitra tells Rama of his forefather Bhagiratha, who gave his kingdom into the care of his ministers and did penance for long ages, to bring Ganga down from heaven upon the ashes of the sons of Sagara.",
+     "faces": {
+      "Bhagiratha": "resolve"
+     },
+     "look": [
+      "Bhagiratha"
+     ]
     },
     {
      "type": "enter",
@@ -1984,7 +3196,15 @@
     {
      "type": "narration",
      "ref": "1.42",
-     "text": "Brahma was pleased and granted his prayer. But the earth, he said, cannot bear the fall of Ganga. I see no one who can hold her except Shiva, bearer of the trident. Ask him."
+     "text": "Brahma was pleased and granted his prayer. But the earth, he said, cannot bear the fall of Ganga. I see no one who can hold her except Shiva, bearer of the trident. Ask him.",
+     "faces": {
+      "Brahma": "calm",
+      "Bhagiratha": "joy"
+     },
+     "look": [
+      "Brahma",
+      "Bhagiratha"
+     ]
     },
     {
      "type": "exit",
@@ -2005,7 +3225,11 @@
      "ref": "1.43",
      "objective": "Stand on the tip of one toe for a year, worshipping Shiva",
      "prompt": "Endure the penance",
-     "seconds": 5
+     "seconds": 5,
+     "faces": {
+      "Bhagiratha": "closed"
+     },
+     "anim": "pray"
     },
     {
      "type": "enter",
@@ -2014,21 +3238,24 @@
       "id": "Shiva",
       "model": "Shiva",
       "at": [
-       -1.8,
-       -1.6
+       -1.2,
+       0
       ],
-      "face": 25
+      "face": 20
      }
     },
     {
      "type": "narration",
      "ref": "1.43",
-     "text": "The year ends, and Shiva appears before the king. He is pleased, and promises to bear the daughter of the Himalaya upon his own head."
-    },
-    {
-     "type": "exit",
-     "ref": "1.43",
-     "who": "Shiva"
+     "text": "The year ends, and Shiva appears before the king. He is pleased, and promises to bear the daughter of the Himalaya upon his own head.",
+     "faces": {
+      "Shiva": "calm",
+      "Bhagiratha": "joy"
+     },
+     "look": [
+      "Shiva",
+      "Bhagiratha"
+     ]
     },
     {
      "type": "set",
@@ -2038,14 +3265,31 @@
     {
      "type": "narration",
      "ref": "1.43",
-     "text": "Ganga falls with a force hard to withstand, thinking in her pride to sweep Shiva down to the netherworld. He knows her thought, and holds her in the coils of his matted hair. For many years she wanders there and finds no way out."
+     "text": "Ganga falls with a force hard to withstand, thinking in her pride to sweep Shiva down to the netherworld. He knows her thought, and holds her in the coils of his matted hair. For many years she wanders there and finds no way out.",
+     "faces": {
+      "Bhagiratha": "sorrow",
+      "Shiva": "calm"
+     },
+     "look": [
+      "Shiva",
+      "Bhagiratha"
+     ]
+    },
+    {
+     "type": "exit",
+     "ref": "1.43",
+     "who": "Shiva"
     },
     {
      "type": "hold",
      "ref": "1.43",
      "objective": "Take up your penance once more",
      "prompt": "Pray to Shiva again",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Bhagiratha": "closed"
+     },
+     "anim": "pray"
     },
     {
      "type": "set",
@@ -2055,9 +3299,37 @@
      "weather": "clear"
     },
     {
+     "type": "enter",
+     "ref": "1.43",
+     "actor": {
+      "id": "Shiva",
+      "model": "Shiva",
+      "at": [
+       -1.2,
+       0
+      ],
+      "face": 20
+     },
+     "faces": {
+      "Shiva": "joy"
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.43",
-     "text": "Pleased again, Shiva lets her go into the lake Bindu. She becomes seven streams: three flow east, three flow west, and the seventh follows the chariot of Bhagiratha."
+     "text": "Pleased again, Shiva lets her go into the lake Bindu. She becomes seven streams: three flow east, three flow west, and the seventh follows the chariot of Bhagiratha.",
+     "faces": {
+      "Bhagiratha": "joy"
+     },
+     "look": [
+      "Shiva",
+      "Bhagiratha"
+     ]
+    },
+    {
+     "type": "exit",
+     "ref": "1.43",
+     "who": "Shiva"
     },
     {
      "type": "goto",
@@ -2080,12 +3352,47 @@
     {
      "type": "narration",
      "ref": "1.43",
-     "text": "Fish and turtles tumble in the flood and the foam fills the sky like autumn clouds and flights of swans. Gods and sages gather to see her. All who touch the water are made clean."
+     "text": "Fish and turtles tumble in the flood and the foam fills the sky like autumn clouds and flights of swans. Gods and sages gather to see her. All who touch the water are made clean.",
+     "faces": {
+      "Bhagiratha": "joy"
+     },
+     "look": [
+      "Bhagiratha"
+     ]
+    },
+    {
+     "type": "enter",
+     "ref": "1.43",
+     "actor": {
+      "id": "Jahnu",
+      "model": "HermitSage",
+      "at": [
+       -2.4,
+       -11.4
+      ],
+      "face": 300,
+      "name": "Jahnu"
+     },
+     "faces": {
+      "Jahnu": "anger"
+     }
     },
     {
      "type": "narration",
      "ref": "1.43",
-     "text": "She floods the sacrificial ground of the sage Jahnu. Angered at her pride he drinks up all her water, then at the prayer of the gods releases her through his ears. So she is called Jahnavi, daughter of Jahnu."
+     "text": "She floods the sacrificial ground of the sage Jahnu. Angered at her pride he drinks up all her water, then at the prayer of the gods releases her through his ears. So she is called Jahnavi, daughter of Jahnu.",
+     "faces": {
+      "Bhagiratha": "fear"
+     },
+     "look": [
+      "Jahnu",
+      "Bhagiratha"
+     ]
+    },
+    {
+     "type": "exit",
+     "ref": "1.43",
+     "who": "Jahnu"
     },
     {
      "type": "goto",
@@ -2094,7 +3401,10 @@
       0,
       -20
      ],
-     "objective": "Lead Ganga to the sea"
+     "objective": "Lead Ganga to the sea",
+     "faces": {
+      "Bhagiratha": "resolve"
+     }
     },
     {
      "type": "set",
@@ -2110,19 +3420,37 @@
       0,
       -4
      ],
-     "objective": "Descend to the ashes of your forefathers"
+     "objective": "Descend to the ashes of your forefathers",
+     "faces": {
+      "Bhagiratha": "sorrow"
+     }
     },
     {
      "type": "act",
      "ref": "1.43",
      "objective": "Look upon the ashes of the sons of Sagara",
      "prompt": "Grieve for them",
-     "anim": "grieve"
+     "anim": "grieve",
+     "faces": {
+      "Bhagiratha": "weep"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.43",
+     "who": "Bhagiratha",
+     "anim": "idle",
+     "faces": {
+      "Bhagiratha": "joy"
+     }
     },
     {
      "type": "narration",
      "ref": "1.43",
-     "text": "Ganga flows over the heaps of ash. The sons of Sagara are washed clean of their sins, and they go to heaven."
+     "text": "Ganga flows over the heaps of ash. The sons of Sagara are washed clean of their sins, and they go to heaven.",
+     "look": [
+      "Bhagiratha"
+     ]
     }
    ]
   },
@@ -2176,7 +3504,17 @@
     {
      "type": "narration",
      "ref": "1.48",
-     "text": "Near Mithila, whose beauty the sages have just praised, Rama sees an old hermitage, lovely and empty."
+     "text": "Near Mithila, whose beauty the sages have just praised, Rama sees an old hermitage, lovely and empty.",
+     "faces": {
+      "Rama": "joy",
+      "Lakshmana": "calm",
+      "Vishvamitra": "calm"
+     },
+     "look": [
+      "Rama",
+      "Vishvamitra",
+      "Lakshmana"
+     ]
     },
     {
      "type": "act",
@@ -2196,25 +3534,59 @@
      "type": "say",
      "ref": "1.48",
      "who": "Vishvamitra",
-     "text": "It was Gautama's, who lived here with his wife Ahalya. While he was away Indra came to her in the sage's form. She knew who he was, and out of curiosity about the king of the gods she consented."
+     "text": "It was Gautama's, who lived here with his wife Ahalya. While he was away Indra came to her in the sage's form. She knew who he was, and out of curiosity about the king of the gods she consented.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "surprise",
+      "Vishvamitra": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "1.48",
      "who": "Vishvamitra",
-     "text": "Gautama met him leaving, and laid a curse on him. To Ahalya he said: you will stay here for long years unseen by all beings, living on air alone, lying in ashes and in repentance."
+     "text": "Gautama met him leaving, and laid a curse on him. To Ahalya he said: you will stay here for long years unseen by all beings, living on air alone, lying in ashes and in repentance.",
+     "faces": {
+      "Rama": "sorrow",
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "1.48",
      "who": "Vishvamitra",
-     "text": "He said too: when Rama, son of Dasharatha, comes to this forest, you will welcome him as a guest and be made pure, and in your own form you will be with me again."
+     "text": "He said too: when Rama, son of Dasharatha, comes to this forest, you will welcome him as a guest and be made pure, and in your own form you will be with me again.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Vishvamitra": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "1.49",
      "who": "Vishvamitra",
      "text": "Enter the hermitage, Rama, and set free this blessed Ahalya."
+    },
+    {
+     "type": "move",
+     "ref": "1.49",
+     "who": "Vishvamitra",
+     "to": [
+      -2.4,
+      0
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "1.49",
+     "who": "Lakshmana",
+     "to": [
+      2,
+      3.4
+     ],
+     "wait": false
     },
     {
      "type": "goto",
@@ -2248,7 +3620,17 @@
     {
      "type": "narration",
      "ref": "1.49",
-     "text": "The curse ends, and she can be seen. Her austerity has made her radiant, as if the Creator had shaped her with great care: like a flame that was veiled in smoke, like the full moon that was hidden in cloud."
+     "text": "The curse ends, and she can be seen. Her austerity has made her radiant, as if the Creator had shaped her with great care: like a flame that was veiled in smoke, like the full moon that was hidden in cloud.",
+     "faces": {
+      "Ahalya": "calm",
+      "Rama": "surprise",
+      "Lakshmana": "surprise",
+      "Vishvamitra": "joy"
+     },
+     "look": [
+      "Ahalya",
+      "Rama"
+     ]
     },
     {
      "type": "act",
@@ -2256,12 +3638,44 @@
      "objective": "Touch the feet of Ahalya with Lakshmana",
      "prompt": "Bow to Ahalya",
      "anim": "bow_down",
-     "target": "Ahalya"
+     "target": "Ahalya",
+     "faces": {
+      "Rama": "calm",
+      "Ahalya": "love"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.49",
+     "who": "Lakshmana",
+     "to": [
+      1.3,
+      -0.7
+     ],
+     "wait": false
+    },
+    {
+     "type": "anim",
+     "ref": "1.49",
+     "who": "Lakshmana",
+     "anim": "bow_down",
+     "faces": {
+      "Lakshmana": "calm"
+     }
     },
     {
      "type": "narration",
      "ref": "1.49",
-     "text": "Remembering Gautama's words, she receives the brothers with water and the honours due to guests."
+     "text": "Remembering Gautama's words, she receives the brothers with water and the honours due to guests.",
+     "faces": {
+      "Ahalya": "joy",
+      "Rama": "joy"
+     },
+     "look": [
+      "Ahalya",
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "act",
@@ -2278,17 +3692,39 @@
       "id": "Gautama",
       "model": "Gautama",
       "at": [
-       2.5,
-       -1.5
+       7,
+       -8
       ],
-      "face": 324,
+      "face": 320,
       "name": "Gautama"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.49",
+     "who": "Gautama",
+     "to": [
+      1.8,
+      -3
+     ],
+     "wait": false,
+     "speed": 1.8,
+     "faces": {
+      "Gautama": "love"
      }
     },
     {
      "type": "narration",
      "ref": "1.49",
-     "text": "Flowers fall and the drums of heaven sound. The gods honour Ahalya, made pure by her penance. Gautama comes, and is glad to be with her again."
+     "text": "Flowers fall and the drums of heaven sound. The gods honour Ahalya, made pure by her penance. Gautama comes, and is glad to be with her again.",
+     "faces": {
+      "Ahalya": "love"
+     },
+     "look": [
+      "Ahalya",
+      "Gautama",
+      "Rama"
+     ]
     },
     {
      "type": "act",
@@ -2296,12 +3732,54 @@
      "objective": "Receive Gautama's honour and take your leave",
      "prompt": "Bow to Gautama",
      "anim": "bow_down",
-     "target": "Gautama"
+     "target": "Gautama",
+     "faces": {
+      "Gautama": "joy",
+      "Lakshmana": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.49",
+     "who": "Vishvamitra",
+     "to": [
+      -1,
+      11
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
+     "type": "move",
+     "ref": "1.49",
+     "who": "Rama",
+     "to": [
+      0.4,
+      9.6
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
+     "type": "move",
+     "ref": "1.49",
+     "who": "Lakshmana",
+     "to": [
+      1.8,
+      8.4
+     ],
+     "wait": false,
+     "speed": 1.3
     },
     {
      "type": "narration",
      "ref": "1.49",
-     "text": "Honoured by the great sage, Rama goes on toward Mithila."
+     "text": "Honoured by the great sage, Rama goes on toward Mithila.",
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Vishvamitra"
+     ]
     }
    ]
   },
@@ -2321,10 +3799,10 @@
      "id": "Rama",
      "model": "YoungRama",
      "at": [
-      -2,
-      9
+      -1.2,
+      6.6
      ],
-     "face": 167,
+     "face": 170,
      "scale": 1.2,
      "name": "Rama"
     },
@@ -2332,10 +3810,10 @@
      "id": "Lakshmana",
      "model": "YoungLakshmana",
      "at": [
-      -4.5,
-      9
+      -3,
+      6.4
      ],
-     "face": 153,
+     "face": 150,
      "scale": 1.2,
      "name": "Lakshmana"
     },
@@ -2343,19 +3821,39 @@
      "id": "Vishvamitra",
      "model": "Vishvamitra",
      "at": [
-      2,
-      5.5
+      1.4,
+      4.8
      ],
-     "face": 200
+     "face": 195
     },
     {
      "id": "Janaka",
      "model": "Janaka",
      "at": [
       0,
-      1
+      1.8
      ],
      "face": 0
+    },
+    {
+     "id": "GuardA",
+     "model": "PalaceGuard",
+     "at": [
+      -3.4,
+      -1.6
+     ],
+     "face": 30,
+     "name": "Bearer"
+    },
+    {
+     "id": "GuardB",
+     "model": "PalaceGuard",
+     "at": [
+      3.6,
+      -2.2
+     ],
+     "face": 330,
+     "name": "Bearer"
     }
    ],
    "beats": [
@@ -2363,25 +3861,46 @@
      "type": "say",
      "ref": "1.66",
      "who": "Janaka",
-     "text": "Welcome, holy one. Command me. What may I do for you?"
+     "to": "Vishvamitra",
+     "text": "Welcome, holy one. Command me. What may I do for you?",
+     "faces": {
+      "Vishvamitra": "calm",
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Janaka": "joy",
+      "GuardA": "calm",
+      "GuardB": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "1.66",
      "who": "Vishvamitra",
-     "text": "These are the sons of Dasharatha, famed among kshatriyas. They wish to see the great bow that is kept in your house."
+     "text": "These are the sons of Dasharatha, famed among kshatriyas. They wish to see the great bow that is kept in your house.",
+     "faces": {
+      "Janaka": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "1.66",
      "who": "Janaka",
-     "text": "Shiva gave that bow to the gods, and they left it in trust with my ancestor Devarata. Later, as I ploughed the field of sacrifice, a girl rose from the furrow. She was called Sita, and I raised her as my own."
+     "text": "Shiva gave that bow to the gods, and they left it in trust with my ancestor Devarata. Later, as I ploughed the field of sacrifice, a girl rose from the furrow. She was called Sita, and I raised her as my own.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "1.66",
      "who": "Janaka",
-     "text": "I vowed that valour alone would win her. Kings came and could not lift or even hold the bow. In anger they besieged Mithila for a year, until the gods sent me an army. If Rama strings the bow, I will give him Sita."
+     "to": "Vishvamitra",
+     "text": "I vowed that valour alone would win her. Kings came and could not lift or even hold the bow. In anger they besieged Mithila for a year, until the gods sent me an army. If Rama strings the bow, I will give him Sita.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "set",
@@ -2409,13 +3928,28 @@
     {
      "type": "narration",
      "ref": "1.67",
-     "text": "At Janaka's order five thousand tall, strong men haul in an iron chest on eight wheels, and they can barely move it."
+     "text": "At Janaka's order five thousand tall, strong men haul in an iron chest on eight wheels, and they can barely move it.",
+     "faces": {
+      "GuardA": "pain",
+      "GuardB": "pain",
+      "Janaka": "calm"
+     },
+     "look": [
+      "GuardA",
+      "GuardB",
+      "Janaka"
+     ]
     },
     {
      "type": "say",
      "ref": "1.67",
      "who": "Janaka",
-     "text": "Here is the bow my line has honoured. Neither gods, asuras nor gandharvas have been able to string it or take aim with it. What then can a man do? Show it to the two princes."
+     "to": "Vishvamitra",
+     "text": "Here is the bow my line has honoured. Neither gods, asuras nor gandharvas have been able to string it or take aim with it. What then can a man do? Show it to the two princes.",
+     "faces": {
+      "GuardA": "calm",
+      "GuardB": "calm"
+     }
     },
     {
      "type": "say",
@@ -2428,8 +3962,8 @@
      "ref": "1.67",
      "who": "Janaka",
      "to": [
-      5,
-      1
+      2.6,
+      1.2
      ]
     },
     {
@@ -2457,21 +3991,51 @@
     {
      "type": "narration",
      "ref": "1.67",
-     "text": "So be it, say the king and the sage together. Thousands of men look on."
+     "text": "So be it, say the king and the sage together. Thousands of men look on.",
+     "faces": {
+      "Janaka": "joy",
+      "Vishvamitra": "joy",
+      "Lakshmana": "joy",
+      "GuardA": "surprise",
+      "GuardB": "surprise"
+     },
+     "look": [
+      "Rama",
+      "Janaka",
+      "Vishvamitra"
+     ]
     },
     {
      "type": "act",
      "ref": "1.67",
      "objective": "Take the bow by its middle",
      "prompt": "Lift the bow",
-     "anim": "bow_draw"
+     "anim": "bow_draw",
+     "faces": {
+      "Rama": "calm"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "1.67",
+     "who": "Rama",
+     "weapon": "rama_bow"
     },
     {
      "type": "hold",
      "ref": "1.67",
      "objective": "String the bow and draw it to the ear",
      "prompt": "Draw the bow",
-     "seconds": 5
+     "seconds": 5,
+     "faces": {
+      "Janaka": "surprise"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "1.67",
+     "who": "Rama",
+     "weapon": ""
     },
     {
      "type": "set",
@@ -2508,21 +4072,81 @@
      ]
     },
     {
+     "type": "anim",
+     "ref": "1.67",
+     "who": "GuardA",
+     "anim": "fall",
+     "faces": {
+      "GuardA": "closed",
+      "GuardB": "closed"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.67",
+     "who": "GuardB",
+     "anim": "fall"
+    },
+    {
      "type": "narration",
      "ref": "1.67",
-     "text": "He lifts it as if in play, strings it, and draws. The bow breaks in the middle. The sound is like a thunderbolt, and the earth shakes as if a mountain had burst. All fall senseless but Vishvamitra, Janaka and the two brothers."
+     "text": "He lifts it as if in play, strings it, and draws. The bow breaks in the middle. The sound is like a thunderbolt, and the earth shakes as if a mountain had burst. All fall senseless but Vishvamitra, Janaka and the two brothers.",
+     "faces": {
+      "Rama": "calm",
+      "Janaka": "surprise",
+      "Vishvamitra": "joy",
+      "Lakshmana": "joy"
+     },
+     "look": [
+      "Rama",
+      "Janaka",
+      "Vishvamitra",
+      "Lakshmana"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.67",
+     "who": "GuardA",
+     "to": [
+      -3.6,
+      -1.3
+     ],
+     "wait": false,
+     "speed": 1.5,
+     "faces": {
+      "GuardA": "surprise",
+      "GuardB": "surprise"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "1.67",
+     "who": "GuardB",
+     "to": [
+      3.8,
+      -1.9
+     ],
+     "wait": false,
+     "speed": 1.5
     },
     {
      "type": "say",
      "ref": "1.67",
      "who": "Janaka",
+     "to": "Vishvamitra",
      "text": "I have seen the strength of Rama, son of Dasharatha: a wonder beyond thought, which I had not looked for. With him as her husband, my daughter Sita will bring glory to the line of Janaka."
     },
     {
      "type": "say",
      "ref": "1.67",
      "who": "Janaka",
-     "text": "My vow that valour would win her is made true. Sita is dearer to me than life, and I give her to Rama. With your leave my ministers will drive swiftly to Ayodhya and bring the king."
+     "to": "Vishvamitra",
+     "text": "My vow that valour would win her is made true. Sita is dearer to me than life, and I give her to Rama. With your leave my ministers will drive swiftly to Ayodhya and bring the king.",
+     "faces": {
+      "Rama": "joy",
+      "Janaka": "joy"
+     }
     },
     {
      "type": "say",
@@ -2557,7 +4181,7 @@
      "model": "RamaWedding",
      "at": [
       0,
-      12
+      9
      ],
      "face": 180,
      "name": "Rama"
@@ -2566,92 +4190,197 @@
      "id": "Lakshmana",
      "model": "Lakshmana",
      "at": [
-      -2.5,
-      12.5
+      -1.8,
+      9.8
      ],
-     "face": 169
+     "face": 175
     },
     {
      "id": "Bharata",
      "model": "Bharata",
      "at": [
-      2.5,
-      12.5
+      1.8,
+      9.8
      ],
-     "face": 191
+     "face": 185
     },
     {
      "id": "Shatrughna",
      "model": "Shatrughna",
      "at": [
-      5,
-      13
+      3.4,
+      10.4
      ],
-     "face": 201
+     "face": 195
     },
     {
      "id": "Dasharatha",
      "model": "Dasharatha",
      "at": [
-      8,
-      9
+      3.6,
+      6.8
      ],
-     "face": 222
+     "face": 235
     },
     {
      "id": "Vasistha",
      "model": "Vasistha",
      "at": [
-      7.5,
-      -2
+      5.4,
+      1.4
      ],
-     "face": 285,
+     "face": 260,
      "name": "Vasishtha"
     },
     {
      "id": "Janaka",
      "model": "Janaka",
      "at": [
-      -7.5,
-      2
+      -2.4,
+      6
      ],
-     "face": 105
+     "face": 40
     },
     {
      "id": "Vishvamitra",
      "model": "Vishvamitra",
      "at": [
-      6,
-      -6
+      5.2,
+      -2.8
      ],
-     "face": 315
+     "face": 300
     },
     {
      "id": "Shatananda",
      "model": "Shatananda",
      "at": [
-      4.5,
-      -3.5
+      2.8,
+      -5.2
      ],
-     "face": 320
+     "face": 330
     }
    ],
    "beats": [
     {
      "type": "narration",
      "ref": "1.73",
-     "text": "At the auspicious hour called Vijaya, the four brothers, adorned and with the wedding thread tied, come to their father behind Vasishtha and the other sages."
+     "text": "At the auspicious hour called Vijaya, the four brothers, adorned and with the wedding thread tied, come to their father behind Vasishtha and the other sages.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "joy",
+      "Bharata": "joy",
+      "Shatrughna": "joy",
+      "Dasharatha": "love",
+      "Vasistha": "joy",
+      "Janaka": "joy",
+      "Vishvamitra": "joy",
+      "Shatananda": "joy"
+     },
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Bharata",
+      "Shatrughna"
+     ]
     },
     {
      "type": "say",
      "ref": "1.73",
      "who": "Janaka",
+     "to": "Vasistha",
      "text": "What keeper bars the door? Whose word does the king wait for? This kingdom is his own house. My daughters have come to the altar, bright as flames. Let all be done without delay."
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Vasistha",
+     "to": [
+      1.7,
+      0.6
+     ],
+     "wait": false,
+     "speed": 1.5
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Shatananda",
+     "to": [
+      0.9,
+      -1.7
+     ],
+     "wait": false,
+     "speed": 1.5
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Vishvamitra",
+     "to": [
+      2.6,
+      -1.4
+     ],
+     "wait": false,
+     "speed": 1.5
     },
     {
      "type": "narration",
      "ref": "1.73",
-     "text": "Vasishtha, with Vishvamitra and Shatananda, prepares the altar with sandal and flowers, golden vessels, sprouted grain and incense. He lights the fire and makes the offerings with mantras."
+     "text": "Vasishtha, with Vishvamitra and Shatananda, prepares the altar with sandal and flowers, golden vessels, sprouted grain and incense. He lights the fire and makes the offerings with mantras.",
+     "faces": {
+      "Vasistha": "calm",
+      "Shatananda": "calm",
+      "Vishvamitra": "calm"
+     },
+     "look": [
+      "Vasistha",
+      "Vishvamitra",
+      "Shatananda"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Janaka",
+     "to": [
+      -3.4,
+      3.4
+     ],
+     "wait": false,
+     "speed": 1.5
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Vasistha",
+     "to": [
+      5.4,
+      1.4
+     ],
+     "wait": false,
+     "speed": 1.5
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Shatananda",
+     "to": [
+      2.8,
+      -5.2
+     ],
+     "wait": false,
+     "speed": 1.5
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Vishvamitra",
+     "to": [
+      5.2,
+      -2.8
+     ],
+     "wait": false,
+     "speed": 1.5
     },
     {
      "type": "enter",
@@ -2660,10 +4389,10 @@
       "id": "Sita",
       "model": "SitaWedding",
       "at": [
-       -3,
-       4.5
+       -2.4,
+       4.4
       ],
-      "face": 72,
+      "face": 60,
       "name": "Sita"
      }
     },
@@ -2674,10 +4403,10 @@
       "id": "Urmila",
       "model": "Urmila",
       "at": [
-       -6,
+       -4.8,
        6
       ],
-      "face": 90
+      "face": 75
      }
     },
     {
@@ -2687,10 +4416,10 @@
       "id": "Mandavi",
       "model": "Mandavi",
       "at": [
-       -7.5,
-       7.5
+       -6.2,
+       7.4
       ],
-      "face": 101,
+      "face": 80,
       "name": "Mandavi"
      }
     },
@@ -2701,10 +4430,10 @@
       "id": "Shrutakirti",
       "model": "Shrutakirti",
       "at": [
-       -9,
-       9
+       -7.6,
+       8.8
       ],
-      "face": 108,
+      "face": 80,
       "name": "Shrutakirti"
      }
     },
@@ -2712,16 +4441,26 @@
      "type": "goto",
      "ref": "1.73",
      "to": [
-      0,
-      5.5
+      -0.2,
+      4.8
      ],
-     "objective": "Come to the altar and stand before Sita"
+     "objective": "Come to the altar and stand before Sita",
+     "faces": {
+      "Sita": "love",
+      "Urmila": "joy",
+      "Mandavi": "joy",
+      "Shrutakirti": "joy",
+      "Rama": "love"
+     }
     },
     {
      "type": "say",
      "ref": "1.73",
      "who": "Janaka",
-     "text": "This is Sita, my daughter, your companion in every duty. Accept her, and be blessed. Take her hand in yours. She will be devoted and will follow you always, like your own shadow."
+     "text": "This is Sita, my daughter, your companion in every duty. Accept her, and be blessed. Take her hand in yours. She will be devoted and will follow you always, like your own shadow.",
+     "faces": {
+      "Sita": "love"
+     }
     },
     {
      "type": "act",
@@ -2734,7 +4473,15 @@
     {
      "type": "narration",
      "ref": "1.73",
-     "text": "Janaka pours into Rama's palm the water hallowed by mantras. The gods and sages cry out in praise, and flowers fall like rain."
+     "text": "Janaka pours into Rama's palm the water hallowed by mantras. The gods and sages cry out in praise, and flowers fall like rain.",
+     "faces": {
+      "Janaka": "joy"
+     },
+     "look": [
+      "Janaka",
+      "Rama",
+      "Sita"
+     ]
     },
     {
      "type": "say",
@@ -2747,27 +4494,86 @@
      "ref": "1.73",
      "who": "Lakshmana",
      "to": [
-      -4,
-      8
-     ]
+      -3.2,
+      7.6
+     ],
+     "wait": false
     },
     {
      "type": "move",
      "ref": "1.73",
      "who": "Bharata",
      "to": [
-      -5.5,
-      9.5
-     ]
+      -4.6,
+      9
+     ],
+     "wait": false
     },
     {
      "type": "move",
      "ref": "1.73",
      "who": "Shatrughna",
      "to": [
-      -7,
-      11
+      -6,
+      10.4
      ]
+    },
+    {
+     "type": "turn",
+     "ref": "1.73",
+     "who": "Lakshmana",
+     "to": "Urmila",
+     "faces": {
+      "Lakshmana": "love",
+      "Bharata": "love",
+      "Shatrughna": "love"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "1.73",
+     "who": "Bharata",
+     "to": "Mandavi"
+    },
+    {
+     "type": "turn",
+     "ref": "1.73",
+     "who": "Shatrughna",
+     "to": "Shrutakirti"
+    },
+    {
+     "type": "turn",
+     "ref": "1.73",
+     "who": "Urmila",
+     "to": "Lakshmana",
+     "faces": {
+      "Urmila": "love",
+      "Mandavi": "love",
+      "Shrutakirti": "love"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "1.73",
+     "who": "Mandavi",
+     "to": "Bharata"
+    },
+    {
+     "type": "turn",
+     "ref": "1.73",
+     "who": "Shrutakirti",
+     "to": "Shatrughna"
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Sita",
+     "to": [
+      -3.2,
+      1.2
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
@@ -2779,6 +4585,17 @@
      "objective": "Walk around the fire with Sita"
     },
     {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Sita",
+     "to": [
+      -1.4,
+      -3
+     ],
+     "wait": false,
+     "speed": 2
+    },
+    {
      "type": "goto",
      "ref": "1.73",
      "to": [
@@ -2786,6 +4603,17 @@
       -4
      ],
      "objective": "Walk around the fire"
+    },
+    {
+     "type": "move",
+     "ref": "1.73",
+     "who": "Sita",
+     "to": [
+      3,
+      -1.2
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
@@ -2801,12 +4629,33 @@
      "ref": "1.73",
      "objective": "Complete the three rounds of the sacred fire",
      "prompt": "Walk the rounds",
-     "seconds": 3
+     "seconds": 3,
+     "anim": "pray"
     },
     {
      "type": "narration",
      "ref": "1.73",
-     "text": "Flowers fall, drums sound in heaven, and apsarases dance while gandharvas sing. So the four sons of Raghu's line are wed, and Dasharatha follows them to their lodging, gazing on his sons and their brides."
+     "text": "Flowers fall, drums sound in heaven, and apsarases dance while gandharvas sing. So the four sons of Raghu's line are wed, and Dasharatha follows them to their lodging, gazing on his sons and their brides.",
+     "faces": {
+      "Rama": "joy",
+      "Sita": "joy",
+      "Dasharatha": "love"
+     },
+     "look": [
+      "Dasharatha",
+      "Rama",
+      "Sita"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "model": "fire_pit",
+     "at": [
+      0,
+      0
+     ],
+     "face": 0
     }
    ]
   },
@@ -2815,7 +4664,7 @@
    "title": "Rama and Parashurama",
    "source": {
     "from": 74,
-    "to": 76
+    "to": 77
    },
    "environment": "forest",
    "time": "day",
@@ -2826,70 +4675,165 @@
      "id": "Rama",
      "model": "Rama",
      "at": [
-      -1,
-      9
+      -0.9,
+      11.2
      ],
-     "face": 174
+     "face": 180
     },
     {
      "id": "Lakshmana",
      "model": "Lakshmana",
      "at": [
-      -3.5,
-      10
+      -2.3,
+      12.2
      ],
-     "face": 161,
+     "face": 180,
      "weapon": "lakshmana_bow"
     },
     {
      "id": "Dasharatha",
      "model": "Dasharatha",
      "at": [
-      2,
-      8
+      1.1,
+      10.6
      ],
-     "face": 194
+     "face": 180
     },
     {
      "id": "Vasistha",
      "model": "Vasistha",
      "at": [
-      5,
-      8
+      2.7,
+      11.6
      ],
-     "face": 270,
+     "face": 180,
      "name": "Vasishtha"
     },
     {
      "id": "Bharata",
      "model": "Bharata",
      "at": [
-      -6,
-      11
+      -1.2,
+      13.4
      ],
-     "face": 151
+     "face": 180
     },
     {
      "id": "Shatrughna",
      "model": "Shatrughna",
      "at": [
-      7,
-      11
+      1,
+      13.6
      ],
-     "face": 212
+     "face": 180
     }
    ],
    "beats": [
     {
+     "type": "move",
+     "ref": "1.74",
+     "who": "Rama",
+     "to": [
+      -0.9,
+      0.6
+     ],
+     "wait": false,
+     "speed": 1.2
+    },
+    {
+     "type": "move",
+     "ref": "1.74",
+     "who": "Dasharatha",
+     "to": [
+      1.4,
+      0.2
+     ],
+     "wait": false,
+     "speed": 1.2
+    },
+    {
+     "type": "move",
+     "ref": "1.74",
+     "who": "Vasistha",
+     "to": [
+      2.8,
+      1.4
+     ],
+     "wait": false,
+     "speed": 1.2
+    },
+    {
+     "type": "move",
+     "ref": "1.74",
+     "who": "Lakshmana",
+     "to": [
+      -2.3,
+      1.6
+     ],
+     "wait": false,
+     "speed": 1.2
+    },
+    {
+     "type": "move",
+     "ref": "1.74",
+     "who": "Bharata",
+     "to": [
+      -1.2,
+      2.8
+     ],
+     "wait": false,
+     "speed": 1.2
+    },
+    {
+     "type": "move",
+     "ref": "1.74",
+     "who": "Shatrughna",
+     "to": [
+      1,
+      3
+     ],
+     "wait": false,
+     "speed": 1.2
+    },
+    {
      "type": "narration",
      "ref": "1.74",
-     "text": "Vishvamitra has left for the northern mountains. On the road home to Ayodhya, birds scream fearfully around the king, while the beasts of the earth pass him on the auspicious side."
+     "text": "Vishvamitra has left for the northern mountains. On the road home to Ayodhya, birds scream fearfully around the king, while the beasts of the earth pass him on the auspicious side.",
+     "faces": {
+      "Dasharatha": "fear",
+      "Vasistha": "calm",
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Bharata": "surprise",
+      "Shatrughna": "surprise"
+     },
+     "look": [
+      "Dasharatha",
+      "Rama",
+      "Vasistha",
+      "Lakshmana"
+     ]
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Vasistha",
+     "to": "Dasharatha"
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Dasharatha",
+     "to": "Vasistha"
     },
     {
      "type": "say",
      "ref": "1.74",
      "who": "Vasistha",
-     "text": "The birds foretell a great danger from heaven, my king. The beasts foretell that it will pass. Let go of your distress."
+     "text": "The birds foretell a great danger from heaven, my king. The beasts foretell that it will pass. Let go of your distress.",
+     "faces": {
+      "Dasharatha": "fear"
+     }
     },
     {
      "type": "set",
@@ -2900,7 +4844,21 @@
     {
      "type": "narration",
      "ref": "1.74",
-     "text": "A wind rises that shakes the earth and fells great trees. Darkness covers the sun and dust buries the army. Only the king, his sons, Vasishtha and the sages keep their senses."
+     "text": "A wind rises that shakes the earth and fells great trees. Darkness covers the sun and dust buries the army. Only the king, his sons, Vasishtha and the sages keep their senses.",
+     "faces": {
+      "Dasharatha": "fear",
+      "Vasistha": "resolve",
+      "Rama": "calm",
+      "Lakshmana": "resolve",
+      "Bharata": "fear",
+      "Shatrughna": "fear"
+     },
+     "look": [
+      "Dasharatha",
+      "Rama",
+      "Vasistha",
+      "Lakshmana"
+     ]
     },
     {
      "type": "enter",
@@ -2910,70 +4868,186 @@
       "model": "Parashurama",
       "at": [
        0,
-       -6
+       -10
       ],
       "face": 0,
-      "weapon": "rama_bow"
+      "weapon": "rama_bow",
+      "back": "parashu"
+     },
+     "faces": {
+      "Parashurama": "anger"
      }
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Rama",
+     "to": "Parashurama"
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Dasharatha",
+     "to": "Parashurama"
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Vasistha",
+     "to": "Parashurama"
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Lakshmana",
+     "to": "Parashurama"
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Bharata",
+     "to": "Parashurama"
+    },
+    {
+     "type": "turn",
+     "ref": "1.74",
+     "who": "Shatrughna",
+     "to": "Parashurama"
+    },
+    {
+     "type": "move",
+     "ref": "1.74",
+     "who": "Parashurama",
+     "to": [
+      0,
+      -3.3
+     ],
+     "wait": false,
+     "speed": 1.3
     },
     {
      "type": "narration",
      "ref": "1.74",
-     "text": "Out of the dark comes the son of Jamadagni, hard to look upon as the fire at the end of an age. His hair is matted, his axe is on his shoulder, and in his hand are a bow like massed lightning and an arrow."
+     "text": "Out of the dark comes the son of Jamadagni, hard to look upon as the fire at the end of an age. His hair is matted, his axe is on his shoulder, and in his hand are a bow like massed lightning and an arrow.",
+     "look": [
+      "Parashurama",
+      "Dasharatha",
+      "Rama"
+     ]
     },
     {
      "type": "say",
      "ref": "1.75",
      "who": "Parashurama",
-     "text": "Rama, son of Dasharatha, I have heard how you broke the bow of Shiva. I have brought another: the great bow of Vishnu, which came to me from my father Jamadagni. Set an arrow to it and draw. Then I will give you single combat."
+     "text": "Rama, son of Dasharatha, I have heard how you broke the bow of Shiva. I have brought another: the great bow of Vishnu, which came to me from my father Jamadagni. Set an arrow to it and draw. Then I will give you single combat.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "anger",
+      "Bharata": "surprise",
+      "Shatrughna": "surprise",
+      "Dasharatha": "fear"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "1.75",
+     "who": "Dasharatha",
+     "to": "Parashurama"
+    },
+    {
+     "type": "anim",
+     "ref": "1.75",
+     "who": "Dasharatha",
+     "anim": "pray",
+     "faces": {
+      "Dasharatha": "fear"
+     }
     },
     {
      "type": "say",
      "ref": "1.75",
      "who": "Dasharatha",
-     "text": "You are a Brahman whose anger against kshatriyas is long since stilled. You gave up arms before Indra, gave the earth to Kashyapa and went to Mount Mahendra. Spare my sons, who are boys. If Rama dies, none of us will live."
+     "text": "You are a Brahman whose anger against kshatriyas is long since stilled. You gave up arms before Indra, gave the earth to Kashyapa and went to Mount Mahendra. Spare my sons, who are boys. If Rama dies, none of us will live.",
+     "faces": {
+      "Parashurama": "scorn",
+      "Rama": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "1.75",
      "who": "Parashurama",
-     "text": "Vishvakarma made two bows. The one you broke was Shiva's. This is the bow of Vishnu, and not its lesser. For my father's murder I swept the kshatriyas from the earth again and again. Hold to your duty as a kshatriya, Rama, and take it."
+     "text": "Vishvakarma made two bows. The one you broke was Shiva's. This is the bow of Vishnu, and not its lesser. For my father's murder I swept the kshatriyas from the earth again and again. Hold to your duty as a kshatriya, Rama, and take it.",
+     "faces": {
+      "Dasharatha": "weep",
+      "Rama": "resolve"
+     }
     },
     {
      "type": "say",
      "ref": "1.76",
      "who": "Rama",
-     "text": "I have heard what you did to clear your debt to your father, and I honour it. But you slight me as if I were weak and unfit for a warrior's duty. See my strength today."
+     "text": "I have heard what you did to clear your debt to your father, and I honour it. But you slight me as if I were weak and unfit for a warrior's duty. See my strength today.",
+     "faces": {
+      "Parashurama": "scorn",
+      "Lakshmana": "resolve",
+      "Dasharatha": "fear"
+     }
     },
     {
      "type": "goto",
      "ref": "1.76",
      "to": [
       0,
-      -2.5
+      -2.6
      ],
-     "objective": "Step up to Parashurama"
+     "objective": "Step up to Parashurama",
+     "faces": {
+      "Rama": "resolve"
+     }
     },
     {
      "type": "act",
      "ref": "1.76",
      "objective": "Take the bow of Vishnu and its arrow from his hand",
      "prompt": "Take the bow",
-     "anim": "throw",
-     "target": "Parashurama"
+     "anim": "idle",
+     "target": "Parashurama",
+     "faces": {
+      "Parashurama": "surprise"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "1.76",
+     "who": "Parashurama",
+     "weapon": ""
+    },
+    {
+     "type": "dress",
+     "ref": "1.76",
+     "who": "Rama",
+     "weapon": "rama_bow"
     },
     {
      "type": "hold",
      "ref": "1.76",
      "objective": "String the bow and set the arrow",
      "prompt": "Draw the bow",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Dasharatha": "surprise",
+      "Lakshmana": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "1.76",
      "who": "Rama",
-     "text": "You are a Brahman, and kin to Vishvamitra, so I will not loose this deadly arrow at your life. But Vishnu's arrow never flies in vain. Which shall I destroy: your power to move at will, or the matchless worlds won by your penance?"
+     "text": "You are a Brahman, and kin to Vishvamitra, so I will not loose this deadly arrow at your life. But Vishnu's arrow never flies in vain. Which shall I destroy: your power to move at will, or the matchless worlds won by your penance?",
+     "faces": {
+      "Parashurama": "fear"
+     }
     },
     {
      "type": "enter",
@@ -3004,7 +5078,22 @@
     {
      "type": "narration",
      "ref": "1.76",
-     "text": "Brahma and the gods gather to watch. The worlds stand stunned, and the son of Jamadagni, his power gone from him, gazes at Rama."
+     "text": "Brahma and the gods gather to watch. The worlds stand stunned, and the son of Jamadagni, his power gone from him, gazes at Rama.",
+     "faces": {
+      "Parashurama": "surprise",
+      "Brahma": "calm",
+      "Indra": "calm",
+      "Rama": "resolve",
+      "Bharata": "surprise",
+      "Shatrughna": "surprise",
+      "Vasistha": "calm"
+     },
+     "look": [
+      "Parashurama",
+      "Rama",
+      "Brahma",
+      "Indra"
+     ]
     },
     {
      "type": "exit",
@@ -3020,14 +5109,22 @@
      "type": "say",
      "ref": "1.76",
      "who": "Parashurama",
-     "text": "I gave Kashyapa the earth and may not rest a night on it. Leave me my movement and destroy the worlds I won. By your touch on this bow I know you: the imperishable, slayer of Madhu. To be turned back by the lord of the three worlds is no shame. Loose the arrow."
+     "text": "I gave Kashyapa the earth and may not rest a night on it. Leave me my movement and destroy the worlds I won. By your touch on this bow I know you: the imperishable, slayer of Madhu. To be turned back by the lord of the three worlds is no shame. Loose the arrow.",
+     "faces": {
+      "Rama": "calm",
+      "Dasharatha": "surprise"
+     }
     },
     {
      "type": "act",
      "ref": "1.76",
      "objective": "Release the arrow of Vishnu",
      "prompt": "Loose the arrow",
-     "anim": "bow_shoot"
+     "anim": "bow_shoot",
+     "faces": {
+      "Parashurama": "calm",
+      "Rama": "resolve"
+     }
     },
     {
      "type": "set",
@@ -3036,14 +5133,189 @@
      "time": "day"
     },
     {
+     "type": "move",
+     "ref": "1.76",
+     "who": "Rama",
+     "to": [
+      0,
+      -1.5
+     ],
+     "speed": 1.5,
+     "faces": {
+      "Rama": "calm",
+      "Dasharatha": "joy",
+      "Lakshmana": "joy",
+      "Bharata": "joy",
+      "Shatrughna": "joy",
+      "Vasistha": "joy"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "1.76",
+     "who": "Rama",
+     "to": "Parashurama"
+    },
+    {
+     "type": "turn",
+     "ref": "1.76",
+     "who": "Parashurama",
+     "to": "Rama"
+    },
+    {
+     "type": "anim",
+     "ref": "1.76",
+     "who": "Parashurama",
+     "anim": "bow_down"
+    },
+    {
+     "type": "anim",
+     "ref": "1.76",
+     "who": "Dasharatha",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "1.76",
+     "who": "Parashurama",
+     "to": [
+      -1.4,
+      -1.5
+     ],
+     "speed": 2
+    },
+    {
+     "type": "move",
+     "ref": "1.76",
+     "who": "Parashurama",
+     "to": [
+      0,
+      -0.1
+     ],
+     "speed": 2
+    },
+    {
+     "type": "move",
+     "ref": "1.76",
+     "who": "Parashurama",
+     "to": [
+      1.4,
+      -1.5
+     ],
+     "speed": 2
+    },
+    {
+     "type": "move",
+     "ref": "1.76",
+     "who": "Parashurama",
+     "to": [
+      0,
+      -14
+     ],
+     "wait": false,
+     "speed": 1.4
+    },
+    {
      "type": "narration",
      "ref": "1.76",
-     "text": "The worlds he won by penance are destroyed, and the darkness lifts from every quarter. Parashurama praises Rama, walks around him in reverence, and departs for Mahendra."
+     "text": "The worlds he won by penance are destroyed, and the darkness lifts from every quarter. Parashurama praises Rama, walks around him in reverence, and departs for Mahendra.",
+     "look": [
+      "Parashurama",
+      "Rama",
+      "Dasharatha"
+     ]
     },
     {
      "type": "exit",
      "ref": "1.76",
      "who": "Parashurama"
+    },
+    {
+     "type": "enter",
+     "ref": "1.77",
+     "actor": {
+      "id": "Varuna",
+      "model": "Varuna",
+      "at": [
+       0,
+       -4.2
+      ],
+      "face": 0
+     },
+     "faces": {
+      "Varuna": "calm"
+     }
+    },
+    {
+     "type": "act",
+     "ref": "1.77",
+     "objective": "Give the bow of Vishnu into Varuna's keeping",
+     "prompt": "Give the bow",
+     "target": "Varuna",
+     "anim": "idle"
+    },
+    {
+     "type": "dress",
+     "ref": "1.77",
+     "who": "Rama",
+     "weapon": ""
+    },
+    {
+     "type": "dress",
+     "ref": "1.77",
+     "who": "Varuna",
+     "weapon": "rama_bow"
+    },
+    {
+     "type": "goto",
+     "ref": "1.77",
+     "to": [
+      1.3,
+      -0.7
+     ],
+     "objective": "Go to your father"
+    },
+    {
+     "type": "exit",
+     "ref": "1.77",
+     "who": "Varuna"
+    },
+    {
+     "type": "turn",
+     "ref": "1.77",
+     "who": "Rama",
+     "to": "Dasharatha"
+    },
+    {
+     "type": "say",
+     "ref": "1.77",
+     "who": "Rama",
+     "text": "Parashurama has gone his way, father. Let the army that you guard go on toward Ayodhya.",
+     "faces": {
+      "Rama": "calm",
+      "Dasharatha": "love"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "1.77",
+     "who": "Dasharatha",
+     "anim": "embrace",
+     "faces": {
+      "Dasharatha": "joy",
+      "Rama": "love"
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "1.77",
+     "text": "Dasharatha folds his son in his arms and kisses his brow, as glad as if he and his sons were born again. Then they go on to Ayodhya, where banners fly and the streets are strewn with flowers.",
+     "look": [
+      "Dasharatha",
+      "Rama",
+      "Lakshmana",
+      "Bharata"
+     ]
     }
    ]
   }

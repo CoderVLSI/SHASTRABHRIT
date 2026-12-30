@@ -229,6 +229,7 @@ func _spawn(group: Group) -> void:
 			foe = Fighter.new()
 			var look := enemy.duplicate()
 			look["at"] = [0, 0]
+			look["mood"] = "anger"
 			foe.actor = Actor.create(look)
 			foe.actor.position = _spawn_place(enemy, foe.actor.radius)
 			if group.boss:
@@ -1165,7 +1166,7 @@ func _close_in(foe: Fighter, delta: float) -> void:
 		walk = Vector3.UP.cross(toward) * 0.3 * signf(sin(foe.orbit) + 0.01)
 	if actor.is_acting("roar") or actor.is_acting("hit"):
 		walk = Vector3.ZERO
-	actor.drive = walk * foe.pace()
+	actor.drive = _steer(foe, walk) * foe.pace()
 	actor.facing = toward
 	if foe.cooldown > 0.0 or actor.is_acting("roar"):
 		return
@@ -1179,6 +1180,29 @@ func _close_in(foe: Fighter, delta: float) -> void:
 			_begin(foe, foe.attack)
 	elif gap < 26.0:
 		_begin(foe, foe.attack)
+
+
+## `walk` turned aside as far as it takes to go round a hut or a pillar in the way.
+func _steer(who: Fighter, walk: Vector3) -> Vector3:
+	if walk == Vector3.ZERO or _clear(who, walk):
+		return walk
+	for side: float in [who.detour, -who.detour]:
+		for turn: float in [0.5, 1.0, 1.5, 2.0]:
+			var way := walk.rotated(Vector3.UP, turn * side)
+			if _clear(who, way):
+				who.detour = side
+				return way
+	return walk
+
+
+func _clear(who: Fighter, way: Vector3) -> bool:
+	var from := who.position() + Vector3.UP * 0.6
+	return not _wall(from, from + way.normalized() * (who.actor.radius + 1.3))
+
+
+func _wall(from: Vector3, to: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(from, to, 1)
+	return not get_viewport().world_3d.direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _attackers(target: Fighter) -> int:
@@ -1709,7 +1733,7 @@ func _update_ally(ally: Fighter, delta: float) -> void:
 		return
 	var wanted := 9.0 if shoots else 0.6
 	if gap > wanted + (3.0 if shoots else 0.3):
-		actor.drive = toward * ally.speed
+		actor.drive = _steer(ally, toward) * ally.speed
 	elif shoots and gap < 4.0:
 		actor.drive = -toward * ally.speed * 0.6
 	else:
@@ -1762,12 +1786,14 @@ func _drive_bot(delta: float) -> void:
 		elif gap > 13.0:
 			move = toward
 		move += Vector3.UP.cross(toward) * 0.6 * _bot_strafe
+		if _wall(hero.actor.chest(), target.actor.chest()):
+			move = _steer(hero, toward)
 		if here.length() > 28.0:
 			move = -here.normalized()
 			_bot_strafe = -_bot_strafe if _bot_think <= 0.0 else _bot_strafe
 		_controller.bot_move = move.limit_length(1.0)
 	elif gap > 0.9:
-		_controller.bot_move = toward
+		_controller.bot_move = _steer(hero, toward)
 	# In a fight the text loses, the bot stops saving itself after a while.
 	if _end != "fall" or _time < 20.0:
 		var way := _fx.way_out(here, 0.45)

@@ -11,12 +11,26 @@ var time := ""
 var weather := ""
 
 var _props: WorldProps
+var canopies: Array[AABB] = []
+var _soft: Array[Array] = []
 var _root: Node3D
 var _sun: DirectionalLight3D
 var _lamps: Array[OmniLight3D] = []
 var _clock := 0.0
 var _next_flash := 6.0
 var _flash := 0.0
+
+
+## One of the world's own models, such as "leaf_hut", for a scene that needs one more. "couch" is the
+## bed of the palace chamber.
+func piece_of(file: String) -> Node3D:
+	var made := Node3D.new()
+	for piece: Array in _props.models.pieces("@royal_chamber/Couch" if file == "couch" else "@" + file):
+		var node := MeshInstance3D.new()
+		node.mesh = piece[0]
+		node.transform = piece[1]
+		made.add_child(node)
+	return made
 
 
 ## Clears whatever stood before, then builds. Unknown names fall back rather than leave an empty world.
@@ -28,6 +42,8 @@ func build(p_environment: String, p_time: String, p_weather: String) -> void:
 	if _props == null:
 		_props = WorldProps.new()
 	var seed_text := "shastrabhrit/" + environment
+	canopies = []
+	_soft = []
 	_root = Node3D.new()
 	_root.name = "World"
 	var stage := WorldStage.new(_props, _root, seed_text)
@@ -46,6 +62,8 @@ func build(p_environment: String, p_time: String, p_weather: String) -> void:
 		if look.has("deck"):
 			_cloud_deck(stage, look["deck"])
 		stage.finish()
+		canopies = stage.canopies
+		_soft = stage.soft
 	_floor_and_wall(stage.body)
 	_sun = null
 	if not own_light:
@@ -67,6 +85,16 @@ func replacement_scene_path(p_environment: String) -> String:
 		if ResourceLoader.exists(path, "PackedScene"):
 			return path
 	return ""
+
+
+## Presses flat the ferns and grass where someone falls, who would otherwise lie inside them.
+func flatten(at: Vector3, radius: float) -> void:
+	for plant in _soft:
+		var node: MultiMeshInstance3D = plant[0]
+		var xf := node.multimesh.get_instance_transform(plant[1])
+		var spot := node.position + xf.origin
+		if Vector2(spot.x - at.x, spot.z - at.z).length() < radius:
+			node.multimesh.set_instance_transform(plant[1], xf.scaled_local(Vector3(0.6, 0.02, 0.6)))
 
 
 func clear() -> void:

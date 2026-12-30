@@ -47,7 +47,8 @@
     "Tara": "4b5kzZ29qDMjdWQZVvVz",
     "Svayamprabha": "ZthnDvLLxYzM9qeFVSJe",
     "Sampati": "LuN0fbpldemhhWn9yLaT",
-    "Angada": "TPD092i1fgGB31iYa93J"
+    "Angada": "TPD092i1fgGB31iYa93J",
+    "Prahasta": "o7jrBY5t3RadnkTqEitx"
   },
   "fallback": {
     "male": "uMLEXQ5wQsPNBV2zP5Gz",
@@ -72,7 +73,10 @@
     "Simhika",
     "Lanka",
     "Svayamprabha",
-    "Sarama"
+    "Sarama",
+    "Dhanyamalini",
+    "Vinata",
+    "Vikata"
   ],
   "denoise": [
     "Sita",

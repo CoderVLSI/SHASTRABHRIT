@@ -52,7 +52,17 @@
     {
      "type": "narration",
      "ref": "4.3",
-     "text": "Sugriva, watching from Rishyamuka, has sent Hanuman to the two armed strangers in the forest below. Hanuman lays aside his vanara form and goes to them."
+     "text": "Sugriva, watching from Rishyamuka, has sent Hanuman to the two armed strangers in the forest below. Hanuman lays aside his vanara form and goes to them.",
+     "look": [
+      "Hanuman",
+      "Rama",
+      "Lakshmana"
+     ],
+     "faces": {
+      "Hanuman": "calm",
+      "Rama": "sorrow",
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "act",
@@ -71,7 +81,7 @@
      "ref": "4.3",
      "to": [
       0,
-      0
+      -2
      ],
      "objective": "Go to the two strangers"
     },
@@ -80,13 +90,24 @@
      "ref": "4.3",
      "objective": "Greet them with respect",
      "prompt": "Bow",
-     "anim": "bow_down"
+     "anim": "bow_down",
+     "target": "Rama"
+    },
+    {
+     "type": "anim",
+     "ref": "4.3",
+     "who": "Hanuman",
+     "anim": "idle"
     },
     {
      "type": "say",
      "ref": "4.3",
      "who": "Hanuman",
-     "text": "You look like royal sages, or gods, though you wear the bark of ascetics. Your bows shine like Indra's. What brings you to this forest, brave ones?"
+     "text": "You look like royal sages, or gods, though you wear the bark of ascetics. Your bows shine like Indra's. What brings you to this forest, brave ones?",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "surprise"
+     }
     },
     {
      "type": "say",
@@ -98,61 +119,93 @@
      "type": "say",
      "ref": "4.3",
      "who": "Hanuman",
-     "text": "He has sent me. I am Hanuman, a vanara, son of the Wind and his minister. He wishes for your friendship."
+     "text": "He has sent me. I am Hanuman, a vanara, son of the Wind and his minister. He wishes for your friendship.",
+     "faces": {
+      "Rama": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "4.3",
      "who": "Rama",
-     "text": "This is the minister of the very Sugriva I am looking for. Answer him kindly, Lakshmana."
+     "text": "This is the minister of the very Sugriva I am looking for. Answer him kindly, Lakshmana.",
+     "faces": {
+      "Lakshmana": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.3",
      "who": "Rama",
-     "text": "No one speaks so who has not studied the Rig, Yajur and Sama Vedas. He has heard all of grammar; in so many words there was not one fault."
+     "to": "Lakshmana",
+     "text": "No one speaks so who has not studied the Rig, Yajur and Sama Vedas. He has heard all of grammar; in so many words there was not one fault.",
+     "faces": {
+      "Hanuman": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "4.3",
      "who": "Rama",
+     "to": "Lakshmana",
      "text": "Nothing in his face or brow was amiss. He was neither long nor halting, loud nor faint. Such speech would turn the heart of an enemy with sword raised."
     },
     {
      "type": "say",
      "ref": "4.3",
      "who": "Lakshmana",
-     "text": "We know of Sugriva's virtues, learned one, and it is he whom we seek. What you say on his behalf, we shall do."
+     "to": "Hanuman",
+     "text": "We know of Sugriva's virtues, learned one, and it is he whom we seek. What you say on his behalf, we shall do.",
+     "faces": {
+      "Hanuman": "joy",
+      "Lakshmana": "joy",
+      "Rama": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.4",
      "who": "Hanuman",
+     "to": "Rama",
      "text": "Why have you come to this hard forest, with your younger brother?"
     },
     {
      "type": "say",
      "ref": "4.4",
      "who": "Lakshmana",
-     "text": "This is Rama, eldest son of Dasharatha. He left his kingdom to keep his father's word, and a rakshasa has stolen his wife. Danu told us that Sugriva may know who did it."
+     "text": "This is Rama, eldest son of Dasharatha. He left his kingdom to keep his father's word, and a rakshasa has stolen his wife. Danu told us that Sugriva may know who did it.",
+     "faces": {
+      "Rama": "sorrow",
+      "Hanuman": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.4",
      "who": "Lakshmana",
-     "text": "He in whom all the world once found refuge now comes for refuge to Sugriva."
+     "text": "He in whom all the world once found refuge now comes for refuge to Sugriva.",
+     "faces": {
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.4",
      "who": "Hanuman",
-     "text": "Sugriva too has lost his kingdom and his wife. He and all of us will help you search for Sita. Come, let us go to him."
+     "text": "Sugriva too has lost his kingdom and his wife. He and all of us will help you search for Sita. Come, let us go to him.",
+     "faces": {
+      "Rama": "joy",
+      "Lakshmana": "joy"
+     }
     },
     {
      "type": "act",
      "ref": "4.4",
      "objective": "Take your own form again",
-     "prompt": "Cast off the disguise"
+     "prompt": "Cast off the disguise",
+     "faces": {
+      "Hanuman": "joy"
+     }
     },
     {
      "type": "dress",
@@ -165,12 +218,28 @@
      "ref": "4.4",
      "objective": "Carry the brothers to Sugriva",
      "prompt": "Lift them to your shoulders and leap",
-     "seconds": 3
+     "seconds": 3,
+     "anim": "kneel"
+    },
+    {
+     "type": "anim",
+     "ref": "4.4",
+     "who": "Hanuman",
+     "anim": "leap"
     },
     {
      "type": "narration",
      "ref": "4.4",
-     "text": "With both heroes on his back, Hanuman goes up to the mountain where Sugriva waits."
+     "text": "With both heroes on his back, Hanuman goes up to the mountain where Sugriva waits.",
+     "look": [
+      "Hanuman",
+      "Rama",
+      "Lakshmana"
+     ],
+     "faces": {
+      "Rama": "joy",
+      "Lakshmana": "joy"
+     }
     }
    ]
   },
@@ -191,7 +260,7 @@
      "model": "RamaForest",
      "at": [
       0,
-      5
+      2.6
      ],
      "face": 180,
      "weapon": "rama_bow",
@@ -201,8 +270,8 @@
      "id": "Lakshmana",
      "model": "LakshmanaForest",
      "at": [
-      3,
-      6
+      1.9,
+      3.4
      ],
      "face": 180,
      "weapon": "lakshmana_bow",
@@ -212,8 +281,8 @@
      "id": "Hanuman",
      "model": "Hanuman",
      "at": [
-      3,
-      0
+      2.3,
+      0.6
      ],
      "face": -60
     },
@@ -232,13 +301,25 @@
      "type": "say",
      "ref": "4.5",
      "who": "Hanuman",
-     "text": "This is Rama, true in valour. While he lived in the forest a rakshasa stole his wife, and he has come to you for shelter. Receive these brothers with honour."
+     "to": "Sugriva",
+     "text": "This is Rama, true in valour. While he lived in the forest a rakshasa stole his wife, and he has come to you for shelter. Receive these brothers with honour.",
+     "faces": {
+      "Hanuman": "joy",
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Sugriva": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.5",
      "who": "Sugriva",
-     "text": "It is my honour and my gain that you wish for friendship with a vanara. If it pleases you, here is my arm held out. Take my hand, and let the bond be firm."
+     "to": "Rama",
+     "text": "It is my honour and my gain that you wish for friendship with a vanara. If it pleases you, here is my arm held out. Take my hand, and let the bond be firm.",
+     "faces": {
+      "Sugriva": "joy",
+      "Rama": "joy"
+     }
     },
     {
      "type": "act",
@@ -246,7 +327,20 @@
      "objective": "Accept the friendship",
      "prompt": "Clasp Sugriva's hand",
      "anim": "embrace",
-     "target": "Sugriva"
+     "target": "Sugriva",
+     "faces": {
+      "Rama": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.5",
+     "who": "Rama",
+     "to": [
+      0,
+      1.9
+     ],
+     "wait": false
     },
     {
      "type": "anim",
@@ -255,9 +349,54 @@
      "anim": "kneel"
     },
     {
+     "type": "set",
+     "ref": "4.5",
+     "props": [
+      {
+       "model": "fire_pit",
+       "at": [
+        0.9,
+        0.5
+       ],
+       "face": 0
+      }
+     ]
+    },
+    {
      "type": "narration",
      "ref": "4.5",
-     "text": "Hanuman kindles fire from two sticks, honours it with flowers, and sets it blazing between them."
+     "text": "Hanuman kindles fire from two sticks, honours it with flowers, and sets it blazing between them.",
+     "look": [
+      "Hanuman",
+      "Rama",
+      "Sugriva"
+     ],
+     "faces": {
+      "Rama": "calm",
+      "Sugriva": "calm",
+      "Lakshmana": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.5",
+     "who": "Hanuman",
+     "to": [
+      3.2,
+      -0.6
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.5",
+     "who": "Sugriva",
+     "to": [
+      0.6,
+      -1.5
+     ],
+     "wait": false,
+     "speed": 1.3
     },
     {
      "type": "goto",
@@ -272,50 +411,72 @@
      "type": "say",
      "ref": "4.5",
      "who": "Sugriva",
-     "text": "You are the friend of my heart. Our joy and our sorrow are one."
+     "text": "You are the friend of my heart. Our joy and our sorrow are one.",
+     "faces": {
+      "Sugriva": "joy",
+      "Rama": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "4.5",
      "who": "Sugriva",
-     "text": "My brother wronged me and drove me out. He took my wife. I live on this mountain in fear of Vali. Free me from that fear."
+     "text": "My brother wronged me and drove me out. He took my wife. I live on this mountain in fear of Vali. Free me from that fear.",
+     "faces": {
+      "Rama": "sorrow",
+      "Lakshmana": "sorrow",
+      "Sugriva": "sorrow",
+      "Hanuman": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.5",
      "who": "Rama",
-     "text": "I know that the fruit of friendship is help. I will kill that Vali who took your wife. These arrows do not fail. You will see him lie on the ground like a mountain split apart."
+     "text": "I know that the fruit of friendship is help. I will kill that Vali who took your wife. These arrows do not fail. You will see him lie on the ground like a mountain split apart.",
+     "faces": {
+      "Sugriva": "joy",
+      "Rama": "resolve",
+      "Hanuman": "joy",
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "narration",
      "ref": "4.5",
-     "text": "At that moment the left eye throbs in Sita, in Vali and in Ravana."
+     "text": "At that moment the left eye throbs in Sita, in Vali and in Ravana.",
+     "look": [
+      "Rama",
+      "Sugriva"
+     ]
     },
     {
      "type": "say",
      "ref": "4.6",
      "who": "Sugriva",
-     "text": "Give up your grief. Whether she is in the world below or in heaven, I will bring your wife back to you. This word of mine is true."
+     "text": "Give up your grief. Whether she is in the world below or in heaven, I will bring your wife back to you. This word of mine is true.",
+     "faces": {
+      "Rama": "sorrow",
+      "Sugriva": "resolve"
+     }
     },
     {
      "type": "say",
      "ref": "4.6",
      "who": "Sugriva",
-     "text": "We were five on this peak when I saw a rakshasa carry a woman through the sky. She was writhing, and crying \"Rama! Lakshmana!\" She let fall her upper cloth and ornaments. We have kept them."
+     "to": "Rama",
+     "text": "We were five on this peak when I saw a rakshasa carry a woman through the sky. She was writhing, and crying \"Rama! Lakshmana!\" She let fall her upper cloth and ornaments. We have kept them.",
+     "faces": {
+      "Rama": "sorrow",
+      "Lakshmana": "sorrow"
+     }
     },
     {
-     "type": "set",
+     "type": "dress",
      "ref": "4.6",
-     "props": [
-      {
-       "model": "ornament_bundle",
-       "at": [
-        0,
-        0.8
-       ],
-       "face": 0,
-       "scale": 1.5
-      }
+     "who": "Sugriva",
+     "carry": [
+      "ornament_bundle"
      ]
     },
     {
@@ -324,13 +485,36 @@
      "objective": "Look at the ornaments",
      "prompt": "Take the bundle that Sugriva brings from the cave",
      "anim": "grieve",
-     "target": "Sugriva"
+     "target": "Sugriva",
+     "faces": {
+      "Rama": "weep",
+      "Sugriva": "sorrow",
+      "Lakshmana": "sorrow"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "4.6",
+     "who": "Sugriva",
+     "carry": []
+    },
+    {
+     "type": "dress",
+     "ref": "4.6",
+     "who": "Rama",
+     "weapon": "",
+     "carry": [
+      "ornament_bundle"
+     ]
     },
     {
      "type": "say",
      "ref": "4.6",
      "who": "Rama",
-     "text": "Lakshmana, look. This is Sita's upper cloth, and these are her ornaments. She dropped them as she was carried away."
+     "text": "Lakshmana, look. This is Sita's upper cloth, and these are her ornaments. She dropped them as she was carried away.",
+     "faces": {
+      "Rama": "weep"
+     }
     },
     {
      "type": "say",
@@ -342,7 +526,10 @@
      "type": "say",
      "ref": "4.6",
      "who": "Rama",
-     "text": "Tell me, Sugriva, where does that rakshasa live? By stealing her he has opened the door of his own death."
+     "text": "Tell me, Sugriva, where does that rakshasa live? By stealing her he has opened the door of his own death.",
+     "faces": {
+      "Rama": "anger"
+     }
     }
    ]
   },
@@ -353,9 +540,9 @@
     "from": 8,
     "to": 10
    },
-   "environment": "forest_dark",
-   "time": "night",
-   "weather": "mist",
+   "environment": "mountain",
+   "time": "day",
+   "weather": "clear",
    "player": "Sugriva",
    "cast": [
     {
@@ -368,20 +555,30 @@
      "face": 180
     },
     {
-     "id": "Vali",
-     "model": "Vali",
+     "id": "Rama",
      "at": [
       0,
-      0
+      1
      ],
-     "face": 0
+     "face": 0,
+     "model": "RamaForest",
+     "weapon": "rama_bow",
+     "name": "Rama"
     }
    ],
    "beats": [
     {
      "type": "narration",
      "ref": "4.8",
-     "text": "On the mountain Rama asks Sugriva how the enmity with his brother began. He will hear it truly, and weigh its cause. This is what Sugriva tells him."
+     "text": "On the mountain Rama asks Sugriva how the enmity with his brother began. He will hear it truly, and weigh its cause. This is what Sugriva tells him.",
+     "look": [
+      "Sugriva",
+      "Rama"
+     ],
+     "faces": {
+      "Sugriva": "sorrow",
+      "Rama": "calm"
+     }
     },
     {
      "type": "say",
@@ -390,16 +587,59 @@
      "text": "Vali was the elder. Our father loved him, and so did I. When our father died the ministers made him king, and I stood by him, bowed like a servant."
     },
     {
+     "type": "exit",
+     "ref": "4.9",
+     "who": "Rama"
+    },
+    {
+     "type": "set",
+     "ref": "4.9",
+     "environment": "forest_dark",
+     "time": "night",
+     "weather": "mist",
+     "props": [
+      {
+       "model": "cave_gate",
+       "at": [
+        0,
+        -10.5
+       ],
+       "face": 0
+      }
+     ]
+    },
+    {
+     "type": "enter",
+     "ref": "4.9",
+     "actor": {
+      "id": "Vali",
+      "model": "Vali",
+      "at": [
+       0,
+       1
+      ],
+      "face": 0
+     }
+    },
+    {
      "type": "say",
      "ref": "4.9",
      "who": "Sugriva",
-     "text": "He had an old quarrel over a woman with the demon Mayavi. One night, as the city slept, Mayavi came roaring to our gate. Vali rushed out, and I with him. The demon fled from us by moonlight into a hole hidden in the grass."
+     "to": "",
+     "text": "He had an old quarrel over a woman with the demon Mayavi. One night, as the city slept, Mayavi came roaring to our gate. Vali rushed out, and I with him. The demon fled from us by moonlight into a hole hidden in the grass.",
+     "faces": {
+      "Vali": "anger",
+      "Sugriva": "fear"
+     }
     },
     {
      "type": "say",
      "ref": "4.9",
      "who": "Vali",
-     "text": "Stay here at the mouth of the hole, Sugriva, and keep watch, until I have killed the enemy and come back."
+     "text": "Stay here at the mouth of the hole, Sugriva, and keep watch, until I have killed the enemy and come back.",
+     "faces": {
+      "Vali": "resolve"
+     }
     },
     {
      "type": "act",
@@ -408,6 +648,22 @@
      "prompt": "Swear at your brother's feet",
      "anim": "bow_down",
      "target": "Vali"
+    },
+    {
+     "type": "anim",
+     "ref": "4.9",
+     "who": "Sugriva",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "4.9",
+     "who": "Vali",
+     "to": [
+      0,
+      -9.4
+     ],
+     "speed": 5
     },
     {
      "type": "exit",
@@ -419,13 +675,20 @@
      "ref": "4.9",
      "objective": "Keep watch at the mouth of the cave",
      "prompt": "Wait for Vali",
-     "seconds": 6
+     "seconds": 6,
+     "anim": "idle",
+     "faces": {
+      "Sugriva": "fear"
+     }
     },
     {
      "type": "say",
      "ref": "4.9",
      "who": "Sugriva",
-     "text": "More than a year went by. Then blood came out, with foam. I heard the demon roar, but never my brother's voice. I believed that he was dead."
+     "text": "More than a year went by. Then blood came out, with foam. I heard the demon roar, but never my brother's voice. I believed that he was dead.",
+     "faces": {
+      "Sugriva": "weep"
+     }
     },
     {
      "type": "act",
@@ -438,7 +701,10 @@
      "type": "say",
      "ref": "4.9",
      "who": "Sugriva",
-     "text": "I offered water for him, in grief, and went home. I tried to hide it, but the ministers drew the truth from me, and together they crowned me."
+     "text": "I offered water for him, in grief, and went home. I tried to hide it, but the ministers drew the truth from me, and together they crowned me.",
+     "faces": {
+      "Sugriva": "sorrow"
+     }
     },
     {
      "type": "set",
@@ -455,9 +721,39 @@
       "model": "Vali",
       "at": [
        0,
-       -1
+       0.6
       ],
       "face": 0
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "4.9",
+     "actor": {
+      "id": "Minister1",
+      "model": "VanaraFighter",
+      "at": [
+       -2.8,
+       0.8
+      ],
+      "face": 110,
+      "name": "Minister of Kishkindha",
+      "standin": true
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "4.9",
+     "actor": {
+      "id": "Minister2",
+      "model": "VanaraThrower",
+      "at": [
+       2.8,
+       0.8
+      ],
+      "face": 250,
+      "name": "Minister of Kishkindha",
+      "standin": true
      }
     },
     {
@@ -466,25 +762,50 @@
      "objective": "Vali has come back, his eyes red with anger",
      "prompt": "Bow, and touch his feet with your crown",
      "anim": "bow_down",
-     "target": "Vali"
+     "target": "Vali",
+     "faces": {
+      "Vali": "anger",
+      "Sugriva": "joy",
+      "Minister1": "surprise",
+      "Minister2": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "4.10",
      "who": "Sugriva",
-     "text": "By good fortune you have killed the enemy and come home safe. I did not want this crown; they gave it to me so that the realm should not be without a king. You are the king, and I am what I was. Forgive me."
+     "text": "By good fortune you have killed the enemy and come home safe. I did not want this crown; they gave it to me so that the realm should not be without a king. You are the king, and I am what I was. Forgive me.",
+     "faces": {
+      "Sugriva": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.10",
+     "who": "Sugriva",
+     "anim": "idle"
     },
     {
      "type": "say",
      "ref": "4.10",
      "who": "Vali",
-     "text": "You all know how I went in after Mayavi. A year I searched, and I killed him with all his kin. The way out was shut. I called \"Sugriva! Sugriva!\" and no one answered. I broke the rock with my foot. He shut me in, to have my kingdom."
+     "to": "Minister1",
+     "text": "You all know how I went in after Mayavi. A year I searched, and I killed him with all his kin. The way out was shut. I called \"Sugriva! Sugriva!\" and no one answered. I broke the rock with my foot. He shut me in, to have my kingdom.",
+     "faces": {
+      "Sugriva": "fear",
+      "Minister1": "sorrow",
+      "Minister2": "sorrow"
+     }
     },
     {
-     "type": "say",
+     "type": "exit",
      "ref": "4.10",
-     "who": "Sugriva",
-     "text": "He drove me out with one cloth on my body, and he took my wife. In fear of him I have wandered the whole earth, and only on this mountain can he not reach me. I had done no wrong."
+     "who": "Minister1"
+    },
+    {
+     "type": "exit",
+     "ref": "4.10",
+     "who": "Minister2"
     },
     {
      "type": "exit",
@@ -505,7 +826,7 @@
       "model": "RamaForest",
       "at": [
        0,
-       0
+       1.4
       ],
       "face": 0,
       "weapon": "rama_bow",
@@ -515,8 +836,22 @@
     {
      "type": "say",
      "ref": "4.10",
+     "who": "Sugriva",
+     "text": "He drove me out with one cloth on my body, and he took my wife. In fear of him I have wandered the whole earth, and only on this mountain can he not reach me. I had done no wrong.",
+     "faces": {
+      "Sugriva": "sorrow",
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.10",
      "who": "Rama",
-     "text": "These arrows are bright as the sun, and they will fall on Vali. He who took your wife lives only until I see him. I know this sea of grief that you are in. I will bring you across it, and all that you lost shall be yours again."
+     "text": "These arrows are bright as the sun, and they will fall on Vali. He who took your wife lives only until I see him. I know this sea of grief that you are in. I will bring you across it, and all that you lost shall be yours again.",
+     "faces": {
+      "Rama": "resolve",
+      "Sugriva": "joy"
+     }
     }
    ]
   },
@@ -537,7 +872,7 @@
      "model": "RamaForest",
      "at": [
       0,
-      6
+      4.4
      ],
      "face": 180,
      "weapon": "rama_bow",
@@ -547,8 +882,8 @@
      "id": "Lakshmana",
      "model": "LakshmanaForest",
      "at": [
-      3,
-      6
+      2.2,
+      4.8
      ],
      "face": 180,
      "weapon": "lakshmana_bow",
@@ -578,7 +913,13 @@
      "type": "say",
      "ref": "4.11",
      "who": "Sugriva",
-     "text": "Hear first of Vali's strength. Before the sun is up he goes from ocean to ocean and is not tired. He tosses mountain peaks like balls."
+     "text": "Hear first of Vali's strength. Before the sun is up he goes from ocean to ocean and is not tired. He tosses mountain peaks like balls.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Hanuman": "calm",
+      "Sugriva": "fear"
+     }
     },
     {
      "type": "say",
@@ -596,13 +937,47 @@
      "type": "say",
      "ref": "4.11",
      "who": "Lakshmana",
-     "text": "What deed would make you believe that Rama can kill Vali?"
+     "text": "What deed would make you believe that Rama can kill Vali?",
+     "faces": {
+      "Lakshmana": "joy",
+      "Sugriva": "fear"
+     }
     },
     {
      "type": "say",
      "ref": "4.11",
      "who": "Sugriva",
      "text": "Vali has often pierced these sala trees. Let Rama split one with a single arrow, and send these buffalo bones two hundred bow-lengths with his foot."
+    },
+    {
+     "type": "move",
+     "ref": "4.11",
+     "who": "Sugriva",
+     "to": [
+      0,
+      -1.4
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.11",
+     "who": "Lakshmana",
+     "to": [
+      5.2,
+      -0.4
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.11",
+     "who": "Hanuman",
+     "to": [
+      -1.8,
+      -0.6
+     ],
+     "wait": false
     },
     {
      "type": "goto",
@@ -614,15 +989,23 @@
      "objective": "Go to the bones of Dundubhi"
     },
     {
+     "type": "turn",
+     "ref": "4.11",
+     "who": "Rama",
+     "to": [
+      4,
+      -6
+     ]
+    },
+    {
      "type": "act",
      "ref": "4.11",
      "objective": "Lift the skeleton with your toe",
-     "prompt": "Send it flying"
-    },
-    {
-     "type": "narration",
-     "ref": "4.11",
-     "text": "As if in play, Rama lifts the huge dry skeleton with his toe and throws it ten yojanas."
+     "prompt": "Send it flying",
+     "anim": "throw",
+     "faces": {
+      "Rama": "joy"
+     }
     },
     {
      "type": "set",
@@ -639,10 +1022,58 @@
      ]
     },
     {
+     "type": "narration",
+     "ref": "4.11",
+     "text": "As if in play, Rama lifts the huge dry skeleton with his toe and throws it ten yojanas.",
+     "look": [
+      "Rama",
+      "Sugriva"
+     ],
+     "faces": {
+      "Sugriva": "surprise",
+      "Hanuman": "joy",
+      "Lakshmana": "joy"
+     }
+    },
+    {
      "type": "say",
      "ref": "4.11",
      "who": "Sugriva",
-     "text": "When my brother threw it, it was fresh and heavy with flesh, and he was weary. Now it is dry as grass. I mean no slight. Pierce one sala tree, and I shall know."
+     "text": "When my brother threw it, it was fresh and heavy with flesh, and he was weary. Now it is dry as grass. I mean no slight. Pierce one sala tree, and I shall know.",
+     "faces": {
+      "Sugriva": "sorrow",
+      "Rama": "calm"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Sugriva",
+     "to": [
+      -2.2,
+      1
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Lakshmana",
+     "to": [
+      2.6,
+      3.4
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Hanuman",
+     "to": [
+      -3.8,
+      2
+     ],
+     "wait": false
     },
     {
      "type": "goto",
@@ -654,11 +1085,32 @@
      "objective": "Face the seven sala trees"
     },
     {
+     "type": "turn",
+     "ref": "4.12",
+     "who": "Rama",
+     "to": [
+      -10,
+      -14
+     ]
+    },
+    {
      "type": "hold",
      "ref": "4.12",
      "objective": "Draw the great bow",
      "prompt": "Aim at the sala trees",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Rama": "resolve"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "4.12",
+     "who": "Rama",
+     "to": [
+      -10,
+      -14
+     ]
     },
     {
      "type": "anim",
@@ -669,19 +1121,41 @@
     {
      "type": "narration",
      "ref": "4.12",
-     "text": "The golden arrow pierces all seven trees, the mountain and the earth beneath. In a moment it returns to the quiver."
+     "text": "The golden arrow pierces all seven trees, the mountain and the earth beneath. In a moment it returns to the quiver.",
+     "look": [
+      "Rama",
+      "Sugriva"
+     ],
+     "faces": {
+      "Sugriva": "surprise",
+      "Rama": "calm",
+      "Lakshmana": "joy",
+      "Hanuman": "joy"
+     }
     },
     {
      "type": "anim",
      "ref": "4.12",
      "who": "Sugriva",
-     "anim": "bow_down"
+     "anim": "bow_down",
+     "faces": {
+      "Sugriva": "joy"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.12",
+     "who": "Sugriva",
+     "anim": "idle"
     },
     {
      "type": "say",
      "ref": "4.12",
      "who": "Sugriva",
-     "text": "You could strike down the gods with Indra at their head; what then is Vali? My grief is gone. For my sake, kill today that enemy who is called my brother."
+     "text": "You could strike down the gods with Indra at their head; what then is Vali? My grief is gone. For my sake, kill today that enemy who is called my brother.",
+     "faces": {
+      "Rama": "joy"
+     }
     },
     {
      "type": "act",
@@ -695,7 +1169,11 @@
      "type": "say",
      "ref": "4.12",
      "who": "Rama",
-     "text": "Let us go to Kishkindha now. Go ahead of us, Sugriva, and challenge him who is a brother only in name."
+     "text": "Let us go to Kishkindha now. Go ahead of us, Sugriva, and challenge him who is a brother only in name.",
+     "faces": {
+      "Sugriva": "resolve",
+      "Rama": "resolve"
+     }
     }
    ],
    "props": [
@@ -774,7 +1252,18 @@
     {
      "type": "narration",
      "ref": "4.12",
-     "text": "At Kishkindha the others hide themselves behind trees in the thick forest."
+     "text": "At Kishkindha the others hide themselves behind trees in the thick forest.",
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Hanuman"
+     ],
+     "faces": {
+      "Rama": "resolve",
+      "Lakshmana": "resolve",
+      "Hanuman": "calm",
+      "Sugriva": "fear"
+     }
     },
     {
      "type": "goto",
@@ -790,7 +1279,10 @@
      "ref": "4.12",
      "objective": "Challenge Vali",
      "prompt": "Tighten your belt and roar",
-     "anim": "roar"
+     "anim": "roar",
+     "faces": {
+      "Sugriva": "anger"
+     }
     },
     {
      "type": "enter",
@@ -800,15 +1292,10 @@
       "model": "Vali",
       "at": [
        0,
-       -12
+       -14
       ],
       "face": 0
      }
-    },
-    {
-     "type": "narration",
-     "ref": "4.12",
-     "text": "Mighty Vali hears his brother's roar and bursts out in anger, like the sun rushing from the edge of the mountain."
     },
     {
      "type": "move",
@@ -817,7 +1304,21 @@
      "to": [
       0,
       -1
-     ]
+     ],
+     "wait": false,
+     "speed": 3.4
+    },
+    {
+     "type": "narration",
+     "ref": "4.12",
+     "text": "Mighty Vali hears his brother's roar and bursts out in anger, like the sun rushing from the edge of the mountain.",
+     "look": [
+      "Vali"
+     ],
+     "faces": {
+      "Vali": "anger",
+      "Sugriva": "resolve"
+     }
     },
     {
      "type": "fight",
@@ -842,9 +1343,36 @@
      "end": "fall"
     },
     {
+     "type": "anim",
+     "ref": "4.12",
+     "who": "Rama",
+     "anim": "bow_draw"
+    },
+    {
      "type": "narration",
      "ref": "4.12",
-     "text": "They strike with palms like thunderbolts and fists like diamonds. Rama stands bow in hand, but the two are alike as the twin Ashvins. He cannot tell them apart, and he does not loose the arrow."
+     "text": "They strike with palms like thunderbolts and fists like diamonds. Rama stands bow in hand, but the two are alike as the twin Ashvins. He cannot tell them apart, and he does not loose the arrow.",
+     "look": [
+      "Rama",
+      "Sugriva",
+      "Vali"
+     ],
+     "faces": {
+      "Rama": "surprise",
+      "Sugriva": "pain"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.12",
+     "who": "Rama",
+     "anim": "idle"
+    },
+    {
+     "type": "anim",
+     "ref": "4.12",
+     "who": "Sugriva",
+     "anim": "idle"
     },
     {
      "type": "goto",
@@ -853,18 +1381,51 @@
       16,
       8
      ],
-     "objective": "You are beaten. Flee to Rishyamuka"
+     "objective": "You are beaten. Flee to Rishyamuka",
+     "faces": {
+      "Sugriva": "fear",
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Vali",
+     "to": [
+      9,
+      4
+     ],
+     "speed": 5
     },
     {
      "type": "say",
      "ref": "4.12",
      "who": "Vali",
-     "text": "You are spared!"
+     "text": "You are spared!",
+     "faces": {
+      "Vali": "scorn"
+     }
     },
     {
      "type": "narration",
      "ref": "4.12",
-     "text": "Vali follows to the edge of Matanga's wood, and turns back for fear of the curse."
+     "text": "Vali follows to the edge of Matanga's wood, and turns back for fear of the curse.",
+     "look": [
+      "Vali"
+     ],
+     "faces": {
+      "Vali": "anger"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Vali",
+     "to": [
+      0,
+      -14
+     ],
+     "speed": 5
     },
     {
      "type": "exit",
@@ -881,36 +1442,63 @@
      "ref": "4.12",
      "who": "Rama",
      "to": [
-      12,
-      6
-     ]
+      13.2,
+      5.4
+     ],
+     "wait": false
     },
     {
      "type": "move",
      "ref": "4.12",
      "who": "Lakshmana",
      "to": [
-      14,
+      15.2,
       5
-     ]
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.12",
+     "who": "Hanuman",
+     "to": [
+      11.4,
+      7.4
+     ],
+     "wait": false
     },
     {
      "type": "say",
      "ref": "4.12",
      "who": "Sugriva",
-     "text": "You showed me your strength and told me to challenge him. Then you let my enemy beat me. You should have told me truly that you would not kill Vali. I would not have gone."
+     "to": "Rama",
+     "text": "You showed me your strength and told me to challenge him. Then you let my enemy beat me. You should have told me truly that you would not kill Vali. I would not have gone.",
+     "faces": {
+      "Sugriva": "weep",
+      "Rama": "sorrow",
+      "Lakshmana": "sorrow",
+      "Hanuman": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.12",
      "who": "Rama",
-     "text": "Do not be angry; hear why I held my arrow. In ornament, dress, height and step, in voice and glance, you were the same. I feared to kill the very friend I had promised to protect."
+     "text": "Do not be angry; hear why I held my arrow. In ornament, dress, height and step, in voice and glance, you were the same. I feared to kill the very friend I had promised to protect.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.12",
      "who": "Rama",
-     "text": "Fight him once more, and wear a sign by which I can know you. Lakshmana, put this flowering gajapushpi creeper round his neck."
+     "text": "Fight him once more, and wear a sign by which I can know you. Lakshmana, put this flowering gajapushpi creeper round his neck.",
+     "faces": {
+      "Sugriva": "calm",
+      "Rama": "calm",
+      "Lakshmana": "calm"
+     }
     },
     {
      "type": "act",
@@ -921,9 +1509,26 @@
      "target": "Lakshmana"
     },
     {
+     "type": "anim",
+     "ref": "4.12",
+     "who": "Sugriva",
+     "anim": "idle"
+    },
+    {
      "type": "narration",
      "ref": "4.12",
-     "text": "With the garland of flowers Sugriva shines like an evening cloud ringed with cranes, and he sets out again with Rama for Kishkindha."
+     "text": "With the garland of flowers Sugriva shines like an evening cloud ringed with cranes, and he sets out again with Rama for Kishkindha.",
+     "look": [
+      "Sugriva",
+      "Rama",
+      "Lakshmana"
+     ],
+     "faces": {
+      "Sugriva": "joy",
+      "Rama": "resolve",
+      "Lakshmana": "calm",
+      "Hanuman": "joy"
+     }
     }
    ]
   },
@@ -952,10 +1557,10 @@
      "id": "Rama",
      "model": "RamaForest",
      "at": [
-      9,
-      9
+      2.4,
+      9.4
      ],
-     "face": 215,
+     "face": 240,
      "weapon": "rama_bow",
      "name": "Rama"
     },
@@ -963,8 +1568,8 @@
      "id": "Lakshmana",
      "model": "LakshmanaForest",
      "at": [
-      11,
-      10
+      3.8,
+      10.8
      ],
      "face": 215,
      "weapon": "lakshmana_bow",
@@ -974,10 +1579,10 @@
      "id": "Hanuman",
      "model": "Hanuman",
      "at": [
-      12,
-      12
+      2,
+      11.8
      ],
-     "face": 215
+     "face": 200
     }
    ],
    "beats": [
@@ -985,20 +1590,64 @@
      "type": "say",
      "ref": "4.14",
      "who": "Sugriva",
-     "text": "We have come to Kishkindha. Now make good the promise you gave me, as the season brings fruit to a vine."
+     "text": "We have come to Kishkindha. Now make good the promise you gave me, as the season brings fruit to a vine.",
+     "faces": {
+      "Sugriva": "resolve",
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Hanuman": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.14",
      "who": "Rama",
-     "text": "The garland marks you out. Today with one arrow I will free you from fear and from this enmity. I have never spoken an untruth, even in hardship. Now give the cry that will bring Vali out."
+     "text": "The garland marks you out. Today with one arrow I will free you from fear and from this enmity. I have never spoken an untruth, even in hardship. Now give the cry that will bring Vali out.",
+     "faces": {
+      "Rama": "resolve",
+      "Sugriva": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.14",
+     "who": "Rama",
+     "to": [
+      9,
+      9
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.14",
+     "who": "Lakshmana",
+     "to": [
+      11,
+      10
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.14",
+     "who": "Hanuman",
+     "to": [
+      12,
+      12
+     ],
+     "wait": false
     },
     {
      "type": "act",
      "ref": "4.14",
      "objective": "Challenge Vali again",
      "prompt": "Roar at the gates",
-     "anim": "roar"
+     "anim": "roar",
+     "faces": {
+      "Sugriva": "anger",
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "enter",
@@ -1030,13 +1679,22 @@
      "type": "say",
      "ref": "4.15",
      "who": "Tara",
-     "text": "Do not go in this anger. He was beaten, and he has come back so soon. He must have a helper. Angada has heard that Rama, son of Dasharatha, is now his friend."
+     "to": "Vali",
+     "text": "Do not go in this anger. He was beaten, and he has come back so soon. He must have a helper. Angada has heard that Rama, son of Dasharatha, is now his friend.",
+     "faces": {
+      "Tara": "fear",
+      "Vali": "anger"
+     }
     },
     {
      "type": "say",
      "ref": "4.15",
      "who": "Tara",
-     "text": "Put away this quarrel. Make Sugriva your heir, and make peace with Rama. He is your brother. I say this for your good."
+     "to": "Vali",
+     "text": "Put away this quarrel. Make Sugriva your heir, and make peace with Rama. He is your brother. I say this for your good.",
+     "faces": {
+      "Tara": "sorrow"
+     }
     },
     {
      "type": "say",
@@ -1045,9 +1703,39 @@
      "text": "How should I bear his roaring challenge? Do not fear Rama for my sake. He knows dharma; how would he do a wrong? Go back. I will break Sugriva's pride, but I will not kill him."
     },
     {
+     "type": "turn",
+     "ref": "4.16",
+     "who": "Tara",
+     "to": "Vali"
+    },
+    {
+     "type": "anim",
+     "ref": "4.16",
+     "who": "Tara",
+     "anim": "embrace",
+     "faces": {
+      "Tara": "weep",
+      "Vali": "calm"
+     }
+    },
+    {
      "type": "narration",
      "ref": "4.16",
-     "text": "Weeping, Tara embraces him, walks round him, and speaks a blessing for his victory. Then she goes in with the women."
+     "text": "Weeping, Tara embraces him, walks round him, and speaks a blessing for his victory. Then she goes in with the women.",
+     "look": [
+      "Tara",
+      "Vali"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "4.16",
+     "who": "Tara",
+     "to": [
+      2.5,
+      -20
+     ],
+     "speed": 2.5
     },
     {
      "type": "exit",
@@ -1060,8 +1748,13 @@
      "who": "Vali",
      "to": [
       0,
-      -1
-     ]
+      3.4
+     ],
+     "speed": 5,
+     "faces": {
+      "Vali": "anger",
+      "Sugriva": "resolve"
+     }
     },
     {
      "type": "say",
@@ -1107,26 +1800,61 @@
      "end": "fall"
     },
     {
+     "type": "anim",
+     "ref": "4.16",
+     "who": "Sugriva",
+     "anim": "kneel"
+    },
+    {
      "type": "narration",
      "ref": "4.16",
-     "text": "Struck with a sala tree, Vali reels like a laden ship at sea. They fight on with trees, peaks, nails, fists and knees. But Sugriva is failing, and he looks about him again and again."
+     "text": "Struck with a sala tree, Vali reels like a laden ship at sea. They fight on with trees, peaks, nails, fists and knees. But Sugriva is failing, and he looks about him again and again.",
+     "look": [
+      "Sugriva",
+      "Vali"
+     ],
+     "faces": {
+      "Sugriva": "pain",
+      "Vali": "anger"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.16",
+     "who": "Sugriva",
+     "anim": "idle"
     },
     {
      "type": "act",
      "ref": "4.16",
      "objective": "Look for Raghava",
-     "prompt": "Look to the trees where Rama stands"
+     "prompt": "Look to the trees where Rama stands",
+     "faces": {
+      "Sugriva": "fear"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "4.16",
+     "who": "Rama",
+     "to": "Vali"
     },
     {
      "type": "anim",
      "ref": "4.16",
      "who": "Rama",
-     "anim": "bow_draw"
+     "anim": "bow_draw",
+     "faces": {
+      "Rama": "resolve"
+     }
     },
     {
      "type": "narration",
      "ref": "4.16",
-     "text": "Rama sees his friend's distress. He sets an arrow like a serpent on the string and draws. The bowstring sounds like thunder, and birds and beasts flee."
+     "text": "Rama sees his friend's distress. He sets an arrow like a serpent on the string and draws. The bowstring sounds like thunder, and birds and beasts flee.",
+     "look": [
+      "Rama"
+     ]
     },
     {
      "type": "anim",
@@ -1138,12 +1866,22 @@
      "type": "anim",
      "ref": "4.16",
      "who": "Vali",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Vali": "pain"
+     }
     },
     {
      "type": "narration",
      "ref": "4.16",
-     "text": "The arrow strikes Vali in the chest. He falls to the earth like the banner of Indra when the festival is over."
+     "text": "The arrow strikes Vali in the chest. He falls to the earth like the banner of Indra when the festival is over.",
+     "look": [
+      "Vali",
+      "Rama"
+     ],
+     "faces": {
+      "Sugriva": "surprise"
+     }
     }
    ]
   },
@@ -1194,17 +1932,43 @@
      "id": "Sugriva",
      "model": "Sugriva",
      "at": [
-      -4,
-      1
+      -3,
+      1.2
      ],
      "face": 110
     }
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "4.17",
+     "who": "Vali",
+     "anim": "fall",
+     "faces": {
+      "Vali": "pain",
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Sugriva": "sorrow"
+     }
+    },
+    {
      "type": "narration",
      "ref": "4.17",
-     "text": "Vali lies on the ground, but Indra's golden garland still holds his life and his splendour."
+     "text": "Vali lies on the ground, but Indra's golden garland still holds his life and his splendour.",
+     "look": [
+      "Vali",
+      "Rama"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "4.17",
+     "who": "Lakshmana",
+     "to": [
+      2.2,
+      3.6
+     ],
+     "wait": false
     },
     {
      "type": "goto",
@@ -1213,13 +1977,19 @@
       0,
       3
      ],
-     "objective": "Go to the fallen king with honour"
+     "objective": "Go to the fallen king with honour",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.17",
      "who": "Vali",
-     "text": "You are a famous prince. What merit have you won by striking one who was not facing you? I was fighting another man when your arrow found me."
+     "text": "You are a famous prince. What merit have you won by striking one who was not facing you? I was fighting another man when your arrow found me.",
+     "faces": {
+      "Vali": "anger"
+     }
     },
     {
      "type": "say",
@@ -1237,20 +2007,30 @@
      "type": "say",
      "ref": "4.17",
      "who": "Vali",
-     "text": "Had you fought me face to face, you would be dead today. I was killed by one unseen, as a snake bites a sleeping man. Was it to please Sugriva? I could have brought Maithili back to you in one day."
+     "text": "Had you fought me face to face, you would be dead today. I was killed by one unseen, as a snake bites a sleeping man. Was it to please Sugriva? I could have brought Maithili back to you in one day.",
+     "faces": {
+      "Sugriva": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.17",
      "who": "Vali",
-     "text": "That Sugriva should have the kingdom when I am gone is right. That you killed me against dharma is not right. Think, and give me a fitting answer."
+     "text": "That Sugriva should have the kingdom when I am gone is right. That you killed me against dharma is not right. Think, and give me a fitting answer.",
+     "faces": {
+      "Vali": "pain"
+     }
     },
     {
      "type": "hold",
      "ref": "4.17",
      "objective": "His mouth is dry with pain, and he falls silent, looking at you",
      "prompt": "Hear his words to the end",
-     "seconds": 3
+     "seconds": 3,
+     "anim": "idle",
+     "faces": {
+      "Rama": "calm"
+     }
     },
     {
      "type": "say",
@@ -1262,31 +2042,43 @@
      "type": "say",
      "ref": "4.18",
      "who": "Rama",
+     "to": "Vali",
      "text": "While great Sugriva lives you have taken Ruma, his wife, who should be as a daughter-in-law to you. For one who takes a daughter, a sister, or a younger brother's wife, the law lays down death."
     },
     {
      "type": "say",
      "ref": "4.18",
      "who": "Rama",
+     "to": "Vali",
      "text": "Sugriva is to me as Lakshmana is. Before the vanaras I gave him my promise; how can I break it? Manu says that one whom the king has punished is made pure, and goes to heaven like the good."
     },
     {
      "type": "say",
      "ref": "4.18",
      "who": "Rama",
+     "to": "Vali",
      "text": "And hear this also. Men take beasts with snares and hidden traps, watchful or not, even those facing away. Royal sages hunt. You are a creature of the branches; so I shot you, fighting me or not."
     },
     {
      "type": "say",
      "ref": "4.18",
      "who": "Vali",
-     "text": "What you say is so, best of men; I doubt it no more. Forgive the harsh words I spoke in pain. I grieve not for myself, but for Angada, my only son. Guard him. Look on him and Sugriva alike."
+     "text": "What you say is so, best of men; I doubt it no more. Forgive the harsh words I spoke in pain. I grieve not for myself, but for Angada, my only son. Guard him. Look on him and Sugriva alike.",
+     "faces": {
+      "Vali": "sorrow",
+      "Rama": "sorrow",
+      "Sugriva": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "4.18",
      "who": "Rama",
-     "text": "Do not grieve for them, nor for yourself. You have borne your punishment, and are free of the stain. Angada will be to Sugriva, and to me, as he was to you."
+     "text": "Do not grieve for them, nor for yourself. You have borne your punishment, and are free of the stain. Angada will be to Sugriva, and to me, as he was to you.",
+     "faces": {
+      "Vali": "calm",
+      "Rama": "love"
+     }
     }
    ]
   },
@@ -1306,8 +2098,8 @@
      "id": "Rama",
      "model": "RamaForest",
      "at": [
-      5,
-      8
+      4,
+      6
      ],
      "face": 205,
      "weapon": "rama_bow",
@@ -1317,8 +2109,8 @@
      "id": "Lakshmana",
      "model": "LakshmanaForest",
      "at": [
-      7,
-      9
+      5.6,
+      6.8
      ],
      "face": 205,
      "weapon": "lakshmana_bow",
@@ -1337,8 +2129,8 @@
      "id": "Sugriva",
      "model": "Sugriva",
      "at": [
-      -4,
-      1
+      -2.6,
+      0.8
      ],
      "face": 110
     },
@@ -1346,19 +2138,19 @@
      "id": "Tara",
      "model": "Tara",
      "at": [
-      1.5,
-      -2
+      7,
+      -8
      ],
-     "face": -60
+     "face": -50
     },
     {
      "id": "Angada",
      "model": "Angada",
      "at": [
-      2.5,
-      -3.5
+      7.8,
+      -7
      ],
-     "face": -35
+     "face": -50
     }
    ],
    "beats": [
@@ -1366,12 +2158,58 @@
      "type": "anim",
      "ref": "4.20",
      "who": "Vali",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Vali": "pain",
+      "Tara": "weep",
+      "Angada": "weep",
+      "Sugriva": "sorrow",
+      "Rama": "calm",
+      "Lakshmana": "sorrow"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.20",
+     "who": "Angada",
+     "to": [
+      1.9,
+      -3.4
+     ],
+     "wait": false,
+     "speed": 4.5
+    },
+    {
+     "type": "move",
+     "ref": "4.20",
+     "who": "Tara",
+     "to": [
+      1.1,
+      -1.8
+     ],
+     "speed": 4.5
+    },
+    {
+     "type": "turn",
+     "ref": "4.20",
+     "who": "Tara",
+     "to": "Vali"
+    },
+    {
+     "type": "anim",
+     "ref": "4.20",
+     "who": "Tara",
+     "anim": "grieve"
     },
     {
      "type": "narration",
      "ref": "4.20",
-     "text": "Tara comes to where her husband lies struck by Rama's arrow. She puts her arms about him, and the vanara women weep around Angada."
+     "text": "Tara comes to where her husband lies struck by Rama's arrow. She puts her arms about him, and the vanara women weep around Angada.",
+     "look": [
+      "Tara",
+      "Vali",
+      "Angada"
+     ]
     },
     {
      "type": "say",
@@ -1389,35 +2227,65 @@
      "type": "say",
      "ref": "4.20",
      "who": "Tara",
-     "text": "Rama killed you while you were fighting another. It was a deed to be blamed, and he feels no sorrow for it."
+     "text": "Rama killed you while you were fighting another. It was a deed to be blamed, and he feels no sorrow for it.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.22",
      "who": "Vali",
-     "text": "Sugriva, do not hold my faults against me. Fate did not give us brotherhood and kingdom together. Take the realm, and this golden garland. Care for Angada as your own, and trust Tara's counsel."
+     "text": "Sugriva, do not hold my faults against me. Fate did not give us brotherhood and kingdom together. Take the realm, and this golden garland. Care for Angada as your own, and trust Tara's counsel.",
+     "faces": {
+      "Vali": "calm",
+      "Sugriva": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "4.22",
      "who": "Vali",
-     "text": "Angada, know the time and the place. Bear what is pleasant and what is not, and be obedient to Sugriva."
+     "text": "Angada, know the time and the place. Bear what is pleasant and what is not, and be obedient to Sugriva.",
+     "faces": {
+      "Angada": "weep"
+     }
     },
     {
      "type": "narration",
      "ref": "4.22",
-     "text": "Then Vali dies. The vanaras cry out, and Tara falls with her arms about her lord."
+     "text": "Then Vali dies. The vanaras cry out, and Tara falls with her arms about her lord.",
+     "look": [
+      "Vali",
+      "Tara",
+      "Angada"
+     ],
+     "faces": {
+      "Vali": "closed",
+      "Tara": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "4.24",
      "who": "Sugriva",
-     "text": "You have done as you promised, Rama, but my heart turns from the kingdom. He would say, \"I do not wish to kill you; go.\" That was worthy of him. To have him killed was my part. Let me enter the fire."
+     "text": "You have done as you promised, Rama, but my heart turns from the kingdom. He would say, \"I do not wish to kill you; go.\" That was worthy of him. To have him killed was my part. Let me enter the fire.",
+     "faces": {
+      "Rama": "sorrow",
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "narration",
      "ref": "4.24",
-     "text": "Hearing this, Rama is troubled, and for a while his eyes are filled with tears. Then he looks toward Tara."
+     "text": "Hearing this, Rama is troubled, and for a while his eyes are filled with tears. Then he looks toward Tara.",
+     "look": [
+      "Rama",
+      "Tara"
+     ],
+     "faces": {
+      "Rama": "weep"
+     }
     },
     {
      "type": "goto",
@@ -1429,29 +2297,48 @@
      "objective": "Go to Tara"
     },
     {
+     "type": "anim",
+     "ref": "4.24",
+     "who": "Tara",
+     "anim": "idle"
+    },
+    {
      "type": "say",
      "ref": "4.24",
      "who": "Tara",
+     "to": "Rama",
      "text": "You are beyond measure, master of yourself, and patient as the earth. With the arrow that killed my husband, kill me too. He will have no joy in heaven without me."
     },
     {
      "type": "say",
      "ref": "4.24",
      "who": "Rama",
-     "text": "Wife of a hero, do not let your mind go astray. The Creator has ordered all this world, and joy and sorrow in it. Your son will be heir to the kingdom. The wives of heroes do not mourn so."
+     "text": "Wife of a hero, do not let your mind go astray. The Creator has ordered all this world, and joy and sorrow in it. Your son will be heir to the kingdom. The wives of heroes do not mourn so.",
+     "faces": {
+      "Rama": "love",
+      "Tara": "weep"
+     }
     },
     {
      "type": "act",
      "ref": "4.24",
      "objective": "Console Tara",
      "prompt": "Speak gently to her",
-     "anim": "pray",
+     "anim": "speak",
      "target": "Tara"
     },
     {
      "type": "narration",
      "ref": "4.24",
-     "text": "Comforted by Rama, Tara ceases her lament."
+     "text": "Comforted by Rama, Tara ceases her lament.",
+     "look": [
+      "Tara",
+      "Rama"
+     ],
+     "faces": {
+      "Tara": "sorrow",
+      "Rama": "calm"
+     }
     }
    ]
   },
@@ -1462,7 +2349,7 @@
     "from": 25,
     "to": 26
    },
-   "environment": "cremation_ground",
+   "environment": "forest",
    "time": "dusk",
    "weather": "clear",
    "player": "Sugriva",
@@ -1471,8 +2358,8 @@
      "id": "Sugriva",
      "model": "Sugriva",
      "at": [
-      -3,
-      2
+      -2.4,
+      1.6
      ],
      "face": 110
     },
@@ -1489,8 +2376,8 @@
      "id": "Tara",
      "model": "Tara",
      "at": [
-      2,
-      -2
+      1.3,
+      -1.6
      ],
      "face": -60
     },
@@ -1498,8 +2385,8 @@
      "id": "Angada",
      "model": "Angada",
      "at": [
-      3,
-      0
+      2.6,
+      -0.2
      ],
      "face": -80
     },
@@ -1507,8 +2394,8 @@
      "id": "Rama",
      "model": "RamaForest",
      "at": [
-      1,
-      6
+      0.8,
+      3.8
      ],
      "face": 180,
      "weapon": "rama_bow",
@@ -1518,8 +2405,8 @@
      "id": "Lakshmana",
      "model": "LakshmanaForest",
      "at": [
-      3.5,
-      6
+      2.6,
+      4.2
      ],
      "face": 195,
      "weapon": "lakshmana_bow",
@@ -1531,37 +2418,114 @@
      "type": "anim",
      "ref": "4.25",
      "who": "Vali",
-     "anim": "fall"
+     "anim": "sleep",
+     "faces": {
+      "Vali": "closed",
+      "Sugriva": "weep",
+      "Tara": "weep",
+      "Angada": "weep",
+      "Rama": "sorrow",
+      "Lakshmana": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.25",
+     "who": "Tara",
+     "anim": "grieve"
     },
     {
      "type": "say",
      "ref": "4.25",
      "who": "Rama",
-     "text": "The dead gain nothing from our grief. You have wept, as custom asks; now do what must be done next. Fate rules all, and no strength or kinship holds it back. Vali kept a warrior's dharma, and he has won heaven."
+     "text": "The dead gain nothing from our grief. You have wept, as custom asks; now do what must be done next. Fate rules all, and no strength or kinship holds it back. Vali kept a warrior's dharma, and he has won heaven.",
+     "faces": {
+      "Rama": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.25",
      "who": "Lakshmana",
-     "text": "Rise, Sugriva. With Tara and Angada, see to the rites. Have dry wood brought, and sandalwood, garlands, cloth and oil. Comfort Angada. Do not let your own heart sink."
+     "text": "Rise, Sugriva. With Tara and Angada, see to the rites. Have dry wood brought, and sandalwood, garlands, cloth and oil. Comfort Angada. Do not let your own heart sink.",
+     "faces": {
+      "Lakshmana": "calm",
+      "Sugriva": "sorrow"
+     }
     },
     {
      "type": "act",
      "ref": "4.25",
      "objective": "A litter made like a chariot of the gods is brought from the city",
      "prompt": "Lay Vali upon it, with Angada",
-     "target": "Vali"
+     "target": "Vali",
+     "anim": "kneel"
+    },
+    {
+     "type": "set",
+     "ref": "4.25",
+     "environment": "cremation_ground",
+     "props": [
+      {
+       "model": "firewood",
+       "at": [
+        -0.55,
+        -1.9
+       ],
+       "face": 90,
+       "scale": 1.2
+      },
+      {
+       "model": "firewood",
+       "at": [
+        0.55,
+        -1.9
+       ],
+       "face": 90,
+       "scale": 1.2
+      }
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "4.25",
+     "who": "Sugriva",
+     "anim": "idle"
     },
     {
      "type": "narration",
      "ref": "4.25",
-     "text": "The vanaras carry him, scattering jewels before him, as is done for great kings. The women follow, crying \"My lord!\", and forest and hill cry back. The pyre is built on the sand by a mountain stream."
+     "text": "The vanaras carry him, scattering jewels before him, as is done for great kings. The women follow, crying \"My lord!\", and forest and hill cry back. The pyre is built on the sand by a mountain stream.",
+     "look": [
+      "Vali",
+      "Tara",
+      "Sugriva",
+      "Angada"
+     ]
     },
     {
      "type": "say",
      "ref": "4.25",
      "who": "Tara",
+     "to": "Vali",
      "text": "Look at me, my lord. Your face is bright still, like the sky when the sun has set. Death came in the form of Rama and dragged you away, and one arrow has made widows of us all. Do you not see us, or Sugriva here?"
+    },
+    {
+     "type": "anim",
+     "ref": "4.25",
+     "who": "Tara",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "4.25",
+     "who": "Tara",
+     "to": [
+      2.6,
+      -2.6
+     ],
+     "wait": false,
+     "speed": 1.5
     },
     {
      "type": "act",
@@ -1572,9 +2536,36 @@
      "target": "Angada"
     },
     {
+     "type": "anim",
+     "ref": "4.25",
+     "who": "Sugriva",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "4.25",
+     "who": "Angada",
+     "to": [
+      -1.6,
+      -2.8
+     ],
+     "wait": false,
+     "speed": 1.3
+    },
+    {
      "type": "narration",
      "ref": "4.25",
-     "text": "Angada lights the fire and walks round it, weeping. Then, with Angada in front, Sugriva, Tara and the vanaras go to the river and pour out water for Vali."
+     "text": "Angada lights the fire and walks round it, weeping. Then, with Angada in front, Sugriva, Tara and the vanaras go to the river and pour out water for Vali.",
+     "look": [
+      "Angada",
+      "Tara",
+      "Sugriva"
+     ]
+    },
+    {
+     "type": "exit",
+     "ref": "4.25",
+     "who": "Tara"
     },
     {
      "type": "exit",
@@ -1594,34 +2585,63 @@
       "id": "Hanuman",
       "model": "Hanuman",
       "at": [
-       -1,
-       4
+       -0.9,
+       3
       ],
-      "face": 150
+      "face": 60
      }
+    },
+    {
+     "type": "move",
+     "ref": "4.26",
+     "who": "Sugriva",
+     "to": [
+      -0.4,
+      1.4
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.26",
+     "who": "Angada",
+     "to": [
+      -1.8,
+      0.4
+     ],
+     "wait": false
     },
     {
      "type": "say",
      "ref": "4.26",
      "who": "Hanuman",
-     "text": "By your grace, Rama, Sugriva has the kingdom of his fathers. Let him go into the city and be anointed. Come with us to Kishkindha; he wishes to honour you with garlands and gems."
+     "text": "By your grace, Rama, Sugriva has the kingdom of his fathers. Let him go into the city and be anointed. Come with us to Kishkindha; he wishes to honour you with garlands and gems.",
+     "faces": {
+      "Hanuman": "calm",
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Sugriva": "calm",
+      "Angada": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.26",
      "who": "Rama",
-     "text": "I keep my father's command, gentle Hanuman, and I may not enter a village or a city. Let Sugriva go in and be made king. And you, Sugriva, crown this brave Angada as your heir."
+     "to": "Hanuman",
+     "text": "I keep my father's command, gentle Hanuman, and I may not enter a village or a city. Let Sugriva go in and be made king. And you, Sugriva, crown this brave Angada as your heir.",
+     "faces": {
+      "Angada": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.26",
      "who": "Rama",
-     "text": "The four months of the rains have begun, and this is no time to set out. Go to your city. I will stay on this mountain with Lakshmana. When the month of Kartika comes, make ready to destroy Ravana. That is our agreement."
-    },
-    {
-     "type": "set",
-     "ref": "4.26",
-     "environment": "palace_hall"
+     "text": "The four months of the rains have begun, and this is no time to set out. Go to your city. I will stay on this mountain with Lakshmana. When the month of Kartika comes, make ready to destroy Ravana. That is our agreement.",
+     "faces": {
+      "Sugriva": "resolve"
+     }
     },
     {
      "type": "exit",
@@ -1634,9 +2654,120 @@
      "who": "Lakshmana"
     },
     {
+     "type": "set",
+     "ref": "4.26",
+     "environment": "palace_hall",
+     "props": [
+      {
+       "model": "throne",
+       "at": [
+        0,
+        -2.4
+       ],
+       "face": 0,
+       "scale": 1.3
+      }
+     ]
+    },
+    {
+     "type": "enter",
+     "ref": "4.26",
+     "actor": {
+      "id": "Jambavan",
+      "model": "Jambavan",
+      "at": [
+       3.4,
+       0.2
+      ],
+      "face": 240
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "4.26",
+     "actor": {
+      "id": "Gaja",
+      "model": "Gaja",
+      "at": [
+       -3.4,
+       -1.2
+      ],
+      "face": 80
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "4.26",
+     "actor": {
+      "id": "Gavaksha",
+      "model": "Gavaksha",
+      "at": [
+       3.3,
+       -1.6
+      ],
+      "face": 280
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.26",
+     "who": "Angada",
+     "to": [
+      0.4,
+      1.8
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.26",
+     "who": "Sugriva",
+     "to": [
+      0,
+      -1.2
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "4.26",
+     "who": "Hanuman",
+     "to": [
+      -3.2,
+      0.9
+     ],
+     "wait": false
+    },
+    {
+     "type": "turn",
+     "ref": "4.26",
+     "who": "Sugriva",
+     "to": [
+      0,
+      8
+     ]
+    },
+    {
+     "type": "turn",
+     "ref": "4.26",
+     "who": "Angada",
+     "to": "Sugriva"
+    },
+    {
      "type": "narration",
      "ref": "4.26",
-     "text": "Sugriva is seated facing east on a golden throne. With water from the rivers and all the oceans, poured from golden vessels, the vanara chiefs anoint him as the gods anointed Indra."
+     "text": "Sugriva is seated facing east on a golden throne. With water from the rivers and all the oceans, poured from golden vessels, the vanara chiefs anoint him as the gods anointed Indra.",
+     "look": [
+      "Sugriva",
+      "Jambavan",
+      "Hanuman"
+     ],
+     "faces": {
+      "Sugriva": "calm",
+      "Jambavan": "joy",
+      "Hanuman": "joy",
+      "Gaja": "joy",
+      "Gavaksha": "joy"
+     }
     },
     {
      "type": "act",
@@ -1644,12 +2775,25 @@
      "objective": "Do as Rama asked",
      "prompt": "Embrace Angada and anoint him as your heir",
      "anim": "embrace",
-     "target": "Angada"
+     "target": "Angada",
+     "faces": {
+      "Sugriva": "love",
+      "Angada": "joy"
+     }
     },
     {
      "type": "narration",
      "ref": "4.26",
-     "text": "\"Well done!\" cry the vanaras, who had grieved for Angada. Sugriva has his wife Ruma again, and his kingdom, and he sends word of it to Rama."
+     "text": "\"Well done!\" cry the vanaras, who had grieved for Angada. Sugriva has his wife Ruma again, and his kingdom, and he sends word of it to Rama.",
+     "look": [
+      "Angada",
+      "Sugriva",
+      "Hanuman"
+     ],
+     "faces": {
+      "Sugriva": "joy",
+      "Angada": "joy"
+     }
     }
    ]
   },
@@ -1681,7 +2825,7 @@
      "model": "RamaForest",
      "at": [
       0,
-      0
+      3
      ],
      "face": 0,
      "weapon": "rama_bow",
@@ -1690,9 +2834,23 @@
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "4.30",
+     "who": "Rama",
+     "anim": "grieve",
+     "faces": {
+      "Rama": "weep",
+      "Lakshmana": "sorrow"
+     }
+    },
+    {
      "type": "narration",
      "ref": "4.30",
-     "text": "The rains have ended and the autumn sky is clear. On the mountain Rama grieves for Sita, and for a moment he loses his senses."
+     "text": "The rains have ended and the autumn sky is clear. On the mountain Rama grieves for Sita, and for a moment he loses his senses.",
+     "look": [
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
@@ -1701,16 +2859,29 @@
      "text": "Why give way to sorrow, noble one? Hold your mind steady, and turn to the work. With you as her lord, Janaka's daughter cannot be won by another; she is a flame that burns whoever comes near."
     },
     {
-     "type": "say",
+     "type": "anim",
      "ref": "4.30",
      "who": "Rama",
-     "text": "Four months of rain have been like a hundred years to me. It is the season when kings march, and I see no effort from Sugriva. He has gained his end, and forgets the time he himself set."
+     "anim": "idle"
     },
     {
      "type": "say",
      "ref": "4.30",
      "who": "Rama",
-     "text": "Go to Kishkindha and tell him: the road by which Vali went is not closed. Keep your word, Sugriva. Vali I killed alone; you I will kill with all your kin if you leave the truth."
+     "text": "Four months of rain have been like a hundred years to me. It is the season when kings march, and I see no effort from Sugriva. He has gained his end, and forgets the time he himself set.",
+     "faces": {
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.30",
+     "who": "Rama",
+     "text": "Go to Kishkindha and tell him: the road by which Vali went is not closed. Keep your word, Sugriva. Vali I killed alone; you I will kill with all your kin if you leave the truth.",
+     "faces": {
+      "Rama": "anger",
+      "Lakshmana": "anger"
+     }
     },
     {
      "type": "exit",
@@ -1725,7 +2896,13 @@
     {
      "type": "narration",
      "ref": "4.33",
-     "text": "Lakshmana goes through splendid Kishkindha and enters the palace. He hears music, and the anklets of women. Ashamed to go further, he stands aside, full of anger for Rama's sake."
+     "text": "Lakshmana goes through splendid Kishkindha and enters the palace. He hears music, and the anklets of women. Ashamed to go further, he stands aside, full of anger for Rama's sake.",
+     "look": [
+      "Lakshmana"
+     ],
+     "faces": {
+      "Lakshmana": "anger"
+     }
     },
     {
      "type": "hold",
@@ -1742,15 +2919,33 @@
       "model": "Tara",
       "at": [
        0,
-       2
+       -9
       ],
       "face": 0
      }
     },
     {
+     "type": "move",
+     "ref": "4.33",
+     "who": "Tara",
+     "to": [
+      0,
+      3.2
+     ],
+     "speed": 2.2
+    },
+    {
      "type": "narration",
      "ref": "4.33",
-     "text": "Tara comes to him unsteady with drink. Before a woman Lakshmana lowers his face, and his anger draws back."
+     "text": "Tara comes to him unsteady with drink. Before a woman Lakshmana lowers his face, and his anger draws back.",
+     "look": [
+      "Tara",
+      "Lakshmana"
+     ],
+     "faces": {
+      "Tara": "calm",
+      "Lakshmana": "calm"
+     }
     },
     {
      "type": "say",
@@ -1762,13 +2957,20 @@
      "type": "say",
      "ref": "4.33",
      "who": "Lakshmana",
-     "text": "Your husband is lost in drink and pleasure. The four months are over and he does not know it. He forgets dharma, and he forgets the friends who helped him."
+     "text": "Your husband is lost in drink and pleasure. The four months are over and he does not know it. He forgets dharma, and he forgets the friends who helped him.",
+     "faces": {
+      "Lakshmana": "anger",
+      "Tara": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.33",
      "who": "Tara",
-     "text": "This is not the time for anger. Forgive him as you would a brother. Long ago he gave the order, and vanaras are coming in hundreds, thousands and millions. Come in."
+     "text": "This is not the time for anger. Forgive him as you would a brother. Long ago he gave the order, and vanaras are coming in hundreds, thousands and millions. Come in.",
+     "faces": {
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "enter",
@@ -1778,16 +2980,32 @@
       "model": "Sugriva",
       "at": [
        2.5,
-       1
+       -8
       ],
       "face": 0
      }
     },
     {
+     "type": "move",
+     "ref": "4.34",
+     "who": "Sugriva",
+     "to": [
+      1.7,
+      3.2
+     ],
+     "speed": 3.5
+    },
+    {
      "type": "say",
      "ref": "4.34",
      "who": "Lakshmana",
-     "text": "A king who breaks his word to friends who helped him is the cruelest of men. For other sins the good have named an atonement; for ingratitude there is none."
+     "to": "Sugriva",
+     "text": "A king who breaks his word to friends who helped him is the cruelest of men. For other sins the good have named an atonement; for ingratitude there is none.",
+     "faces": {
+      "Sugriva": "fear",
+      "Tara": "fear",
+      "Lakshmana": "anger"
+     }
     },
     {
      "type": "say",
@@ -1798,19 +3016,36 @@
     {
      "type": "narration",
      "ref": "4.36",
-     "text": "Tara's words soften him. Sugriva tears off the great bright garland at his neck, and his mind is clear."
+     "text": "Tara's words soften him. Sugriva tears off the great bright garland at his neck, and his mind is clear.",
+     "look": [
+      "Sugriva",
+      "Tara",
+      "Lakshmana"
+     ],
+     "faces": {
+      "Lakshmana": "calm",
+      "Sugriva": "sorrow",
+      "Tara": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.36",
      "who": "Sugriva",
-     "text": "My fortune, my fame and my kingdom were lost, and by Rama's grace I have them again. Who could repay him? He will win Sita by his own might; I shall only follow. If I have crossed a line, from trust or from affection, forgive a servant."
+     "text": "My fortune, my fame and my kingdom were lost, and by Rama's grace I have them again. Who could repay him? He will win Sita by his own might; I shall only follow. If I have crossed a line, from trust or from affection, forgive a servant.",
+     "faces": {
+      "Lakshmana": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "4.36",
      "who": "Lakshmana",
-     "text": "With you, my brother has a protector. Come out with me now and comfort your friend. And forgive the hard words that I spoke when I saw Rama's grief."
+     "text": "With you, my brother has a protector. Come out with me now and comfort your friend. And forgive the hard words that I spoke when I saw Rama's grief.",
+     "faces": {
+      "Sugriva": "joy",
+      "Tara": "joy"
+     }
     },
     {
      "type": "act",
@@ -1818,7 +3053,10 @@
      "objective": "Be reconciled",
      "prompt": "Embrace Sugriva",
      "anim": "embrace",
-     "target": "Sugriva"
+     "target": "Sugriva",
+     "faces": {
+      "Lakshmana": "joy"
+     }
     }
    ]
   },
@@ -1839,7 +3077,7 @@
      "model": "Hanuman",
      "at": [
       0,
-      8
+      4.4
      ],
      "face": 180
     },
@@ -1847,8 +3085,8 @@
      "id": "Sugriva",
      "model": "Sugriva",
      "at": [
-      -1.5,
-      -1
+      -1.4,
+      0
      ],
      "face": 0
     },
@@ -1856,10 +3094,10 @@
      "id": "Rama",
      "model": "RamaForest",
      "at": [
-      1.5,
-      -1
+      1.4,
+      0
      ],
-     "face": 180,
+     "face": 0,
      "weapon": "rama_bow",
      "name": "Rama"
     },
@@ -1867,8 +3105,8 @@
      "id": "Lakshmana",
      "model": "LakshmanaForest",
      "at": [
-      4,
-      0
+      3.2,
+      0.2
      ],
      "face": -20,
      "weapon": "lakshmana_bow",
@@ -1878,8 +3116,8 @@
      "id": "Angada",
      "model": "Angada",
      "at": [
-      -4,
-      6
+      -2,
+      4.2
      ],
      "face": 160
     },
@@ -1887,34 +3125,68 @@
      "id": "Jambavan",
      "model": "Jambavan",
      "at": [
-      4,
-      7
+      2,
+      4.6
      ],
      "face": 190
+    },
+    {
+     "id": "Nila",
+     "model": "Nila",
+     "at": [
+      -3.8,
+      3.6
+     ],
+     "face": 150
     }
    ],
    "beats": [
     {
      "type": "narration",
      "ref": "4.41",
-     "text": "Sugriva has sent a great vanara force to the east. Now he calls for those he will send to the south."
+     "text": "Sugriva has sent a great vanara force to the east. Now he calls for those he will send to the south.",
+     "look": [
+      "Sugriva",
+      "Hanuman",
+      "Angada"
+     ],
+     "faces": {
+      "Sugriva": "resolve",
+      "Rama": "sorrow",
+      "Lakshmana": "calm",
+      "Hanuman": "calm",
+      "Angada": "calm",
+      "Jambavan": "calm",
+      "Nila": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.41",
      "who": "Sugriva",
-     "text": "Angada shall lead you: Hanuman, Jambavan, Nila and others of proven strength. Search the Vindhya, the Godavari, the Kaveri, and Mahendra by the sea."
+     "to": "Angada",
+     "text": "Angada shall lead you: Hanuman, Jambavan, Nila and others of proven strength. Search the Vindhya, the Godavari, the Kaveri, and Mahendra by the sea.",
+     "faces": {
+      "Angada": "resolve"
+     }
     },
     {
      "type": "say",
      "ref": "4.41",
      "who": "Sugriva",
-     "text": "Beyond the shore is an island a hundred yojanas wide. Search there above all for Sita. It is the home of Ravana, who has earned his death."
+     "text": "Beyond the shore is an island a hundred yojanas wide. Search there above all for Sita. It is the home of Ravana, who has earned his death.",
+     "faces": {
+      "Rama": "resolve",
+      "Hanuman": "resolve",
+      "Nila": "resolve",
+      "Jambavan": "resolve"
+     }
     },
     {
      "type": "say",
      "ref": "4.41",
      "who": "Sugriva",
+     "to": "Angada",
      "text": "Whoever comes back within the month and says \"Sita is seen\" shall share my fortune, and be dearer to me than life."
     },
     {
@@ -1927,12 +3199,24 @@
      "type": "say",
      "ref": "4.44",
      "who": "Sugriva",
-     "text": "In you there are strength and wisdom and courage, and the knowledge of time and place. Think how Sita may be found."
+     "text": "In you there are strength and wisdom and courage, and the knowledge of time and place. Think how Sita may be found.",
+     "faces": {
+      "Sugriva": "joy"
+     }
     },
     {
      "type": "narration",
      "ref": "4.44",
-     "text": "Rama sees that Sugriva trusts Hanuman above all, and that Hanuman trusts himself. He feels as glad as if the work were already done."
+     "text": "Rama sees that Sugriva trusts Hanuman above all, and that Hanuman trusts himself. He feels as glad as if the work were already done.",
+     "look": [
+      "Rama",
+      "Hanuman",
+      "Sugriva"
+     ],
+     "faces": {
+      "Rama": "joy",
+      "Hanuman": "resolve"
+     }
     },
     {
      "type": "goto",
@@ -1947,7 +3231,12 @@
      "type": "say",
      "ref": "4.44",
      "who": "Rama",
-     "text": "Take this ring, marked with my name. By it Janaka's daughter will know that you come from me, and she will look on you without fear."
+     "to": "Hanuman",
+     "text": "Take this ring, marked with my name. By it Janaka's daughter will know that you come from me, and she will look on you without fear.",
+     "faces": {
+      "Rama": "love",
+      "Hanuman": "joy"
+     }
     },
     {
      "type": "say",
@@ -1964,6 +3253,12 @@
      "target": "Rama"
     },
     {
+     "type": "anim",
+     "ref": "4.44",
+     "who": "Hanuman",
+     "anim": "idle"
+    },
+    {
      "type": "act",
      "ref": "4.44",
      "objective": "Honour the gift",
@@ -1972,11 +3267,21 @@
      "target": "Rama"
     },
     {
+     "type": "anim",
+     "ref": "4.44",
+     "who": "Hanuman",
+     "anim": "idle"
+    },
+    {
      "type": "hold",
      "ref": "4.44",
      "objective": "Set out with the vanara host",
      "prompt": "Gather yourself and leap",
-     "seconds": 2
+     "seconds": 2,
+     "anim": "kneel",
+     "faces": {
+      "Hanuman": "resolve"
+     }
     },
     {
      "type": "anim",
@@ -1988,7 +3293,10 @@
      "type": "say",
      "ref": "4.44",
      "who": "Rama",
-     "text": "I rely on your strength, son of the Wind. Do all that you can, so that Sita may be found."
+     "text": "I rely on your strength, son of the Wind. Do all that you can, so that Sita may be found.",
+     "faces": {
+      "Rama": "love"
+     }
     }
    ]
   },
@@ -2036,30 +3344,64 @@
     {
      "type": "narration",
      "ref": "4.50",
-     "text": "The southern party has searched the caves and forests of the Vindhya. Tired, hungry and thirsty, they come to a great dark cave, hung with creepers. Birds fly out of it, wet, and dusted with lotus pollen."
+     "text": "The southern party has searched the caves and forests of the Vindhya. Tired, hungry and thirsty, they come to a great dark cave, hung with creepers. Birds fly out of it, wet, and dusted with lotus pollen.",
+     "look": [
+      "Hanuman",
+      "Angada",
+      "Jambavan"
+     ],
+     "faces": {
+      "Hanuman": "sorrow",
+      "Angada": "sorrow",
+      "Jambavan": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.50",
      "who": "Hanuman",
-     "text": "We have searched the whole mountain country of the south, and we have not seen Sita. But water birds come from this cave, and the trees at its mouth are green. There must be a well in it, or a pool."
+     "text": "We have searched the whole mountain country of the south, and we have not seen Sita. But water birds come from this cave, and the trees at its mouth are green. There must be a well in it, or a pool.",
+     "faces": {
+      "Hanuman": "calm"
+     }
     },
     {
      "type": "set",
      "ref": "4.50",
-     "environment": "cave"
+     "environment": "cave",
+     "props": [
+      {
+       "model": "fruit_bowl",
+       "at": [
+        1.3,
+        -1.2
+       ],
+       "face": 0,
+       "scale": 1.6
+      },
+      {
+       "model": "fruit_bowl",
+       "at": [
+        -1.4,
+        -1.5
+       ],
+       "face": 40,
+       "scale": 1.6
+      }
+     ]
     },
     {
      "type": "hold",
      "ref": "4.50",
      "objective": "Go in where there is neither sun nor moon",
      "prompt": "Hold the next hand, and walk on into the dark",
-     "seconds": 4
-    },
-    {
-     "type": "narration",
-     "ref": "4.50",
-     "text": "They have lost hope of life when they see a light. There are trees of gold, clear lotus pools, and houses of gold and silver. And there is a woman in the dress of an ascetic, shining with her penance."
+     "seconds": 4,
+     "anim": "idle",
+     "faces": {
+      "Hanuman": "fear",
+      "Angada": "fear",
+      "Jambavan": "fear"
+     }
     },
     {
      "type": "enter",
@@ -2076,12 +3418,58 @@
      }
     },
     {
+     "type": "narration",
+     "ref": "4.50",
+     "text": "They have lost hope of life when they see a light. There are trees of gold, clear lotus pools, and houses of gold and silver. And there is a woman in the dress of an ascetic, shining with her penance.",
+     "look": [
+      "Svayamprabha",
+      "Hanuman"
+     ],
+     "faces": {
+      "Svayamprabha": "calm",
+      "Hanuman": "surprise",
+      "Angada": "surprise",
+      "Jambavan": "surprise"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.50",
+     "who": "Angada",
+     "to": [
+      -2,
+      1.8
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.50",
+     "who": "Jambavan",
+     "to": [
+      2,
+      2
+     ],
+     "wait": false
+    },
+    {
      "type": "act",
      "ref": "4.50",
      "objective": "Ask who she is, and whose cave this is",
      "prompt": "Join your palms",
      "anim": "pray",
      "target": "Svayamprabha"
+    },
+    {
+     "type": "anim",
+     "ref": "4.51",
+     "who": "Hanuman",
+     "anim": "idle",
+     "faces": {
+      "Hanuman": "calm",
+      "Angada": "calm",
+      "Jambavan": "calm"
+     }
     },
     {
      "type": "say",
@@ -2093,31 +3481,50 @@
      "type": "say",
      "ref": "4.51",
      "who": "Svayamprabha",
-     "text": "Hema is my dear friend, and I guard her house. I am Svayamprabha, daughter of Merusavarni. Eat these fruits and roots, and drink. Then tell me why you have come to this hard forest."
+     "text": "Hema is my dear friend, and I guard her house. I am Svayamprabha, daughter of Merusavarni. Eat these fruits and roots, and drink. Then tell me why you have come to this hard forest.",
+     "faces": {
+      "Svayamprabha": "love",
+      "Hanuman": "joy",
+      "Angada": "joy",
+      "Jambavan": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "4.52",
      "who": "Hanuman",
-     "text": "Rama, son of Dasharatha, came to the Dandaka forest with his brother Lakshmana and his wife Sita. Ravana carried her off by force from Janasthana."
+     "text": "Rama, son of Dasharatha, came to the Dandaka forest with his brother Lakshmana and his wife Sita. Ravana carried her off by force from Janasthana.",
+     "faces": {
+      "Hanuman": "sorrow",
+      "Svayamprabha": "sorrow",
+      "Angada": "sorrow",
+      "Jambavan": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.52",
      "who": "Hanuman",
+     "to": "Svayamprabha",
      "text": "Rama's friend, King Sugriva, sent us with Angada at our head to search the south for Sita, and for Ravana. We were nearly dead of hunger, and you have saved us. Tell us what we can do for you in return."
     },
     {
      "type": "say",
      "ref": "4.52",
      "who": "Svayamprabha",
-     "text": "I am pleased with you all. I follow my dharma, and there is nothing I need from anyone."
+     "text": "I am pleased with you all. I follow my dharma, and there is nothing I need from anyone.",
+     "faces": {
+      "Svayamprabha": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "4.52",
      "who": "Hanuman",
-     "text": "Then we ask your shelter. The time Sugriva set for us has passed while we were in this cave, and our work is not done. Please bring us out of it."
+     "text": "Then we ask your shelter. The time Sugriva set for us has passed while we were in this cave, and our work is not done. Please bring us out of it.",
+     "faces": {
+      "Angada": "fear"
+     }
     },
     {
      "type": "say",
@@ -2130,7 +3537,13 @@
      "ref": "4.52",
      "objective": "Trust her word",
      "prompt": "Cover your eyes with your hands",
-     "seconds": 3
+     "seconds": 3,
+     "anim": "pray",
+     "faces": {
+      "Hanuman": "closed",
+      "Angada": "closed",
+      "Jambavan": "closed"
+     }
     },
     {
      "type": "set",
@@ -2140,13 +3553,39 @@
     {
      "type": "narration",
      "ref": "4.52",
-     "text": "In the space of a blink they stand outside the cave."
+     "text": "In the space of a blink they stand outside the cave.",
+     "look": [
+      "Hanuman",
+      "Svayamprabha",
+      "Angada"
+     ],
+     "faces": {
+      "Hanuman": "surprise",
+      "Angada": "surprise",
+      "Jambavan": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "4.52",
      "who": "Svayamprabha",
-     "text": "There is the Vindhya with its trees, there is Prasravana, and there is the great ocean. May all be well with you. I go to my home."
+     "text": "There is the Vindhya with its trees, there is Prasravana, and there is the great ocean. May all be well with you. I go to my home.",
+     "faces": {
+      "Svayamprabha": "love",
+      "Hanuman": "joy",
+      "Angada": "joy",
+      "Jambavan": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.52",
+     "who": "Svayamprabha",
+     "to": [
+      -10,
+      6
+     ],
+     "speed": 2.5
     },
     {
      "type": "exit",
@@ -2172,7 +3611,7 @@
      "model": "Angada",
      "at": [
       0,
-      5
+      1.6
      ],
      "face": 180
     },
@@ -2180,8 +3619,8 @@
      "id": "Hanuman",
      "model": "Hanuman",
      "at": [
-      3,
-      6
+      2.2,
+      2
      ],
      "face": 200
     },
@@ -2189,17 +3628,39 @@
      "id": "Jambavan",
      "model": "Jambavan",
      "at": [
-      -3,
-      6
+      -2.2,
+      2
      ],
      "face": 160
     }
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "4.56",
+     "who": "Hanuman",
+     "anim": "sit",
+     "faces": {
+      "Hanuman": "sorrow",
+      "Jambavan": "sorrow",
+      "Angada": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.56",
+     "who": "Jambavan",
+     "anim": "sit"
+    },
+    {
      "type": "narration",
      "ref": "4.56",
-     "text": "The vanaras have not found Sita. On a slope of the mountain they have sat down to fast until death."
+     "text": "The vanaras have not found Sita. On a slope of the mountain they have sat down to fast until death.",
+     "look": [
+      "Angada",
+      "Hanuman",
+      "Jambavan"
+     ]
     },
     {
      "type": "act",
@@ -2225,7 +3686,12 @@
      "type": "say",
      "ref": "4.56",
      "who": "Sampati",
-     "text": "Fate brings each creature its due. After so long, food has come to me of itself. I will eat these vanaras one after another."
+     "text": "Fate brings each creature its due. After so long, food has come to me of itself. I will eat these vanaras one after another.",
+     "faces": {
+      "Angada": "fear",
+      "Hanuman": "fear",
+      "Jambavan": "fear"
+     }
     },
     {
      "type": "say",
@@ -2237,20 +3703,56 @@
      "type": "say",
      "ref": "4.56",
      "who": "Angada",
-     "text": "Even the birds and beasts give up their lives to please Rama. Jatayu was the fortunate one. He was killed by Ravana for Sita's sake, and went to the highest place."
+     "text": "Even the birds and beasts give up their lives to please Rama. Jatayu was the fortunate one. He was killed by Ravana for Sita's sake, and went to the highest place.",
+     "faces": {
+      "Hanuman": "sorrow",
+      "Jambavan": "sorrow",
+      "Angada": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "4.56",
      "who": "Sampati",
-     "text": "Who speaks of the death of Jatayu, my brother, dearer to me than life? It shakes my heart. The sun has burned my wings. Help me down from this mountain; I wish to hear it."
+     "text": "Who speaks of the death of Jatayu, my brother, dearer to me than life? It shakes my heart. The sun has burned my wings. Help me down from this mountain; I wish to hear it.",
+     "faces": {
+      "Angada": "surprise",
+      "Hanuman": "surprise",
+      "Jambavan": "surprise"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.58",
+     "who": "Angada",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "4.58",
+     "who": "Hanuman",
+     "to": [
+      2.2,
+      -6
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "4.58",
+     "who": "Jambavan",
+     "to": [
+      -2.2,
+      -6
+     ],
+     "wait": false
     },
     {
      "type": "goto",
      "ref": "4.58",
      "to": [
       0,
-      -7
+      -7.8
      ],
      "objective": "Go close to the old vulture"
     },
@@ -2258,7 +3760,12 @@
      "type": "say",
      "ref": "4.58",
      "who": "Sampati",
-     "text": "He was my younger brother. I must hear this and bear it, for I am old and have no wings. Long ago we two flew toward the sun, each to outdo the other."
+     "text": "He was my younger brother. I must hear this and bear it, for I am old and have no wings. Long ago we two flew toward the sun, each to outdo the other.",
+     "faces": {
+      "Angada": "sorrow",
+      "Hanuman": "sorrow",
+      "Jambavan": "sorrow"
+     }
     },
     {
      "type": "say",
@@ -2270,13 +3777,21 @@
      "type": "say",
      "ref": "4.58",
      "who": "Angada",
-     "text": "If you are Jatayu's brother, tell us: do you know where that rakshasa lives, near or far?"
+     "text": "If you are Jatayu's brother, tell us: do you know where that rakshasa lives, near or far?",
+     "faces": {
+      "Angada": "resolve"
+     }
     },
     {
      "type": "say",
      "ref": "4.58",
      "who": "Sampati",
-     "text": "I saw a young woman carried off by Ravana. She was crying \"Rama! Lakshmana!\" and throwing down her ornaments. By that name I know her for Sita."
+     "text": "I saw a young woman carried off by Ravana. She was crying \"Rama! Lakshmana!\" and throwing down her ornaments. By that name I know her for Sita.",
+     "faces": {
+      "Angada": "surprise",
+      "Hanuman": "surprise",
+      "Jambavan": "surprise"
+     }
     },
     {
      "type": "say",
@@ -2288,7 +3803,12 @@
      "type": "say",
      "ref": "4.58",
      "who": "Sampati",
-     "text": "Sita is there, in Ravana's inner rooms, guarded by rakshasis. We of the eagle's line see far; from here I see Ravana and Janaki. Find a way to cross the salt sea."
+     "text": "Sita is there, in Ravana's inner rooms, guarded by rakshasis. We of the eagle's line see far; from here I see Ravana and Janaki. Find a way to cross the salt sea.",
+     "faces": {
+      "Angada": "joy",
+      "Hanuman": "joy",
+      "Jambavan": "joy"
+     }
     },
     {
      "type": "set",
@@ -2301,7 +3821,18 @@
      "objective": "Carry Sampati to the shore, for the water offering to his brother",
      "prompt": "Stand by him as he offers water",
      "anim": "pray",
-     "target": "Sampati"
+     "target": "Sampati",
+     "faces": {
+      "Angada": "sorrow",
+      "Hanuman": "calm",
+      "Jambavan": "calm"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.63",
+     "who": "Angada",
+     "anim": "idle"
     },
     {
      "type": "say",
@@ -2310,15 +3841,35 @@
      "text": "The sage Nishakara bade me wait for you. More than a hundred years have gone by, and I have kept his words in my heart."
     },
     {
+     "type": "dress",
+     "ref": "4.63",
+     "who": "Sampati",
+     "model": "Jatayu"
+    },
+    {
      "type": "narration",
      "ref": "4.63",
-     "text": "As he speaks, wings with red feathers spring from his sides before the eyes of the vanaras."
+     "text": "As he speaks, wings with red feathers spring from his sides before the eyes of the vanaras.",
+     "look": [
+      "Sampati",
+      "Angada"
+     ],
+     "faces": {
+      "Angada": "surprise",
+      "Hanuman": "surprise",
+      "Jambavan": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "4.63",
      "who": "Sampati",
-     "text": "Make every effort. You will surely find Sita. Let these wings of mine be your proof."
+     "text": "Make every effort. You will surely find Sita. Let these wings of mine be your proof.",
+     "faces": {
+      "Angada": "joy",
+      "Hanuman": "joy",
+      "Jambavan": "joy"
+     }
     },
     {
      "type": "anim",
@@ -2424,33 +3975,92 @@
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "4.65",
+     "who": "Hanuman",
+     "anim": "sit",
+     "faces": {
+      "Hanuman": "calm",
+      "Jambavan": "calm",
+      "Angada": "sorrow",
+      "Gaja": "sorrow",
+      "Gavaksha": "sorrow",
+      "Sharabha": "sorrow",
+      "Gandhamadana": "sorrow",
+      "Mainda": "sorrow",
+      "Dvivida": "sorrow"
+     }
+    },
+    {
      "type": "narration",
      "ref": "4.65",
-     "text": "Lanka lies a hundred yojanas over the sea. One by one the vanaras say how far they can leap: Gaja ten, Gavaksha twenty, and so on, up to ninety for old Jambavan, who in his youth walked round Vishnu as he strode over the three worlds."
+     "text": "Lanka lies a hundred yojanas over the sea. One by one the vanaras say how far they can leap: Gaja ten, Gavaksha twenty, and so on, up to ninety for old Jambavan, who in his youth walked round Vishnu as he strode over the three worlds.",
+     "look": [
+      "Gaja",
+      "Gavaksha",
+      "Jambavan"
+     ]
     },
     {
      "type": "say",
      "ref": "4.65",
      "who": "Angada",
+     "to": "Jambavan",
      "text": "I could cross the hundred yojanas. Whether I could come back, I am not sure."
     },
     {
      "type": "say",
      "ref": "4.65",
      "who": "Jambavan",
-     "text": "You are our leader, and the root of this work; you are to be guarded, not sent. I will rouse the one who can do it."
+     "text": "You are our leader, and the root of this work; you are to be guarded, not sent. I will rouse the one who can do it.",
+     "faces": {
+      "Angada": "sorrow"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "4.66",
+     "who": "Jambavan",
+     "to": [
+      6.4,
+      8.2
+     ],
+     "speed": 2.5
+    },
+    {
+     "type": "turn",
+     "ref": "4.66",
+     "who": "Jambavan",
+     "to": "Hanuman"
+    },
+    {
+     "type": "move",
+     "ref": "4.66",
+     "who": "Angada",
+     "to": [
+      4.2,
+      7.6
+     ],
+     "wait": false,
+     "speed": 2.5
     },
     {
      "type": "say",
      "ref": "4.66",
      "who": "Jambavan",
-     "text": "Hanuman, hero of the vanara people, why do you sit alone and silent? You are the equal of Sugriva, and of Rama and Lakshmana, in splendour and strength."
+     "text": "Hanuman, hero of the vanara people, why do you sit alone and silent? You are the equal of Sugriva, and of Rama and Lakshmana, in splendour and strength.",
+     "faces": {
+      "Jambavan": "love"
+     }
     },
     {
      "type": "say",
      "ref": "4.66",
      "who": "Jambavan",
-     "text": "Your mother is Anjana, wife of Kesari, once an apsara. The god of the Wind gave you to her, and promised her a son who would equal him in leaping."
+     "text": "Your mother is Anjana, wife of Kesari, once an apsara. The god of the Wind gave you to her, and promised her a son who would equal him in leaping.",
+     "faces": {
+      "Hanuman": "surprise"
+     }
     },
     {
      "type": "say",
@@ -2468,14 +4078,30 @@
      "type": "say",
      "ref": "4.66",
      "who": "Jambavan",
-     "text": "I am old now. You are in the fullness of your powers. The whole vanara host longs to see your might. Arise, lion of the vanaras! Leap over the great ocean!"
+     "text": "I am old now. You are in the fullness of your powers. The whole vanara host longs to see your might. Arise, lion of the vanaras! Leap over the great ocean!",
+     "faces": {
+      "Hanuman": "resolve"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "4.67",
+     "who": "Hanuman",
+     "anim": "idle"
     },
     {
      "type": "hold",
      "ref": "4.67",
      "objective": "Remember your strength",
      "prompt": "Grow in size and power",
-     "seconds": 5
+     "seconds": 5,
+     "anim": "idle"
+    },
+    {
+     "type": "dress",
+     "ref": "4.67",
+     "who": "Hanuman",
+     "scale": 1.7
     },
     {
      "type": "anim",
@@ -2486,7 +4112,23 @@
     {
      "type": "narration",
      "ref": "4.67",
-     "text": "Hanuman grows, lashing his tail with joy, and shines like a fire without smoke. The vanaras gaze at him in wonder and delight."
+     "text": "Hanuman grows, lashing his tail with joy, and shines like a fire without smoke. The vanaras gaze at him in wonder and delight.",
+     "look": [
+      "Hanuman",
+      "Jambavan",
+      "Angada"
+     ],
+     "faces": {
+      "Hanuman": "joy",
+      "Jambavan": "joy",
+      "Angada": "joy",
+      "Gaja": "joy",
+      "Gavaksha": "joy",
+      "Sharabha": "joy",
+      "Gandhamadana": "joy",
+      "Mainda": "joy",
+      "Dvivida": "joy"
+     }
     },
     {
      "type": "act",
@@ -2495,6 +4137,12 @@
      "prompt": "Bow to them",
      "anim": "bow_down",
      "target": "Jambavan"
+    },
+    {
+     "type": "anim",
+     "ref": "4.67",
+     "who": "Hanuman",
+     "anim": "idle"
     },
     {
      "type": "say",
@@ -2531,7 +4179,13 @@
     {
      "type": "narration",
      "ref": "4.67",
-     "text": "Pressed by his hands and feet, the great mountain cries out. Springs burst from it, and its birds, beasts and serpents flee."
+     "text": "Pressed by his hands and feet, the great mountain cries out. Springs burst from it, and its birds, beasts and serpents flee.",
+     "look": [
+      "Hanuman"
+     ],
+     "faces": {
+      "Hanuman": "resolve"
+     }
     },
     {
      "type": "act",
@@ -2542,7 +4196,13 @@
     {
      "type": "narration",
      "ref": "4.67",
-     "text": "Steady, swift and great of heart, Hanuman has already gone to Lanka in his mind."
+     "text": "Steady, swift and great of heart, Hanuman has already gone to Lanka in his mind.",
+     "look": [
+      "Hanuman"
+     ],
+     "faces": {
+      "Hanuman": "calm"
+     }
     }
    ]
   }

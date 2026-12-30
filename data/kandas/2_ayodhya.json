@@ -21,33 +21,47 @@
      "model": "Kaikeyi",
      "at": [
       0,
-      -3
+      -16.2
      ],
-     "face": 0
+     "face": 0,
+     "y": 1.38
     },
     {
      "id": "Manthara",
      "model": "Manthara",
      "at": [
       0,
-      9
+      -1
      ],
      "face": 180
     }
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.7",
+     "who": "Kaikeyi",
+     "anim": "sleep",
+     "faces": {
+      "Kaikeyi": "closed",
+      "Manthara": "anger"
+     }
+    },
+    {
      "type": "narration",
      "ref": "2.7",
-     "text": "From the roof of Kaikeyi's palace her old maid Manthara sees the roads of Ayodhya sprinkled and strewn with flowers, and flags on every house. Another maid tells her, bursting with joy: tomorrow the king will consecrate Rama as heir."
+     "text": "From the roof of Kaikeyi's palace her old maid Manthara sees the roads of Ayodhya sprinkled and strewn with flowers, and flags on every house. Another maid tells her, bursting with joy: tomorrow the king will consecrate Rama as heir.",
+     "look": [
+      "Manthara"
+     ]
     },
     {
      "type": "move",
      "ref": "2.7",
      "who": "Manthara",
      "to": [
-      0,
-      1
+      0.3,
+      -10.8
      ]
     },
     {
@@ -55,6 +69,15 @@
      "ref": "2.7",
      "who": "Manthara",
      "text": "Rise, foolish one! How can you sleep while a flood of misery closes over you? You boast of your fortune, but it is failing like a stream in summer."
+    },
+    {
+     "type": "anim",
+     "ref": "2.7",
+     "who": "Kaikeyi",
+     "anim": "idle",
+     "faces": {
+      "Kaikeyi": "surprise"
+     }
     },
     {
      "type": "act",
@@ -74,16 +97,10 @@
      "type": "say",
      "ref": "2.7",
      "who": "Manthara",
-     "text": "The king is making Rama his heir! He has sent your Bharata away to your kinsmen, and at dawn he will set Kausalya's son upon the throne. You and your son are ruined. Save him, save yourself, and save me."
-    },
-    {
-     "type": "goto",
-     "ref": "2.7",
-     "to": [
-      0,
-      -0.8
-     ],
-     "objective": "Go to Manthara, full of joy at the news"
+     "text": "The king is making Rama his heir! He has sent your Bharata away to your kinsmen, and at dawn he will set Kausalya's son upon the throne. You and your son are ruined. Save him, save yourself, and save me.",
+     "faces": {
+      "Kaikeyi": "joy"
+     }
     },
     {
      "type": "act",
@@ -91,7 +108,19 @@
      "objective": "Give Manthara a jewel for this happy news",
      "prompt": "Give the jewel",
      "anim": "bow_down",
-     "target": "Manthara"
+     "target": "Manthara",
+     "faces": {
+      "Kaikeyi": "joy",
+      "Manthara": "anger"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "2.7",
+     "who": "Manthara",
+     "carry": [
+      "ornament_bundle"
+     ]
     },
     {
      "type": "say",
@@ -100,38 +129,85 @@
      "text": "You have told me the dearest news I could hear. I see no difference between Rama and Bharata, and I am glad that the king will consecrate Rama. Ask me for some further gift."
     },
     {
+     "type": "dress",
+     "ref": "2.8",
+     "who": "Manthara",
+     "carry": []
+    },
+    {
+     "type": "set",
+     "ref": "2.8",
+     "props": [
+      {
+       "model": "ornament_bundle",
+       "at": [
+        1.5,
+        -12.2
+       ],
+       "face": 40
+      }
+     ]
+    },
+    {
      "type": "say",
      "ref": "2.8",
      "who": "Manthara",
-     "text": "Foolish one! When Rama is king his son will be king after him, and Bharata will be shut out of the royal line. Rama will send him to some far country, or to his death. And you will stand with folded hands and serve Kausalya."
+     "text": "Foolish one! When Rama is king his son will be king after him, and Bharata will be shut out of the royal line. Rama will send him to some far country, or to his death. And you will stand with folded hands and serve Kausalya.",
+     "faces": {
+      "Kaikeyi": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "2.8",
      "who": "Kaikeyi",
-     "text": "Rama knows what is right. He is grateful, truthful and pure, and he is the eldest. He will guard his brothers like a father, and he serves me more than he does Kausalya. If the kingdom is Rama's, it is Bharata's too."
+     "text": "Rama knows what is right. He is grateful, truthful and pure, and he is the eldest. He will guard his brothers like a father, and he serves me more than he does Kausalya. If the kingdom is Rama's, it is Bharata's too.",
+     "faces": {
+      "Manthara": "scorn"
+     }
     },
     {
      "type": "narration",
      "ref": "2.8",
-     "text": "But Manthara, who has flung the jewel to the floor, does not cease to work upon the queen's fear for her son."
+     "text": "But Manthara, who has flung the jewel to the floor, does not cease to work upon the queen's fear for her son.",
+     "faces": {
+      "Kaikeyi": "fear",
+      "Manthara": "scorn"
+     },
+     "look": [
+      "Manthara",
+      "Kaikeyi"
+     ]
     },
     {
      "type": "narration",
      "ref": "2.9",
-     "text": "At last her words turn Kaikeyi from good to harm, and the queen's face burns with anger."
+     "text": "At last her words turn Kaikeyi from good to harm, and the queen's face burns with anger.",
+     "faces": {
+      "Kaikeyi": "anger"
+     },
+     "look": [
+      "Kaikeyi",
+      "Manthara"
+     ]
     },
     {
      "type": "say",
      "ref": "2.9",
      "who": "Kaikeyi",
-     "text": "Today I will send Rama to the forest and have Bharata consecrated. Tell me how this can be done."
+     "text": "Today I will send Rama to the forest and have Bharata consecrated. Tell me how this can be done.",
+     "faces": {
+      "Manthara": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "2.9",
      "who": "Manthara",
-     "text": "Long ago, in the war of the gods against Shambara, you carried your wounded lord from the field and saved him, and he gave you two boons. You said you would ask when you wished. Ask now: the throne for Bharata, and for Rama fourteen years of exile."
+     "text": "Long ago, in the war of the gods against Shambara, you carried your wounded lord from the field and saved him, and he gave you two boons. You said you would ask when you wished. Ask now: the throne for Bharata, and for Rama fourteen years of exile.",
+     "faces": {
+      "Kaikeyi": "resolve"
+     }
     },
     {
      "type": "move",
@@ -139,25 +215,45 @@
      "who": "Kaikeyi",
      "to": [
       -4,
-      -6
+      -10.4
      ]
     },
     {
-     "type": "narration",
+     "type": "move",
      "ref": "2.9",
-     "text": "Kaikeyi was right-minded by nature, but she was led off the path like a young girl. She casts away her pearls and ornaments, enters the chamber of anger and lies down on the bare floor."
+     "who": "Manthara",
+     "to": [
+      -2.4,
+      -8.4
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "anim",
      "ref": "2.9",
      "who": "Kaikeyi",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Kaikeyi": "anger"
+     }
+    },
+    {
+     "type": "narration",
+     "ref": "2.9",
+     "text": "Kaikeyi was right-minded by nature, but she was led off the path like a young girl. She casts away her pearls and ornaments, enters the chamber of anger and lies down on the bare floor.",
+     "look": [
+      "Kaikeyi"
+     ]
     },
     {
      "type": "say",
      "ref": "2.9",
      "who": "Kaikeyi",
-     "text": "Either Rama goes to the forest and Bharata has the kingdom, or you may tell the king that I died here."
+     "text": "Either Rama goes to the forest and Bharata has the kingdom, or you may tell the king that I died here.",
+     "faces": {
+      "Manthara": "joy"
+     }
     }
    ]
   },
@@ -194,6 +290,16 @@
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.10",
+     "who": "Kaikeyi",
+     "anim": "fall",
+     "faces": {
+      "Kaikeyi": "anger",
+      "Dasharatha": "love"
+     }
+    },
+    {
      "type": "goto",
      "ref": "2.10",
      "to": [
@@ -208,7 +314,10 @@
      "objective": "Touch her gently and ask what grieves her",
      "prompt": "Comfort Kaikeyi",
      "anim": "kneel",
-     "target": "Kaikeyi"
+     "target": "Kaikeyi",
+     "faces": {
+      "Dasharatha": "sorrow"
+     }
     },
     {
      "type": "say",
@@ -220,7 +329,10 @@
      "type": "say",
      "ref": "2.11",
      "who": "Kaikeyi",
-     "text": "No one has insulted me or slighted me, my lord. There is something I desire. If you mean to grant it, first give me your promise. Then I will tell you."
+     "text": "No one has insulted me or slighted me, my lord. There is something I desire. If you mean to grant it, first give me your promise. Then I will tell you.",
+     "faces": {
+      "Dasharatha": "love"
+     }
     },
     {
      "type": "say",
@@ -229,33 +341,69 @@
      "text": "No one is dearer to me than you, except Rama. By that Rama, without whom I could not live an hour, I swear to do what you ask. Speak, and do not doubt me."
     },
     {
-     "type": "say",
+     "type": "anim",
      "ref": "2.11",
      "who": "Kaikeyi",
-     "text": "Let the gods with Indra hear it, let sun and moon, day and night, sky and earth be witnesses: the king who is true to his word gives me a boon."
+     "anim": "idle",
+     "faces": {
+      "Kaikeyi": "resolve"
+     }
     },
     {
      "type": "say",
      "ref": "2.11",
      "who": "Kaikeyi",
-     "text": "Remember the war of the gods and asuras, when I saved your life and you gave me two boons. Here is the first. With all that has been made ready for Rama, let my Bharata be consecrated."
+     "text": "Let the gods with Indra hear it, let sun and moon, day and night, sky and earth be witnesses: the king who is true to his word gives me a boon.",
+     "faces": {
+      "Dasharatha": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "2.11",
      "who": "Kaikeyi",
-     "text": "Here is the second. Let Rama live as an ascetic in the Dandaka forest for fourteen years, in bark and deerskin and matted hair. Be king of kings, and keep your word."
+     "text": "Remember the war of the gods and asuras, when I saved your life and you gave me two boons. Here is the first. With all that has been made ready for Rama, let my Bharata be consecrated.",
+     "faces": {
+      "Dasharatha": "fear"
+     }
+    },
+    {
+     "type": "say",
+     "ref": "2.11",
+     "who": "Kaikeyi",
+     "text": "Here is the second. Let Rama live as an ascetic in the Dandaka forest for fourteen years, in bark and deerskin and matted hair. Be king of kings, and keep your word.",
+     "faces": {
+      "Dasharatha": "pain",
+      "Kaikeyi": "scorn"
+     }
     },
     {
      "type": "anim",
      "ref": "2.12",
      "who": "Dasharatha",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Dasharatha": "closed",
+      "Kaikeyi": "scorn"
+     }
     },
     {
      "type": "narration",
      "ref": "2.12",
-     "text": "Is it a dream by day, or madness? The king faints, wakes and faints again, like a deer that has seen a tigress."
+     "text": "Is it a dream by day, or madness? The king faints, wakes and faints again, like a deer that has seen a tigress.",
+     "look": [
+      "Dasharatha",
+      "Kaikeyi"
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "2.12",
+     "who": "Dasharatha",
+     "anim": "sit",
+     "faces": {
+      "Dasharatha": "sorrow"
+     }
     },
     {
      "type": "say",
@@ -268,8 +416,11 @@
      "ref": "2.12",
      "objective": "Join your palms and beg her to relent",
      "prompt": "Plead with Kaikeyi",
-     "anim": "bow_down",
-     "target": "Kaikeyi"
+     "anim": "kneel",
+     "target": "Kaikeyi",
+     "faces": {
+      "Dasharatha": "weep"
+     }
     },
     {
      "type": "say",
@@ -281,14 +432,21 @@
      "type": "say",
      "ref": "2.12",
      "who": "Kaikeyi",
-     "text": "You gave the boons and now you repent of them. How will you speak of dharma before the royal sages? Shibi gave his own flesh to the hawk to keep his word. If Rama is consecrated, I will drink poison before your eyes."
+     "text": "You gave the boons and now you repent of them. How will you speak of dharma before the royal sages? Shibi gave his own flesh to the hawk to keep his word. If Rama is consecrated, I will drink poison before your eyes.",
+     "faces": {
+      "Dasharatha": "weep"
+     }
     },
     {
      "type": "hold",
      "ref": "2.12",
      "objective": "Endure her words",
      "prompt": "Bear the grief",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Dasharatha": "weep"
+     },
+     "anim": "grieve"
     },
     {
      "type": "say",
@@ -302,7 +460,11 @@
      "objective": "Reach out to her feet once more",
      "prompt": "Beg for mercy",
      "anim": "kneel",
-     "target": "Kaikeyi"
+     "target": "Kaikeyi",
+     "faces": {
+      "Dasharatha": "weep",
+      "Kaikeyi": "scorn"
+     }
     },
     {
      "type": "anim",
@@ -313,7 +475,14 @@
     {
      "type": "narration",
      "ref": "2.12",
-     "text": "He stretches out his hands to her feet and cannot reach them, and sinks down like a sick man."
+     "text": "He stretches out his hands to her feet and cannot reach them, and sinks down like a sick man.",
+     "faces": {
+      "Dasharatha": "pain"
+     },
+     "look": [
+      "Dasharatha",
+      "Kaikeyi"
+     ]
     }
    ]
   },
@@ -368,6 +537,29 @@
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.18",
+     "who": "Dasharatha",
+     "anim": "sit",
+     "faces": {
+      "Dasharatha": "sorrow",
+      "Kaikeyi": "calm",
+      "Rama": "calm",
+      "Lakshmana": "calm"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.18",
+     "who": "Lakshmana",
+     "to": [
+      1.4,
+      3.4
+     ],
+     "wait": false,
+     "speed": 2.5
+    },
+    {
      "type": "goto",
      "ref": "2.18",
      "to": [
@@ -382,43 +574,73 @@
      "objective": "Bow at your father's feet, then at Kaikeyi's",
      "prompt": "Bow",
      "anim": "bow_down",
-     "target": "Dasharatha"
+     "target": "Dasharatha",
+     "faces": {
+      "Dasharatha": "weep"
+     }
     },
     {
      "type": "narration",
      "ref": "2.18",
-     "text": "Rama! That one word is all the king can say. His eyes fill with tears, and he can neither look at his son nor speak again."
+     "text": "Rama! That one word is all the king can say. His eyes fill with tears, and he can neither look at his son nor speak again.",
+     "faces": {
+      "Rama": "surprise"
+     },
+     "look": [
+      "Dasharatha",
+      "Rama",
+      "Kaikeyi"
+     ]
     },
     {
      "type": "say",
      "ref": "2.18",
      "who": "Rama",
+     "to": "Kaikeyi",
      "text": "Mother, have I done some wrong unknowingly, that my father is angry? Is he ill? Has harm come to Bharata or Shatrughna? I would not live an hour if I had displeased him. Tell me the truth."
     },
     {
      "type": "say",
      "ref": "2.18",
      "who": "Kaikeyi",
-     "text": "The king is not angry. He has something in his mind and fears to tell you. He once gave me his word, and now he regrets it like a common man. If you will do what he promised, good or bad, I will tell you all."
+     "text": "The king is not angry. He has something in his mind and fears to tell you. He once gave me his word, and now he regrets it like a common man. If you will do what he promised, good or bad, I will tell you all.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.18",
      "who": "Rama",
-     "text": "For shame, queen, do not speak so to me. At my father's word I would leap into fire, swallow deadly poison or sink in the sea. Tell me what the king desires. I promise to do it. Rama does not speak twice."
+     "text": "For shame, queen, do not speak so to me. At my father's word I would leap into fire, swallow deadly poison or sink in the sea. Tell me what the king desires. I promise to do it. Rama does not speak twice.",
+     "faces": {
+      "Kaikeyi": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "2.18",
      "who": "Kaikeyi",
-     "text": "In the war of the gods I saved your father, and he gave me two boons. I have asked that Bharata be consecrated, and that you go today to the Dandaka forest, to live there fourteen years in matted hair and hides. Make the king's word true."
+     "text": "In the war of the gods I saved your father, and he gave me two boons. I have asked that Bharata be consecrated, and that you go today to the Dandaka forest, to live there fourteen years in matted hair and hides. Make the king's word true.",
+     "faces": {
+      "Dasharatha": "pain",
+      "Rama": "calm",
+      "Lakshmana": "surprise"
+     }
     },
     {
      "type": "hold",
      "ref": "2.18",
      "objective": "Hear the sentence, unshaken",
      "prompt": "Be still",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "anger",
+      "Dasharatha": "weep",
+      "Kaikeyi": "scorn"
+     },
+     "anim": "idle"
     },
     {
      "type": "say",
@@ -430,19 +652,30 @@
      "type": "say",
      "ref": "2.19",
      "who": "Rama",
-     "text": "Unasked, I would gladly have given my brother Sita, the kingdom, my wealth and my life. Send swift riders to bring Bharata home. I will leave at once for fourteen years."
+     "to": "Kaikeyi",
+     "text": "Unasked, I would gladly have given my brother Sita, the kingdom, my wealth and my life. Send swift riders to bring Bharata home. I will leave at once for fourteen years.",
+     "faces": {
+      "Dasharatha": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.19",
      "who": "Kaikeyi",
-     "text": "Let it be so. But do not delay, Rama. Until you have left the city your father will neither bathe nor eat."
+     "text": "Let it be so. But do not delay, Rama. Until you have left the city your father will neither bathe nor eat.",
+     "faces": {
+      "Rama": "calm"
+     }
     },
     {
      "type": "anim",
      "ref": "2.19",
      "who": "Dasharatha",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Dasharatha": "pain",
+      "Lakshmana": "anger"
+     }
     },
     {
      "type": "act",
@@ -450,7 +683,28 @@
      "objective": "Lift up your fallen father",
      "prompt": "Raise the king",
      "anim": "kneel",
-     "target": "Dasharatha"
+     "target": "Dasharatha",
+     "faces": {
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.19",
+     "who": "Dasharatha",
+     "anim": "sit",
+     "faces": {
+      "Dasharatha": "weep"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.19",
+     "who": "Rama",
+     "anim": "idle",
+     "faces": {
+      "Rama": "calm"
+     }
     },
     {
      "type": "say",
@@ -467,6 +721,17 @@
      "target": "Kaikeyi"
     },
     {
+     "type": "move",
+     "ref": "2.19",
+     "who": "Lakshmana",
+     "to": [
+      1.6,
+      7.6
+     ],
+     "wait": false,
+     "speed": 2.4
+    },
+    {
      "type": "goto",
      "ref": "2.19",
      "to": [
@@ -478,7 +743,11 @@
     {
      "type": "narration",
      "ref": "2.19",
-     "text": "Lakshmana follows with tears of anger in his eyes. Rama passes by the vessels made ready for his consecration without a backward glance of longing. Losing a kingdom dims him no more than night dims the moon."
+     "text": "Lakshmana follows with tears of anger in his eyes. Rama passes by the vessels made ready for his consecration without a backward glance of longing. Losing a kingdom dims him no more than night dims the moon.",
+     "look": [
+      "Lakshmana",
+      "Rama"
+     ]
     }
    ]
   },
@@ -520,15 +789,33 @@
       0,
       -1
      ],
-     "face": 0,
+     "face": 180,
      "name": "Kausalya"
     }
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.20",
+     "who": "Kaushalya",
+     "anim": "pray",
+     "faces": {
+      "Kaushalya": "calm",
+      "Rama": "sorrow",
+      "Lakshmana": "anger"
+     }
+    },
+    {
      "type": "narration",
      "ref": "2.20",
-     "text": "Kausalya has watched through the night in prayer. Clad in white silk, she pours offerings into the fire for her son's good. She runs to embrace him, and blesses him for the consecration she believes will come today."
+     "text": "Kausalya has watched through the night in prayer. Clad in white silk, she pours offerings into the fire for her son's good. She runs to embrace him, and blesses him for the consecration she believes will come today.",
+     "faces": {
+      "Kaushalya": "joy"
+     },
+     "look": [
+      "Kaushalya",
+      "Rama"
+     ]
     },
     {
      "type": "goto",
@@ -540,6 +827,30 @@
      "objective": "Go to your mother"
     },
     {
+     "type": "move",
+     "ref": "2.20",
+     "who": "Kaushalya",
+     "to": [
+      0,
+      2.2
+     ]
+    },
+    {
+     "type": "turn",
+     "ref": "2.20",
+     "who": "Kaushalya",
+     "to": "Rama"
+    },
+    {
+     "type": "anim",
+     "ref": "2.20",
+     "who": "Kaushalya",
+     "anim": "embrace",
+     "faces": {
+      "Kaushalya": "love"
+     }
+    },
+    {
      "type": "say",
      "ref": "2.20",
      "who": "Rama",
@@ -549,7 +860,10 @@
      "type": "anim",
      "ref": "2.20",
      "who": "Kaushalya",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Kaushalya": "pain"
+     }
     },
     {
      "type": "act",
@@ -557,19 +871,36 @@
      "objective": "Lift up your mother, who has fallen like a branch cut by an axe",
      "prompt": "Raise Kausalya",
      "anim": "kneel",
-     "target": "Kaushalya"
+     "target": "Kaushalya",
+     "faces": {
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.20",
+     "who": "Kaushalya",
+     "anim": "idle",
+     "faces": {
+      "Kaushalya": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.21",
      "who": "Lakshmana",
+     "to": "Kaushalya",
      "text": "I do not accept this, mother. The king is old, his mind is perverse and mastered by desire, and he says whatever Kaikeyi prompts. What son would heed a king who has become a child again? Rama, take the kingdom with my help before anyone hears of this."
     },
     {
      "type": "say",
      "ref": "2.21",
      "who": "Lakshmana",
-     "text": "If our father, urged on by Kaikeyi, turns against us like an enemy, I will bind him without pity, or kill him if I must. Even an elder must be punished when he is arrogant, does not know right from wrong, and takes an evil road."
+     "text": "If our father, urged on by Kaikeyi, turns against us like an enemy, I will bind him without pity, or kill him if I must. Even an elder must be punished when he is arrogant, does not know right from wrong, and takes an evil road.",
+     "faces": {
+      "Kaushalya": "fear",
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "say",
@@ -581,7 +912,20 @@
      "type": "say",
      "ref": "2.21",
      "who": "Rama",
-     "text": "I bow my head and ask your grace, mother. I have no power to go against my father's word. Those who came before us obeyed their fathers, even when it was hard. I make no new path. I follow theirs."
+     "text": "I bow my head and ask your grace, mother. I have no power to go against my father's word. Those who came before us obeyed their fathers, even when it was hard. I make no new path. I follow theirs.",
+     "faces": {
+      "Kaushalya": "weep",
+      "Lakshmana": "anger"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.21",
+     "who": "Rama",
+     "anim": "idle",
+     "faces": {
+      "Rama": "calm"
+     }
     },
     {
      "type": "act",
@@ -615,24 +959,42 @@
      "objective": "Wipe away your brother's tears",
      "prompt": "Comfort Lakshmana",
      "anim": "embrace",
-     "target": "Lakshmana"
+     "target": "Lakshmana",
+     "faces": {
+      "Lakshmana": "weep",
+      "Rama": "love"
+     }
     },
     {
      "type": "say",
      "ref": "2.23",
      "who": "Rama",
-     "text": "I stand by the word of our father. Know this, gentle one: it is the right path."
+     "text": "I stand by the word of our father. Know this, gentle one: it is the right path.",
+     "faces": {
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.24",
      "who": "Rama",
-     "text": "Mother, you ask to come with me. But if you too leave him, the king will not live. While he lives, serve him, and do not let this grief destroy him. When fourteen years are past I will come back and gladly do your bidding."
+     "text": "Mother, you ask to come with me. But if you too leave him, the king will not live. While he lives, serve him, and do not let this grief destroy him. When fourteen years are past I will come back and gladly do your bidding.",
+     "faces": {
+      "Kaushalya": "weep"
+     }
     },
     {
      "type": "narration",
      "ref": "2.24",
-     "text": "Kausalya sees that he will not be turned. Go, my son, she says through her tears, and come again in safety. I shall be at rest only when you return. And she calls down every blessing upon him."
+     "text": "Kausalya sees that he will not be turned. Go, my son, she says through her tears, and come again in safety. I shall be at rest only when you return. And she calls down every blessing upon him.",
+     "faces": {
+      "Kaushalya": "weep",
+      "Rama": "sorrow"
+     },
+     "look": [
+      "Kaushalya",
+      "Rama"
+     ]
     },
     {
      "type": "act",
@@ -640,7 +1002,11 @@
      "objective": "Receive your mother's blessing",
      "prompt": "Touch her feet",
      "anim": "bow_down",
-     "target": "Kaushalya"
+     "target": "Kaushalya",
+     "faces": {
+      "Kaushalya": "love",
+      "Rama": "love"
+     }
     },
     {
      "type": "goto",
@@ -650,6 +1016,16 @@
       11
      ],
      "objective": "Go to Sita"
+    }
+   ],
+   "props": [
+    {
+     "model": "fire_pit",
+     "at": [
+      0,
+      -2.6
+     ],
+     "face": 0
     }
    ]
   },
@@ -679,22 +1055,44 @@
      "model": "Rama",
      "at": [
       0,
-      -2
+      -5
      ],
      "face": 0
     }
    ],
    "beats": [
     {
+     "type": "move",
+     "ref": "2.26",
+     "who": "Rama",
+     "to": [
+      0,
+      0.2
+     ],
+     "wait": false,
+     "speed": 1.4
+    },
+    {
      "type": "narration",
      "ref": "2.26",
-     "text": "Sita has kept her vows for the consecration and heard nothing. She starts up trembling when Rama comes in with a pale and troubled face."
+     "text": "Sita has kept her vows for the consecration and heard nothing. She starts up trembling when Rama comes in with a pale and troubled face.",
+     "faces": {
+      "Sita": "fear",
+      "Rama": "sorrow"
+     },
+     "look": [
+      "Sita",
+      "Rama"
+     ]
     },
     {
      "type": "say",
      "ref": "2.26",
      "who": "Rama",
-     "text": "Sita, my father sends me to the forest for fourteen years, for the sake of two boons he once gave Kaikeyi. Bharata will rule. Stay here, keep your vows, honour my father, and care for my aged mother Kausalya."
+     "text": "Sita, my father sends me to the forest for fourteen years, for the sake of two boons he once gave Kaikeyi. Bharata will rule. Stay here, keep your vows, honour my father, and care for my aged mother Kausalya.",
+     "faces": {
+      "Sita": "surprise"
+     }
     },
     {
      "type": "goto",
@@ -709,13 +1107,19 @@
      "type": "say",
      "ref": "2.27",
      "who": "Sita",
-     "text": "What words are these, my prince? They would make me laugh. Others reap the fruit of their own deeds, but a wife shares her husband's fortune. So I too have been told to live in the forest."
+     "text": "What words are these, my prince? They would make me laugh. Others reap the fruit of their own deeds, but a wife shares her husband's fortune. So I too have been told to live in the forest.",
+     "faces": {
+      "Rama": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "2.27",
      "who": "Sita",
-     "text": "If you set out today for the hard forest, I will walk before you and tread down the thorns and the sharp grass. Do not think of my safety there. You are able to protect any who come to you."
+     "text": "If you set out today for the hard forest, I will walk before you and tread down the thorns and the sharp grass. Do not think of my safety there. You are able to protect any who come to you.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "act",
@@ -729,12 +1133,23 @@
      "type": "say",
      "ref": "2.27",
      "who": "Sita",
-     "text": "I will live on roots and fruits and give you no trouble. I long to see the rivers and hills, and the lotus lakes full of swans. With you a hundred thousand years would not weary me. Without you I do not want heaven."
+     "text": "I will live on roots and fruits and give you no trouble. I long to see the rivers and hills, and the lotus lakes full of swans. With you a hundred thousand years would not weary me. Without you I do not want heaven.",
+     "faces": {
+      "Rama": "love"
+     }
     },
     {
      "type": "narration",
      "ref": "2.28",
-     "text": "Rama is not willing. He tells her of roaring lions and wild elephants, of rivers full of crocodiles, thorns, snakes and storms, hunger, and a bed of fallen leaves. The forest, he says, is nothing but hardship."
+     "text": "Rama is not willing. He tells her of roaring lions and wild elephants, of rivers full of crocodiles, thorns, snakes and storms, hunger, and a bed of fallen leaves. The forest, he says, is nothing but hardship.",
+     "faces": {
+      "Rama": "sorrow",
+      "Sita": "sorrow"
+     },
+     "look": [
+      "Rama",
+      "Sita"
+     ]
     },
     {
      "type": "say",
@@ -746,13 +1161,19 @@
      "type": "say",
      "ref": "2.30",
      "who": "Sita",
-     "text": "Did my father, lord of Mithila, know that he took for son-in-law a woman in the shape of a man? What do you fear, that you would leave me, who have no refuge but you? I am to you as Savitri was to Satyavan."
+     "text": "Did my father, lord of Mithila, know that he took for son-in-law a woman in the shape of a man? What do you fear, that you would leave me, who have no refuge but you? I am to you as Savitri was to Satyavan.",
+     "faces": {
+      "Rama": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "2.30",
      "who": "Sita",
-     "text": "The grass and thorns of the path will be soft as deerskin to my feet, and the dust like fine sandal. Your company is heaven, and to be without you is hell. If you will not take me, I will drink poison today."
+     "text": "The grass and thorns of the path will be soft as deerskin to my feet, and the dust like fine sandal. Your company is heaven, and to be without you is hell. If you will not take me, I will drink poison today.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "act",
@@ -760,24 +1181,73 @@
      "objective": "Hold fast to Rama and weep",
      "prompt": "Embrace Rama",
      "anim": "embrace",
-     "target": "Rama"
+     "target": "Rama",
+     "faces": {
+      "Sita": "weep",
+      "Rama": "love"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.30",
+     "who": "Rama",
+     "anim": "embrace"
     },
     {
      "type": "narration",
      "ref": "2.30",
-     "text": "Tears long held back fall from her eyes like water from two lotuses. Rama takes her in his arms, for she is almost senseless with grief."
+     "text": "Tears long held back fall from her eyes like water from two lotuses. Rama takes her in his arms, for she is almost senseless with grief.",
+     "faces": {
+      "Sita": "weep"
+     },
+     "look": [
+      "Sita",
+      "Rama"
+     ]
     },
     {
      "type": "say",
      "ref": "2.30",
      "who": "Rama",
-     "text": "I would not want even heaven at the price of your sorrow. I fear nothing. But without knowing your whole mind I did not wish to take you there, though I can protect you."
+     "text": "I would not want even heaven at the price of your sorrow. I fear nothing. But without knowing your whole mind I did not wish to take you there, though I can protect you.",
+     "faces": {
+      "Sita": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.30",
      "who": "Rama",
-     "text": "You were made to live with me in the forest, and I can no more leave you than a man of honour can leave his good name. Follow me, and share my dharma. Give gifts to the Brahmans and food to those who beg, and make haste."
+     "text": "You were made to live with me in the forest, and I can no more leave you than a man of honour can leave his good name. Follow me, and share my dharma. Give gifts to the Brahmans and food to those who beg, and make haste.",
+     "faces": {
+      "Sita": "joy",
+      "Rama": "love"
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "2.30",
+     "actor": {
+      "id": "Attendant",
+      "model": "RoyalAttendant",
+      "at": [
+       -6,
+       1.2
+      ],
+      "face": 45,
+      "name": "Servant"
+     },
+     "faces": {
+      "Attendant": "sorrow"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "2.30",
+     "who": "Sita",
+     "carry": [
+      "ornament_bundle"
+     ]
     },
     {
      "type": "goto",
@@ -793,19 +1263,46 @@
      "ref": "2.30",
      "objective": "Give away your jewels and fine clothes",
      "prompt": "Give your treasures",
-     "anim": "bow_down"
+     "anim": "bow_down",
+     "faces": {
+      "Attendant": "love"
+     },
+     "target": "Attendant"
+    },
+    {
+     "type": "dress",
+     "ref": "2.30",
+     "who": "Sita",
+     "carry": []
+    },
+    {
+     "type": "dress",
+     "ref": "2.30",
+     "who": "Attendant",
+     "carry": [
+      "ornament_bundle"
+     ]
     },
     {
      "type": "hold",
      "ref": "2.30",
      "objective": "Give all that remains to your servants",
      "prompt": "Give everything",
-     "seconds": 3
+     "seconds": 3,
+     "anim": "bow_down"
     },
     {
      "type": "narration",
      "ref": "2.30",
-     "text": "Glad that her husband has agreed to her going, Sita gives away her riches with a bright heart."
+     "text": "Glad that her husband has agreed to her going, Sita gives away her riches with a bright heart.",
+     "faces": {
+      "Sita": "joy",
+      "Attendant": "love"
+     },
+     "look": [
+      "Sita",
+      "Attendant"
+     ]
     }
    ]
   },
@@ -826,7 +1323,7 @@
      "model": "Rama",
      "at": [
       0,
-      7
+      4
      ],
      "face": 180
     },
@@ -834,26 +1331,26 @@
      "id": "Lakshmana",
      "model": "Lakshmana",
      "at": [
-      2.5,
-      7.5
+      1.8,
+      5.6
      ],
-     "face": 198
+     "face": 195
     },
     {
      "id": "Sita",
      "model": "Sita",
      "at": [
-      -2.5,
-      7.5
+      -2.2,
+      5.2
      ],
-     "face": 162
+     "face": 160
     },
     {
      "id": "Dasharatha",
      "model": "Dasharatha",
      "at": [
       0,
-      -5
+      0
      ],
      "face": 0
     },
@@ -861,20 +1358,39 @@
      "id": "Kaikeyi",
      "model": "Kaikeyi",
      "at": [
-      2,
-      3.5
+      2.4,
+      2.6
      ],
-     "face": 330
+     "face": 300
     },
     {
      "id": "Vasistha",
      "model": "Vasistha",
      "at": [
-      -5,
-      -2
+      -2.8,
+      1.4
      ],
-     "face": 36,
+     "face": 45,
      "name": "Vasishtha"
+    },
+    {
+     "id": "Kaushalya",
+     "model": "Kaushalya",
+     "at": [
+      -2,
+      -1
+     ],
+     "face": 25,
+     "name": "Kausalya"
+    },
+    {
+     "id": "Sumitra",
+     "model": "Sumitra",
+     "at": [
+      2,
+      -1
+     ],
+     "face": 335
     }
    ],
    "beats": [
@@ -882,7 +1398,18 @@
      "type": "say",
      "ref": "2.37",
      "who": "Rama",
-     "text": "I have given up all pleasures, father, and will live on what the forest yields. What use is an army to me? Who gives away the elephant and clings to its rope? Let garments of bark be brought, and a spade and a basket."
+     "to": "Dasharatha",
+     "text": "I have given up all pleasures, father, and will live on what the forest yields. What use is an army to me? Who gives away the elephant and clings to its rope? Let garments of bark be brought, and a spade and a basket.",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "anger",
+      "Sita": "calm",
+      "Dasharatha": "weep",
+      "Kaikeyi": "scorn",
+      "Vasistha": "sorrow",
+      "Kaushalya": "weep",
+      "Sumitra": "weep"
+     }
     },
     {
      "type": "say",
@@ -905,26 +1432,46 @@
      "model": "RamaForest"
     },
     {
-     "type": "narration",
-     "ref": "2.37",
-     "text": "Before their father's eyes Lakshmana too lays aside his bright clothes and puts on the dress of an ascetic."
-    },
-    {
      "type": "dress",
      "ref": "2.37",
      "who": "Lakshmana",
      "model": "LakshmanaForest"
     },
     {
+     "type": "narration",
+     "ref": "2.37",
+     "text": "Before their father's eyes Lakshmana too lays aside his bright clothes and puts on the dress of an ascetic.",
+     "faces": {
+      "Lakshmana": "resolve",
+      "Dasharatha": "pain"
+     },
+     "look": [
+      "Lakshmana",
+      "Dasharatha",
+      "Rama"
+     ]
+    },
+    {
      "type": "say",
      "ref": "2.37",
      "who": "Sita",
-     "text": "How do the hermits of the forest tie this on?"
+     "to": "Rama",
+     "text": "How do the hermits of the forest tie this on?",
+     "faces": {
+      "Rama": "love"
+     }
     },
     {
      "type": "narration",
      "ref": "2.37",
-     "text": "She stands abashed, one piece at her neck and the other in her hand, and does not know how to wear it."
+     "text": "She stands abashed, one piece at her neck and the other in her hand, and does not know how to wear it.",
+     "faces": {
+      "Sita": "sorrow"
+     },
+     "look": [
+      "Sita",
+      "Rama"
+     ]
     },
     {
      "type": "goto",
@@ -941,42 +1488,77 @@
      "objective": "Fasten the bark over her silken robe",
      "prompt": "Help Sita",
      "anim": "idle",
-     "target": "Sita"
+     "target": "Sita",
+     "faces": {
+      "Rama": "love",
+      "Sita": "love"
+     }
     },
     {
      "type": "narration",
      "ref": "2.37",
-     "text": "The women of the palace weep to see it. Child, they beg him, Sita was not ordered to the forest. Let her stay, so that we may look upon her until you return."
+     "text": "The women of the palace weep to see it. Child, they beg him, Sita was not ordered to the forest. Let her stay, so that we may look upon her until you return.",
+     "faces": {
+      "Kaushalya": "weep",
+      "Sumitra": "weep",
+      "Rama": "calm",
+      "Vasistha": "anger"
+     },
+     "look": [
+      "Kaushalya",
+      "Sumitra",
+      "Sita",
+      "Rama"
+     ]
     },
     {
      "type": "say",
      "ref": "2.37",
      "who": "Vasistha",
-     "text": "You have gone past all bounds, Kaikeyi. You asked exile for Rama alone. Sita is his very self, and could rule in his place. If she goes, we too will go, and the whole city. Where Rama is not king is no kingdom. The forest where he lives will be one."
+     "text": "You have gone past all bounds, Kaikeyi. You asked exile for Rama alone. Sita is his very self, and could rule in his place. If she goes, we too will go, and the whole city. Where Rama is not king is no kingdom. The forest where he lives will be one.",
+     "faces": {
+      "Kaikeyi": "scorn"
+     }
     },
     {
      "type": "say",
      "ref": "2.38",
      "who": "Dasharatha",
-     "text": "I made no such pledge, Kaikeyi. What harm has Janaka's gentle daughter ever done you? She need not wear bark. Let the princess go with all that is precious. Is it not enough for you to have sent Rama away?"
+     "text": "I made no such pledge, Kaikeyi. What harm has Janaka's gentle daughter ever done you? She need not wear bark. Let the princess go with all that is precious. Is it not enough for you to have sent Rama away?",
+     "faces": {
+      "Kaikeyi": "anger",
+      "Vasistha": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.38",
      "who": "Rama",
-     "text": "Father, my mother Kausalya is old and noble, and will not reproach you. She has never known such grief. Honour her, so that when I am gone she may draw her breath in you, and live."
+     "text": "Father, my mother Kausalya is old and noble, and will not reproach you. She has never known such grief. Honour her, so that when I am gone she may draw her breath in you, and live.",
+     "faces": {
+      "Kaushalya": "weep",
+      "Dasharatha": "weep"
+     }
     },
     {
      "type": "narration",
      "ref": "2.39",
-     "text": "The king weeps, and bids Sumantra bring a chariot with the finest horses. He has robes and jewels brought for Sita, enough for all the years of exile, and she puts them on."
+     "text": "The king weeps, and bids Sumantra bring a chariot with the finest horses. He has robes and jewels brought for Sita, enough for all the years of exile, and she puts them on.",
+     "faces": {
+      "Dasharatha": "weep",
+      "Sita": "calm"
+     },
+     "look": [
+      "Dasharatha",
+      "Sita"
+     ]
     },
     {
      "type": "goto",
      "ref": "2.40.1",
      "to": [
       0,
-      -2
+      1
      ],
      "objective": "Go to your father to take leave, with Sita and Lakshmana"
     },
@@ -986,7 +1568,25 @@
      "objective": "Walk around the king and bow at his feet",
      "prompt": "Take leave of the king",
      "anim": "bow_down",
-     "target": "Dasharatha"
+     "target": "Dasharatha",
+     "faces": {
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.40.1",
+     "who": "Lakshmana",
+     "anim": "bow_down",
+     "faces": {
+      "Lakshmana": "calm"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.40.1",
+     "who": "Sita",
+     "anim": "bow_down"
     },
     {
      "type": "set",
@@ -1028,23 +1628,82 @@
      ]
     },
     {
+     "type": "exit",
+     "ref": "2.40.1",
+     "who": "Dasharatha"
+    },
+    {
+     "type": "exit",
+     "ref": "2.40.1",
+     "who": "Kaikeyi"
+    },
+    {
+     "type": "exit",
+     "ref": "2.40.1",
+     "who": "Vasistha"
+    },
+    {
+     "type": "exit",
+     "ref": "2.40.1",
+     "who": "Kaushalya"
+    },
+    {
+     "type": "exit",
+     "ref": "2.40.1",
+     "who": "Sumitra"
+    },
+    {
      "type": "enter",
      "ref": "2.40.1",
      "actor": {
       "id": "Sumantra",
       "model": "Sumantra",
       "at": [
-       4,
-       14
+       4.4,
+       13.6
       ],
       "face": 214,
       "name": "Sumantra"
+     },
+     "faces": {
+      "Sumantra": "sorrow"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.40.13",
+     "who": "Sita",
+     "to": [
+      2.2,
+      14.1
+     ],
+     "wait": false,
+     "speed": 2.2,
+     "faces": {
+      "Sita": "joy",
+      "Rama": "calm"
      }
     },
     {
      "type": "narration",
      "ref": "2.40.13",
-     "text": "Sita, in her ornaments, mounts first with a glad heart. The chariot shines like the sun."
+     "text": "Sita, in her ornaments, mounts first with a glad heart. The chariot shines like the sun.",
+     "look": [
+      "Sita",
+      "Rama",
+      "Lakshmana"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.40.13",
+     "who": "Lakshmana",
+     "to": [
+      0.8,
+      13.4
+     ],
+     "wait": false,
+     "speed": 2.4
     },
     {
      "type": "goto",
@@ -1056,9 +1715,75 @@
      "objective": "Mount the chariot with Lakshmana"
     },
     {
+     "type": "enter",
+     "ref": "2.40.46",
+     "actor": {
+      "id": "Dasharatha",
+      "model": "Dasharatha",
+      "at": [
+       0,
+       0.5
+      ],
+      "face": 8
+     },
+     "faces": {
+      "Dasharatha": "weep"
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "2.40.46",
+     "actor": {
+      "id": "Kaushalya",
+      "model": "Kaushalya",
+      "at": [
+       -1.6,
+       0
+      ],
+      "face": 8,
+      "name": "Kausalya"
+     },
+     "faces": {
+      "Kaushalya": "weep"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.40.46",
+     "who": "Dasharatha",
+     "to": [
+      1,
+      8.6
+     ],
+     "wait": false,
+     "speed": 1.6
+    },
+    {
+     "type": "move",
+     "ref": "2.40.46",
+     "who": "Kaushalya",
+     "to": [
+      -0.6,
+      8
+     ],
+     "wait": false,
+     "speed": 1.6
+    },
+    {
      "type": "narration",
      "ref": "2.40.46",
-     "text": "The king comes out among his weeping women, longing to see his dear son. Stay! he cries. Drive on! says Rama. And the heart of Sumantra is caught, as if between two wheels."
+     "text": "The king comes out among his weeping women, longing to see his dear son. Stay! he cries. Drive on! says Rama. And the heart of Sumantra is caught, as if between two wheels.",
+     "faces": {
+      "Rama": "sorrow",
+      "Lakshmana": "sorrow",
+      "Sumantra": "pain"
+     },
+     "look": [
+      "Dasharatha",
+      "Rama",
+      "Sumantra",
+      "Kaushalya"
+     ]
     }
    ]
   },
@@ -1119,19 +1844,71 @@
     {
      "type": "narration",
      "ref": "2.45",
-     "text": "The people would not turn back. Aged Brahmans called to the horses to return, and Rama, who could not bear to leave them walking behind, stepped down from the chariot and went on foot, until the Tamasa lay across their way."
+     "text": "The people would not turn back. Aged Brahmans called to the horses to return, and Rama, who could not bear to leave them walking behind, stepped down from the chariot and went on foot, until the Tamasa lay across their way.",
+     "faces": {
+      "Rama": "sorrow",
+      "Lakshmana": "calm",
+      "Sita": "calm",
+      "Sumantra": "sorrow"
+     },
+     "look": [
+      "Rama",
+      "Lakshmana",
+      "Sita",
+      "Sumantra"
+     ]
     },
     {
      "type": "say",
      "ref": "2.46",
      "who": "Rama",
-     "text": "This is the first night of our life in the forest, Lakshmana. Do not be anxious. See how the empty woods seem to weep on every side, as the birds and beasts go home."
+     "text": "This is the first night of our life in the forest, Lakshmana. Do not be anxious. See how the empty woods seem to weep on every side, as the birds and beasts go home.",
+     "faces": {
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.46",
      "who": "Rama",
-     "text": "I grieve for my father and mother, and fear they may go blind with weeping. Yet Bharata is good, and will comfort them. Tonight I will take only water, though there is wild fruit in plenty."
+     "to": "Lakshmana",
+     "text": "I grieve for my father and mother, and fear they may go blind with weeping. Yet Bharata is good, and will comfort them. Tonight I will take only water, though there is wild fruit in plenty.",
+     "faces": {
+      "Sita": "sorrow"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.46",
+     "who": "Sita",
+     "to": [
+      -1.8,
+      2.8
+     ],
+     "wait": false,
+     "speed": 2.2
+    },
+    {
+     "type": "move",
+     "ref": "2.46",
+     "who": "Lakshmana",
+     "to": [
+      2.8,
+      4.4
+     ],
+     "wait": false,
+     "speed": 2
+    },
+    {
+     "type": "move",
+     "ref": "2.46",
+     "who": "Sumantra",
+     "to": [
+      4.6,
+      5.4
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
@@ -1155,16 +1932,104 @@
      "time": "night"
     },
     {
+     "type": "enter",
+     "ref": "2.46",
+     "actor": {
+      "id": "Citizen1",
+      "model": "HermitageResident",
+      "at": [
+       11,
+       -3.6
+      ],
+      "face": 240,
+      "name": "Aged Brahman"
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "2.46",
+     "actor": {
+      "id": "Citizen2",
+      "model": "RoyalAttendant",
+      "at": [
+       11.4,
+       -0.8
+      ],
+      "face": 250,
+      "name": "Citizen of Ayodhya"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.46",
+     "who": "Citizen1",
+     "anim": "sleep",
+     "faces": {
+      "Citizen1": "closed",
+      "Citizen2": "closed"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.46",
+     "who": "Citizen2",
+     "anim": "sleep"
+    },
+    {
+     "type": "anim",
+     "ref": "2.46",
+     "who": "Sita",
+     "anim": "sleep",
+     "faces": {
+      "Sita": "closed"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.46",
+     "who": "Rama",
+     "anim": "sit",
+     "faces": {
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "2.46",
+     "who": "Lakshmana",
+     "to": "Sumantra"
+    },
+    {
+     "type": "turn",
+     "ref": "2.46",
+     "who": "Sumantra",
+     "to": "Lakshmana"
+    },
+    {
      "type": "narration",
      "ref": "2.46",
-     "text": "Sumantra ties and feeds the horses. He and Lakshmana spread a bed of leaves on the bank, and Rama lies down there with Sita. All night Lakshmana stays awake, telling Sumantra of his brother's virtues."
+     "text": "Sumantra ties and feeds the horses. He and Lakshmana spread a bed of leaves on the bank, and Rama lies down there with Sita. All night Lakshmana stays awake, telling Sumantra of his brother's virtues.",
+     "faces": {
+      "Lakshmana": "love",
+      "Sumantra": "sorrow"
+     },
+     "look": [
+      "Rama",
+      "Sita",
+      "Lakshmana",
+      "Sumantra"
+     ]
     },
     {
      "type": "hold",
      "ref": "2.46",
      "objective": "Rest upon the bed of leaves",
      "prompt": "Rest",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Rama": "closed"
+     },
+     "anim": "sleep"
     },
     {
      "type": "set",
@@ -1172,9 +2037,35 @@
      "time": "dawn"
     },
     {
+     "type": "anim",
+     "ref": "2.46",
+     "who": "Rama",
+     "anim": "idle"
+    },
+    {
      "type": "narration",
      "ref": "2.46",
-     "text": "Rama rises before the others wake. Not far off lie the people of Ayodhya, who followed him out of love, asleep at the roots of the trees."
+     "text": "Rama rises before the others wake. Not far off lie the people of Ayodhya, who followed him out of love, asleep at the roots of the trees.",
+     "faces": {
+      "Rama": "love"
+     },
+     "look": [
+      "Rama",
+      "Sita",
+      "Citizen1",
+      "Citizen2"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.46",
+     "who": "Lakshmana",
+     "to": [
+      4.4,
+      0.8
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
@@ -1183,13 +2074,20 @@
       8,
       -2
      ],
-     "objective": "Look upon the sleeping citizens"
+     "objective": "Look upon the sleeping citizens",
+     "faces": {
+      "Rama": "love",
+      "Lakshmana": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "2.46",
      "who": "Rama",
-     "text": "See how they long for us, Lakshmana, with no thought of their homes. They would give up their lives before they gave up bringing us back. While they sleep, let us go. Princes should free their people from suffering, not lay their own upon them."
+     "text": "See how they long for us, Lakshmana, with no thought of their homes. They would give up their lives before they gave up bringing us back. While they sleep, let us go. Princes should free their people from suffering, not lay their own upon them.",
+     "faces": {
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "say",
@@ -1204,7 +2102,11 @@
      "to": [
       5,
       -3.5
-     ]
+     ],
+     "faces": {
+      "Lakshmana": "calm",
+      "Sumantra": "calm"
+     }
     },
     {
      "type": "act",
@@ -1213,6 +2115,42 @@
      "prompt": "Speak to Sumantra",
      "anim": "speak",
      "target": "Sumantra"
+    },
+    {
+     "type": "move",
+     "ref": "2.46",
+     "who": "Sita",
+     "to": [
+      2.4,
+      -8
+     ],
+     "wait": false,
+     "speed": 3,
+     "faces": {
+      "Sita": "calm"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.46",
+     "who": "Lakshmana",
+     "to": [
+      5.8,
+      -8.4
+     ],
+     "wait": false,
+     "speed": 3
+    },
+    {
+     "type": "move",
+     "ref": "2.46",
+     "who": "Sumantra",
+     "to": [
+      3.9,
+      -11.2
+     ],
+     "wait": false,
+     "speed": 3
     },
     {
      "type": "goto",
@@ -1230,9 +2168,56 @@
      "text": "Sumantra, drive north for a little while, then turn and come back. Take care that the people cannot tell where I have gone."
     },
     {
+     "type": "set",
+     "ref": "2.46",
+     "props": [
+      {
+       "model": "chariot_chassis",
+       "at": [
+        10,
+        -7
+       ],
+       "face": 200
+      },
+      {
+       "model": "royal_chariot_body",
+       "at": [
+        10,
+        -7
+       ],
+       "face": 200
+      },
+      {
+       "model": "horse",
+       "at": [
+        9.29,
+        -10.57
+       ],
+       "face": 200
+      },
+      {
+       "model": "horse",
+       "at": [
+        8.25,
+        -10.19
+       ],
+       "face": 200
+      }
+     ]
+    },
+    {
      "type": "narration",
      "ref": "2.46",
-     "text": "Sumantra does as he is asked and returns. Rama, Sita and Lakshmana mount the chariot again, and it carries them toward the forest."
+     "text": "Sumantra does as he is asked and returns. Rama, Sita and Lakshmana mount the chariot again, and it carries them toward the forest.",
+     "faces": {
+      "Rama": "calm"
+     },
+     "look": [
+      "Sumantra",
+      "Rama",
+      "Sita",
+      "Lakshmana"
+     ]
     }
    ],
    "props": [
@@ -1337,7 +2322,63 @@
     {
      "type": "narration",
      "ref": "2.50",
-     "text": "At the edge of Kosala Rama has turned with joined palms and bidden Ayodhya farewell. Now, near Shringaverapura, he comes to the Ganga and stops for the night beneath a great ingudi tree."
+     "text": "At the edge of Kosala Rama has turned with joined palms and bidden Ayodhya farewell. Now, near Shringaverapura, he comes to the Ganga and stops for the night beneath a great ingudi tree.",
+     "faces": {
+      "Rama": "sorrow",
+      "Sita": "calm",
+      "Lakshmana": "calm",
+      "Sumantra": "sorrow",
+      "Guha": "joy"
+     },
+     "look": [
+      "Rama",
+      "Sita",
+      "Lakshmana"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.50",
+     "who": "Lakshmana",
+     "to": [
+      2,
+      -0.2
+     ],
+     "wait": false,
+     "speed": 2.6
+    },
+    {
+     "type": "move",
+     "ref": "2.50",
+     "who": "Sita",
+     "to": [
+      -2,
+      0.4
+     ],
+     "wait": false,
+     "speed": 2.6
+    },
+    {
+     "type": "move",
+     "ref": "2.50",
+     "who": "Sumantra",
+     "to": [
+      3.6,
+      2
+     ],
+     "wait": false,
+     "speed": 2.4
+    },
+    {
+     "type": "move",
+     "ref": "2.50",
+     "who": "Guha",
+     "to": [
+      0,
+      -4
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
@@ -1354,36 +2395,119 @@
      "objective": "Embrace your friend",
      "prompt": "Embrace Guha",
      "anim": "embrace",
-     "target": "Guha"
+     "target": "Guha",
+     "faces": {
+      "Rama": "joy",
+      "Guha": "love"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.50",
+     "who": "Guha",
+     "anim": "embrace"
+    },
+    {
+     "type": "dress",
+     "ref": "2.50",
+     "who": "Guha",
+     "carry": [
+      "fruit_bowl"
+     ]
     },
     {
      "type": "say",
      "ref": "2.50",
      "who": "Guha",
-     "text": "This land is yours as much as Ayodhya is. Who ever had so dear a guest? We are the servants and you the master. Here are food and drink, beds to lie on, and fodder for your horses."
+     "text": "This land is yours as much as Ayodhya is. Who ever had so dear a guest? We are the servants and you the master. Here are food and drink, beds to lie on, and fodder for your horses.",
+     "faces": {
+      "Rama": "love"
+     }
     },
     {
      "type": "say",
      "ref": "2.50",
      "who": "Rama",
-     "text": "You have honoured me by coming on foot, and by your love. But I am vowed to an ascetic's life, in bark and deerskin, living on roots and fruits. Give fodder and water to the horses, whom my father loves. That will be honour enough."
+     "text": "You have honoured me by coming on foot, and by your love. But I am vowed to an ascetic's life, in bark and deerskin, living on roots and fruits. Give fodder and water to the horses, whom my father loves. That will be honour enough.",
+     "faces": {
+      "Guha": "love"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "2.50",
+     "who": "Guha",
+     "carry": [],
+     "weapon": "lakshmana_bow"
+    },
+    {
+     "type": "set",
+     "ref": "2.50",
+     "time": "night"
+    },
+    {
+     "type": "anim",
+     "ref": "2.50",
+     "who": "Sita",
+     "anim": "sleep",
+     "faces": {
+      "Sita": "closed"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.50",
+     "who": "Rama",
+     "anim": "sleep",
+     "faces": {
+      "Rama": "closed"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.50",
+     "who": "Guha",
+     "to": [
+      2.8,
+      -3
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "narration",
      "ref": "2.50",
-     "text": "Rama takes only the water that Lakshmana brings, and lies on the ground with Sita. All night Guha, bow in hand, keeps watch with Lakshmana and Sumantra."
+     "text": "Rama takes only the water that Lakshmana brings, and lies on the ground with Sita. All night Guha, bow in hand, keeps watch with Lakshmana and Sumantra.",
+     "faces": {
+      "Guha": "resolve",
+      "Lakshmana": "sorrow",
+      "Sumantra": "sorrow"
+     },
+     "look": [
+      "Rama",
+      "Sita",
+      "Guha",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
      "ref": "2.51",
      "who": "Guha",
-     "text": "Here is a soft bed made for you, prince. We are used to hardship. Rest, and I and my kinsmen will guard Rama with our bows. No one on earth is dearer to me than he."
+     "to": "Lakshmana",
+     "text": "Here is a soft bed made for you, prince. We are used to hardship. Rest, and I and my kinsmen will guard Rama with our bows. No one on earth is dearer to me than he.",
+     "faces": {
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.51",
      "who": "Lakshmana",
-     "text": "With you to guard us we fear nothing. But Rama lies on the grass with Sita, he whom gods and asuras together could not defeat. How then can I sleep? I fear that our father will not live long without him."
+     "text": "With you to guard us we fear nothing. But Rama lies on the grass with Sita, he whom gods and asuras together could not defeat. How then can I sleep? I fear that our father will not live long without him.",
+     "faces": {
+      "Guha": "sorrow"
+     }
     },
     {
      "type": "set",
@@ -1391,12 +2515,44 @@
      "time": "dawn"
     },
     {
+     "type": "anim",
+     "ref": "2.52",
+     "who": "Rama",
+     "anim": "idle",
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "calm",
+      "Guha": "calm",
+      "Sumantra": "sorrow"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.52",
+     "who": "Sita",
+     "to": [
+      -1.8,
+      -0.6
+     ],
+     "wait": false,
+     "speed": 2,
+     "faces": {
+      "Sita": "calm"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "2.52",
+     "who": "Guha",
+     "weapon": ""
+    },
+    {
      "type": "move",
      "ref": "2.52",
      "who": "Sumantra",
      "to": [
-      2.5,
-      -3
+      1.4,
+      -1.6
      ]
     },
     {
@@ -1411,19 +2567,28 @@
      "type": "say",
      "ref": "2.52",
      "who": "Rama",
-     "text": "Go back to the king, Sumantra. Tell him that we do not grieve, and that after fourteen years he will see us again. Let Bharata be brought quickly, and let him honour all our mothers alike."
+     "text": "Go back to the king, Sumantra. Tell him that we do not grieve, and that after fourteen years he will see us again. Let Bharata be brought quickly, and let him honour all our mothers alike.",
+     "faces": {
+      "Sumantra": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.52",
      "who": "Sumantra",
-     "text": "How can I return without you? The city will break apart when it sees this chariot empty. Let me serve you in the forest, and at the end drive you home."
+     "text": "How can I return without you? The city will break apart when it sees this chariot empty. Let me serve you in the forest, and at the end drive you home.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.52",
      "who": "Rama",
-     "text": "I know your devotion. But when Kaikeyi sees you return, she will be sure that I have gone to the forest, and will not suspect the king of falsehood."
+     "text": "I know your devotion. But when Kaikeyi sees you return, she will be sure that I have gone to the forest, and will not suspect the king of falsehood.",
+     "faces": {
+      "Sumantra": "weep"
+     }
     },
     {
      "type": "act",
@@ -1431,14 +2596,46 @@
      "objective": "Bind your hair into matted locks with the sap Guha brings from a banyan",
      "prompt": "Mat your hair",
      "anim": "kneel",
-     "target": "Guha"
+     "target": "Guha",
+     "faces": {
+      "Guha": "sorrow",
+      "Rama": "calm"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.52",
+     "who": "Rama",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "2.52",
+     "who": "Sita",
+     "to": [
+      -4.4,
+      -17
+     ],
+     "wait": false,
+     "speed": 3
+    },
+    {
+     "type": "move",
+     "ref": "2.52",
+     "who": "Lakshmana",
+     "to": [
+      -1.4,
+      -17.4
+     ],
+     "wait": false,
+     "speed": 3
     },
     {
      "type": "goto",
      "ref": "2.52",
      "to": [
       -3,
-      -10
+      -16.4
      ],
      "objective": "Go to the boat with Sita and Lakshmana"
     },
@@ -1447,23 +2644,66 @@
      "ref": "2.52",
      "objective": "Bow to Ganga and cross the river",
      "prompt": "Cross the Ganga",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "calm"
+     },
+     "anim": "pray"
+    },
+    {
+     "type": "anim",
+     "ref": "2.52",
+     "who": "Sita",
+     "anim": "pray"
     },
     {
      "type": "narration",
      "ref": "2.52",
-     "text": "In midstream Sita joins her palms and prays: Ganga, guard the son of Dasharatha as he keeps his father's word. Let him come back after fourteen years, and I will worship you with joy."
+     "text": "In midstream Sita joins her palms and prays: Ganga, guard the son of Dasharatha as he keeps his father's word. Let him come back after fourteen years, and I will worship you with joy.",
+     "faces": {
+      "Sita": "love"
+     },
+     "look": [
+      "Sita",
+      "Rama",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
      "ref": "2.52",
      "who": "Rama",
-     "text": "Lakshmana, go in front. Let Sita follow you, and I will walk behind and guard you both. From today she will learn the hardship of the forest."
+     "text": "Lakshmana, go in front. Let Sita follow you, and I will walk behind and guard you both. From today she will learn the hardship of the forest.",
+     "faces": {
+      "Sita": "calm",
+      "Lakshmana": "resolve"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "2.52",
+     "who": "Sumantra",
+     "to": "Rama"
+    },
+    {
+     "type": "turn",
+     "ref": "2.52",
+     "who": "Guha",
+     "to": "Rama"
     },
     {
      "type": "narration",
      "ref": "2.52",
-     "text": "On the far bank Sumantra weeps, and gazes after them until they are lost to sight."
+     "text": "On the far bank Sumantra weeps, and gazes after them until they are lost to sight.",
+     "faces": {
+      "Sumantra": "weep",
+      "Guha": "sorrow"
+     },
+     "look": [
+      "Sumantra",
+      "Guha"
+     ]
     }
    ],
    "props": [
@@ -1503,9 +2743,10 @@
      "model": "river_boat",
      "at": [
       -3,
-      -14
+      -23.5
      ],
-     "face": 90
+     "face": 90,
+     "y": -0.25
     }
    ]
   },
@@ -1537,7 +2778,7 @@
      "model": "RamaForest",
      "at": [
       0,
-      5
+      6.6
      ],
      "face": 0,
      "name": "Rama"
@@ -1546,23 +2787,43 @@
      "id": "Sita",
      "model": "Sita",
      "at": [
-      -2.5,
-      5
+      -1.9,
+      6.4
      ],
      "face": 27
     }
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.55",
+     "who": "Lakshmana",
+     "anim": "sleep",
+     "faces": {
+      "Lakshmana": "closed",
+      "Rama": "calm",
+      "Sita": "calm"
+     }
+    },
+    {
      "type": "narration",
      "ref": "2.55",
-     "text": "The sage Bharadvaja has shown them the road to Chitrakuta and blessed their going. They have crossed the Yamuna on a raft the brothers built, and slept upon its bank."
+     "text": "The sage Bharadvaja has shown them the road to Chitrakuta and blessed their going. They have crossed the Yamuna on a raft the brothers built, and slept upon its bank.",
+     "look": [
+      "Rama",
+      "Sita",
+      "Lakshmana"
+     ]
     },
     {
      "type": "say",
      "ref": "2.56",
      "who": "Rama",
-     "text": "Wake, Lakshmana. Hear how sweetly the forest creatures call. It is time for us to go."
+     "text": "Wake, Lakshmana. Hear how sweetly the forest creatures call. It is time for us to go.",
+     "faces": {
+      "Lakshmana": "calm",
+      "Sita": "joy"
+     }
     },
     {
      "type": "act",
@@ -1575,7 +2836,41 @@
      "type": "say",
      "ref": "2.56",
      "who": "Rama",
-     "text": "Look, Sita, the kimshuka trees are wreathed in flowers and seem to blaze. Lakshmana, see the honeycombs hanging in every tree, and hear the peacock answer the chataka's cry."
+     "to": "Sita",
+     "text": "Look, Sita, the kimshuka trees are wreathed in flowers and seem to blaze. Lakshmana, see the honeycombs hanging in every tree, and hear the peacock answer the chataka's cry.",
+     "faces": {
+      "Sita": "joy",
+      "Lakshmana": "joy",
+      "Rama": "joy"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.56",
+     "who": "Lakshmana",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "2.56",
+     "who": "Rama",
+     "to": [
+      2,
+      -2.2
+     ],
+     "wait": false,
+     "speed": 2.6
+    },
+    {
+     "type": "move",
+     "ref": "2.56",
+     "who": "Sita",
+     "to": [
+      3.6,
+      -1.2
+     ],
+     "wait": false,
+     "speed": 2.6
     },
     {
      "type": "goto",
@@ -1587,24 +2882,6 @@
      "objective": "Walk on toward Chitrakuta"
     },
     {
-     "type": "move",
-     "ref": "2.56",
-     "who": "Rama",
-     "to": [
-      2,
-      -1
-     ]
-    },
-    {
-     "type": "move",
-     "ref": "2.56",
-     "who": "Sita",
-     "to": [
-      4,
-      0
-     ]
-    },
-    {
      "type": "enter",
      "ref": "2.56",
      "actor": {
@@ -1612,7 +2889,7 @@
       "model": "Valmiki",
       "at": [
        0,
-       -7
+       -6
       ],
       "face": 0
      }
@@ -1623,18 +2900,67 @@
      "objective": "Greet the sage Valmiki with joined palms",
      "prompt": "Bow to Valmiki",
      "anim": "bow_down",
-     "target": "Valmiki"
+     "target": "Valmiki",
+     "faces": {
+      "Valmiki": "joy",
+      "Rama": "calm",
+      "Lakshmana": "calm"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "2.56",
+     "who": "Rama",
+     "to": "Valmiki"
+    },
+    {
+     "type": "anim",
+     "ref": "2.56",
+     "who": "Rama",
+     "anim": "bow_down"
     },
     {
      "type": "narration",
      "ref": "2.56",
-     "text": "The sage welcomes them gladly. Rama tells him who they are, then turns to his brother."
+     "text": "The sage welcomes them gladly. Rama tells him who they are, then turns to his brother.",
+     "faces": {
+      "Rama": "joy"
+     },
+     "look": [
+      "Valmiki",
+      "Rama",
+      "Lakshmana",
+      "Sita"
+     ]
     },
     {
      "type": "say",
      "ref": "2.56",
      "who": "Rama",
-     "text": "This mountain is lovely, gentle brother, rich in roots, fruits and running water. My heart is set on living here. Bring strong, good timber and build us a house."
+     "to": "Lakshmana",
+     "text": "This mountain is lovely, gentle brother, rich in roots, fruits and running water. My heart is set on living here. Bring strong, good timber and build us a house.",
+     "faces": {
+      "Lakshmana": "joy",
+      "Sita": "joy"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.56",
+     "who": "Valmiki",
+     "to": [
+      -1,
+      -13
+     ],
+     "wait": false,
+     "speed": 1.6
+    },
+    {
+     "type": "dress",
+     "ref": "2.56",
+     "who": "Lakshmana",
+     "weapon": "",
+     "back": "lakshmana_bow"
     },
     {
      "type": "goto",
@@ -1643,7 +2969,10 @@
       -10,
       -6
      ],
-     "objective": "Gather timber in the forest"
+     "objective": "Gather timber in the forest",
+     "faces": {
+      "Lakshmana": "resolve"
+     }
     },
     {
      "type": "act",
@@ -1651,6 +2980,41 @@
      "objective": "Choose strong wood",
      "prompt": "Gather timber",
      "anim": "idle"
+    },
+    {
+     "type": "exit",
+     "ref": "2.56",
+     "who": "Valmiki"
+    },
+    {
+     "type": "dress",
+     "ref": "2.56",
+     "who": "Lakshmana",
+     "carry": [
+      "firewood"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.56",
+     "who": "Rama",
+     "to": [
+      0.6,
+      -1.2
+     ],
+     "wait": false,
+     "speed": 1.6
+    },
+    {
+     "type": "move",
+     "ref": "2.56",
+     "who": "Sita",
+     "to": [
+      2.4,
+      -0.8
+     ],
+     "wait": false,
+     "speed": 1.6
     },
     {
      "type": "goto",
@@ -1662,16 +3026,70 @@
      "objective": "Carry it to the clearing"
     },
     {
+     "type": "dress",
+     "ref": "2.56",
+     "who": "Lakshmana",
+     "carry": []
+    },
+    {
      "type": "hold",
      "ref": "2.56",
      "objective": "Build the hut and thatch it with leaves",
      "prompt": "Build the hut",
-     "seconds": 6
+     "seconds": 6,
+     "anim": "kneel"
+    },
+    {
+     "type": "set",
+     "ref": "2.56",
+     "props": [
+      {
+       "model": "chitrakuta_shelter",
+       "at": [
+        0,
+        -13
+       ],
+       "face": 0
+      }
+     ],
+     "place": {
+      "Rama": {
+       "at": [
+        0.1,
+        -4.6
+       ],
+       "face": 12
+      },
+      "Sita": {
+       "at": [
+        -1.5,
+        -4.8
+       ],
+       "face": 20
+      },
+      "Lakshmana": {
+       "at": [
+        2,
+        -4.2
+       ],
+       "face": -15
+      }
+     }
     },
     {
      "type": "narration",
      "ref": "2.56",
-     "text": "The hut is firm, well thatched and fair to see. At Rama's word Lakshmana prepares the offering, a black antelope, and Rama bathes and performs the rite of entering a house, worshipping all the gods."
+     "text": "The hut is firm, well thatched and fair to see. At Rama's word Lakshmana prepares the offering, a black antelope, and Rama bathes and performs the rite of entering a house, worshipping all the gods.",
+     "faces": {
+      "Rama": "joy",
+      "Sita": "joy",
+      "Lakshmana": "joy"
+     },
+     "look": [
+      "Lakshmana",
+      "Rama",
+      "Sita"
+     ]
     },
     {
      "type": "act",
@@ -1681,9 +3099,42 @@
      "anim": "kneel"
     },
     {
+     "type": "set",
+     "ref": "2.56",
+     "props": [
+      {
+       "model": "chitrakuta_shelter",
+       "at": [
+        0,
+        -13
+       ],
+       "face": 0
+      },
+      {
+       "model": "altar",
+       "at": [
+        -5.4,
+        -5.6
+       ],
+       "face": 0
+      }
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "2.56",
+     "who": "Lakshmana",
+     "anim": "idle"
+    },
+    {
      "type": "narration",
      "ref": "2.56",
-     "text": "Together they enter the hut as the gods enter their hall Sudharma. In the joy of Chitrakuta and the river Malyavati they let go the sorrow of their exile."
+     "text": "Together they enter the hut as the gods enter their hall Sudharma. In the joy of Chitrakuta and the river Malyavati they let go the sorrow of their exile.",
+     "look": [
+      "Rama",
+      "Sita",
+      "Lakshmana"
+     ]
     }
    ]
   },
@@ -1721,15 +3172,32 @@
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.63",
+     "who": "Dasharatha",
+     "anim": "sit",
+     "faces": {
+      "Dasharatha": "sorrow",
+      "Kaushalya": "sorrow"
+     }
+    },
+    {
      "type": "narration",
      "ref": "2.63",
-     "text": "It is midnight, the sixth since Rama went away. In his grief the king remembers a wrong he did long ago, and tells it to Kausalya."
+     "text": "It is midnight, the sixth since Rama went away. In his grief the king remembers a wrong he did long ago, and tells it to Kausalya.",
+     "look": [
+      "Dasharatha",
+      "Kaushalya"
+     ]
     },
     {
      "type": "say",
      "ref": "2.63",
      "who": "Dasharatha",
-     "text": "In my youth I could shoot by sound alone. One night by the Sarayu I heard a pitcher filling and took it for an elephant. My arrow struck a young ascetic, the only support of his blind parents. He sent me to them, and died as I drew the arrow out."
+     "text": "In my youth I could shoot by sound alone. One night by the Sarayu I heard a pitcher filling and took it for an elephant. My arrow struck a young ascetic, the only support of his blind parents. He sent me to them, and died as I drew the arrow out.",
+     "faces": {
+      "Kaushalya": "sorrow"
+     }
     },
     {
      "type": "exit",
@@ -1778,11 +3246,28 @@
      }
     },
     {
+     "type": "anim",
+     "ref": "2.63",
+     "who": "Hermit",
+     "anim": "sit",
+     "faces": {
+      "Hermit": "calm",
+      "HermitWife": "calm",
+      "Dasharatha": "fear"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.63",
+     "who": "HermitWife",
+     "anim": "sit"
+    },
+    {
      "type": "goto",
      "ref": "2.64",
      "to": [
       0,
-      -6.5
+      -7.6
      ],
      "objective": "Carry the pitcher of water to the blind parents"
     },
@@ -1798,19 +3283,31 @@
      "objective": "Tell him the truth",
      "prompt": "Confess",
      "anim": "kneel",
-     "target": "Hermit"
+     "target": "Hermit",
+     "faces": {
+      "Hermit": "surprise",
+      "HermitWife": "fear",
+      "Dasharatha": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.64",
      "who": "Dasharatha",
-     "text": "I am Dasharatha, a kshatriya, not your son. By the river I shot at a sound, thinking it an elephant. My arrow has killed your child. I did it unknowing. Command me, holy one."
+     "text": "I am Dasharatha, a kshatriya, not your son. By the river I shot at a sound, thinking it an elephant. My arrow has killed your child. I did it unknowing. Command me, holy one.",
+     "faces": {
+      "Hermit": "weep",
+      "HermitWife": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.64",
      "who": "Hermit",
-     "text": "Because you came and told this yourself, and because you did it unknowing, you still live. Take us to him. As I now grieve for my son, so you too, king, will die of grief for yours."
+     "text": "Because you came and told this yourself, and because you did it unknowing, you still live. Take us to him. As I now grieve for my son, so you too, king, will die of grief for yours.",
+     "faces": {
+      "Dasharatha": "weep"
+     }
     },
     {
      "type": "enter",
@@ -1819,11 +3316,69 @@
       "id": "HermitSon",
       "model": "HermitSon",
       "at": [
-       2.6,
-       -7
+       2.8,
+       -6.4
       ],
       "face": 300,
       "name": "The Hermit's Son"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.64",
+     "who": "HermitSon",
+     "anim": "fall",
+     "faces": {
+      "HermitSon": "closed"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.64",
+     "who": "Dasharatha",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "2.64",
+     "who": "HermitWife",
+     "to": [
+      3.8,
+      -8
+     ],
+     "wait": false,
+     "speed": 2
+    },
+    {
+     "type": "move",
+     "ref": "2.64",
+     "who": "Hermit",
+     "to": [
+      1.6,
+      -7.8
+     ],
+     "speed": 2
+    },
+    {
+     "type": "turn",
+     "ref": "2.64",
+     "who": "Hermit",
+     "to": "HermitSon"
+    },
+    {
+     "type": "turn",
+     "ref": "2.64",
+     "who": "HermitWife",
+     "to": "HermitSon"
+    },
+    {
+     "type": "anim",
+     "ref": "2.64",
+     "who": "Hermit",
+     "anim": "grieve",
+     "faces": {
+      "Hermit": "weep",
+      "HermitWife": "weep"
      }
     },
     {
@@ -1833,16 +3388,28 @@
       "id": "Indra",
       "model": "Indra",
       "at": [
-       4,
-       -8
+       5,
+       -6
       ],
       "face": 300
+     },
+     "faces": {
+      "Indra": "calm"
      }
     },
     {
      "type": "narration",
      "ref": "2.64",
-     "text": "He led them to the boy. They touched him, wept, and offered water for him, and saw him rise to heaven with Indra. Then the old couple laid their bodies on a pyre."
+     "text": "He led them to the boy. They touched him, wept, and offered water for him, and saw him rise to heaven with Indra. Then the old couple laid their bodies on a pyre.",
+     "faces": {
+      "Dasharatha": "sorrow"
+     },
+     "look": [
+      "Hermit",
+      "HermitWife",
+      "HermitSon",
+      "Indra"
+     ]
     },
     {
      "type": "exit",
@@ -1859,13 +3426,32 @@
      "ref": "2.64",
      "environment": "palace_chamber",
      "time": "night",
-     "weather": "clear"
+     "weather": "clear",
+     "place": {
+      "Dasharatha": {
+       "at": [
+        0,
+        -16.2
+       ],
+       "y": 1.38,
+       "face": 0
+      }
+     }
     },
     {
      "type": "dress",
      "ref": "2.64",
      "who": "Dasharatha",
      "model": "Dasharatha"
+    },
+    {
+     "type": "anim",
+     "ref": "2.64",
+     "who": "Dasharatha",
+     "anim": "sleep",
+     "faces": {
+      "Dasharatha": "pain"
+     }
     },
     {
      "type": "exit",
@@ -1884,11 +3470,14 @@
       "id": "Kaushalya",
       "model": "Kaushalya",
       "at": [
-       -1.5,
-       -8.5
+       -4.6,
+       -14.2
       ],
-      "face": 37,
+      "face": 130,
       "name": "Kausalya"
+     },
+     "faces": {
+      "Kaushalya": "weep"
      }
     },
     {
@@ -1898,11 +3487,36 @@
       "id": "Sumitra",
       "model": "Sumitra",
       "at": [
-       1.5,
-       -8.5
+       4.6,
+       -14.2
       ],
-      "face": 323
+      "face": 230
+     },
+     "faces": {
+      "Sumitra": "weep"
      }
+    },
+    {
+     "type": "move",
+     "ref": "2.64",
+     "who": "Kaushalya",
+     "to": [
+      -1.5,
+      -14.1
+     ],
+     "wait": false,
+     "speed": 1.6
+    },
+    {
+     "type": "move",
+     "ref": "2.64",
+     "who": "Sumitra",
+     "to": [
+      1.6,
+      -14.1
+     ],
+     "speed": 1.6,
+     "wait": false
     },
     {
      "type": "say",
@@ -1915,12 +3529,34 @@
      "ref": "2.64",
      "objective": "Call out for Rama",
      "prompt": "Call for Rama",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Dasharatha": "weep"
+     },
+     "anim": "sleep"
+    },
+    {
+     "type": "anim",
+     "ref": "2.64",
+     "who": "Dasharatha",
+     "anim": "sleep",
+     "faces": {
+      "Dasharatha": "closed"
+     }
     },
     {
      "type": "narration",
      "ref": "2.64",
-     "text": "Happy are those who will see Rama's face when he returns, he says. Ah Rama, my son! With that lament, in the presence of Kausalya and Sumitra, when midnight has passed, King Dasharatha gives up his life."
+     "text": "Happy are those who will see Rama's face when he returns, he says. Ah Rama, my son! With that lament, in the presence of Kausalya and Sumitra, when midnight has passed, King Dasharatha gives up his life.",
+     "faces": {
+      "Kaushalya": "weep",
+      "Sumitra": "weep"
+     },
+     "look": [
+      "Dasharatha",
+      "Kaushalya",
+      "Sumitra"
+     ]
     }
    ]
   },
@@ -1959,12 +3595,22 @@
     {
      "type": "narration",
      "ref": "2.71",
-     "text": "Seven nights on the road from his grandfather's house, Bharata has come home at dawn to a silent city: no music, no scent of incense, the markets empty, the people in tears. His heart sinks with foreboding."
+     "text": "Seven nights on the road from his grandfather's house, Bharata has come home at dawn to a silent city: no music, no scent of incense, the markets empty, the people in tears. His heart sinks with foreboding.",
+     "faces": {
+      "Bharata": "fear",
+      "Kaikeyi": "joy"
+     },
+     "look": [
+      "Bharata"
+     ]
     },
     {
      "type": "narration",
      "ref": "2.72",
-     "text": "He does not find his father in the king's palace, and goes to his mother."
+     "text": "He does not find his father in the king's palace, and goes to his mother.",
+     "look": [
+      "Bharata"
+     ]
     },
     {
      "type": "goto",
@@ -1981,42 +3627,73 @@
      "objective": "Bow at Kaikeyi's feet",
      "prompt": "Bow to Kaikeyi",
      "anim": "bow_down",
-     "target": "Kaikeyi"
+     "target": "Kaikeyi",
+     "faces": {
+      "Kaikeyi": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "2.72",
      "who": "Bharata",
-     "text": "Your father and your brother are well. But this golden couch is empty, and no one of Ikshvaku's house looks glad. Where is the king? I wish to clasp his feet. Is he with mother Kausalya?"
+     "text": "Your father and your brother are well. But this golden couch is empty, and no one of Ikshvaku's house looks glad. Where is the king? I wish to clasp his feet. Is he with mother Kausalya?",
+     "faces": {
+      "Kaikeyi": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "2.72",
      "who": "Kaikeyi",
-     "text": "Your father, the noble king, the refuge of the good, has gone the way of all that lives."
+     "text": "Your father, the noble king, the refuge of the good, has gone the way of all that lives.",
+     "faces": {
+      "Bharata": "fear"
+     }
     },
     {
      "type": "anim",
      "ref": "2.72",
      "who": "Bharata",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Bharata": "weep"
+     }
     },
     {
      "type": "narration",
      "ref": "2.72",
-     "text": "Bharata falls like a tree cut down by the axe, and weeps for a long time."
+     "text": "Bharata falls like a tree cut down by the axe, and weeps for a long time.",
+     "faces": {
+      "Kaikeyi": "calm"
+     },
+     "look": [
+      "Bharata",
+      "Kaikeyi"
+     ]
     },
     {
      "type": "say",
      "ref": "2.72",
      "who": "Bharata",
-     "text": "How did he die, mother, and what were his last words to me? Send word to Rama that I have come. He is my brother, father and friend, and I am his servant. I will clasp his feet, for he is my refuge now."
+     "text": "How did he die, mother, and what were his last words to me? Send word to Rama that I have come. He is my brother, father and friend, and I am his servant. I will clasp his feet, for he is my refuge now.",
+     "faces": {
+      "Kaikeyi": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "2.72",
      "who": "Kaikeyi",
-     "text": "Your father died crying: Ah Rama, ah Sita, ah Lakshmana! Rama has put on bark and gone to the great Dandaka forest, and Sita and Lakshmana went with him."
+     "text": "Your father died crying: Ah Rama, ah Sita, ah Lakshmana! Rama has put on bark and gone to the great Dandaka forest, and Sita and Lakshmana went with him.",
+     "faces": {
+      "Bharata": "surprise"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.72",
+     "who": "Bharata",
+     "anim": "idle"
     },
     {
      "type": "act",
@@ -2030,32 +3707,49 @@
      "type": "say",
      "ref": "2.72",
      "who": "Kaikeyi",
-     "text": "He did no wrong. When I heard he was to be consecrated, I asked your father for the kingdom for you and exile for him. The king kept his word, and died of grief for his son. I did all this for your sake. Take the throne."
+     "text": "He did no wrong. When I heard he was to be consecrated, I asked your father for the kingdom for you and exile for him. The king kept his word, and died of grief for his son. I did all this for your sake. Take the throne.",
+     "faces": {
+      "Bharata": "pain"
+     }
     },
     {
      "type": "hold",
      "ref": "2.73",
      "objective": "Master your grief and rage",
      "prompt": "Stand firm",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Bharata": "anger",
+      "Kaikeyi": "surprise"
+     },
+     "anim": "idle"
     },
     {
      "type": "say",
      "ref": "2.73",
      "who": "Bharata",
-     "text": "What use is a kingdom to me, stricken, without my father and the brother who is like a father? You have heaped sorrow on sorrow, like salt upon a wound. You came as the night of doom to this house."
+     "text": "What use is a kingdom to me, stricken, without my father and the brother who is like a father? You have heaped sorrow on sorrow, like salt upon a wound. You came as the night of doom to this house.",
+     "faces": {
+      "Kaikeyi": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "2.73",
      "who": "Bharata",
-     "text": "In our line the eldest is consecrated, and his brothers serve him. I will not do your will. If Rama did not honour you always as his mother, I would not hesitate to cast you off."
+     "text": "In our line the eldest is consecrated, and his brothers serve him. I will not do your will. If Rama did not honour you always as his mother, I would not hesitate to cast you off.",
+     "faces": {
+      "Kaikeyi": "fear"
+     }
     },
     {
      "type": "say",
      "ref": "2.73",
      "who": "Bharata",
-     "text": "I will bring my faultless brother back from the forest, and with a steady heart I will be his servant."
+     "text": "I will bring my faultless brother back from the forest, and with a steady heart I will be his servant.",
+     "faces": {
+      "Kaikeyi": "sorrow"
+     }
     },
     {
      "type": "goto",
@@ -2064,7 +3758,10 @@
       0,
       10
      ],
-     "objective": "Leave your mother's chamber"
+     "objective": "Leave your mother's chamber",
+     "faces": {
+      "Bharata": "resolve"
+     }
     }
    ]
   },
@@ -2122,8 +3819,8 @@
      "id": "Sumitra",
      "model": "Sumitra",
      "at": [
-      7,
-      7.5
+      6.8,
+      8
      ],
      "face": 223
     }
@@ -2132,13 +3829,72 @@
     {
      "type": "narration",
      "ref": "2.87",
-     "text": "Bharata has come to the Ganga, seeking Rama. At Guha's first words he fell senseless with grief. Now he has asked where his brother slept, and what he ate."
+     "text": "Bharata has come to the Ganga, seeking Rama. At Guha's first words he fell senseless with grief. Now he has asked where his brother slept, and what he ate.",
+     "faces": {
+      "Bharata": "sorrow",
+      "Shatrughna": "sorrow",
+      "Guha": "sorrow",
+      "Kaushalya": "sorrow",
+      "Sumitra": "sorrow"
+     },
+     "look": [
+      "Bharata",
+      "Guha",
+      "Shatrughna"
+     ]
     },
     {
      "type": "say",
      "ref": "2.87",
      "who": "Guha",
-     "text": "I brought him food and fruits of many kinds, and he would take none. He drank only the water that Lakshmana carried. Then Lakshmana spread a bed of kusha grass at this ingudi tree, and walked around it all night with his bow."
+     "text": "I brought him food and fruits of many kinds, and he would take none. He drank only the water that Lakshmana carried. Then Lakshmana spread a bed of kusha grass at this ingudi tree, and walked around it all night with his bow.",
+     "faces": {
+      "Bharata": "sorrow"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.88",
+     "who": "Guha",
+     "to": [
+      -2.4,
+      0.8
+     ],
+     "wait": false,
+     "speed": 2.4
+    },
+    {
+     "type": "move",
+     "ref": "2.88",
+     "who": "Shatrughna",
+     "to": [
+      1.6,
+      4.4
+     ],
+     "wait": false,
+     "speed": 2.4
+    },
+    {
+     "type": "move",
+     "ref": "2.88",
+     "who": "Kaushalya",
+     "to": [
+      2.6,
+      1.8
+     ],
+     "wait": false,
+     "speed": 2.4
+    },
+    {
+     "type": "move",
+     "ref": "2.88",
+     "who": "Sumitra",
+     "to": [
+      4,
+      3
+     ],
+     "wait": false,
+     "speed": 2.4
     },
     {
      "type": "goto",
@@ -2154,13 +3910,45 @@
      "ref": "2.88",
      "objective": "Look upon the bed of grass",
      "prompt": "Kneel by the grass",
-     "anim": "kneel"
+     "anim": "kneel",
+     "faces": {
+      "Bharata": "weep"
+     }
+    },
+    {
+     "type": "turn",
+     "ref": "2.88",
+     "who": "Kaushalya",
+     "to": "Bharata"
+    },
+    {
+     "type": "turn",
+     "ref": "2.88",
+     "who": "Sumitra",
+     "to": "Bharata"
+    },
+    {
+     "type": "turn",
+     "ref": "2.88",
+     "who": "Shatrughna",
+     "to": "Bharata"
+    },
+    {
+     "type": "turn",
+     "ref": "2.88",
+     "who": "Guha",
+     "to": "Bharata"
     },
     {
      "type": "say",
      "ref": "2.88",
      "who": "Bharata",
-     "text": "Mothers, here the great-souled one lay that night. These blades of kusha are crushed by his limbs. He who slept in palaces and woke to music and song has slept on the bare ground. I cannot believe it. I wish it were a dream."
+     "to": "Kaushalya",
+     "text": "Mothers, here the great-souled one lay that night. These blades of kusha are crushed by his limbs. He who slept in palaces and woke to music and song has slept on the bare ground. I cannot believe it. I wish it were a dream.",
+     "faces": {
+      "Kaushalya": "weep",
+      "Sumitra": "weep"
+     }
     },
     {
      "type": "say",
@@ -2173,44 +3961,71 @@
      "ref": "2.88",
      "objective": "Touch the threads of silk",
      "prompt": "Grieve",
-     "anim": "grieve"
+     "anim": "grieve",
+     "faces": {
+      "Bharata": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.88",
      "who": "Bharata",
-     "text": "How hard a man am I! For my sake Rama lay on such a bed with his wife, like one who has no protector. Lakshmana is blessed, who followed him in his trouble. Sita has reached her heart's aim. We are left in doubt without him."
+     "text": "How hard a man am I! For my sake Rama lay on such a bed with his wife, like one who has no protector. Lakshmana is blessed, who followed him in his trouble. Sita has reached her heart's aim. We are left in doubt without him.",
+     "faces": {
+      "Shatrughna": "weep"
+     }
     },
     {
      "type": "narration",
      "ref": "2.88",
-     "text": "With the king in heaven and Rama in the forest, he says, the earth seems to me like a boat without a helmsman. Ayodhya stands unguarded, and yet Rama's arm protects it from afar."
+     "text": "With the king in heaven and Rama in the forest, he says, the earth seems to me like a boat without a helmsman. Ayodhya stands unguarded, and yet Rama's arm protects it from afar.",
+     "look": [
+      "Bharata",
+      "Kaushalya",
+      "Shatrughna"
+     ]
     },
     {
      "type": "hold",
      "ref": "2.88",
      "objective": "Take your vow",
      "prompt": "Make the vow",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Bharata": "resolve"
+     },
+     "anim": "pray"
     },
     {
      "type": "say",
      "ref": "2.88",
      "who": "Bharata",
-     "text": "From today I will sleep upon the ground or on grass, eat roots and fruits, and wear bark and matted hair. For the rest of his term I will gladly live in the forest in his place, so that his promise is not broken."
+     "text": "From today I will sleep upon the ground or on grass, eat roots and fruits, and wear bark and matted hair. For the rest of his term I will gladly live in the forest in his place, so that his promise is not broken.",
+     "faces": {
+      "Kaushalya": "love",
+      "Guha": "surprise",
+      "Shatrughna": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.88",
      "who": "Bharata",
-     "text": "Shatrughna will stay with me, and Rama with Lakshmana will guard Ayodhya. If he will not hear my prayers, I will live near him in the forest however long he stays. He cannot refuse me that."
+     "text": "Shatrughna will stay with me, and Rama with Lakshmana will guard Ayodhya. If he will not hear my prayers, I will live near him in the forest however long he stays. He cannot refuse me that.",
+     "faces": {
+      "Shatrughna": "resolve",
+      "Guha": "love"
+     }
     },
     {
      "type": "act",
      "ref": "2.88",
      "objective": "Bow to the place where Rama slept",
      "prompt": "Bow",
-     "anim": "bow_down"
+     "anim": "bow_down",
+     "faces": {
+      "Bharata": "sorrow"
+     }
     },
     {
      "type": "goto",
@@ -2219,7 +4034,10 @@
       0,
       -9
      ],
-     "objective": "Go on in search of Rama"
+     "objective": "Go on in search of Rama",
+     "faces": {
+      "Bharata": "resolve"
+     }
     }
    ]
   },
@@ -2268,9 +4086,53 @@
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.96",
+     "who": "Sita",
+     "anim": "sit",
+     "faces": {
+      "Rama": "calm",
+      "Sita": "calm",
+      "Lakshmana": "calm"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.96",
+     "who": "Rama",
+     "anim": "sit"
+    },
+    {
      "type": "narration",
      "ref": "2.96",
-     "text": "On the slope of Chitrakuta Rama sits with Sita. Dust climbs into the sky, and a great clamour with it. Elephants and wild herds break and run on every side."
+     "text": "On the slope of Chitrakuta Rama sits with Sita. Dust climbs into the sky, and a great clamour with it. Elephants and wild herds break and run on every side.",
+     "faces": {
+      "Rama": "surprise",
+      "Sita": "fear",
+      "Lakshmana": "surprise"
+     },
+     "look": [
+      "Rama",
+      "Sita",
+      "Lakshmana"
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "2.96",
+     "who": "Rama",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "2.96",
+     "who": "Sita",
+     "to": [
+      -2,
+      4
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
@@ -2292,20 +4154,31 @@
      "ref": "2.96",
      "who": "Lakshmana",
      "to": [
-      5,
-      -4
+      3,
+      -0.8
      ]
     },
     {
      "type": "narration",
      "ref": "2.96",
-     "text": "Lakshmana climbs a flowering sala tree and looks to every quarter. To the north he sees a great army of chariots, horses, elephants and men on foot."
+     "text": "Lakshmana climbs a flowering sala tree and looks to every quarter. To the north he sees a great army of chariots, horses, elephants and men on foot.",
+     "faces": {
+      "Lakshmana": "surprise"
+     },
+     "look": [
+      "Lakshmana",
+      "Rama"
+     ]
     },
     {
      "type": "say",
      "ref": "2.96",
      "who": "Lakshmana",
-     "text": "Put out the fire, noble brother. Let Sita go into hiding. String your bow, take your arrows and put on your armour!"
+     "text": "Put out the fire, noble brother. Let Sita go into hiding. String your bow, take your arrows and put on your armour!",
+     "faces": {
+      "Sita": "fear",
+      "Rama": "calm"
+     }
     },
     {
      "type": "act",
@@ -2319,43 +4192,73 @@
      "type": "say",
      "ref": "2.96",
      "who": "Lakshmana",
-     "text": "It is Bharata! He has been crowned, and he comes to kill us both and rule without a rival. I see the kovidara tree upon his banner. I find no wrong in slaying one who attacks us. When he is dead, the whole earth will be yours."
+     "text": "It is Bharata! He has been crowned, and he comes to kill us both and rule without a rival. I see the kovidara tree upon his banner. I find no wrong in slaying one who attacks us. When he is dead, the whole earth will be yours.",
+     "faces": {
+      "Sita": "fear"
+     }
     },
     {
      "type": "say",
      "ref": "2.96",
      "who": "Lakshmana",
-     "text": "Today Kaikeyi will see her son fall by my hand, like a tree broken by an elephant. I will kill her too, and all who stand with her. I will pay the debt I owe to my bow and my arrows."
+     "text": "Today Kaikeyi will see her son fall by my hand, like a tree broken by an elephant. I will kill her too, and all who stand with her. I will pay the debt I owe to my bow and my arrows.",
+     "faces": {
+      "Rama": "sorrow",
+      "Sita": "fear"
+     }
     },
     {
      "type": "hold",
      "ref": "2.97",
      "objective": "Hear out his anger, and be calm",
      "prompt": "Be still",
-     "seconds": 3
+     "seconds": 3,
+     "faces": {
+      "Rama": "calm",
+      "Lakshmana": "anger"
+     },
+     "anim": "idle"
     },
     {
      "type": "say",
      "ref": "2.97",
      "who": "Rama",
-     "text": "What use is a bow, or a sword and shield, when Bharata himself is coming? I have promised to make our father's word true. What would I do with a kingdom won by killing my brother? It would be like poisoned food."
+     "text": "What use is a bow, or a sword and shield, when Bharata himself is coming? I have promised to make our father's word true. What would I do with a kingdom won by killing my brother? It would be like poisoned food.",
+     "faces": {
+      "Lakshmana": "surprise"
+     }
     },
     {
      "type": "say",
      "ref": "2.97",
      "who": "Rama",
-     "text": "If there is any joy that I could have without Bharata, or you, or Shatrughna, let fire burn it to ashes. He is dearer to me than life. He has heard of my exile, and comes with a heart full of love and grief. He has no other purpose."
+     "text": "If there is any joy that I could have without Bharata, or you, or Shatrughna, let fire burn it to ashes. He is dearer to me than life. He has heard of my exile, and comes with a heart full of love and grief. He has no other purpose.",
+     "faces": {
+      "Lakshmana": "sorrow",
+      "Sita": "calm"
+     }
     },
     {
      "type": "say",
      "ref": "2.97",
      "who": "Rama",
-     "text": "When did Bharata ever do you harm? Speak no harsh word of him. What is said against him is said against me. If you speak so for the sake of the kingdom, I will tell him: give it to Lakshmana. And he will answer: so be it."
+     "text": "When did Bharata ever do you harm? Speak no harsh word of him. What is said against him is said against me. If you speak so for the sake of the kingdom, I will tell him: give it to Lakshmana. And he will answer: so be it.",
+     "faces": {
+      "Lakshmana": "sorrow"
+     }
     },
     {
      "type": "narration",
      "ref": "2.97",
-     "text": "Lakshmana shrinks into himself for shame. I think it is our father who has come to see you, he says. Rama sees the king's old elephant Shatrunjaya walking before the army. But he does not see his father's white canopy, and his heart is uneasy."
+     "text": "Lakshmana shrinks into himself for shame. I think it is our father who has come to see you, he says. Rama sees the king's old elephant Shatrunjaya walking before the army. But he does not see his father's white canopy, and his heart is uneasy.",
+     "faces": {
+      "Lakshmana": "sorrow",
+      "Rama": "fear"
+     },
+     "look": [
+      "Lakshmana",
+      "Rama"
+     ]
     },
     {
      "type": "act",
@@ -2363,7 +4266,10 @@
      "objective": "Call Lakshmana down from the tree",
      "prompt": "Call him down",
      "anim": "speak",
-     "target": "Lakshmana"
+     "target": "Lakshmana",
+     "faces": {
+      "Rama": "calm"
+     }
     },
     {
      "type": "move",
@@ -2375,9 +4281,39 @@
      ]
     },
     {
+     "type": "turn",
+     "ref": "2.97",
+     "who": "Lakshmana",
+     "to": "Rama"
+    },
+    {
+     "type": "anim",
+     "ref": "2.97",
+     "who": "Lakshmana",
+     "anim": "pray",
+     "faces": {
+      "Lakshmana": "calm"
+     }
+    },
+    {
      "type": "narration",
      "ref": "2.97",
-     "text": "Lakshmana comes down and stands at his brother's side with joined palms. By Bharata's order the army halts around the mountain, so that the hermitage may not be trampled."
+     "text": "Lakshmana comes down and stands at his brother's side with joined palms. By Bharata's order the army halts around the mountain, so that the hermitage may not be trampled.",
+     "look": [
+      "Lakshmana",
+      "Rama",
+      "Sita"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "model": "chitrakuta_shelter",
+     "at": [
+      0,
+      -13
+     ],
+     "face": 0
     }
    ]
   },
@@ -2446,7 +4382,29 @@
     {
      "type": "narration",
      "ref": "2.99",
-     "text": "Leaving the army behind, Bharata seeks the hermitage where Bharadvaja directed him. Strips of bark tied to the trees mark the path, and smoke rises from a sacred fire."
+     "text": "Leaving the army behind, Bharata seeks the hermitage where Bharadvaja directed him. Strips of bark tied to the trees mark the path, and smoke rises from a sacred fire.",
+     "faces": {
+      "Bharata": "sorrow",
+      "Shatrughna": "sorrow",
+      "Rama": "calm",
+      "Sita": "calm",
+      "Lakshmana": "calm"
+     },
+     "look": [
+      "Bharata",
+      "Shatrughna"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.99",
+     "who": "Shatrughna",
+     "to": [
+      2.2,
+      6
+     ],
+     "wait": false,
+     "speed": 2.4
     },
     {
      "type": "goto",
@@ -2458,9 +4416,26 @@
      "objective": "Follow the signs to the leaf hut"
     },
     {
+     "type": "anim",
+     "ref": "2.99",
+     "who": "Rama",
+     "anim": "sit"
+    },
+    {
      "type": "narration",
      "ref": "2.99",
-     "text": "There sits Rama on the ground, in deerskin and matted hair, bright as fire. Bharata runs to him weeping. Noble one! is all he can say, and he falls before he can reach his brother's feet."
+     "text": "There sits Rama on the ground, in deerskin and matted hair, bright as fire. Bharata runs to him weeping. Noble one! is all he can say, and he falls before he can reach his brother's feet.",
+     "faces": {
+      "Bharata": "weep",
+      "Shatrughna": "weep",
+      "Rama": "surprise",
+      "Sita": "surprise",
+      "Lakshmana": "surprise"
+     },
+     "look": [
+      "Rama",
+      "Bharata"
+     ]
     },
     {
      "type": "goto",
@@ -2476,7 +4451,7 @@
      "ref": "2.99",
      "objective": "Fall at Rama's feet",
      "prompt": "Bow to Rama",
-     "anim": "bow_down",
+     "anim": "fall",
      "target": "Rama"
     },
     {
@@ -2484,20 +4459,75 @@
      "ref": "2.99",
      "who": "Shatrughna",
      "to": [
-      2,
-      -3.8
+      1.4,
+      -4.3
      ]
+    },
+    {
+     "type": "turn",
+     "ref": "2.99",
+     "who": "Shatrughna",
+     "to": "Rama"
+    },
+    {
+     "type": "anim",
+     "ref": "2.99",
+     "who": "Shatrughna",
+     "anim": "bow_down"
+    },
+    {
+     "type": "anim",
+     "ref": "2.99",
+     "who": "Rama",
+     "anim": "idle",
+     "faces": {
+      "Rama": "weep",
+      "Lakshmana": "love",
+      "Sita": "weep"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.99",
+     "who": "Bharata",
+     "anim": "idle"
+    },
+    {
+     "type": "turn",
+     "ref": "2.99",
+     "who": "Rama",
+     "to": "Bharata"
+    },
+    {
+     "type": "anim",
+     "ref": "2.99",
+     "who": "Rama",
+     "anim": "embrace"
     },
     {
      "type": "narration",
      "ref": "2.99",
-     "text": "Rama takes both brothers in his arms, and his own tears fall. Even the dwellers of the forest weep to see it."
+     "text": "Rama takes both brothers in his arms, and his own tears fall. Even the dwellers of the forest weep to see it.",
+     "faces": {
+      "Bharata": "weep",
+      "Shatrughna": "weep"
+     },
+     "look": [
+      "Rama",
+      "Bharata",
+      "Shatrughna"
+     ]
     },
     {
      "type": "say",
      "ref": "2.101",
      "who": "Rama",
-     "text": "Why have you come to this place in bark and deerskin, with matted hair, and left the kingdom behind? I wish to hear it from you."
+     "text": "Why have you come to this place in bark and deerskin, with matted hair, and left the kingdom behind? I wish to hear it from you.",
+     "faces": {
+      "Bharata": "sorrow",
+      "Lakshmana": "calm",
+      "Sita": "sorrow"
+     }
     },
     {
      "type": "act",
@@ -2511,13 +4541,23 @@
      "type": "say",
      "ref": "2.101",
      "who": "Bharata",
-     "text": "Noble brother, our father has left us and gone to heaven. Urged on by my mother Kaikeyi he did a dreadful deed, and he died of grief for his son."
+     "text": "Noble brother, our father has left us and gone to heaven. Urged on by my mother Kaikeyi he did a dreadful deed, and he died of grief for his son.",
+     "faces": {
+      "Rama": "sorrow",
+      "Sita": "weep",
+      "Lakshmana": "weep",
+      "Shatrughna": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.101",
      "who": "Bharata",
-     "text": "I am your servant. Be gracious to me, and be consecrated this very day. These people and our widowed mothers have come here to you. The kingdom is yours by right. Fulfil the hopes of those who love you."
+     "to": "Rama",
+     "text": "I am your servant. Be gracious to me, and be consecrated this very day. These people and our widowed mothers have come here to you. The kingdom is yours by right. Fulfil the hopes of those who love you.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "act",
@@ -2531,13 +4571,31 @@
      "type": "say",
      "ref": "2.101",
      "who": "Rama",
-     "text": "How could a man like me do wrong for the sake of a kingdom? I see not the least fault in you, Bharata. And do not reproach your mother."
+     "text": "How could a man like me do wrong for the sake of a kingdom? I see not the least fault in you, Bharata. And do not reproach your mother.",
+     "faces": {
+      "Bharata": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.101",
      "who": "Rama",
-     "text": "Our father and our mother both told me to go to the forest. How can I do otherwise? Before all the people the king gave each of us his share: to you the throne in Ayodhya, to me the Dandaka forest for fourteen years."
+     "text": "Our father and our mother both told me to go to the forest. How can I do otherwise? Before all the people the king gave each of us his share: to you the throne in Ayodhya, to me the Dandaka forest for fourteen years.",
+     "faces": {
+      "Bharata": "sorrow",
+      "Lakshmana": "sorrow",
+      "Sita": "sorrow"
+     }
+    }
+   ],
+   "props": [
+    {
+     "model": "chitrakuta_shelter",
+     "at": [
+      0,
+      -14.5
+     ],
+     "face": 0
     }
    ]
   },
@@ -2617,18 +4675,80 @@
      "type": "say",
      "ref": "2.102",
      "who": "Bharata",
-     "text": "I was still in Kekaya, and you had gone to the forest, when the king went to heaven. He died grieving for you, longing to see you, his mind fixed on you alone. Rise, tiger among men, and offer our father the water. Shatrughna and I have done so."
+     "text": "I was still in Kekaya, and you had gone to the forest, when the king went to heaven. He died grieving for you, longing to see you, his mind fixed on you alone. Rise, tiger among men, and offer our father the water. Shatrughna and I have done so.",
+     "faces": {
+      "Rama": "sorrow",
+      "Bharata": "weep",
+      "Lakshmana": "sorrow",
+      "Sita": "sorrow",
+      "Shatrughna": "weep",
+      "Sumantra": "sorrow"
+     }
     },
     {
      "type": "anim",
      "ref": "2.103",
      "who": "Rama",
-     "anim": "fall"
+     "anim": "fall",
+     "faces": {
+      "Rama": "pain"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Sita",
+     "to": [
+      -1.4,
+      -2.9
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Lakshmana",
+     "to": [
+      1.5,
+      -2.9
+     ],
+     "wait": false
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Bharata",
+     "to": [
+      0.9,
+      -0.4
+     ],
+     "wait": false
     },
     {
      "type": "narration",
      "ref": "2.103",
-     "text": "The words strike like a thunderbolt. Rama stretches out his arms and falls, like a tree in full flower cut down in the forest. His brothers and Sita, weeping, sprinkle water on him until he wakes."
+     "text": "The words strike like a thunderbolt. Rama stretches out his arms and falls, like a tree in full flower cut down in the forest. His brothers and Sita, weeping, sprinkle water on him until he wakes.",
+     "faces": {
+      "Rama": "closed",
+      "Bharata": "weep",
+      "Lakshmana": "weep",
+      "Sita": "weep"
+     },
+     "look": [
+      "Rama",
+      "Sita",
+      "Lakshmana",
+      "Bharata"
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "2.103",
+     "who": "Rama",
+     "anim": "grieve",
+     "faces": {
+      "Rama": "weep"
+     }
     },
     {
      "type": "say",
@@ -2640,14 +4760,34 @@
      "type": "say",
      "ref": "2.103",
      "who": "Rama",
-     "text": "When my exile is over, who will counsel me? When he saw me do well he used to praise me. From whom shall I hear those words now?"
+     "to": "Bharata",
+     "text": "When my exile is over, who will counsel me? When he saw me do well he used to praise me. From whom shall I hear those words now?",
+     "faces": {
+      "Bharata": "weep"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.103",
+     "who": "Rama",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Sita",
+     "to": [
+      -4,
+      -3.8
+     ],
+     "wait": false
     },
     {
      "type": "goto",
      "ref": "2.103",
      "to": [
-      -1.8,
-      -2.2
+      -3.6,
+      -3.4
      ],
      "objective": "Go to Sita"
     },
@@ -2655,7 +4795,12 @@
      "type": "say",
      "ref": "2.103",
      "who": "Rama",
-     "text": "Sita, your father-in-law is dead. Lakshmana, you have lost your father. Bharata has brought us this sorrow."
+     "to": "Sita",
+     "text": "Sita, your father-in-law is dead. Lakshmana, you have lost your father. Bharata has brought us this sorrow.",
+     "faces": {
+      "Sita": "weep",
+      "Lakshmana": "weep"
+     }
     },
     {
      "type": "act",
@@ -2663,18 +4808,74 @@
      "objective": "Comfort Sita, whose eyes are blind with tears",
      "prompt": "Comfort Sita",
      "anim": "embrace",
-     "target": "Sita"
+     "target": "Sita",
+     "faces": {
+      "Rama": "love"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.103",
+     "who": "Sita",
+     "anim": "embrace"
     },
     {
      "type": "say",
      "ref": "2.103",
      "who": "Rama",
-     "text": "Lakshmana, bring the pulp of the ingudi fruit, and bark to wear, and we will go and give our father water. Let Sita walk in front, and you behind her, and I will come last. This is a bitter procession."
+     "text": "Lakshmana, bring the pulp of the ingudi fruit, and bark to wear, and we will go and give our father water. Let Sita walk in front, and you behind her, and I will come last. This is a bitter procession.",
+     "faces": {
+      "Rama": "sorrow"
+     }
     },
     {
      "type": "set",
      "ref": "2.103",
      "environment": "river"
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Sita",
+     "to": [
+      -0.8,
+      -12
+     ],
+     "wait": false,
+     "speed": 3
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Lakshmana",
+     "to": [
+      1.4,
+      -11.4
+     ],
+     "wait": false,
+     "speed": 3
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Bharata",
+     "to": [
+      2.6,
+      -9.4
+     ],
+     "wait": false,
+     "speed": 3
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Shatrughna",
+     "to": [
+      3.6,
+      -7.8
+     ],
+     "wait": false,
+     "speed": 3
     },
     {
      "type": "move",
@@ -2699,12 +4900,21 @@
      "ref": "2.103",
      "objective": "Face the south and fill your joined hands with water",
      "prompt": "Offer the water",
-     "anim": "pray"
+     "anim": "pray",
+     "faces": {
+      "Rama": "weep",
+      "Bharata": "sorrow",
+      "Lakshmana": "sorrow",
+      "Shatrughna": "sorrow",
+      "Sita": "sorrow",
+      "Sumantra": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.103",
      "who": "Rama",
+     "to": "",
      "text": "Tiger among kings, may this pure and unfailing water that I give you now reach you in the world of our fathers."
     },
     {
@@ -2712,18 +4922,93 @@
      "ref": "2.103",
      "objective": "Lay the ingudi pulp, mixed with plums, upon the kusha grass",
      "prompt": "Offer the food",
-     "anim": "kneel"
+     "anim": "kneel",
+     "faces": {
+      "Rama": "weep"
+     }
     },
     {
      "type": "say",
      "ref": "2.103",
      "who": "Rama",
+     "to": "",
      "text": "Be pleased to eat this, great king. It is what we ourselves eat. For what a man eats, his gods eat also."
+    },
+    {
+     "type": "anim",
+     "ref": "2.103",
+     "who": "Rama",
+     "anim": "idle"
     },
     {
      "type": "set",
      "ref": "2.103",
-     "environment": "forest"
+     "environment": "forest",
+     "props": [
+      {
+       "model": "chitrakuta_shelter",
+       "at": [
+        0,
+        -12
+       ],
+       "face": 0
+      }
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Sita",
+     "to": [
+      -2,
+      -1.4
+     ],
+     "wait": false,
+     "speed": 3.2
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Lakshmana",
+     "to": [
+      -1,
+      1.4
+     ],
+     "wait": false,
+     "speed": 3.2
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Bharata",
+     "to": [
+      0.9,
+      0.9
+     ],
+     "wait": false,
+     "speed": 3.2
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Shatrughna",
+     "to": [
+      2.6,
+      0.8
+     ],
+     "wait": false,
+     "speed": 3.2
+    },
+    {
+     "type": "move",
+     "ref": "2.103",
+     "who": "Sumantra",
+     "to": [
+      -3,
+      2.8
+     ],
+     "wait": false,
+     "speed": 3.2
     },
     {
      "type": "goto",
@@ -2740,12 +5025,49 @@
      "objective": "Hold Bharata and Lakshmana in your arms",
      "prompt": "Embrace your brothers",
      "anim": "embrace",
-     "target": "Bharata"
+     "target": "Bharata",
+     "faces": {
+      "Rama": "weep",
+      "Bharata": "weep",
+      "Lakshmana": "weep"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.103",
+     "who": "Bharata",
+     "anim": "embrace"
+    },
+    {
+     "type": "anim",
+     "ref": "2.103",
+     "who": "Rama",
+     "anim": "sit"
     },
     {
      "type": "narration",
      "ref": "2.103",
-     "text": "The weeping of the brothers and Sita echoes from the mountain. The army hears it and runs toward the sound. The people find Rama seated on the bare earth, and he embraces them like a father and a mother."
+     "text": "The weeping of the brothers and Sita echoes from the mountain. The army hears it and runs toward the sound. The people find Rama seated on the bare earth, and he embraces them like a father and a mother.",
+     "faces": {
+      "Sita": "weep",
+      "Shatrughna": "weep"
+     },
+     "look": [
+      "Rama",
+      "Bharata",
+      "Lakshmana",
+      "Sita"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "model": "chitrakuta_shelter",
+     "at": [
+      0,
+      -12
+     ],
+     "face": 0
     }
    ]
   },
@@ -2766,7 +5088,7 @@
      "model": "BharataAscetic",
      "at": [
       0,
-      2
+      0
      ],
      "face": 180,
      "name": "Bharata"
@@ -2775,8 +5097,8 @@
      "id": "Shatrughna",
      "model": "Shatrughna",
      "at": [
-      3,
-      1
+      2.4,
+      -0.8
      ],
      "face": 203
     },
@@ -2812,16 +5134,58 @@
    ],
    "beats": [
     {
+     "type": "anim",
+     "ref": "2.105",
+     "who": "Rama",
+     "anim": "sit",
+     "faces": {
+      "Rama": "sorrow",
+      "Bharata": "sorrow",
+      "Shatrughna": "sorrow",
+      "Sita": "sorrow",
+      "Lakshmana": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.105",
+     "who": "Bharata",
+     "anim": "sit"
+    },
+    {
      "type": "narration",
      "ref": "2.105",
-     "text": "The night has passed in mourning. At dawn his brothers pray and make their offerings beside the Mandakini, and come back to Rama. They sit down, and no one speaks."
+     "text": "The night has passed in mourning. At dawn his brothers pray and make their offerings beside the Mandakini, and come back to Rama. They sit down, and no one speaks.",
+     "look": [
+      "Rama",
+      "Bharata",
+      "Shatrughna",
+      "Lakshmana"
+     ]
+    },
+    {
+     "type": "anim",
+     "ref": "2.105",
+     "who": "Bharata",
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "2.105",
+     "who": "Shatrughna",
+     "to": [
+      2,
+      -2.8
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
      "ref": "2.105",
      "to": [
       0,
-      -3.5
+      -4.4
      ],
      "objective": "Go to Rama"
     },
@@ -2829,36 +5193,61 @@
      "type": "say",
      "ref": "2.105",
      "who": "Bharata",
-     "text": "This kingdom was given to me, and I give it back to you. Take it and rule without hindrance. Can a donkey keep pace with a horse, or a common bird with Garuda? No more can I follow in your steps."
+     "text": "This kingdom was given to me, and I give it back to you. Take it and rule without hindrance. Can a donkey keep pace with a horse, or a common bird with Garuda? No more can I follow in your steps.",
+     "faces": {
+      "Rama": "love"
+     }
     },
     {
      "type": "say",
      "ref": "2.105",
      "who": "Rama",
-     "text": "No man does as he wills. All gathering ends in scattering, all rising in falling, all meeting in parting, all life in death. As driftwood meets on the great sea and parts again, so do wives, sons and kinsmen."
+     "text": "No man does as he wills. All gathering ends in scattering, all rising in falling, all meeting in parting, all life in death. As driftwood meets on the great sea and parts again, so do wives, sons and kinsmen.",
+     "faces": {
+      "Bharata": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.105",
      "who": "Rama",
-     "text": "Our father lived rightly and has gone to heaven. Do not mourn him. Go back and live in Ayodhya, as he commanded, and I will do his bidding here in the forest. It is not right for me to set his word aside, nor for you."
+     "text": "Our father lived rightly and has gone to heaven. Do not mourn him. Go back and live in Ayodhya, as he commanded, and I will do his bidding here in the forest. It is not right for me to set his word aside, nor for you.",
+     "faces": {
+      "Bharata": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.106",
      "who": "Bharata",
-     "text": "At the hour of death, they say, the mind is clouded. Undo the wrong our father did, and save him from its stain. Save Kaikeyi and me, our friends and all the people. If you go on into the forest, I will go with you."
+     "text": "At the hour of death, they say, the mind is clouded. Undo the wrong our father did, and save him from its stain. Save Kaikeyi and me, our friends and all the people. If you go on into the forest, I will go with you.",
+     "faces": {
+      "Rama": "sorrow",
+      "Shatrughna": "sorrow"
+     }
     },
     {
      "type": "narration",
      "ref": "2.106",
-     "text": "Rama is not moved from his father's word. The people of Ayodhya grieve that he will not come home, and rejoice to see how firm he is."
+     "text": "Rama is not moved from his father's word. The people of Ayodhya grieve that he will not come home, and rejoice to see how firm he is.",
+     "faces": {
+      "Rama": "calm",
+      "Bharata": "sorrow",
+      "Lakshmana": "calm"
+     },
+     "look": [
+      "Rama",
+      "Bharata"
+     ]
     },
     {
      "type": "say",
      "ref": "2.107",
      "who": "Rama",
-     "text": "When he married your mother, our father promised her father the kingdom. Later he gave her two boons. Free him from his debt. Let the white canopy shade your head, and the trees of the forest will shade mine. Shatrughna is your helper, and Lakshmana is mine."
+     "text": "When he married your mother, our father promised her father the kingdom. Later he gave her two boons. Free him from his debt. Let the white canopy shade your head, and the trees of the forest will shade mine. Shatrughna is your helper, and Lakshmana is mine.",
+     "faces": {
+      "Bharata": "sorrow"
+     }
     },
     {
      "type": "enter",
@@ -2867,41 +5256,108 @@
       "id": "Jabali",
       "model": "Jabali",
       "at": [
-       -3,
-       -3.4
+       -8,
+       -1
       ],
-      "face": 140
+      "face": 110
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.108",
+     "who": "Jabali",
+     "to": [
+      -2.6,
+      -3.8
+     ],
+     "wait": false,
+     "speed": 2.4,
+     "faces": {
+      "Jabali": "calm"
      }
     },
     {
      "type": "narration",
      "ref": "2.109",
-     "text": "When the Brahman Jabali argues that he should set his promise aside, Rama answers him."
+     "text": "When the Brahman Jabali argues that he should set his promise aside, Rama answers him.",
+     "faces": {
+      "Rama": "resolve"
+     },
+     "look": [
+      "Jabali",
+      "Rama"
+     ]
     },
     {
      "type": "say",
      "ref": "2.109",
      "who": "Rama",
-     "text": "As kings act, so do their people. The world rests upon truth. Truth is the root of all things, and there is nothing higher. I gave my promise before my father. Not greed, nor delusion, nor pride will make me break that bond."
+     "text": "As kings act, so do their people. The world rests upon truth. Truth is the root of all things, and there is nothing higher. I gave my promise before my father. Not greed, nor delusion, nor pride will make me break that bond.",
+     "faces": {
+      "Jabali": "sorrow",
+      "Bharata": "surprise"
+     }
     },
     {
-     "type": "exit",
+     "type": "move",
      "ref": "2.109",
-     "who": "Jabali"
+     "who": "Jabali",
+     "to": [
+      -9,
+      0
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "act",
      "ref": "2.112",
      "objective": "Fall at his feet and beg him to return",
      "prompt": "Entreat Rama",
-     "anim": "bow_down",
-     "target": "Rama"
+     "anim": "fall",
+     "target": "Rama",
+     "faces": {
+      "Bharata": "weep",
+      "Rama": "sorrow"
+     }
+    },
+    {
+     "type": "exit",
+     "ref": "2.112",
+     "who": "Jabali"
     },
     {
      "type": "say",
      "ref": "2.112",
      "who": "Rama",
-     "text": "You are able to guard the whole earth, dear one. The moon may lose its light, the Himalaya its snow, the sea may cross its shore, but I will not break my father's promise. Hold nothing against your mother. Honour her."
+     "text": "You are able to guard the whole earth, dear one. The moon may lose its light, the Himalaya its snow, the sea may cross its shore, but I will not break my father's promise. Hold nothing against your mother. Honour her.",
+     "faces": {
+      "Bharata": "weep",
+      "Lakshmana": "sorrow"
+     }
+    },
+    {
+     "type": "anim",
+     "ref": "2.112",
+     "who": "Bharata",
+     "anim": "idle"
+    },
+    {
+     "type": "anim",
+     "ref": "2.112",
+     "who": "Rama",
+     "anim": "idle",
+     "faces": {
+      "Rama": "love"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "2.112",
+     "who": "Bharata",
+     "carry": [
+      "sandals"
+     ]
     },
     {
      "type": "say",
@@ -2910,36 +5366,189 @@
      "text": "Then set your feet, noble one, on these sandals adorned with gold. They will secure the welfare of all the world."
     },
     {
+     "type": "dress",
+     "ref": "2.112",
+     "who": "Bharata",
+     "carry": []
+    },
+    {
+     "type": "set",
+     "ref": "2.112",
+     "props": [
+      {
+       "model": "chitrakuta_shelter",
+       "at": [
+        0,
+        -14.5
+       ],
+       "face": 0
+      },
+      {
+       "model": "sandals",
+       "at": [
+        0,
+        -5.1
+       ],
+       "face": 0
+      }
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.112",
+     "who": "Rama",
+     "to": [
+      0,
+      -5.1
+     ],
+     "speed": 1.2
+    },
+    {
+     "type": "turn",
+     "ref": "2.112",
+     "who": "Rama",
+     "to": "Bharata"
+    },
+    {
      "type": "act",
      "ref": "2.112",
      "objective": "Receive the sandals from Rama",
      "prompt": "Take the sandals",
      "anim": "bow_down",
-     "target": "Rama"
+     "target": "Rama",
+     "faces": {
+      "Bharata": "love"
+     }
+    },
+    {
+     "type": "set",
+     "ref": "2.112",
+     "props": [
+      {
+       "model": "chitrakuta_shelter",
+       "at": [
+        0,
+        -14.5
+       ],
+       "face": 0
+      }
+     ]
+    },
+    {
+     "type": "dress",
+     "ref": "2.112",
+     "who": "Bharata",
+     "carry": [
+      "sandals"
+     ]
     },
     {
      "type": "say",
      "ref": "2.112",
      "who": "Bharata",
-     "text": "For fourteen years I will wear bark and matted hair, eat roots and fruits, and live outside the city, resting the rule upon your sandals. If I do not see you when the fourteenth year is complete, I will enter the fire."
+     "text": "For fourteen years I will wear bark and matted hair, eat roots and fruits, and live outside the city, resting the rule upon your sandals. If I do not see you when the fourteenth year is complete, I will enter the fire.",
+     "faces": {
+      "Rama": "love",
+      "Shatrughna": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.112",
      "who": "Rama",
-     "text": "So be it. Protect mother Kaikeyi, and do not be angry with her. I bind you to this by my own oath, and by Sita's."
+     "text": "So be it. Protect mother Kaikeyi, and do not be angry with her. I bind you to this by my own oath, and by Sita's.",
+     "faces": {
+      "Bharata": "love"
+     }
     },
     {
      "type": "hold",
      "ref": "2.112",
      "objective": "Honour the sandals and walk around Rama",
      "prompt": "Circle Rama",
-     "seconds": 3
+     "seconds": 3,
+     "anim": "idle"
+    },
+    {
+     "type": "move",
+     "ref": "2.112",
+     "who": "Bharata",
+     "to": [
+      -1.6,
+      -5.1
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.112",
+     "who": "Bharata",
+     "to": [
+      0,
+      -6.7
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.112",
+     "who": "Bharata",
+     "to": [
+      1.6,
+      -5.1
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.112",
+     "who": "Bharata",
+     "to": [
+      0,
+      -3.4
+     ]
+    },
+    {
+     "type": "turn",
+     "ref": "2.112",
+     "who": "Bharata",
+     "to": "Rama"
+    },
+    {
+     "type": "move",
+     "ref": "2.112",
+     "who": "Rama",
+     "to": [
+      0,
+      -12.6
+     ],
+     "wait": false,
+     "speed": 1.2,
+     "faces": {
+      "Rama": "weep",
+      "Bharata": "weep"
+     }
     },
     {
      "type": "narration",
      "ref": "2.112",
-     "text": "Bharata places the sandals on the head of a noble elephant. Rama bids each one farewell, firm as the Himalaya, and enters his hut in tears."
+     "text": "Bharata places the sandals on the head of a noble elephant. Rama bids each one farewell, firm as the Himalaya, and enters his hut in tears.",
+     "faces": {
+      "Shatrughna": "weep",
+      "Lakshmana": "sorrow",
+      "Sita": "sorrow"
+     },
+     "look": [
+      "Rama",
+      "Bharata"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "model": "chitrakuta_shelter",
+     "at": [
+      0,
+      -14.5
+     ],
+     "face": 0
     }
    ]
   },
@@ -2957,12 +5566,16 @@
    "cast": [
     {
      "id": "Bharata",
-     "model": "Bharata",
+     "model": "BharataAscetic",
      "at": [
       0,
       6
      ],
-     "face": 180
+     "face": 180,
+     "carry": [
+      "sandals@head"
+     ],
+     "name": "Bharata"
     },
     {
      "id": "Shatrughna",
@@ -2988,14 +5601,34 @@
     {
      "type": "narration",
      "ref": "2.113",
-     "text": "Bharata has come home with the sandals upon his head. Without his father and his brother, Ayodhya seems to him ruined, joyless and without a voice."
+     "text": "Bharata has come home with the sandals upon his head. Without his father and his brother, Ayodhya seems to him ruined, joyless and without a voice.",
+     "faces": {
+      "Bharata": "sorrow",
+      "Shatrughna": "sorrow",
+      "Vasistha": "sorrow"
+     },
+     "look": [
+      "Bharata",
+      "Shatrughna"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.115",
+     "who": "Shatrughna",
+     "to": [
+      2,
+      3.4
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
      "ref": "2.115",
      "to": [
       0,
-      2
+      1.4
      ],
      "objective": "Go to Vasishtha and the elders"
     },
@@ -3003,13 +5636,19 @@
      "type": "say",
      "ref": "2.115",
      "who": "Bharata",
-     "text": "I ask leave of you all. I am going to Nandigrama. There I will bear this sorrow of living without Rama. The king is in heaven and my elder brother in the forest. I will wait for him, for he alone is lord of Ayodhya."
+     "text": "I ask leave of you all. I am going to Nandigrama. There I will bear this sorrow of living without Rama. The king is in heaven and my elder brother in the forest. I will wait for him, for he alone is lord of Ayodhya.",
+     "faces": {
+      "Vasistha": "sorrow"
+     }
     },
     {
      "type": "say",
      "ref": "2.115",
      "who": "Vasistha",
-     "text": "What you say in love of your brother is worthy of praise, Bharata, and worthy of you. You keep to the path of the noble. Who would not consent?"
+     "text": "What you say in love of your brother is worthy of praise, Bharata, and worthy of you. You keep to the path of the noble. Who would not consent?",
+     "faces": {
+      "Bharata": "calm"
+     }
     },
     {
      "type": "act",
@@ -3017,7 +5656,19 @@
      "objective": "Bow and take your leave",
      "prompt": "Bow to Vasishtha",
      "anim": "bow_down",
-     "target": "Vasistha"
+     "target": "Vasistha",
+     "faces": {
+      "Vasistha": "love"
+     }
+    },
+    {
+     "type": "move",
+     "ref": "2.115",
+     "who": "Vasistha",
+     "to": [
+      -2.8,
+      -1.4
+     ]
     },
     {
      "type": "set",
@@ -3028,23 +5679,50 @@
        "model": "sandal_pedestal",
        "at": [
         0,
-        -1
+        -3.5
        ],
        "face": 0
       }
      ]
     },
     {
+     "type": "turn",
+     "ref": "2.115",
+     "who": "Vasistha",
+     "to": "Bharata"
+    },
+    {
      "type": "narration",
      "ref": "2.115",
-     "text": "With Shatrughna beside him, and the sandals on his head, Bharata drives to Nandigrama. The army and the people of the city follow, though no one has called them."
+     "text": "With Shatrughna beside him, and the sandals on his head, Bharata drives to Nandigrama. The army and the people of the city follow, though no one has called them.",
+     "faces": {
+      "Bharata": "resolve",
+      "Shatrughna": "resolve",
+      "Vasistha": "calm"
+     },
+     "look": [
+      "Bharata",
+      "Shatrughna",
+      "Vasistha"
+     ]
+    },
+    {
+     "type": "move",
+     "ref": "2.115",
+     "who": "Shatrughna",
+     "to": [
+      2.2,
+      -1
+     ],
+     "wait": false,
+     "speed": 2
     },
     {
      "type": "goto",
      "ref": "2.115",
      "to": [
       0,
-      1.2
+      -3
      ],
      "objective": "Carry the sandals to the throne"
     },
@@ -3052,14 +5730,27 @@
      "type": "say",
      "ref": "2.115",
      "who": "Bharata",
-     "text": "My brother has given me this kingdom in trust. These sandals, adorned with gold, will bring it welfare and safety. Hold the royal canopy over them. Know them to be the feet of my noble brother. Through them dharma stands firm in the kingdom."
+     "text": "My brother has given me this kingdom in trust. These sandals, adorned with gold, will bring it welfare and safety. Hold the royal canopy over them. Know them to be the feet of my noble brother. Through them dharma stands firm in the kingdom.",
+     "faces": {
+      "Vasistha": "joy",
+      "Shatrughna": "love"
+     }
     },
     {
      "type": "act",
      "ref": "2.115",
      "objective": "Set the sandals of Rama upon the throne",
      "prompt": "Enthrone the sandals",
-     "anim": "bow_down"
+     "anim": "bow_down",
+     "faces": {
+      "Bharata": "love"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "2.115",
+     "who": "Bharata",
+     "carry": []
     },
     {
      "type": "set",
@@ -3069,7 +5760,7 @@
        "model": "sandal_pedestal",
        "at": [
         0,
-        -1
+        -3.5
        ],
        "face": 0
       },
@@ -3077,7 +5768,7 @@
        "model": "sandals",
        "at": [
         0,
-        -1
+        -3.5
        ],
        "face": 0,
        "y": 0.45
@@ -3088,32 +5779,44 @@
      "type": "say",
      "ref": "2.115",
      "who": "Bharata",
-     "text": "I will guard this trust until he comes. Then with my own hands I will put these sandals on his feet, give back the kingdom and Ayodhya, lay down my burden, and be his servant."
+     "text": "I will guard this trust until he comes. Then with my own hands I will put these sandals on his feet, give back the kingdom and Ayodhya, lay down my burden, and be his servant.",
+     "faces": {
+      "Shatrughna": "sorrow"
+     }
     },
     {
      "type": "act",
      "ref": "2.115",
-     "objective": "Put on bark and mat your hair",
-     "prompt": "Take the ascetic's dress",
-     "anim": "kneel"
-    },
-    {
-     "type": "dress",
-     "ref": "2.115",
-     "who": "Bharata",
-     "model": "BharataAscetic"
+     "objective": "Vow to live here in bark and matted hair",
+     "prompt": "Take the vow",
+     "anim": "kneel",
+     "faces": {
+      "Bharata": "resolve"
+     }
     },
     {
      "type": "hold",
      "ref": "2.115",
      "objective": "Hold the canopy and the royal fan over the sandals",
      "prompt": "Serve the sandals",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Bharata": "love"
+     },
+     "anim": "idle"
     },
     {
      "type": "narration",
      "ref": "2.115",
-     "text": "So Bharata lives at Nandigrama in the dress of an ascetic, longing for Rama's return. Every matter of the kingdom, however small, and every gift, he lays first before the sandals, and only then does what is right."
+     "text": "So Bharata lives at Nandigrama in the dress of an ascetic, longing for Rama's return. Every matter of the kingdom, however small, and every gift, he lays first before the sandals, and only then does what is right.",
+     "faces": {
+      "Bharata": "sorrow",
+      "Vasistha": "calm"
+     },
+     "look": [
+      "Bharata",
+      "Shatrughna"
+     ]
     }
    ]
   },
@@ -3183,7 +5886,20 @@
     {
      "type": "narration",
      "ref": "2.117",
-     "text": "At Chitrakuta the memory of Bharata and his mothers gave Rama no peace, and he has moved on. The sage Atri receives him as his own son, and Rama sends Sita to the sage's wife, the aged and holy Anasuya, whose body trembles like a plantain in the wind."
+     "text": "At Chitrakuta the memory of Bharata and his mothers gave Rama no peace, and he has moved on. The sage Atri receives him as his own son, and Rama sends Sita to the sage's wife, the aged and holy Anasuya, whose body trembles like a plantain in the wind.",
+     "faces": {
+      "Sita": "calm",
+      "Anasuya": "calm",
+      "Atri": "love",
+      "Rama": "calm",
+      "Lakshmana": "calm"
+     },
+     "look": [
+      "Anasuya",
+      "Sita",
+      "Atri",
+      "Rama"
+     ]
     },
     {
      "type": "goto",
@@ -3200,31 +5916,46 @@
      "objective": "Bow to her and tell her your name",
      "prompt": "Bow to Anasuya",
      "anim": "bow_down",
-     "target": "Anasuya"
+     "target": "Anasuya",
+     "faces": {
+      "Anasuya": "love"
+     }
     },
     {
      "type": "say",
      "ref": "2.117",
      "who": "Anasuya",
-     "text": "It is well, Sita, that you hold to dharma. You have left your kin, your honours and your riches to follow Rama into the forest. The highest worlds await the woman who loves her husband, whether he lives in a city or in the wild."
+     "text": "It is well, Sita, that you hold to dharma. You have left your kin, your honours and your riches to follow Rama into the forest. The highest worlds await the woman who loves her husband, whether he lives in a city or in the wild.",
+     "faces": {
+      "Sita": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "2.118",
      "who": "Sita",
-     "text": "I know that a husband is a wife's teacher, noble lady. How much more when he is as good, as merciful and as constant in love as Rama, who honours every queen of his father as his own mother."
+     "text": "I know that a husband is a wife's teacher, noble lady. How much more when he is as good, as merciful and as constant in love as Rama, who honours every queen of his father as his own mother.",
+     "faces": {
+      "Anasuya": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "2.118",
      "who": "Sita",
-     "text": "What Rama's mother told me as I left for the forest, and what my own mother taught me before the wedding fire, I keep in my heart. Your words have made it new again."
+     "text": "What Rama's mother told me as I left for the forest, and what my own mother taught me before the wedding fire, I keep in my heart. Your words have made it new again.",
+     "faces": {
+      "Anasuya": "love"
+     }
     },
     {
      "type": "say",
      "ref": "2.118",
      "who": "Anasuya",
-     "text": "By long penance I have stored up great power, Sita. Your words please me. Tell me, what good may I do for you?"
+     "text": "By long penance I have stored up great power, Sita. Your words please me. Tell me, what good may I do for you?",
+     "faces": {
+      "Sita": "joy"
+     }
     },
     {
      "type": "say",
@@ -3233,10 +5964,21 @@
      "text": "All has been done already."
     },
     {
+     "type": "dress",
+     "ref": "2.118",
+     "who": "Anasuya",
+     "carry": [
+      "ornament_bundle"
+     ]
+    },
+    {
      "type": "say",
      "ref": "2.118",
      "who": "Anasuya",
-     "text": "Then I will make your joy bear fruit. Here are a heavenly garland, robes and jewels, and precious ointments for your body. They are worthy of you, and will never fade."
+     "text": "Then I will make your joy bear fruit. Here are a heavenly garland, robes and jewels, and precious ointments for your body. They are worthy of you, and will never fade.",
+     "faces": {
+      "Sita": "surprise"
+     }
     },
     {
      "type": "act",
@@ -3244,7 +5986,39 @@
      "objective": "Accept Anasuya's gifts of love",
      "prompt": "Receive the gifts",
      "anim": "bow_down",
-     "target": "Anasuya"
+     "target": "Anasuya",
+     "faces": {
+      "Sita": "joy"
+     }
+    },
+    {
+     "type": "dress",
+     "ref": "2.118",
+     "who": "Anasuya",
+     "carry": []
+    },
+    {
+     "type": "dress",
+     "ref": "2.118",
+     "who": "Sita",
+     "carry": [
+      "ornament_bundle"
+     ]
+    },
+    {
+     "type": "dress",
+     "ref": "2.118",
+     "who": "Sita",
+     "carry": []
+    },
+    {
+     "type": "anim",
+     "ref": "2.118",
+     "who": "Anasuya",
+     "anim": "sit",
+     "faces": {
+      "Anasuya": "joy"
+     }
     },
     {
      "type": "act",
@@ -3257,37 +6031,74 @@
      "type": "say",
      "ref": "2.118",
      "who": "Anasuya",
-     "text": "I have heard that Rama won you at a svayamvara. I wish to hear the whole story. Tell it to me just as it happened."
+     "text": "I have heard that Rama won you at a svayamvara. I wish to hear the whole story. Tell it to me just as it happened.",
+     "faces": {
+      "Sita": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "2.118",
      "who": "Sita",
-     "text": "King Janaka was ploughing the field when I rose out of the earth, covered with dust. He had no child, and he took me on his lap and called me his daughter. A voice from the sky said that it was so."
+     "text": "King Janaka was ploughing the field when I rose out of the earth, covered with dust. He had no child, and he took me on his lap and called me his daughter. A voice from the sky said that it was so.",
+     "faces": {
+      "Anasuya": "surprise"
+     }
     },
     {
      "type": "hold",
      "ref": "2.118",
      "objective": "Tell her the story of the bow",
      "prompt": "Tell the story",
-     "seconds": 4
+     "seconds": 4,
+     "faces": {
+      "Sita": "love"
+     },
+     "anim": "speak"
+    },
+    {
+     "type": "anim",
+     "ref": "2.118",
+     "who": "Sita",
+     "anim": "sit"
     },
     {
      "type": "say",
      "ref": "2.118",
      "who": "Sita",
-     "text": "No king could lift the great bow. After a long time Rama came with Vishvamitra. In an instant he bent and strung it, and as he drew, it broke in two with a sound like thunder. My father would have given me to him at once, with pure water in his hand."
+     "text": "No king could lift the great bow. After a long time Rama came with Vishvamitra. In an instant he bent and strung it, and as he drew, it broke in two with a sound like thunder. My father would have given me to him at once, with pure water in his hand.",
+     "faces": {
+      "Anasuya": "joy"
+     }
     },
     {
      "type": "say",
      "ref": "2.118",
      "who": "Sita",
-     "text": "But Rama would not accept me until he knew the mind of his father. So Dasharatha was called, and with his consent I was given to Rama, whom I love, as is right, the best of the strong."
+     "text": "But Rama would not accept me until he knew the mind of his father. So Dasharatha was called, and with his consent I was given to Rama, whom I love, as is right, the best of the strong.",
+     "faces": {
+      "Anasuya": "love"
+     }
     },
     {
      "type": "set",
      "ref": "2.119",
      "time": "night"
+    },
+    {
+     "type": "anim",
+     "ref": "2.119",
+     "who": "Anasuya",
+     "anim": "idle"
+    },
+    {
+     "type": "anim",
+     "ref": "2.119",
+     "who": "Sita",
+     "anim": "idle",
+     "faces": {
+      "Sita": "joy"
+     }
     },
     {
      "type": "goto",
@@ -3301,7 +6112,18 @@
     {
      "type": "narration",
      "ref": "2.119",
-     "text": "Rama is glad to see her so honoured. At dawn the hermits warn the brothers of the man-eating rakshasas of that forest, and show them the path by which the sages gather fruit. So Rama enters the forest with Sita and Lakshmana, as the sun enters a bank of cloud."
+     "text": "Rama is glad to see her so honoured. At dawn the hermits warn the brothers of the man-eating rakshasas of that forest, and show them the path by which the sages gather fruit. So Rama enters the forest with Sita and Lakshmana, as the sun enters a bank of cloud.",
+     "faces": {
+      "Rama": "joy",
+      "Lakshmana": "joy",
+      "Atri": "calm"
+     },
+     "look": [
+      "Rama",
+      "Sita",
+      "Lakshmana",
+      "Atri"
+     ]
     }
    ]
   }

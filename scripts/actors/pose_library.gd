@@ -10,7 +10,7 @@ const RATE := 24.0
 const LOOPS: Array[String] = ["idle", "idle_bow", "idle_armed", "walk", "walk_bow", "walk_armed",
 	"run", "run_bow", "run_armed", "strafe", "strafe_bow", "strafe_armed", "bound", "carry"]
 ## Poses that stay until something else is played.
-const HOLDS: Array[String] = ["bow_draw", "fall", "kneel", "sit", "pray", "grieve"]
+const HOLDS: Array[String] = ["bow_draw", "fall", "sleep", "kneel", "sit", "pray", "grieve"]
 ## Where both hands meet beneath a carried thing, from the chest joint, on Rama.
 const CARRY := Vector3(0, -0.02, 0.3)
 ## The moment inside a one-shot when the blow lands or the missile leaves.
@@ -444,6 +444,13 @@ static func _clips() -> Dictionary:
 		"arm_r": {"upper": Vector3(1, -0.35, -0.12), "fore": Vector3(0.7, -0.3, 0.12)},
 		"leg_l": [Vector3(0.16, -1, 0.05), Vector3(0.12, -1, -0.03), null],
 		"leg_r": [Vector3(0.3, -1, 0.28), Vector3(0.1, -1, -0.3), null]}
+	# On the back with a hand on the breast: asleep, or laid out in death.
+	var settled := {"root": Vector3(-88, 0, 0), "legs_follow": true, "head": Vector3(4, 16, 0),
+		"arm_l": {"upper": Vector3(0.45, -1, -0.12), "fore": Vector3(0.12, -1, 0.06)},
+		"arm_r": {"reach": Vector3(-0.02, -0.12, 0.2), "pole": Vector3(1, -0.6, -0.1)},
+		"leg_l": [Vector3(0.07, -1, 0.0), Vector3(0.05, -1, -0.02), null],
+		"leg_r": [Vector3(0.1, -1, 0.05), Vector3(0.05, -1, -0.08), null]}
+	_table["sleep"] = {"length": 1.6, "keys": [[0.0, stand], [0.6, buckle], [1.4, settled], [1.6, settled]]}
 	_table["fall"] = {"length": 1.15, "keys": [[0.0, stand], [0.4, buckle], [0.95, lying], [1.15, lying]]}
 
 	var folded := {"reach": Vector3(0.0, 0.06, 0.3), "pole": Vector3(1, -0.9, 0), "fingers": Vector3(-0.05, 1, 0.25), "index": Vector3(0, -0.25, 1)}
@@ -480,6 +487,36 @@ static func _clips() -> Dictionary:
 		[1.0, {"arm_r": open_wide, "head": Vector3(-2, -4, 0), "arm_l": half_raised}],
 		[1.5, {"arm_r": open_hand, "head": Vector3(5, 3, 0), "arm_l": half_raised}],
 		[2.0, {"arm_r": open_wide}], [2.6, stand]]}
+	# Other ways to stand and speak, one for each temper.
+	var easy := {"upper": Vector3(0.3, -1, 0.1), "fore": Vector3(0.15, -0.75, 0.6)}
+	var give := {"upper": Vector3(0.32, -0.8, 0.45), "fore": Vector3(0.12, 0.12, 1), "index": Vector3(1, 0.15, 0)}
+	var ask := {"upper": Vector3(0.22, -0.6, 0.7), "fore": Vector3(-0.05, 0.3, 1), "index": Vector3(1, 0.3, 0)}
+	var heart := {"reach": Vector3(0.0, 0.05, 0.2), "pole": Vector3(1, -0.7, 0), "fingers": Vector3(-1, 0.35, 0), "index": Vector3(0, 1, 0.1)}
+	var point := {"upper": Vector3(0.25, -0.35, 0.9), "fore": Vector3(0.0, 0.12, 1)}
+	var raised := {"upper": Vector3(0.6, -0.35, 0.6), "fore": Vector3(0.1, 1, 0.45)}
+	_table["speak_both"] = {"length": 3.0, "keys": [[0.0, stand], [0.6, {"arm_l": give, "arm_r": give, "head": Vector3(-3, 0, 0)}],
+		[1.2, {"arm_l": open_wide, "arm_r": open_wide, "head": Vector3(2, 4, 0), "chest": Vector3(-3, 0, 0)}],
+		[1.9, {"arm_l": give, "arm_r": give, "head": Vector3(3, -4, 0)}], [2.4, {"arm_l": easy, "arm_r": give}], [3.0, stand]]}
+	_table["speak_heart"] = {"length": 3.4, "keys": [[0.0, stand], [0.7, {"arm_r": heart, "head": Vector3(12, 0, 3), "chest": Vector3(5, 0, 0)}],
+		[1.6, {"arm_r": heart, "head": Vector3(5, -5, -2), "chest": Vector3(3, 0, 0), "arm_l": easy}],
+		[2.5, {"arm_r": give, "head": Vector3(9, 3, 3), "chest": Vector3(5, 0, 0)}], [3.4, stand]]}
+	_table["speak_point"] = {"length": 2.8, "keys": [[0.0, stand], [0.35, {"arm_r": raised, "head": Vector3(-3, 0, 0), "chest": Vector3(-4, -6, 0)}],
+		[0.7, {"arm_r": point, "head": Vector3(4, 0, 0), "chest": Vector3(6, 8, 0), "spine": Vector3(5, 0, 0)}],
+		[1.4, {"arm_r": point, "head": Vector3(6, 0, 3), "chest": Vector3(4, 8, 0), "spine": Vector3(4, 0, 0)}],
+		[1.8, {"arm_r": raised, "head": Vector3(-2, 0, 0)}], [2.1, {"arm_r": point, "chest": Vector3(6, 8, 0), "spine": Vector3(4, 0, 0)}], [2.8, stand]]}
+	_table["speak_plead"] = {"length": 3.2, "keys": [[0.0, stand], [0.6, {"arm_l": ask, "arm_r": ask, "spine": Vector3(8, 0, 0), "head": Vector3(-7, 0, 4)}],
+		[1.3, {"arm_l": folded, "arm_r": folded, "spine": Vector3(8, 0, 0), "head": Vector3(-4, 0, 0)}],
+		[2.2, {"arm_l": ask, "arm_r": ask, "spine": Vector3(10, 0, 0), "head": Vector3(-8, 0, -4)}], [3.2, stand]]}
+	# With a bow the left hand is taken; with any other weapon the right.
+	for way: String in ["speak", "speak_both", "speak_heart", "speak_point", "speak_plead"]:
+		var clip: Dictionary = _table[way]
+		var archers: Array = []
+		var armed: Array = []
+		for key: Array in clip["keys"]:
+			archers.append([key[0], _with(key[1], hold_bow)])
+			armed.append([key[0], _with(_mirrored(key[1]), hold_mace)])
+		_table[way + "_bow"] = {"length": clip["length"], "keys": archers}
+		_table[way + "_armed"] = {"length": clip["length"], "keys": armed}
 
 	var under := {"reach": CARRY + Vector3(0.1, 0, 0), "pole": Vector3(1, -0.8, -0.2), "fingers": Vector3(-0.5, 0.1, 1), "index": Vector3(1, 0, 0.5)}
 	var bearing := {"arm_l": under, "arm_r": under, "head": Vector3(8, 0, 0)}

@@ -1,15 +1,144 @@
+Viradha | [menacing, booming] Who are you two, and where are you going in my forest?
+Rama | [calm, dignified] We are Kshatriyas who keep to right conduct, living in this forest. [firm] Now say who you are.
+Viradha | [proud, boasting] I am Viradha, son of Java and Shatahrada. By Brahma's boon no weapon can cut, pierce or kill me. [scornful, threatening] Leave the woman, and run back the way you came.
+Rama | [cold, controlled anger] You are seeking your own death, and you shall find it. [commanding] Stand. You will not go from me alive.
+Rama | [focused, urgent] Two arrows for the spear. It is cut in mid-air.
+Rama | [composed, quick] Let him carry us, Lakshmana. The way he goes is our way too.
 Sita | [terrified, crying out] Take me, best of rakshasas, and let them go! [begging, tearful] I bow to you!
+Rama | [breathing hard, thoughtful] His penance keeps him from death by weapons. [resolute] We must bury him. Dig a wide pit, Lakshmana, as if for an elephant.
+Viradha | [in pain, amazed] I did not know you till now. You are Rama, Kausalya's son. [weak, remorseful] I was the gandharva Tumburu, cursed by Kubera until Dasharatha's son should strike me down.
+Viradha | [weak, relieved] A yojana and a half from here lives the great sage Sharabhanga. Go to him; he will do you good. [quiet, resigned] Lay me in the pit. That is the old custom for rakshasas.
+Sharabhanga | [warm, old, joyful] Indra came to lead me to Brahma's world. [loving] I knew you were near, and I would not go until I had seen so dear a guest.
+Sharabhanga | [kindly] Go to Sutikshna; he will show you where to live. [serene, solemn] Now watch me a little while, as I leave this worn body.
+Sage1 | [grave, solemn] A king who takes his sixth share and does not guard his people as his sons does a great wrong. [earnest] He who protects them earns a fourth of the merit of the sages.
+Sage2 | [sorrowful, trembling] Come and see the bodies of holy men slain by rakshasas, by the Pampa, by the Mandakini, at Chitrakuta. [pleading, frightened] We have no other refuge. Protect us, Rama.
+Rama | [humble, gentle] Do not plead with me; command me. [resolute] I entered the forest at my father's word, and by that same coming I shall serve your need.
+Rama | [firm, resolute] I mean to meet these rakshasas in battle. [reassuring] Let the sages see my strength, and my brother's.
+Agastya | [joyful, warm] You are king of all the world, steadfast in dharma, and a most welcome guest. [kindly, dignified] First the fire is honoured, then the guest.
+Agastya | [solemn, proud] This great bow is Vishnu's, worked in gold and diamond by Vishvakarma. [awed] This unfailing arrow, bright as the sun, was given by Brahma.
+Agastya | [solemn] These two quivers, never empty, were given by Indra. Here too is a sword in a golden sheath. [stirring, blessing] Take them for victory, as Indra takes the thunderbolt.
+Jatayu | [warm, old, affectionate] Child, know me as your father's friend. I am Jatayu, and Sampati is my brother. [protective] When you and Lakshmana are away, I will watch over Sita.
+Lakshmana | [devoted, humble] While you live, brother, though it be a hundred years, I am yours to command. [eager] Choose the place yourself, and tell me to build.
+Rama | [delighted, gentle] This ground is level and lovely, with flowering trees. Here is a lake of lotuses, and there the Godavari, as Agastya told us. [content] Let us live here, with this bird.
+Rama | [moved, loving] You have done a great work. I have only this embrace to give you for it. [tender, voice catching] While you are with me, our father is not lost.
+Shurpanakha | [curious, bold] You wear matted hair, yet you carry a bow. Why have you come to this land of rakshasas? [coaxing] Tell me truly.
+Rama | [calm, courteous] I am Rama, eldest son of King Dasharatha. This is my brother Lakshmana, and this is my wife Sita. I am here by my father's command. [mildly curious] Who are you?
+Shurpanakha | [proud] I am Shurpanakha. Ravana is my brother, and Kumbhakarna, and Vibhishana, and Khara and Dushana, famed in war. [seductive, eager] Be my husband. [scornful] What is this Sita to you?
+Rama | [smiling, light] Lady, I am married, and this is my dear wife. [playful] My younger brother here is handsome and strong.
+Lakshmana | [amused, teasing] I am only his servant. Would you be a servant's wife? [mock serious] Be the younger wife of my noble brother.
+Shurpanakha | [furious, jealous] It is for this woman that you scorn me. [savage, snarling] I will devour her now, before your eyes, and have you with no rival.
+Rama | [stern, regretful] One should never jest with the cruel. [urgent] See, Lakshmana, Sita is hardly alive with fear. [commanding] This rakshasi must be marked.
+Rama | [calm, quiet confidence] Stay beside Sita for a moment, Lakshmana, while I deal with those who have come in her track.
+Rama | [measured, dignified] We are Dasharatha's sons, living here on fruit and roots. [stern] Why do you mean us harm? At the sages' asking I have come with this bow.
+Rama | [commanding] Stand there if you wish for battle. [cold warning] If you value your lives, turn back.
+RakshasaA | [snarling, angry] You have angered our lord Khara, and you will die for it today. [mocking] What can you do alone, in battle, against so many of us?
+Rama | [calm, exact] Fourteen arrows for fourteen spears.
+Khara | [scornful, arrogant] I care nothing for these omens, as the strong care nothing for the weak. [furious] In my anger I could give Death himself to death. [grim, vowing] I will not go back until I have killed Rama and Lakshmana.
+Rama | [alert, grave] See these clouds that rain blood, Lakshmana. My arrows smoke as if eager for war, and my right arm throbs. [confident, resolute] Battle is close, and it is we who shall win it.
+Rama | [urgent, commanding] Take your bow and arrows, [protective] and take Sita to the mountain cave that is hidden by trees and hard to reach.
+Rama | [gentle, trusting] I do not doubt that you could kill them all. [firm] But I wish to do it myself. [earnest, pressing] By my feet, I ask you: go without delay.
+Rama | [focused, resolute] His bow is cut, his horses are down, his driver is slain. [urgent] Now he comes with the spiked mace.
+Trishiras | [bold, urgent] Do not go yourself, my lord. [fierce, vowing] I swear on my weapon that I will kill Rama, or he will be my death. [grim] Then go home in joy, or go to battle.
+Khara | [grim, curt] Go, and fight Rama.
+Rama | [scornful, stung] So this is the strength of a rakshasa hero! Your arrows touch my forehead like flowers. [cold, dangerous] Now take the arrows of my bow.
+Rama | [cool, satisfied] His golden banner is down.
+Rama | [stern, grave] With this great army behind you, you did cruel deeds. No one who torments living beings lasts. [solemn] He reaps his act in its season, as a tree bears its flower.
+Rama | [righteous anger] What did you gain by killing sages who lived by dharma in the Dandaka? I have come to end the lives of such sinners. [cold, certain] Today you will follow those you devoured.
+Khara | [scornful, bitter] You have killed common rakshasas; why praise yourself? The brave do not boast. [menacing, proud] I stand here mace in hand, like Death with his noose.
+Khara | [impatient, dark] There is much I could say, but the sun is setting and would end our battle. [grieving, furious] Fourteen thousand are dead by you. [vowing] Today I will wipe away the tears of their kin.
+Rama | [calm, scornful] Is this all your strength? Your promise to dry their tears was empty. [resolute, solemn] From today the sages will walk in Janasthana without fear.
+Khara | [sneering, bitter] You are proud, and you do not know what to say and what to leave unsaid. [ominous] So it is with those already in the noose of Time.
+Khara | [roaring, savage] You are slain!
+Agastya | [joyful, reverent] It was for this that Indra came to Sharabhanga's hermitage, and for this the sages brought you here. [relieved, grateful] Now they can live by dharma in the Dandaka.
+Akampana | [panting, terrified] The rakshasas who lived in Janasthana are killed, O king, and Khara is killed in battle. [shaken] I came away with my life, I hardly know how.
+Akampana | [fearful, awed] Rama, the young son of Dasharatha, killed them, with no gods to help him. His brother Lakshmana is to him as wind to fire. [haunted, low] Wherever the rakshasas fled in fear, they saw Rama standing before them.
+Ravana | [furious, arrogant] Then I will go to Janasthana and kill Rama and Lakshmana.
+Akampana | [alarmed, urgent] No force can beat him. Not all the gods and asuras together could kill him. [sly, low] But he has a wife, Sita, and no woman is her equal. [insinuating] Carry her off. Parted from her, he will not live.
+Shurpanakha | [furious, contemptuous] You are drunk with pleasure and under no one's rein, and you do not see the danger that has come. [biting] People shun such a king as they shun the fire of a burning ground.
+Shurpanakha | [scornful, accusing] Kings are called far-seeing because they see through their spies. You have none worth the name. [bitter, shaken] Janasthana is destroyed, and you did not know it. One man, Rama, killed Khara, Dushana and fourteen thousand.
+Shurpanakha | [awed, fearful] He wears bark and black deerskin, and his bow is like Indra's. I never saw him draw or loose. [haunted] I saw only the army falling, like crops under hail. He was alone, on foot. [ashamed, bitter] Me alone he let go, and in shame.
+Shurpanakha | [grudging, low] His brother Lakshmana is his right arm, his own life walking outside him. [enticing] And his wife is Sita of Videha. I have seen no goddess and no woman on earth like her.
+Shurpanakha | [coaxing] If you would have her as your wife, set out at once. [fierce, vengeful] Avenge Khara and Dushana.
+Maricha | [surprised, uneasy] Is all well in Lanka, O king? [nervous] Why have you come here again so soon?
+Ravana | [troubled, urgent] I am in distress, Maricha, and you are my refuge. One man, on foot, has killed Khara, Dushana, Trishiras and fourteen thousand. [bitter] He had my sister maimed. [hard, resolved] I will carry off his wife from Janasthana by force.
+Ravana | [crafty, low] Become a golden deer with silver spots, and pass before Sita. She will ask Rama and Lakshmana to catch you. [gloating] When they are gone, I will take her as Rahu takes the light of the moon.
+Maricha | [grave, trembling] Those who say pleasant things are easy to find, O king. One who speaks a bitter truth that heals is rare, and so is one who will hear it.
+Maricha | [earnest, reverent] Rama is dharma in a body, good, and true in valour. [pleading, urgent] Do not walk into the blazing fire that is Rama. Take counsel with your ministers, with Vibhishana at their head.
+Maricha | [haunted, remembering] Once I was strong as a thousand elephants, and ate the flesh of sages. A boy with no beard yet stood guard over Vishvamitra's rite. I took him for a child. [awed] One arrow threw me a hundred yojanas into the sea. [quiet] He did not wish to kill me.
+Maricha | [stern, warning] There is no greater sin than to touch another man's wife. You have wives in thousands; be content with them. [dread, foreseeing] Else you will see Lanka in flames, and the innocent dying for the sins of others, like fish in a lake of snakes.
+Maricha | [remembering, shaken] Later I ran at him in Dandaka as a horned beast, with two others, thinking him a mere ascetic. [frightened] Three arrows came. [weary] The two died and I fled, and since then I have lived here in penance.
+Maricha | [terrified, whispering] Now I see Rama in every tree, bow in hand, like Death with his noose. [trembling] Even words that begin with his first letter frighten me. [pleading] Fight him or forgive him, but do not speak of him to me.
+Ravana | [contemptuous, cold] Your words are seed thrown on barren ground. I did not ask you to weigh my strength. [commanding] Cry out in Rama's voice, "Ah, Lakshmana!" and then go where you please, with half my kingdom. [deadly, threatening] Refuse, and you die today by my hand.
+Maricha | [bitter, fearless] Who taught you this ruin of yourself, your sons, your kingdom and your ministers? Ministers who do not hold you back deserve death. [scornful] Your people are like goats guarded by a fox.
+Maricha | [resigned, certain] The moment Rama sees me, count me dead, and soon after he will kill you. Better to die by an enemy's hand than by yours. [solemn, prophetic] If you bring Sita away, you will not remain, nor I, nor Lanka, nor the rakshasas.
+Maricha | [sorrowful, sincere] I hold you back because I wish you well.
 Sita | [delighted, calling out] My lord, come quickly, and bring your brother! [gasps in wonder] Look at this deer!
+Lakshmana | [suspicious, grave] I believe this is Maricha himself. He has killed many kings at their hunting in such disguises. [firm] There is no jewelled deer in all the world. This is illusion.
 Sita | [enchanted] It has stolen my heart. [eager, coaxing] Bring it, and it will be our companion here, and a wonder in the palace. If it cannot be caught alive, I would sit with you on its golden skin.
+Rama | [charmed, wondering] Whose mind would not wonder at such a form? If it is a deer, she shall have it. [resolute] If it is Maricha, as you say, then I must kill him, for he has slain many sages.
+Rama | [serious, commanding] Stay here armed, and guard Sita. [urgent] Be watchful at every moment, together with strong and wise Jatayu.
+Maricha | [crying out in agony, desperate] Ha, Sita! Ha, Lakshmana!
 Sita | [alarmed, breathless] That is your brother's voice, and he is calling in distress! [panicking] My heart is not in its place. Run to him!
 Sita | [furious, bitter] You are an enemy who wears the face of a friend. You wish him lost because you want me. [cold] That is why you stand here.
+Lakshmana | [calm, certain] No one in the three worlds can defeat Rama. [firm] That was not his voice. It is the trick of a rakshasa. [gentle, pleading] You were left in my trust, and I cannot leave you alone.
 Sita | [shouting in rage, in tears] Cruel and base! You followed us alone into the forest for my sake, or Bharata sent you. It shall not be! [sobbing] I will die in front of you; without Rama I will not live a moment.
+Lakshmana | [hurt, reverent] You are a goddess to me; I cannot answer you. [anguished] But your words are like heated iron arrows in my ears. Let all who live in this forest be my witnesses.
+Lakshmana | [wounded, bitter] I spoke what was right, and I was keeping my elder's order. I will go to Rama. [reluctant, reverent] May the gods of the forest guard you. [fearful, sorrowful] The omens are terrible. Shall I see you again when I return with him?
 Sita | [crying, desperate] If I lose Rama I will enter the Godavari, or take poison, or walk into fire. [vowing, through tears] I will never touch any man but Raghava.
+Mendicant | [smooth, admiring] Who are you, radiant one? [curious, soft] How do you live alone in this forest of wild beasts and rakshasas?
 Sita | [courteous, a little uneasy] I am Sita, daughter of Janaka and wife of Rama. [proudly] He gave up the throne to keep his father's word. Rest a while; my husband will soon return. [cautious] And who are you?
+Mendicant | [proud, booming] I am Ravana, king of the rakshasas, at whom the worlds tremble. [seductive, coaxing] Be first among my queens in Lanka, my city in the midst of the sea.
 Sita | [outraged, proud] I am vowed to Rama, who is firm as a mountain and deep as the ocean. [scornful] You are a jackal wanting a lioness! You would pull the fang from the mouth of a hungry lion.
 Sita | [defiant, furious] You wish to carry a blazing fire away in a cloth! [warning, trembling with anger] Even if you steal me you cannot keep me and live, when Rama stands in battle with his bow.
+Ravana | [arrogant, seductive] If you want a husband known in the three worlds, turn to me. [scornful] Give up your love for a man who lost his kingdom at a woman's word.
 Sita | [screaming for help] Ha, Lakshmana, strong of arm! Ha, Rama! [sobbing] You gave up everything for dharma. Do you not see me carried off against all dharma?
 Sita | [crying out desperately] Flowering trees of Janasthana, river Godavari, gods of the wood, all you birds and beasts: [sobbing, pleading] tell Rama quickly that Ravana is stealing Sita!
 Sita | [bitter, shaking with anger] Ravana, the fruit of a deed is not seen at once; it ripens in time, like grain. [cold, certain] For this you will meet an end at Rama's hands.
 Sita | [calling out, weeping] Noble Jatayu, there on your tree, see how this cruel king carries me away! [frightened for him] You cannot stop him; he is strong and armed. [pleading] Tell Rama. Tell Lakshmana. Tell them all of it.
+Jatayu | [old, commanding] Ravana, I am Jatayu, king of the eagles, and I keep to the ancient dharma. [righteous, stern] This is the lawful wife of Rama. [indignant] How can a king lay hands on another man's wife?
+Jatayu | [warning, grave] Carry only the load that will not crush you. Khara attacked first and was killed. [indignant] What wrong has Rama done you?
+Jatayu | [old, weary but proud] I am sixty thousand years old. You are young, armoured, with bow and chariot. [defiant] Even so, you will not take Sita safely while I look on.
+Jatayu | [devoted, solemn] I must do what is dear to Rama and to Dasharatha, though it cost my life. [shouting, fierce] Stop, Ravana! I will throw you from that chariot like fruit from its stalk.
+Jatayu | [triumphant, fierce] Your bow is broken, Ravana!
+Jatayu | [breathless, triumphant] There lie your armour, your mules, your chariot and its driver.
+Jatayu | [scornful, outraged] You steal her while they are away. That is a thief's road, not a hero's.
 Sita | [grieving, sobbing] Rama, this bird came in his mercy to save me, and by my ill fortune he lies here torn. [screaming, desperate] Rama! Lakshmana! Save me now!
+Ravana | [commanding, stern] Let no man or woman see Sita without my leave. [menacing] Whoever speaks a harsh word to her, knowingly or not, does not value life.
+Rama | [distraught, pleading] Kadamba, she loved your blossoms: have you seen her? [desperate, tender] Deer, do you know where the fawn-eyed one has gone?
+Rama | [broken, sorrowful] What shall I say to Janaka when I meet him, or to my mother, without her? [bewildered] Lakshmana, these deer keep looking at me as if they wish to speak. [anguished] Where is Sita?
+Lakshmana | [hopeful, urgent] They are showing us the southern way, brother. [gently encouraging] Let us go that way; we may find some trace of her, or Sita herself.
+Rama | [tearful, tender] I know these flowers. I gave them to her in the forest, and she put them in her hair. [trembling] Sun, wind and earth have kept them fresh to help me.
+Rama | [grief-stricken] They have carried her off, or killed her. [bitter] Dharma did not protect her. Because I have been gentle, the gods think me weak. [rising anger] Now they will see me otherwise.
+Rama | [furious, terrible] If the gods do not give my Sita back to me as she was, [thunderous] I will overturn the whole world, with its gods and men and mountains.
+Lakshmana | [pleading, gentle] You were ever self-controlled, and devoted to the good of all. [earnest] Do not destroy the worlds for the crime of one. [calm, reasoning] I see the marks of a single fighter here, and no army.
+Lakshmana | [steady, encouraging] Let us search the mountains, the rivers and the oceans until we find who has taken her. [resolute] If after that she is not given back, then do what the time requires.
+Rama | [angry, grieving] This is some rakshasa in the shape of a vulture. He has eaten Sita.
+Jatayu | [dying, weak, slow] The lady you are seeking as one seeks a healing herb, and my own life: [sorrowful] Ravana has taken both. [pleading, faint] Do not kill one who is already killed.
+Jatayu | [in pain, breathless] I fought him for her. There is his broken bow, his chariot, his driver. [weary] When I grew tired he cut off my wings, took Sita, and went up into the sky.
+Rama | [weeping, broken] My kingdom is lost, I live in the forest, Sita is gone, and now this bird is dying for me. [bitter, despairing] Such fortune as mine could burn even fire.
+Rama | [urgent, pleading, tearful] Jatayu, if you can speak: how was Sita taken? What does he look like? [desperate] Where does he live?
+Jatayu | [dying, faint] He raised wind and cloud by his craft and went toward the south. The hour was Vinda: [comforting, weak] what is lost in it soon comes back to its owner. [certain, whispering] You will kill him, and be with her again.
+Jatayu | [dying, gasping, fading] He is the son of Vishravas, and the brother of Kubera...
+Rama | [grieving, tender] The loss of Sita does not hurt me so much as this death for my sake. [reverent] He is to be honoured as King Dasharatha is. [quiet, resolute] Bring wood, Lakshmana. I will kindle the fire.
+Rama | [solemn, reverent, sorrowful] Go, by my leave, to the highest worlds: those of men who sacrifice, who tend the fire, who do not turn back in battle, who give land.
+Lakshmana | [frightened, despairing] I am helpless in his hold. [pleading] Leave me to him as an offering, and escape. You will soon find Sita. [sad, tender] When you have your kingdom again, remember me.
+Rama | [steady, encouraging] Do not lose heart, brave one. A man like you does not despair.
+Kabandha | [rumbling, menacing] Who are you two, with shoulders like bulls and great swords and bows? [greedy, hungry] You have come here as my food, and I am hungry.
+Lakshmana | [urgent, alert] Before he draws us to his mouth, let us quickly cut off his arms with our swords.
+Kabandha | [in pain, weak, wondering] Who are you?
+Lakshmana | [breathless, proud] This is Rama, heir of the Ikshvakus, and I am Lakshmana, his younger brother. [sorrowful] His wife was carried off from the lonely forest. [puzzled] Who are you, in such a shape?
+Kabandha | [joyful, in pain] Welcome! [relieved] It is by good fortune that I see you, and that my arms are cut. [rueful] Hear how my pride brought me this form.
+Kabandha | [remorseful, remembering] In a dreadful shape I used to frighten the sages of the forest, until Sthulashiras cursed me to keep it. [grim] Then Indra's thunderbolt drove my head and thighs into my body.
+Kabandha | [weak, urgent] Burn me before the sun goes down. [hopeful] When I have my own form again I will name a friend who can help you.
+Danu | [radiant, serene] Rama, seek a friend who suffers as you do. [sympathetic] Sugriva, son of the Sun, was driven out by his brother Vali. He lives with four vanaras on Rishyamuka, by the Pampa.
+Danu | [warm, earnest] Make him your friend with fire as witness, and do not slight him as a vanara. He knows every place the sun shines on. [confident, inspiring] Though she were on Meru or in the world below, he will find her.
+Rama | [gentle, respectful] You whose wealth is penance: are all obstacles overcome? Are your vows fulfilled, and is your mind at peace? Has your service to your teachers borne its fruit?
+Shabari | [old, tearful with joy] Today, in seeing you, my penance is fulfilled. [serene] Today my birth has its fruit, and my teachers have been truly served.
+Shabari | [old, softly remembering] When you came to Chitrakuta, the sages I served went up to heaven. They told me: Rama will come here with Lakshmana. [reverent] Receive him; when you have seen him you will go to the undying worlds.
+Shabari | [old, humble, loving] I have gathered for you many kinds of forest food that grow by the Pampa.
+Rama | [respectful, warm] From Danu I have heard of the greatness of your teachers. If you are willing, I wish to see it with my own eyes.
+Shabari | [old, reverent] Here my teachers made their offerings with sacred verses. [moved, tender] At this altar their hands shook with age as they laid down flowers, and still it lights every side.
+Shabari | [old, wondering] They were too weak to travel, so at a thought the seven seas came to them here. [awed, soft] The bark cloths they hung on these trees are not yet dry, and their garlands have not faded.
+Rama | [awed, soft] This is a wonder.
+Shabari | [old, calm, content] You have seen the wood, and heard all there is to hear. [gently pleading] Give me leave to put off this body. [longing, devoted] I wish to go to those sages, whose servant I am.
+Rama | [grateful, loving] You have honoured me well, gracious lady. [blessing, gentle] Go in happiness to the world you desire.

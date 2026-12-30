@@ -8,6 +8,10 @@ const CLEAR_RADIUS := 12.0
 const TREE_REACH := 32.0
 
 var props: WorldProps
+## Boxes round the leaves of the trees near the stage, for a camera to keep out of.
+var canopies: Array[AABB] = []
+## Low plants near the stage that a body can lie on, each as [MultiMeshInstance3D, index].
+var soft: Array[Array] = []
 var root: Node3D
 var rng := RandomNumberGenerator.new()
 var noise := FastNoiseLite.new()
@@ -371,6 +375,11 @@ func _models(key: String, items: Array) -> void:
 	var distant: Array = []
 	for item: Array in items:
 		var xf: Transform3D = item[0]
+		if Vector2(xf.origin.x, xf.origin.z).length() < PLAY_RADIUS + 12.0:
+			for piece: Array in props.models.pieces(key):
+				var crown: AABB = xf * ((piece[1] as Transform3D) * (piece[0] as Mesh).get_aabb())
+				var trim := Vector3(crown.size.x * 0.1, 0, crown.size.z * 0.1)
+				canopies.append(AABB(crown.position + trim + Vector3.UP * crown.size.y * 0.4, Vector3(crown.size.x * 0.8, crown.size.y * 0.6, crown.size.z * 0.8)))
 		if Vector2(xf.origin.x, xf.origin.z).length() < TREE_REACH + PLAY_RADIUS - 8.0:
 			# One box for both, as the distance is taken to its middle: otherwise neither or both would show.
 			var bounds: AABB = props.models.pieces(key)[0][0].get_aabb()
@@ -418,6 +427,10 @@ func _batch(key: String, items: Array) -> void:
 			if middle.length() > 110.0 or file in ["grass_clump", "lotus_cluster", "mountain_ridge"] or file.ends_with("_far"):
 				node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			root.add_child(node, true)
+			if file in ["fern", "grass_clump", "shrub", "flower_hedge"]:
+				for i in group.size():
+					if (group[i][0] as Transform3D).origin.length() < PLAY_RADIUS:
+						soft.append([node, i])
 
 
 func _tree(key: String, xf: Transform3D, from: float, to: float, bounds: AABB) -> void:

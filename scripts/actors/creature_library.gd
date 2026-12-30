@@ -5,7 +5,7 @@ extends RefCounted
 
 const MAP := {"walk": "move", "run": "move", "strafe": "move", "leap": "move", "bow_draw": "threat", "roar": "threat",
 	"bow_shoot": "strike", "mace_swing": "strike", "slash": "strike", "punch": "strike", "punch_l": "strike", "throw": "strike",
-	"dodge": "strike", "hit": "flinch", "fall": "fall", "bow_down": "bow", "pray": "bow", "embrace": "bow",
+	"dodge": "strike", "hit": "flinch", "fall": "fall", "sleep": "fall", "bow_down": "bow", "pray": "bow", "embrace": "bow",
 	"kneel": "rest", "sit": "rest", "grieve": "grieve", "speak": "speak", "bound": "flinch", "idle": "idle"}
 
 const BIRD_LEG := 0.675

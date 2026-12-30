@@ -27,6 +27,8 @@ var direction := Vector3.ZERO
 var reach := 0.0
 var orbit := 0.0
 var target: Fighter
+## Which way round an obstacle this one goes, 1 or -1.
+var detour := 1.0
 
 var invisible := false
 var ping := 0.0

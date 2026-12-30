@@ -24,6 +24,7 @@ var camera: Camera3D
 var enabled := false:
 	set(value):
 		enabled = value
+		_bump(actor, value)
 		if not is_inside_tree():
 			return
 		if value:
@@ -74,9 +75,17 @@ func _init() -> void:
 func attach(to: Actor) -> void:
 	if is_instance_valid(actor) and actor != to:
 		actor.drive = Vector3.ZERO
+		_bump(actor, false)
 	actor = to
+	_bump(actor, enabled)
 	release()
 	snap_behind()
+
+
+## Whoever is played bumps into chariots and altars; in the story's own hands an actor goes where it is sent.
+func _bump(who: Variant, on: bool) -> void:
+	if is_instance_valid(who):
+		(who as Actor).set_collision_mask_value(3, on)
 
 
 ## Clears everything a fight may have set.

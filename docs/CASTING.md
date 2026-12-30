@@ -12,7 +12,7 @@ Models come from the user's three packs. The story is bounded to Valmiki, books 
 | Bharata | BharataAscetic | Chitrakuta; Nandigrama until the consecration | Matted hair and bark (2.100, 2.115) |
 | Hanuman | HanumanMendicant | First meeting with Rama, until he resumes his form | 4.3, 4.4 |
 | Ravana | RavanaMendicant | Before Sita | 3.46 |
-| Ravana | RavanaTwentyArms | The abduction, Jatayu's fight, the last two battles | "Ten faces and twenty arms" (3.49); Jatayu tears off ten arms (3.51) |
+| Ravana | RavanaTwentyArms | Hearing Shurpanakha (3.32) and with Maricha (3.35), the abduction, Jatayu's fight, the last two battles | "Ten faces and twenty arms" (3.49); Jatayu tears off ten arms (3.51) |
 | Ravana | RavanaArmour | Other battles of book 6 | |
 | Jatayu | JatayuInjured | After Ravana cuts his wings | 3.51 |
 | The likeness of Sita | SitaGrove | 6.81 | The vanaras take it for Sita, so the pack's glowing illusion model is not used |

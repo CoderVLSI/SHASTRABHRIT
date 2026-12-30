@@ -29,38 +29,89 @@
           "id": "Angada",
           "model": "Angada",
           "at": [
-            -4,
-            5
+            -2.6,
+            6
           ],
-          "face": 50
+          "face": 52
         },
         {
           "id": "Jambavan",
           "model": "Jambavan",
           "at": [
-            4,
-            5
+            2.6,
+            6
           ],
-          "face": -50
+          "face": -52
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "Hanuman stands on Mount Mahendra, resolved to follow the path of the sky and find where Ravana has hidden Sita. The vanaras gather to watch him go."
+          "text": "Hanuman stands on Mount Mahendra, resolved to follow the path of the sky and find where Ravana has hidden Sita. The vanaras gather to watch him go.",
+          "look": [
+            "Hanuman",
+            "Jambavan",
+            "Angada"
+          ],
+          "faces": {
+            "Hanuman": "resolve",
+            "Angada": "joy",
+            "Jambavan": "joy"
+          }
         },
         {
           "type": "act",
           "ref": "5.1",
           "objective": "Honour the gods before setting out",
           "prompt": "Bow with joined palms",
-          "anim": "pray"
+          "anim": "pray",
+          "faces": {
+            "Hanuman": "calm"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "anim": "idle"
         },
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "He salutes the Sun, Indra, the Wind, Brahma and the beings of the world. Facing east he honours the Wind, his father. Then he turns to the south and begins to grow."
+          "text": "He salutes the Sun, Indra, the Wind, Brahma and the beings of the world. Facing east he honours the Wind, his father. Then he turns to the south and begins to grow.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "dress",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "scale": 1.6
+        },
+        {
+          "type": "move",
+          "ref": "5.1",
+          "who": "Angada",
+          "to": [
+            -2.6,
+            -5.6
+          ],
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "5.1",
+          "who": "Jambavan",
+          "to": [
+            2.6,
+            -5.6
+          ],
+          "wait": false
         },
         {
           "type": "goto",
@@ -72,28 +123,63 @@
           "objective": "Climb to the edge of the summit"
         },
         {
-          "type": "say",
+          "type": "turn",
           "ref": "5.1",
-          "who": "Hanuman",
-          "text": "I shall go to Lanka as an arrow goes from Rama's bow. If I do not find Janaka's daughter there, I shall go on to the world of the gods with the same speed."
+          "who": "Angada",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.1",
+          "who": "Jambavan",
+          "to": "Hanuman"
         },
         {
           "type": "say",
           "ref": "5.1",
           "who": "Hanuman",
-          "text": "And if she is not in heaven, I shall bring Ravana here in bonds. I shall return with my task done, or tear up Lanka and carry it back with its king."
+          "text": "I shall go to Lanka as an arrow goes from Rama's bow. If I do not find Janaka's daughter there, I shall go on to the world of the gods with the same speed.",
+          "faces": {
+            "Angada": "surprise",
+            "Jambavan": "joy"
+          }
+        },
+        {
+          "type": "say",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "text": "And if she is not in heaven, I shall bring Ravana here in bonds. I shall return with my task done, or tear up Lanka and carry it back with its king.",
+          "faces": {
+            "Angada": "joy"
+          }
         },
         {
           "type": "hold",
           "ref": "5.1",
           "objective": "Press the mountain and gather breath for the leap",
           "prompt": "Hold to gather strength",
-          "seconds": 5
+          "seconds": 5,
+          "anim": "kneel"
         },
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "The mountain shudders beneath his hands and feet. Flowers rain from its trees and streams burst from its rock. Then he springs, and the uprooted trees follow him like kinsmen seeing a traveller off."
+          "text": "The mountain shudders beneath his hands and feet. Flowers rain from its trees and streams burst from its rock. Then he springs, and the uprooted trees follow him like kinsmen seeing a traveller off.",
+          "look": [
+            "Hanuman",
+            "Angada",
+            "Jambavan"
+          ],
+          "faces": {
+            "Angada": "surprise",
+            "Jambavan": "surprise"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "anim": "leap"
         },
         {
           "type": "exit",
@@ -108,12 +194,29 @@
         {
           "type": "set",
           "ref": "5.1",
-          "environment": "ocean_sky"
+          "environment": "ocean_sky",
+          "props": [
+            {
+              "model": "mainaka_peak",
+              "at": [
+                0,
+                -14
+              ],
+              "face": 0,
+              "y": -14.5
+            }
+          ]
         },
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "His shadow runs over the waves. The gods let flowers fall, the Sun does not scorch him, and the Wind blows gently. The Ocean, who owes his being to Rama's forefather Sagara, bids Mount Mainaka rise and offer rest."
+          "text": "His shadow runs over the waves. The gods let flowers fall, the Sun does not scorch him, and the Wind blows gently. The Ocean, who owes his being to Rama's forefather Sagara, bids Mount Mainaka rise and offer rest.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "enter",
@@ -127,25 +230,51 @@
             ],
             "face": 0,
             "name": "Mount Mainaka",
-            "scale": 1.6
+            "scale": 1.6,
+            "carry": [
+              "fruit_bowl"
+            ]
+          },
+          "faces": {
+            "Mainaka": "calm"
           }
+        },
+        {
+          "type": "turn",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "to": "Mainaka"
         },
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "A golden peak breaks the water in front of him. Taking it for an obstacle, Hanuman strikes it aside with his chest. The mountain rejoices at his strength and stands on its own summit in human form."
+          "text": "A golden peak breaks the water in front of him. Taking it for an obstacle, Hanuman strikes it aside with his chest. The mountain rejoices at his strength and stands on its own summit in human form.",
+          "look": [
+            "Mainaka",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "surprise",
+            "Mainaka": "joy"
+          }
         },
         {
           "type": "say",
           "ref": "5.1",
           "who": "Mainaka",
-          "text": "Rest on my peaks, best of vanaras, and take these roots and fruits. The Ocean would repay the house of Raghu. And your father once saved me from Indra's thunderbolt, when the wings of the mountains were cut."
+          "text": "Rest on my peaks, best of vanaras, and take these roots and fruits. The Ocean would repay the house of Raghu. And your father once saved me from Indra's thunderbolt, when the wings of the mountains were cut.",
+          "faces": {
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "say",
           "ref": "5.1",
           "who": "Hanuman",
-          "text": "I am glad, and your welcome is already complete. Do not be offended. My task presses me and the day is passing. I have given my word that I will not halt on the way."
+          "text": "I am glad, and your welcome is already complete. Do not be offended. My task presses me and the day is passing. I have given my word that I will not halt on the way.",
+          "faces": {
+            "Mainaka": "love"
+          }
         },
         {
           "type": "act",
@@ -155,9 +284,32 @@
           "target": "Mainaka"
         },
         {
+          "type": "enter",
+          "ref": "5.1",
+          "actor": {
+            "id": "Indra",
+            "model": "Indra",
+            "at": [
+              3.4,
+              -11.4
+            ],
+            "face": -127
+          }
+        },
+        {
           "type": "narration",
           "ref": "5.1",
-          "text": "He touches the mountain with his hand and flies on, smiling. Indra, pleased with Mainaka's kindness to Rama's messenger, grants the mountain freedom from fear."
+          "text": "He touches the mountain with his hand and flies on, smiling. Indra, pleased with Mainaka's kindness to Rama's messenger, grants the mountain freedom from fear.",
+          "look": [
+            "Mainaka",
+            "Indra",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "joy",
+            "Mainaka": "joy",
+            "Indra": "joy"
+          }
         }
       ]
     },
@@ -180,14 +332,21 @@
             0,
             8
           ],
-          "face": 180
+          "face": 180,
+          "scale": 1.6
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "The gods and sages wish to see Hanuman's strength and wisdom proved. They ask Surasa, mother of the Nagas, to take a dreadful shape and bar his way for a moment."
+          "text": "The gods and sages wish to see Hanuman's strength and wisdom proved. They ask Surasa, mother of the Nagas, to take a dreadful shape and bar his way for a moment.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "enter",
@@ -202,6 +361,10 @@
             "face": 0,
             "name": "Surasa",
             "scale": 1.95
+          },
+          "faces": {
+            "Surasa": "anger",
+            "Hanuman": "surprise"
           }
         },
         {
@@ -214,31 +377,65 @@
           "type": "say",
           "ref": "5.1",
           "who": "Hanuman",
-          "text": "Ravana has carried off Sita, wife of Rama, and I go as Rama's messenger. You live in his realm and should help him. Let me see her and tell Rama, and then I will come to your mouth. I promise it truly."
+          "text": "Ravana has carried off Sita, wife of Rama, and I go as Rama's messenger. You live in his realm and should help him. Let me see her and tell Rama, and then I will come to your mouth. I promise it truly.",
+          "faces": {
+            "Surasa": "scorn"
+          }
         },
         {
           "type": "hold",
           "ref": "5.1",
           "objective": "Grow larger than her jaws",
           "prompt": "Hold to grow",
-          "seconds": 3
+          "seconds": 3,
+          "anim": "roar"
+        },
+        {
+          "type": "dress",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "scale": 2.6
         },
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "He grows to ten yojanas and she opens her mouth to twenty. They go on, he to ninety, she beyond him each time. Then the wise one sees what her boon really asks of him."
+          "text": "He grows to ten yojanas and she opens her mouth to twenty. They go on, he to ninety, and she always beyond him. Then Hanuman, who is wise, sees what her boon really asks.",
+          "look": [
+            "Hanuman",
+            "Surasa"
+          ],
+          "faces": {
+            "Surasa": "surprise",
+            "Hanuman": "calm"
+          }
+        },
+        {
+          "type": "dress",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "scale": 0.3
         },
         {
           "type": "act",
           "ref": "5.1",
           "objective": "Fulfil the boon without harm to either",
-          "prompt": "Shrink to a thumb's size and dart through"
+          "prompt": "Shrink to a thumb's size and dart through",
+          "anim": "leap"
+        },
+        {
+          "type": "dress",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "scale": 1.6
         },
         {
           "type": "say",
           "ref": "5.1",
           "who": "Hanuman",
-          "text": "Daughter of Daksha, I bow to you. I have entered your mouth, and your boon has come true. Now I go to where Sita is."
+          "text": "Daughter of Daksha, I bow to you. I have entered your mouth, and your boon has come true. Now I go to where Sita is.",
+          "faces": {
+            "Surasa": "surprise"
+          }
         },
         {
           "type": "exit",
@@ -249,7 +446,7 @@
           "type": "enter",
           "ref": "5.1",
           "actor": {
-            "id": "SurasaDevi",
+            "id": "Surasa",
             "model": "Surasa",
             "at": [
               0,
@@ -257,18 +454,22 @@
             ],
             "face": 0,
             "name": "Surasa"
+          },
+          "faces": {
+            "Surasa": "love",
+            "Hanuman": "joy"
           }
         },
         {
           "type": "say",
           "ref": "5.1",
-          "who": "SurasaDevi",
+          "who": "Surasa",
           "text": "Go in peace, gentle one, and accomplish your purpose. Bring Sita and the great-souled Rama together again."
         },
         {
           "type": "exit",
           "ref": "5.1",
-          "who": "SurasaDevi"
+          "who": "Surasa"
         },
         {
           "type": "set",
@@ -276,9 +477,34 @@
           "weather": "mist"
         },
         {
+          "type": "enter",
+          "ref": "5.1",
+          "actor": {
+            "id": "Simhika",
+            "model": "Simhika",
+            "at": [
+              0,
+              -4
+            ],
+            "face": 0,
+            "name": "Simhika",
+            "scale": 2.05
+          },
+          "faces": {
+            "Simhika": "anger"
+          }
+        },
+        {
           "type": "narration",
           "ref": "5.1",
-          "text": "Farther on, Hanuman feels himself dragged back like a great ship in a contrary wind. Something in the sea has caught hold of his shadow. It is Simhika, the shadow-seizer, of whom Sugriva had warned him."
+          "text": "Farther on, Hanuman feels himself dragged back like a great ship in a contrary wind. Something in the sea has caught hold of his shadow. It is Simhika, the shadow-seizer, of whom Sugriva had warned him.",
+          "look": [
+            "Hanuman",
+            "Simhika"
+          ],
+          "faces": {
+            "Hanuman": "surprise"
+          }
         },
         {
           "type": "fight",
@@ -314,12 +540,26 @@
             "text": "Hanuman contracts his body, drops into her gaping mouth and tears her vitals with his sharp nails. He is out again as swift as thought, and she falls dead into the sea.",
             "ref": "5.1"
           },
-          "end": "defeat"
+          "end": "defeat",
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "5.1",
+          "who": "Simhika"
         },
         {
           "type": "narration",
           "ref": "5.1",
-          "text": "The beings of the air praise him: one who has courage, clear sight, understanding and skill, as he has, does not fail in any work."
+          "text": "The beings of the air praise him: one who has courage, clear sight, understanding and skill, as he has, does not fail in any work.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "set",
@@ -328,9 +568,21 @@
           "weather": "clear"
         },
         {
+          "type": "dress",
+          "ref": "5.1",
+          "who": "Hanuman",
+          "scale": 1.0
+        },
+        {
           "type": "narration",
           "ref": "5.1",
-          "text": "The hundred yojanas end in a shore of trees. Thinking that his vast body would make the rakshasas curious, he returns to his natural size and alights on the peak called Lamba. Before him Lanka shines like the city of Indra."
+          "text": "The hundred yojanas end in a shore of trees. Thinking that his vast body would make the rakshasas curious, he returns to his natural size and alights on the peak called Lamba. Before him Lanka shines like the city of Indra.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
         }
       ]
     },
@@ -360,13 +612,20 @@
         {
           "type": "narration",
           "ref": "5.2",
-          "text": "From the mountain Hanuman studies the moats, walls and guards of Lanka. The city cannot be entered openly. He decides to wait for night and to make himself very small."
+          "text": "From the mountain Hanuman studies the moats, walls and guards of Lanka. The city cannot be entered openly. He decides to wait for night and to make himself very small.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "act",
           "ref": "5.2",
           "objective": "Wait until the sun has set",
-          "prompt": "Rest and watch"
+          "prompt": "Rest and watch",
+          "anim": "sit"
         },
         {
           "type": "set",
@@ -375,9 +634,27 @@
           "time": "night"
         },
         {
+          "type": "anim",
+          "ref": "5.2",
+          "who": "Hanuman",
+          "anim": "idle"
+        },
+        {
+          "type": "dress",
+          "ref": "5.2",
+          "who": "Hanuman",
+          "scale": 0.55
+        },
+        {
           "type": "narration",
           "ref": "5.2",
-          "text": "The sun goes down. He shrinks to the size of a cat, and the moon rises with its stars as though to light his way."
+          "text": "The sun goes down. He shrinks to the size of a cat, and the moon rises with its stars as though to light his way.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "goto",
@@ -391,13 +668,19 @@
         {
           "type": "narration",
           "ref": "5.3",
-          "text": "Golden doors, stairs set with cat's-eye, halls as bright as autumn cloud: the city seems about to rise into the sky. He wonders who could take it by force. Then he remembers the strength of Rama and Lakshmana, and is glad."
+          "text": "Golden doors, stairs set with cat's-eye, halls as bright as autumn cloud: the city seems about to rise into the sky. He wonders who could take it by force. Then he remembers the strength of Rama and Lakshmana, and is glad.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "enter",
           "ref": "5.3",
           "actor": {
-            "id": "Lankini",
+            "id": "Lanka",
             "model": "Lankini",
             "at": [
               0,
@@ -406,47 +689,95 @@
             "face": 0,
             "name": "Lanka, Guardian of the City",
             "scale": 1.25
+          },
+          "faces": {
+            "Lanka": "anger",
+            "Hanuman": "surprise"
           }
+        },
+        {
+          "type": "move",
+          "ref": "5.3",
+          "who": "Hanuman",
+          "to": [
+            0,
+            1.6
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.3",
+          "who": "Hanuman",
+          "to": "Lanka"
         },
         {
           "type": "say",
           "ref": "5.3",
-          "who": "Lankini",
+          "who": "Lanka",
           "text": "Forest-dweller, who are you, and why have you come? Speak the truth while you still have life. Ravana's army guards this city on every side. You cannot enter."
         },
         {
           "type": "say",
           "ref": "5.3",
           "who": "Hanuman",
-          "text": "I shall tell you truly what you ask. But who are you, standing at the gate with those fierce eyes? Why do you stop me and threaten me?"
+          "text": "I shall tell you truly what you ask. But who are you, standing at the gate with those fierce eyes? Why do you stop me and threaten me?",
+          "faces": {
+            "Lanka": "anger"
+          }
         },
         {
           "type": "say",
           "ref": "5.3",
-          "who": "Lankini",
+          "who": "Lanka",
           "text": "I guard this city at Ravana's command, and none can overcome me. You will not pass by slighting me. You will lie down here in your last sleep."
         },
         {
           "type": "say",
           "ref": "5.3",
           "who": "Hanuman",
-          "text": "I wish only to see Lanka, its walls, gateways, groves and great houses. When I have seen the city, good lady, I shall go back the way I came."
+          "text": "I wish only to see Lanka, its walls, gateways, groves and great houses. When I have seen the city, good lady, I shall go back the way I came.",
+          "faces": {
+            "Lanka": "scorn"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.3",
+          "who": "Lanka",
+          "to": [
+            0,
+            -0.1
+          ],
+          "faces": {
+            "Lanka": "anger"
+          }
         },
         {
           "type": "anim",
           "ref": "5.3",
-          "who": "Lankini",
+          "who": "Lanka",
           "anim": "punch"
+        },
+        {
+          "type": "anim",
+          "ref": "5.3",
+          "who": "Hanuman",
+          "anim": "hit",
+          "faces": {
+            "Hanuman": "pain"
+          }
         },
         {
           "type": "narration",
           "ref": "5.3",
-          "text": "With a dreadful cry she strikes him with her open palm. Hanuman roars and closes the fingers of his left hand. Because she is a woman he holds back his anger."
-        },
-        {
-          "type": "exit",
-          "ref": "5.3",
-          "who": "Lankini"
+          "text": "With a dreadful cry she strikes him with her open palm. Hanuman roars and closes the fingers of his left hand. Because she is a woman he holds back his anger.",
+          "look": [
+            "Hanuman",
+            "Lanka"
+          ],
+          "faces": {
+            "Hanuman": "anger"
+          }
         },
         {
           "type": "fight",
@@ -457,7 +788,7 @@
           ],
           "enemies": [
             {
-              "id": "LankaGuardian",
+              "id": "Lanka",
               "name": "Lanka, Guardian of the City",
               "model": "Lankini",
               "scale": 1.25,
@@ -474,46 +805,42 @@
             "text": "One blow of his left fist, given with restraint, and she falls to the ground. Seeing her down, Hanuman feels compassion.",
             "ref": "5.3"
           },
-          "end": "subdue"
-        },
-        {
-          "type": "enter",
-          "ref": "5.3",
-          "actor": {
-            "id": "Lankini",
-            "model": "Lankini",
-            "at": [
-              0,
-              -3
-            ],
-            "face": 0,
-            "name": "Lanka, Guardian of the City",
-            "scale": 1.25
+          "end": "subdue",
+          "faces": {
+            "Hanuman": "resolve"
           }
         },
         {
-          "type": "anim",
+          "type": "turn",
           "ref": "5.3",
-          "who": "Lankini",
-          "anim": "kneel"
+          "who": "Hanuman",
+          "to": "Lanka"
         },
         {
           "type": "say",
           "ref": "5.3",
-          "who": "Lankini",
-          "text": "Be gracious and spare me. I am the city of Lanka itself, and you have overcome me. Brahma told me long ago: when a vanara defeats you by his strength, know that dread has come upon the rakshasas."
+          "who": "Lanka",
+          "text": "Be gracious and spare me. I am the city of Lanka itself, and you have overcome me. Brahma told me long ago: when a vanara defeats you by his strength, know that dread has come upon the rakshasas.",
+          "faces": {
+            "Lanka": "fear",
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "say",
           "ref": "5.3",
-          "who": "Lankini",
-          "text": "That hour is here. Because of Sita, ruin has come to Ravana and all his people. Enter the city, go where you will, and look for Janaka's faithful daughter."
+          "who": "Lanka",
+          "text": "That hour is here. Because of Sita, ruin has come to Ravana and all his people. Enter the city, go where you will, and look for Janaka's faithful daughter.",
+          "faces": {
+            "Lanka": "sorrow",
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "goto",
           "ref": "5.3",
           "to": [
-            0,
+            2.5,
             -14
           ],
           "objective": "Enter Lanka"
@@ -539,14 +866,21 @@
             0,
             12
           ],
-          "face": 180
+          "face": 180,
+          "scale": 0.55
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.4",
-          "text": "Hanuman leaps the wall by night and passes along the royal road. From building to building he hears songs, the chime of ornaments, warriors clapping their arms, and rakshasas chanting the Vedas in their houses."
+          "text": "Hanuman leaps the wall by night and passes along the royal road. From building to building he hears songs, the chime of ornaments, warriors clapping their arms, and rakshasas chanting the Vedas in their houses.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "goto",
@@ -560,12 +894,64 @@
         {
           "type": "set",
           "ref": "5.9",
-          "environment": "palace_chamber"
+          "environment": "palace_chamber",
+          "props": [
+            {
+              "model": "couch",
+              "at": [
+                8.6,
+                -9.6
+              ],
+              "face": -60,
+              "scale": 1.1
+            }
+          ]
         },
         {
-          "type": "narration",
+          "type": "enter",
           "ref": "5.9",
-          "text": "He comes to Ravana's own mansion and to the wondrous car Pushpaka, and then to a hall where a thousand women lie asleep under golden lamps, their garlands and jewels in disarray."
+          "actor": {
+            "id": "Woman1",
+            "model": "RoyalAttendant",
+            "at": [
+              -5,
+              -8
+            ],
+            "face": 60,
+            "name": "Sleeping woman"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.9",
+          "who": "Woman1",
+          "anim": "sleep",
+          "faces": {
+            "Woman1": "closed"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.9",
+          "actor": {
+            "id": "Woman2",
+            "model": "RoyalAttendant",
+            "at": [
+              -8,
+              -5
+            ],
+            "face": -20,
+            "name": "Sleeping woman"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.9",
+          "who": "Woman2",
+          "anim": "sleep",
+          "faces": {
+            "Woman2": "closed"
+          }
         },
         {
           "type": "enter",
@@ -575,30 +961,20 @@
             "model": "Ravana",
             "at": [
               0,
-              -14
+              -16.0
             ],
-            "face": 0
+            "face": 0,
+            "y": 1.38
           }
         },
         {
           "type": "anim",
           "ref": "5.10",
           "who": "Ravana",
-          "anim": "sit"
-        },
-        {
-          "type": "narration",
-          "ref": "5.10",
-          "text": "On a dais of crystal and gold Ravana lies sleeping, dark as a rain cloud, his arms scarred by the tusks of Airavata and by the discus of Vishnu. Hanuman draws back as one does from a hissing serpent."
-        },
-        {
-          "type": "goto",
-          "ref": "5.10",
-          "to": [
-            4,
-            -4
-          ],
-          "objective": "Go quietly round the sleeping king"
+          "anim": "sleep",
+          "faces": {
+            "Ravana": "closed"
+          }
         },
         {
           "type": "enter",
@@ -607,22 +983,67 @@
             "id": "Mandodari",
             "model": "Mandodari",
             "at": [
-              8,
-              -9
+              8.3,
+              -9.45
             ],
-            "face": -45
+            "face": -60,
+            "y": 0.95
           }
         },
         {
           "type": "anim",
           "ref": "5.10",
           "who": "Mandodari",
-          "anim": "sit"
+          "anim": "sleep",
+          "faces": {
+            "Mandodari": "closed"
+          }
+        },
+        {
+          "type": "narration",
+          "ref": "5.9",
+          "text": "He comes to Ravana's own mansion and to the wondrous car Pushpaka, and then to a hall where a thousand women lie asleep under golden lamps, their garlands and jewels in disarray.",
+          "look": [
+            "Woman1",
+            "Woman2",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "surprise"
+          }
         },
         {
           "type": "narration",
           "ref": "5.10",
-          "text": "On a couch set apart sleeps a woman of golden radiance whose beauty seems to adorn the whole house. She is Mandodari, Ravana's queen. Hanuman does not know her."
+          "text": "On a dais of crystal and gold Ravana lies sleeping, dark as a rain cloud, his arms scarred by the tusks of Airavata and by the discus of Vishnu. Hanuman draws back as one does from a hissing serpent.",
+          "look": [
+            "Ravana",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "fear"
+          }
+        },
+        {
+          "type": "goto",
+          "ref": "5.10",
+          "to": [
+            4.6,
+            -10.4
+          ],
+          "objective": "Go quietly round the sleeping king"
+        },
+        {
+          "type": "narration",
+          "ref": "5.10",
+          "text": "On a couch set apart sleeps a woman of golden radiance whose beauty seems to adorn the whole house. She is Mandodari, Ravana's queen. Hanuman does not know her.",
+          "look": [
+            "Mandodari",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "surprise"
+          }
         },
         {
           "type": "say",
@@ -635,12 +1056,22 @@
           "ref": "5.10",
           "objective": "He believes that he has found her",
           "prompt": "Leap for joy",
-          "anim": "leap"
+          "anim": "leap",
+          "faces": {
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "narration",
           "ref": "5.11",
-          "text": "Then his right mind returns. He puts the thought away. This is not Sita, and he must search on."
+          "text": "Then his right mind returns. He puts the thought away. This is not Sita, and he must search on.",
+          "look": [
+            "Hanuman",
+            "Mandodari"
+          ],
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "exit",
@@ -651,6 +1082,33 @@
           "type": "exit",
           "ref": "5.11",
           "who": "Ravana"
+        },
+        {
+          "type": "set",
+          "ref": "5.11",
+          "environment": "lanka_hall",
+          "props": [
+            {
+              "model": "food_platter",
+              "at": [
+                -9.6,
+                -1
+              ],
+              "face": 20,
+              "scale": 0.7,
+              "y": 0.08
+            },
+            {
+              "model": "food_platter",
+              "at": [
+                -6.2,
+                5
+              ],
+              "face": 70,
+              "scale": 0.7,
+              "y": 0.08
+            }
+          ]
         },
         {
           "type": "goto",
@@ -664,18 +1122,33 @@
         {
           "type": "narration",
           "ref": "5.11",
-          "text": "He searches the hall of feasting, with its cups of gold and its scattered garlands, and the chambers beyond. He sees many women of many races. He does not see Sita."
+          "text": "He searches the hall of feasting, with its cups of gold and its scattered garlands, and the chambers beyond. He sees many women of many races. He does not see Sita.",
+          "look": [
+            "Hanuman",
+            "Woman1",
+            "Woman2"
+          ],
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "say",
           "ref": "5.11",
           "who": "Hanuman",
+          "to": "",
           "text": "I have looked on the sleeping wives of another. Is this a fault against dharma? Yet the mind is what moves the senses to good or ill, and my mind has not stirred. A lost woman must be sought among women."
         },
         {
           "type": "narration",
           "ref": "5.12",
-          "text": "He fears that Sita is dead. Then he tells himself that to be undaunted is the root of good fortune, and searches again, until not four fingers' breadth is left unseen. She is not there. Heavy with grief, he comes down from Pushpaka."
+          "text": "He fears that Sita is dead. Then he tells himself that to be undaunted is the root of good fortune, and searches again, until not four fingers' breadth is left unseen. She is not there. Heavy with grief, he comes down from Pushpaka.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         }
       ]
     },
@@ -698,14 +1171,21 @@
             0,
             10
           ],
-          "face": 180
+          "face": 180,
+          "scale": 0.55
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.13",
-          "text": "Hanuman stands on the rampart. He has searched Lanka and has not found Sita. Did she fall into the sea? Has she died calling on Rama?"
+          "text": "Hanuman stands on the rampart. He has searched Lanka and has not found Sita. Did she fall into the sea? Has she died calling on Rama?",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "say",
@@ -722,14 +1202,23 @@
         {
           "type": "narration",
           "ref": "5.13",
-          "text": "Then he sees a grove of great trees which he has not yet entered: the Ashoka garden."
+          "text": "Then he sees a grove of great trees which he has not yet entered: the Ashoka garden.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "surprise"
+          }
         },
         {
           "type": "act",
           "ref": "5.13",
           "objective": "Seek blessing before entering the grove",
           "prompt": "Bow to Rama, Lakshmana, Sita and the gods",
-          "anim": "pray"
+          "anim": "pray",
+          "faces": {
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "set",
@@ -737,9 +1226,21 @@
           "environment": "ashoka_grove"
         },
         {
+          "type": "anim",
+          "ref": "5.14",
+          "who": "Hanuman",
+          "anim": "idle"
+        },
+        {
           "type": "narration",
           "ref": "5.14",
-          "text": "He leaps the wall of the garden and passes through its flowering trees, scattering blossom as he goes. He climbs a leafy simshapa and hides among its leaves. If Sita lives, he thinks, she will surely come to the clear water here."
+          "text": "He leaps the wall of the garden and passes through its flowering trees, scattering blossom as he goes. He climbs a leafy simshapa and hides among its leaves. If Sita lives, he thinks, she will surely come to the clear water here.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "goto",
@@ -768,7 +1269,10 @@
           "type": "anim",
           "ref": "5.15",
           "who": "Sita",
-          "anim": "sit"
+          "anim": "sit",
+          "faces": {
+            "Sita": "weep"
+          }
         },
         {
           "type": "enter",
@@ -777,11 +1281,15 @@
             "id": "Guard1",
             "model": "RakshasiGuard",
             "at": [
-              7,
-              -7
+              5.4,
+              -6.6
             ],
-            "face": -50,
-            "name": "Rakshasi"
+            "face": -65,
+            "name": "Rakshasi",
+            "weapon": "spear"
+          },
+          "faces": {
+            "Guard1": "scorn"
           }
         },
         {
@@ -791,18 +1299,30 @@
             "id": "Guard2",
             "model": "RakshasiGuard",
             "at": [
-              -3,
-              -9
+              -1,
+              -7
             ],
-            "face": 50,
+            "face": 56,
             "name": "Rakshasi",
-            "scale": 1.1
+            "scale": 1.1,
+            "weapon": "gada"
+          },
+          "faces": {
+            "Guard2": "scorn"
           }
         },
         {
           "type": "narration",
           "ref": "5.15",
-          "text": "Near a white pillared hall he sees a woman ringed by rakshasis. Her one yellow garment is soiled. She is thin with fasting and sighs again and again, like the slender moon at the start of the bright fortnight, like flame veiled in smoke."
+          "text": "Near a white pillared hall he sees a woman ringed by rakshasis. Her one yellow garment is soiled. She is thin with fasting and sighs again and again, like the slender moon at the start of the bright fortnight, like flame veiled in smoke.",
+          "look": [
+            "Sita",
+            "Guard1",
+            "Guard2"
+          ],
+          "faces": {
+            "Hanuman": "surprise"
+          }
         },
         {
           "type": "say",
@@ -821,17 +1341,41 @@
           "ref": "5.15",
           "objective": "Give praise to Rama",
           "prompt": "Bow in thought to Rama",
-          "anim": "pray"
+          "anim": "pray",
+          "faces": {
+            "Hanuman": "joy"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.15",
+          "who": "Hanuman",
+          "anim": "idle"
         },
         {
           "type": "narration",
           "ref": "5.16",
-          "text": "His eyes fill with tears. For her sake Vali and Khara fell and the ocean was crossed, and here she sits, daughter of Janaka and daughter-in-law of Dasharatha, among her guards under a tree."
+          "text": "His eyes fill with tears. For her sake Vali and Khara fell and the ocean was crossed, and here she sits, daughter of Janaka and daughter-in-law of Dasharatha, among her guards under a tree.",
+          "look": [
+            "Hanuman",
+            "Sita"
+          ],
+          "faces": {
+            "Hanuman": "weep"
+          }
         },
         {
           "type": "narration",
           "ref": "5.17",
-          "text": "The moon climbs higher. Around her he sees rakshasis of terrible shapes. He bows to Rama and Lakshmana in his heart and stays hidden among the leaves."
+          "text": "The moon climbs higher. Around her he sees rakshasis of terrible shapes. He bows to Rama and Lakshmana in his heart and stays hidden among the leaves.",
+          "look": [
+            "Guard1",
+            "Guard2",
+            "Sita"
+          ],
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         }
       ]
     },
@@ -854,7 +1398,8 @@
             -9,
             6
           ],
-          "face": 130
+          "face": 130,
+          "scale": 0.55
         },
         {
           "id": "Sita",
@@ -870,35 +1415,37 @@
           "id": "Guard1",
           "model": "RakshasiGuard",
           "at": [
-            7,
-            -7
+            5.4,
+            -5.8
           ],
-          "face": -50,
-          "name": "Rakshasi"
+          "face": -62,
+          "name": "Rakshasi",
+          "weapon": "spear"
         },
         {
           "id": "Guard2",
           "model": "RakshasiGuard",
           "at": [
-            -3,
-            -9
+            -1,
+            -6
           ],
-          "face": 50,
+          "face": 56,
           "name": "Rakshasi",
-          "scale": 1.1
+          "scale": 1.1,
+          "weapon": "gada"
         }
       ],
       "beats": [
         {
-          "type": "narration",
+          "type": "anim",
           "ref": "5.18",
-          "text": "In the last part of the night Ravana wakes with Sita in his thoughts and comes to the grove, attended by his women carrying lamps. Hanuman hears the chime of their anklets and draws in among the leaves."
-        },
-        {
-          "type": "act",
-          "ref": "5.18",
-          "objective": "Do not be seen",
-          "prompt": "Hide in the simshapa tree"
+          "who": "Sita",
+          "anim": "sit",
+          "faces": {
+            "Sita": "sorrow",
+            "Guard1": "scorn",
+            "Guard2": "scorn"
+          }
         },
         {
           "type": "enter",
@@ -908,10 +1455,162 @@
             "model": "Ravana",
             "at": [
               3,
-              9
+              13.2
             ],
             "face": 180
+          },
+          "faces": {
+            "Ravana": "love"
           }
+        },
+        {
+          "type": "enter",
+          "ref": "5.18",
+          "actor": {
+            "id": "Lady1",
+            "model": "RoyalAttendant",
+            "at": [
+              1.4,
+              15
+            ],
+            "face": 180,
+            "name": "Lady of Ravana's house"
+          },
+          "faces": {
+            "Lady1": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.18",
+          "actor": {
+            "id": "Lady2",
+            "model": "RoyalAttendant",
+            "at": [
+              4.6,
+              14.8
+            ],
+            "face": 180,
+            "name": "Lady of Ravana's house"
+          },
+          "faces": {
+            "Lady2": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.18",
+          "actor": {
+            "id": "Dhanyamalini",
+            "model": "Dhanyamalini",
+            "at": [
+              6.3,
+              13.2
+            ],
+            "face": 180,
+            "name": "Dhanyamalini"
+          },
+          "faces": {
+            "Dhanyamalini": "calm"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.18",
+          "who": "Lady1",
+          "to": [
+            1.4,
+            10.8
+          ],
+          "wait": false,
+          "speed": 1.3
+        },
+        {
+          "type": "move",
+          "ref": "5.18",
+          "who": "Lady2",
+          "to": [
+            4.6,
+            10.8
+          ],
+          "wait": false,
+          "speed": 1.3
+        },
+        {
+          "type": "move",
+          "ref": "5.18",
+          "who": "Dhanyamalini",
+          "to": [
+            6.2,
+            9.4
+          ],
+          "wait": false,
+          "speed": 1.3
+        },
+        {
+          "type": "move",
+          "ref": "5.18",
+          "who": "Ravana",
+          "to": [
+            3,
+            9
+          ],
+          "wait": false,
+          "speed": 1.3
+        },
+        {
+          "type": "narration",
+          "ref": "5.18",
+          "text": "In the last part of the night Ravana wakes with Sita in his thoughts and comes to the grove, attended by his women carrying lamps. Hanuman hears the chime of their anklets and draws in among the leaves.",
+          "look": [
+            "Ravana",
+            "Dhanyamalini",
+            "Lady1",
+            "Lady2"
+          ],
+          "faces": {
+            "Hanuman": "surprise"
+          }
+        },
+        {
+          "type": "act",
+          "ref": "5.18",
+          "objective": "Do not be seen",
+          "prompt": "Hide in the simshapa tree",
+          "anim": "kneel"
+        },
+        {
+          "type": "move",
+          "ref": "5.18",
+          "who": "Lady1",
+          "to": [
+            0,
+            2.6
+          ],
+          "wait": false,
+          "speed": 2
+        },
+        {
+          "type": "move",
+          "ref": "5.18",
+          "who": "Lady2",
+          "to": [
+            3.3,
+            3.4
+          ],
+          "wait": false,
+          "speed": 2
+        },
+        {
+          "type": "move",
+          "ref": "5.18",
+          "who": "Dhanyamalini",
+          "to": [
+            5.6,
+            1.6
+          ],
+          "wait": false,
+          "speed": 2
         },
         {
           "type": "move",
@@ -919,96 +1618,225 @@
           "who": "Ravana",
           "to": [
             2,
-            1
-          ]
+            -0.4
+          ],
+          "speed": 2
+        },
+        {
+          "type": "turn",
+          "ref": "5.18",
+          "who": "Ravana",
+          "to": "Sita"
+        },
+        {
+          "type": "turn",
+          "ref": "5.18",
+          "who": "Sita",
+          "to": "Ravana"
         },
         {
           "type": "narration",
           "ref": "5.19",
-          "text": "At the sight of him Sita trembles like a plantain tree in the wind. She draws her limbs about her and sinks weeping to the bare ground."
-        },
-        {
-          "type": "anim",
-          "ref": "5.19",
-          "who": "Sita",
-          "anim": "sit"
+          "text": "At the sight of him Sita trembles like a plantain tree in the wind. She draws her limbs about her and sinks weeping to the bare ground.",
+          "look": [
+            "Sita",
+            "Ravana"
+          ],
+          "faces": {
+            "Sita": "fear"
+          }
         },
         {
           "type": "say",
           "ref": "5.20",
           "who": "Ravana",
-          "text": "Do not fear me, Sita. Give up this grief, this bare earth, this fasting. Be the first among my queens. My kingdom, my treasure and I myself are yours. What can Rama do for you, a wanderer clad in bark?"
+          "text": "Do not fear me, Sita. Give up this grief, this bare earth, this fasting. Be the first among my queens. My kingdom, my treasure and I myself are yours. What can Rama do for you, a wanderer clad in bark?",
+          "faces": {
+            "Sita": "weep",
+            "Dhanyamalini": "scorn"
+          }
         },
         {
           "type": "narration",
           "ref": "5.21",
-          "text": "Sita trembles and weeps, her thought on her husband alone. She lays a blade of straw between herself and Ravana, and answers him."
+          "text": "Sita trembles and weeps, her thought on her husband alone. She lays a blade of straw between herself and Ravana, and answers him.",
+          "look": [
+            "Sita",
+            "Ravana"
+          ],
+          "faces": {
+            "Sita": "weep"
+          }
         },
         {
           "type": "say",
           "ref": "5.21",
           "who": "Sita",
-          "text": "Turn your mind from me and set it on your own wives. I am another man's wife, born in a noble house. As you would guard your own wives, so should you guard the wives of others."
+          "text": "Turn your mind from me and set it on your own wives. I am another man's wife, born in a noble house. As you would guard your own wives, so should you guard the wives of others.",
+          "faces": {
+            "Ravana": "scorn"
+          }
         },
         {
           "type": "say",
           "ref": "5.21",
           "who": "Sita",
-          "text": "Wealth cannot tempt me. I belong to Rama as sunlight belongs to the sun. Is there no good man here, or do you not listen to him? If you wish to live, make Rama your friend and give me back. He is kind to those who seek refuge."
+          "text": "Wealth cannot tempt me. I belong to Rama as sunlight belongs to the sun. Is there no good man here, or do you not listen to him? If you wish to live, make Rama your friend and give me back. He is kind to those who seek refuge.",
+          "faces": {
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "say",
           "ref": "5.21",
           "who": "Sita",
-          "text": "You will hear the sound of his bow like Indra's thunderbolt. You took me when those two lions were away. You could no more stand before them than a dog before tigers."
-        },
-        {
-          "type": "say",
-          "ref": "5.22",
-          "who": "Ravana",
-          "text": "Only my desire holds back my anger. For these words you deserve death. Two months remain of the time I allowed you. If you still refuse me then, my cooks will cut you up for my morning meal."
-        },
-        {
-          "type": "narration",
-          "ref": "5.22",
-          "text": "The daughters of gods and gandharvas whom he has brought there grieve to see her threatened, and comfort her with their eyes."
-        },
-        {
-          "type": "say",
-          "ref": "5.22",
-          "who": "Sita",
-          "text": "Has no one who wishes you well held you back from this? I am the wife of righteous Rama. I could burn you to ash, but I do not have Rama's command, and I guard my austerity. Your theft of me was ordained for your death."
-        },
-        {
-          "type": "say",
-          "ref": "5.22",
-          "who": "Ravana",
-          "text": "Rakshasis, all of you together, bring Janaka's daughter to my will. Use kindness or harshness, gifts or threats."
-        },
-        {
-          "type": "enter",
-          "ref": "5.22",
-          "actor": {
-            "id": "Dhanyamalini",
-            "model": "Dhanyamalini",
-            "at": [
-              5,
-              2
-            ],
-            "face": -90,
-            "name": "Dhanyamalini"
+          "text": "You will hear the sound of his bow like Indra's thunderbolt. You took me when those two lions were away. You could no more stand before them than a dog before tigers.",
+          "faces": {
+            "Ravana": "anger"
           }
         },
         {
           "type": "say",
           "ref": "5.22",
-          "who": "Dhanyamalini",
-          "text": "Come away with me, great king. What do you want with this pale and wretched woman? To desire one who does not desire you is only torment."
+          "who": "Ravana",
+          "text": "Only my desire holds back my anger. For these words you deserve death. Two months remain of the time I allowed you. If you still refuse me then, my cooks will cut you up for my morning meal.",
+          "faces": {
+            "Sita": "fear",
+            "Hanuman": "anger",
+            "Lady1": "fear",
+            "Lady2": "fear"
+          }
         },
         {
           "type": "narration",
           "ref": "5.22",
-          "text": "Ravana turns away laughing, and goes back to his shining house with his women around him. The earth seems to shake at his step."
+          "text": "The daughters of gods and gandharvas whom he has brought there grieve to see her threatened, and comfort her with their eyes.",
+          "look": [
+            "Lady1",
+            "Lady2",
+            "Sita"
+          ],
+          "faces": {
+            "Lady1": "sorrow",
+            "Lady2": "sorrow",
+            "Sita": "resolve"
+          }
+        },
+        {
+          "type": "say",
+          "ref": "5.22",
+          "who": "Sita",
+          "text": "Has no one who wishes you well held you back from this? I am the wife of righteous Rama. I could burn you to ash, but I do not have Rama's command, and I guard my austerity. Your theft of me was ordained for your death.",
+          "faces": {
+            "Ravana": "anger"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.22",
+          "who": "Ravana",
+          "to": "Guard1"
+        },
+        {
+          "type": "say",
+          "ref": "5.22",
+          "who": "Ravana",
+          "text": "Rakshasis, all of you together, bring Janaka's daughter to my will. Use kindness or harshness, gifts or threats.",
+          "faces": {
+            "Guard1": "fear",
+            "Guard2": "fear"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.22",
+          "who": "Dhanyamalini",
+          "to": [
+            3.6,
+            0.3
+          ],
+          "faces": {
+            "Dhanyamalini": "love"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.22",
+          "who": "Dhanyamalini",
+          "to": "Ravana"
+        },
+        {
+          "type": "turn",
+          "ref": "5.22",
+          "who": "Ravana",
+          "to": "Dhanyamalini"
+        },
+        {
+          "type": "say",
+          "ref": "5.22",
+          "who": "Dhanyamalini",
+          "text": "Come away with me, great king. What do you want with this pale and wretched woman? To desire one who does not desire you is only torment.",
+          "faces": {
+            "Ravana": "scorn"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.22",
+          "who": "Ravana",
+          "to": [
+            3,
+            13
+          ],
+          "wait": false,
+          "speed": 2
+        },
+        {
+          "type": "move",
+          "ref": "5.22",
+          "who": "Dhanyamalini",
+          "to": [
+            5.8,
+            12.2
+          ],
+          "wait": false,
+          "speed": 2
+        },
+        {
+          "type": "move",
+          "ref": "5.22",
+          "who": "Lady1",
+          "to": [
+            0.6,
+            13.4
+          ],
+          "wait": false,
+          "speed": 2
+        },
+        {
+          "type": "move",
+          "ref": "5.22",
+          "who": "Lady2",
+          "to": [
+            6.6,
+            13
+          ],
+          "wait": false,
+          "speed": 2
+        },
+        {
+          "type": "narration",
+          "ref": "5.22",
+          "text": "Ravana turns away laughing, and goes back to his shining house with his women around him. The earth seems to shake at his step.",
+          "look": [
+            "Ravana",
+            "Dhanyamalini",
+            "Sita"
+          ],
+          "faces": {
+            "Ravana": "joy",
+            "Sita": "weep"
+          }
         },
         {
           "type": "exit",
@@ -1019,6 +1847,16 @@
           "type": "exit",
           "ref": "5.22",
           "who": "Ravana"
+        },
+        {
+          "type": "exit",
+          "ref": "5.22",
+          "who": "Lady1"
+        },
+        {
+          "type": "exit",
+          "ref": "5.22",
+          "who": "Lady2"
         }
       ]
     },
@@ -1041,7 +1879,8 @@
             -9,
             6
           ],
-          "face": 130
+          "face": 130,
+          "scale": 0.55
         },
         {
           "id": "Sita",
@@ -1057,20 +1896,20 @@
           "id": "Vinata",
           "model": "RakshasiGuard",
           "at": [
-            5,
-            -1
+            8.5,
+            2.5
           ],
-          "face": -140,
+          "face": -135,
           "name": "Vinata"
         },
         {
           "id": "Vikata",
           "model": "RakshasiGuard",
           "at": [
-            -2,
-            -1
+            -4.5,
+            2.5
           ],
-          "face": 130,
+          "face": 135,
           "name": "Vikata",
           "scale": 1.15
         },
@@ -1082,6 +1921,29 @@
             -9
           ],
           "face": -60
+        },
+        {
+          "id": "AxeBearer1",
+          "model": "RakshasiGuard",
+          "at": [
+            9.5,
+            -3
+          ],
+          "face": -98,
+          "name": "Rakshasi",
+          "weapon": "parashu",
+          "scale": 1.05
+        },
+        {
+          "id": "AxeBearer2",
+          "model": "RakshasiGuard",
+          "at": [
+            -6,
+            -3.5
+          ],
+          "face": 94,
+          "name": "Rakshasi",
+          "weapon": "parashu"
         }
       ],
       "beats": [
@@ -1089,95 +1951,310 @@
           "type": "anim",
           "ref": "5.24",
           "who": "Sita",
-          "anim": "sit"
-        },
-        {
-          "type": "narration",
-          "ref": "5.23",
-          "text": "When Ravana has gone, the rakshasis run to Sita in anger. One after another they praise his birth from the line of Pulastya and his victories over the gods, and ask why she will not be his wife."
-        },
-        {
-          "type": "say",
-          "ref": "5.24",
-          "who": "Vinata",
-          "text": "You have shown your love for your husband, and it is enough. Anything carried too far brings harm. Leave poor, unhappy Rama, and take Ravana, lord of all the rakshasas."
-        },
-        {
-          "type": "say",
-          "ref": "5.24",
-          "who": "Sita",
-          "text": "A human woman does not become a rakshasa's wife. Eat me if you like. I will not do as you say. Poor or without a kingdom, my husband is my lord. I hold to Rama as Sachi to Indra and Savitri to Satyavan."
-        },
-        {
-          "type": "say",
-          "ref": "5.24",
-          "who": "Vikata",
-          "text": "We have borne your harsh words out of pity. Ravana's house holds you, and Indra himself could not free you. Do as I tell you, or I will tear out your heart and eat it."
-        },
-        {
-          "type": "narration",
-          "ref": "5.24",
-          "text": "Others lift their axes and quarrel over how to divide her. Hanuman hears it all from the simshapa, silent."
-        },
-        {
-          "type": "act",
-          "ref": "5.24",
-          "objective": "This is not the time to reveal yourself",
-          "prompt": "Keep still and listen"
-        },
-        {
-          "type": "narration",
-          "ref": "5.26",
-          "text": "Sita weeps for Rama and Lakshmana. She says that she will not touch Ravana even with her left foot, and that this city will soon be filled with smoke and burning."
+          "anim": "sit",
+          "faces": {
+            "Sita": "weep"
+          }
         },
         {
           "type": "anim",
           "ref": "5.27",
           "who": "Trijata",
-          "anim": "speak"
+          "anim": "sit",
+          "faces": {
+            "Trijata": "closed"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.23",
+          "who": "Vinata",
+          "to": [
+            3.7,
+            -2.1
+          ],
+          "wait": false,
+          "speed": 4
+        },
+        {
+          "type": "move",
+          "ref": "5.23",
+          "who": "Vikata",
+          "to": [
+            0,
+            -2.1
+          ],
+          "wait": false,
+          "speed": 4
+        },
+        {
+          "type": "move",
+          "ref": "5.23",
+          "who": "AxeBearer1",
+          "to": [
+            5,
+            -6.2
+          ],
+          "wait": false,
+          "speed": 4
+        },
+        {
+          "type": "move",
+          "ref": "5.23",
+          "who": "AxeBearer2",
+          "to": [
+            -0.6,
+            -5.6
+          ],
+          "wait": false,
+          "speed": 4
+        },
+        {
+          "type": "narration",
+          "ref": "5.23",
+          "text": "When Ravana has gone, the rakshasis run to Sita in anger. One after another they praise his birth from the line of Pulastya and his victories over the gods, and ask why she will not be his wife.",
+          "look": [
+            "Sita",
+            "Vinata",
+            "Vikata"
+          ],
+          "faces": {
+            "Vinata": "anger",
+            "Vikata": "anger",
+            "AxeBearer1": "anger",
+            "AxeBearer2": "anger",
+            "Sita": "fear",
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.23",
+          "who": "Vinata",
+          "to": "Sita"
+        },
+        {
+          "type": "turn",
+          "ref": "5.23",
+          "who": "Vikata",
+          "to": "Sita"
+        },
+        {
+          "type": "turn",
+          "ref": "5.23",
+          "who": "AxeBearer1",
+          "to": "Sita"
+        },
+        {
+          "type": "turn",
+          "ref": "5.23",
+          "who": "AxeBearer2",
+          "to": "Sita"
+        },
+        {
+          "type": "say",
+          "ref": "5.24",
+          "who": "Vinata",
+          "text": "You have shown your love for your husband, and it is enough. Anything carried too far brings harm. Leave poor, unhappy Rama, and take Ravana, lord of all the rakshasas.",
+          "faces": {
+            "Sita": "weep"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.24",
+          "who": "Sita",
+          "to": "Vinata"
+        },
+        {
+          "type": "say",
+          "ref": "5.24",
+          "who": "Sita",
+          "text": "A human woman does not become a rakshasa's wife. Eat me if you like. I will not do as you say. Poor or without a kingdom, my husband is my lord. I hold to Rama as Sachi to Indra and Savitri to Satyavan.",
+          "faces": {
+            "Vinata": "anger",
+            "Vikata": "anger"
+          }
+        },
+        {
+          "type": "say",
+          "ref": "5.24",
+          "who": "Vikata",
+          "text": "We have borne your harsh words out of pity. Ravana's house holds you, and Indra himself could not free you. Do as I tell you, or I will tear out your heart and eat it.",
+          "faces": {
+            "Sita": "fear"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.24",
+          "who": "AxeBearer1",
+          "anim": "roar"
+        },
+        {
+          "type": "narration",
+          "ref": "5.24",
+          "text": "Others lift their axes and quarrel over how to divide her. Hanuman hears it all from the simshapa, silent.",
+          "look": [
+            "AxeBearer1",
+            "AxeBearer2",
+            "Sita"
+          ],
+          "faces": {
+            "Hanuman": "sorrow"
+          }
+        },
+        {
+          "type": "act",
+          "ref": "5.24",
+          "objective": "This is not the time to reveal yourself",
+          "prompt": "Keep still and listen",
+          "anim": "kneel"
+        },
+        {
+          "type": "narration",
+          "ref": "5.26",
+          "text": "Sita weeps for Rama and Lakshmana. She says that she will not touch Ravana even with her left foot, and that this city will soon be filled with smoke and burning.",
+          "look": [
+            "Sita"
+          ],
+          "faces": {
+            "Sita": "weep"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.27",
+          "who": "Trijata",
+          "anim": "idle",
+          "faces": {
+            "Trijata": "fear"
+          }
         },
         {
           "type": "move",
           "ref": "5.27",
           "who": "Trijata",
           "to": [
-            5,
-            -5
+            4.9,
+            -4
           ]
         },
         {
-          "type": "say",
+          "type": "turn",
           "ref": "5.27",
           "who": "Trijata",
-          "text": "Eat yourselves, wicked ones, but not Sita. I have had a dream that makes my hair stand on end. It showed the ruin of the rakshasas and the triumph of her husband."
+          "to": "Vinata"
+        },
+        {
+          "type": "turn",
+          "ref": "5.27",
+          "who": "Vinata",
+          "to": "Trijata"
+        },
+        {
+          "type": "turn",
+          "ref": "5.27",
+          "who": "Vikata",
+          "to": "Trijata"
+        },
+        {
+          "type": "turn",
+          "ref": "5.27",
+          "who": "AxeBearer1",
+          "to": "Trijata"
+        },
+        {
+          "type": "turn",
+          "ref": "5.27",
+          "who": "AxeBearer2",
+          "to": "Trijata"
         },
         {
           "type": "say",
           "ref": "5.27",
           "who": "Trijata",
-          "text": "I saw Rama in white garlands, coming through the sky in a car of ivory, with Lakshmana beside him. Sita stood in white on a white mountain in the sea, and was joined to him like light to the sun."
+          "text": "Eat yourselves, wicked ones, but not Sita. I have had a dream that makes my hair stand on end. It showed the ruin of the rakshasas and the triumph of her husband.",
+          "faces": {
+            "Vinata": "surprise",
+            "Vikata": "scorn",
+            "AxeBearer1": "surprise",
+            "AxeBearer2": "surprise"
+          }
         },
         {
           "type": "say",
           "ref": "5.27",
           "who": "Trijata",
-          "text": "I saw Ravana shaven, in red, drinking oil, dragged toward the south in a car drawn by donkeys. Kumbhakarna and Ravana's sons went the same way. Only Vibhishana stood under a white umbrella."
+          "text": "I saw Rama in white garlands, coming through the sky in a car of ivory, with Lakshmana beside him. Sita stood in white on a white mountain in the sea, and was joined to him like light to the sun.",
+          "faces": {
+            "Sita": "surprise",
+            "Vikata": "surprise"
+          }
         },
         {
           "type": "say",
           "ref": "5.27",
           "who": "Trijata",
-          "text": "I saw Lanka's gates broken and the city fallen into the sea, burned by a swift vanara, Rama's messenger. No more cruel words. Let us ask Sita's forgiveness, for she can save us from great danger."
+          "text": "I saw Ravana shaven, in red, drinking oil, dragged toward the south in a car drawn by donkeys. Kumbhakarna and Ravana's sons went the same way. Only Vibhishana stood under a white umbrella.",
+          "faces": {
+            "Vinata": "fear",
+            "Vikata": "fear",
+            "AxeBearer1": "fear",
+            "AxeBearer2": "fear"
+          }
+        },
+        {
+          "type": "say",
+          "ref": "5.27",
+          "who": "Trijata",
+          "text": "I saw Lanka's gates broken and the city fallen into the sea, burned by a swift vanara, Rama's messenger. No more cruel words. Let us ask Sita's forgiveness, for she can save us from great danger.",
+          "faces": {
+            "Sita": "sorrow"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.28",
+          "who": "Sita",
+          "anim": "idle",
+          "faces": {
+            "Sita": "weep"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.28",
+          "who": "Sita",
+          "to": [
+            3.4,
+            -7.4
+          ],
+          "wait": false,
+          "speed": 1.3
         },
         {
           "type": "narration",
           "ref": "5.28",
-          "text": "But Sita's grief has grown past bearing. She thinks of ending her life by the braid of her own hair, and takes hold of a branch of the simshapa, remembering Rama, Lakshmana and her people."
+          "text": "But Sita's grief has grown past bearing. She thinks of ending her life by the braid of her own hair, and takes hold of a branch of the simshapa, remembering Rama, Lakshmana and her people.",
+          "look": [
+            "Sita"
+          ],
+          "faces": {
+            "Hanuman": "sorrow",
+            "Trijata": "sorrow"
+          }
         },
         {
           "type": "narration",
           "ref": "5.29",
-          "text": "Then good omens come to her. Her left eye throbs like a lotus stirred by a fish, and her left shoulder and thigh quiver. They are signs that she has known before to come true, and joy touches her like rain on a parched seed."
+          "text": "Then good omens come to her. Her left eye throbs like a lotus stirred by a fish, and her left shoulder and thigh quiver. They are signs that she has known before to come true, and joy touches her like rain on a parched seed.",
+          "look": [
+            "Sita"
+          ],
+          "faces": {
+            "Sita": "joy"
+          }
         }
       ]
     },
@@ -1197,10 +2274,11 @@
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
-            -7,
-            3
+            -4,
+            1
           ],
-          "face": 125
+          "face": 130,
+          "scale": 0.55
         },
         {
           "id": "Sita",
@@ -1211,13 +2289,46 @@
           ],
           "face": -50,
           "name": "Sita"
+        },
+        {
+          "id": "Guard1",
+          "model": "RakshasiGuard",
+          "at": [
+            11,
+            -10
+          ],
+          "face": 60,
+          "name": "Rakshasi",
+          "weapon": "spear"
+        },
+        {
+          "id": "Guard2",
+          "model": "RakshasiGuard",
+          "at": [
+            7.6,
+            -12.4
+          ],
+          "face": 150,
+          "name": "Rakshasi",
+          "weapon": "gada"
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.30",
-          "text": "Hanuman wonders how to speak with the guards so near. If he uses Sanskrit, Sita may take him for Ravana and cry out, and all will be lost. If he is silent, she may die. He resolves to begin with the praise of Rama."
+          "text": "Hanuman wonders how to speak with the guards so near. If he uses Sanskrit, Sita may take him for Ravana and cry out, and all will be lost. If he is silent, she may die. He resolves to begin with the praise of Rama.",
+          "look": [
+            "Hanuman",
+            "Sita",
+            "Guard1"
+          ],
+          "faces": {
+            "Hanuman": "resolve",
+            "Sita": "sorrow",
+            "Guard1": "scorn",
+            "Guard2": "scorn"
+          }
         },
         {
           "type": "act",
@@ -1230,69 +2341,162 @@
           "type": "say",
           "ref": "5.31",
           "who": "Hanuman",
-          "text": "There was a king named Dasharatha, true to his word. Rama, his eldest son, went to the forest at his father's command, with his wife and his brother. Ravana took that wife away by means of an illusory deer."
+          "text": "There was a king named Dasharatha, true to his word. Rama, his eldest son, went to the forest at his father's command, with his wife and his brother. Ravana took that wife away by means of an illusory deer.",
+          "faces": {
+            "Sita": "surprise"
+          }
         },
         {
           "type": "say",
           "ref": "5.31",
           "who": "Hanuman",
-          "text": "In his search Rama made a friend of Sugriva, and vanaras in thousands now seek her in every quarter. I leapt the sea at Sampati's word. And I have found her, just as Rama described her to me."
+          "text": "In his search Rama made a friend of Sugriva, and vanaras in thousands now seek her in every quarter. I leapt the sea at Sampati's word. And I have found her, just as Rama described her to me.",
+          "faces": {
+            "Sita": "joy"
+          }
         },
         {
           "type": "narration",
           "ref": "5.31",
-          "text": "Sita lifts her face and looks up into the simshapa, to every side, above and below. There she sees the son of the Wind, like the sun behind the eastern mountain."
+          "text": "Sita lifts her face and looks up into the simshapa, and to every side, above and below. There she sees the son of the Wind, like the sun behind the eastern mountain.",
+          "look": [
+            "Sita",
+            "Hanuman"
+          ],
+          "faces": {
+            "Sita": "surprise",
+            "Hanuman": "calm"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.33",
+          "who": "Hanuman",
+          "to": [
+            -1.9,
+            -0.7
+          ],
+          "speed": 2
+        },
+        {
+          "type": "turn",
+          "ref": "5.33",
+          "who": "Hanuman",
+          "to": "Sita"
+        },
+        {
+          "type": "turn",
+          "ref": "5.33",
+          "who": "Sita",
+          "to": "Hanuman"
         },
         {
           "type": "narration",
           "ref": "5.33",
-          "text": "Hanuman comes down and asks with folded palms who she is. She tells him: Sita, daughter of Janaka, wife of Rama, daughter-in-law of Dasharatha, carried off by Ravana and given two months to live."
+          "text": "Hanuman comes down and asks with folded palms who she is. She tells him: Sita, daughter of Janaka, wife of Rama, daughter-in-law of Dasharatha, carried off by Ravana and given two months to live.",
+          "look": [
+            "Sita",
+            "Hanuman"
+          ],
+          "faces": {
+            "Sita": "sorrow",
+            "Hanuman": "love"
+          }
         },
         {
           "type": "say",
           "ref": "5.34",
           "who": "Hanuman",
-          "text": "Lady, I come to you as Rama's messenger. He is well, and he asks how you are. Lakshmana, troubled for your sake, bows his head to you."
+          "text": "Lady, I come to you as Rama's messenger. He is well, and he asks how you are. Lakshmana, troubled for your sake, bows his head to you.",
+          "faces": {
+            "Sita": "joy"
+          }
         },
         {
           "type": "say",
           "ref": "5.34",
           "who": "Sita",
-          "text": "It is a true saying, then, that joy comes to one who lives, even if it takes a hundred years."
+          "text": "It is a true saying, then, that joy comes to one who lives, even if it takes a hundred years.",
+          "faces": {
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "goto",
           "ref": "5.34",
           "to": [
-            -2,
-            -1
+            0.5,
+            -2.6
           ],
           "objective": "Draw nearer to Sita"
+        },
+        {
+          "type": "anim",
+          "ref": "5.34",
+          "who": "Sita",
+          "anim": "sit",
+          "faces": {
+            "Sita": "fear"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.34",
+          "who": "Sita",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.34",
+          "who": "Hanuman",
+          "to": "Sita"
         },
         {
           "type": "say",
           "ref": "5.34",
           "who": "Sita",
-          "text": "Alas, I should not have spoken! You are Ravana in another shape, as when you came to me as a mendicant in Janasthana. Do not add to my pain. And yet my heart was glad to see you. If you are Rama's messenger, tell me of him."
+          "text": "Alas, I should not have spoken! You are Ravana in another shape, as when you came to me as a mendicant in Janasthana. Do not add to my pain. And yet my heart was glad to see you. If you are Rama's messenger, tell me of him.",
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "act",
           "ref": "5.34",
           "objective": "Let her fear pass",
           "prompt": "Bow and stay where you are",
-          "target": "Sita",
-          "anim": "bow_down"
+          "anim": "bow_down",
+          "faces": {
+            "Hanuman": "calm"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.34",
+          "who": "Hanuman",
+          "anim": "idle"
         },
         {
           "type": "say",
           "ref": "5.34",
           "who": "Hanuman",
-          "text": "Rama is bright as the sun, dear to all as the moon, truthful and gentle in speech. I am Hanuman, minister of Sugriva. I have crossed the ocean to see you. I am not what you fear. Trust my words."
+          "text": "Rama is bright as the sun, dear to all as the moon, truthful and gentle in speech. I am Hanuman, minister of Sugriva. I have crossed the ocean to see you. I am not what you fear. Trust my words.",
+          "faces": {
+            "Sita": "surprise"
+          }
         },
         {
           "type": "narration",
           "ref": "5.35",
-          "text": "She asks for the marks on Rama and Lakshmana. Hanuman describes them limb by limb, and tells her how men and vanaras came to be friends. Now she knows him for a true envoy."
+          "text": "She asks for the marks on Rama and Lakshmana. Hanuman describes them limb by limb, and tells her how men and vanaras came to be friends. Now she knows him for a true envoy.",
+          "look": [
+            "Hanuman",
+            "Sita"
+          ],
+          "faces": {
+            "Sita": "calm",
+            "Hanuman": "love"
+          }
         },
         {
           "type": "act",
@@ -1306,24 +2510,56 @@
           "type": "say",
           "ref": "5.36",
           "who": "Hanuman",
-          "text": "See this ring, noble lady, marked with Rama's name. He gave it to me so that you might trust me. Take heart. Your sorrow is near its end."
+          "text": "See this ring, noble lady, marked with Rama's name. He gave it to me so that you might trust me. Take heart. Your sorrow is near its end.",
+          "faces": {
+            "Sita": "surprise"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.36",
+          "who": "Sita",
+          "anim": "idle",
+          "faces": {
+            "Sita": "joy"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.36",
+          "who": "Hanuman",
+          "anim": "idle"
         },
         {
           "type": "narration",
           "ref": "5.36",
-          "text": "Her face lights up like the moon released from Rahu. It is as though her husband himself had come to her."
+          "text": "Her face lights up like the moon released from Rahu. It is as though her husband himself had come to her.",
+          "look": [
+            "Sita",
+            "Hanuman"
+          ],
+          "faces": {
+            "Sita": "joy",
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "say",
           "ref": "5.36",
           "who": "Sita",
-          "text": "You are brave and able and wise. You made the ocean, a hundred yojanas wide, no more than a cow's hoofprint. Rama would not have sent you untested. But is he well? Does he grieve for me? Will he free me from this sorrow?"
+          "text": "You are brave and able and wise. You made the ocean, a hundred yojanas wide, no more than a cow's hoofprint. Rama would not have sent you untested. But is he well? Does he grieve for me? Will he free me from this sorrow?",
+          "faces": {
+            "Hanuman": "love"
+          }
         },
         {
           "type": "say",
           "ref": "5.36",
           "who": "Hanuman",
-          "text": "He does not know that you are here. When he hears it from me he will come at once with an army of vanaras and bears. He thinks only of you. He hardly sleeps, and when he does, he wakes saying your name."
+          "text": "He does not know that you are here. When he hears it from me he will come at once with an army of vanaras and bears. He thinks only of you. He hardly sleeps, and when he does, he wakes saying your name.",
+          "faces": {
+            "Sita": "love"
+          }
         }
       ]
     },
@@ -1343,10 +2579,11 @@
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
-            -1,
-            0
+            0,
+            -1.9
           ],
-          "face": 145
+          "face": 136,
+          "scale": 0.55
         },
         {
           "id": "Sita",
@@ -1355,7 +2592,7 @@
             2,
             -4
           ],
-          "face": -35,
+          "face": -44,
           "name": "Sita"
         }
       ],
@@ -1364,37 +2601,65 @@
           "type": "say",
           "ref": "5.37",
           "who": "Sita",
-          "text": "Your words are nectar mixed with poison: that he thinks only of me, and that he grieves so. Tell him to come quickly. Two months are all that is left to me. Vibhishana begged Ravana to return me, and he would not."
+          "text": "Your words are nectar mixed with poison: that he thinks only of me, and that he grieves so. Tell him to come quickly. Two months are all that is left to me. Vibhishana begged Ravana to return me, and Ravana would not.",
+          "faces": {
+            "Hanuman": "sorrow",
+            "Sita": "love"
+          }
         },
         {
           "type": "say",
           "ref": "5.37",
           "who": "Hanuman",
-          "text": "Then let me end your grief today. Climb on my back, and I shall cross the ocean and bring you to Rama on Prasravana. No one in Lanka can follow me."
+          "text": "Then let me end your grief today. Climb on my back, and I shall cross the ocean and bring you to Rama on Mount Prasravana. No one in Lanka can follow me.",
+          "faces": {
+            "Sita": "surprise"
+          }
         },
         {
           "type": "say",
           "ref": "5.37",
           "who": "Sita",
-          "text": "How would you carry me so far with so small a body? That is a vanara's thought, I think!"
+          "text": "How would you carry me so far with so small a body? That is a vanara's thought, I think!",
+          "faces": {
+            "Hanuman": "surprise"
+          }
         },
         {
           "type": "hold",
           "ref": "5.37",
           "objective": "Show her the form you can take",
           "prompt": "Hold to grow",
-          "seconds": 4
+          "seconds": 4,
+          "anim": "roar"
+        },
+        {
+          "type": "dress",
+          "ref": "5.37",
+          "who": "Hanuman",
+          "scale": 2.6
         },
         {
           "type": "narration",
           "ref": "5.37",
-          "text": "He leaps down from the tree and grows before her until he stands like Mount Meru, blazing like fire, his face red and his nails hard as diamond."
+          "text": "He grows before her until he stands like Mount Meru, blazing like fire, his face red and his nails hard as diamond.",
+          "look": [
+            "Hanuman",
+            "Sita"
+          ],
+          "faces": {
+            "Hanuman": "resolve",
+            "Sita": "surprise"
+          }
         },
         {
           "type": "say",
           "ref": "5.37",
           "who": "Sita",
-          "text": "I know your strength now. But I might fall from your back above the sea. Armed rakshasas would pursue us, and you would have me to protect. And if you slew them all yourself, Rama's own glory would be less."
+          "text": "I know your strength now. But I might fall from your back above the sea. Armed rakshasas would pursue us, and you would have me to protect. And if you slew them all yourself, Rama's own glory would be less.",
+          "faces": {
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "say",
@@ -1403,33 +2668,59 @@
           "text": "And I will not willingly touch the body of any man but Rama. When Ravana seized me I was helpless. Let Rama come here, destroy Ravana and take me home. That would be worthy of him."
         },
         {
+          "type": "dress",
+          "ref": "5.38",
+          "who": "Hanuman",
+          "scale": 0.55
+        },
+        {
           "type": "say",
           "ref": "5.38",
           "who": "Hanuman",
-          "text": "Your words are right, lady, and worthy of Rama's wife. I spoke only from love of him and of you. Then give me a token that he will recognise."
+          "text": "Your words are right, lady, and worthy of Rama's wife. I spoke only from love of him and of you. Then give me a token that he will recognise.",
+          "faces": {
+            "Sita": "calm"
+          }
         },
         {
           "type": "say",
           "ref": "5.38",
           "who": "Sita",
-          "text": "Remind him of Chitrakuta. A crow, hungry for flesh, tore at me while Rama slept in my lap. He woke and saw the blood, and in his anger he made a blade of kusha grass into the Brahma weapon."
+          "text": "Remind him of Chitrakuta. A crow, hungry for flesh, tore at me while Rama slept in my lap. He woke and saw the blood, and in his anger he made a blade of kusha grass into the Brahma weapon.",
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "say",
           "ref": "5.38",
           "who": "Sita",
-          "text": "That crow was Indra's son. It fled through the three worlds and none would shelter it, so it fell at Rama's feet. He had mercy. The weapon could not be recalled, so the crow gave its right eye and kept its life."
+          "text": "That crow was Indra's son. It fled through the three worlds and none would shelter it, so it fell at Rama's feet. He had mercy. The weapon could not be recalled, so the crow gave its right eye and kept its life.",
+          "faces": {
+            "Hanuman": "surprise"
+          }
         },
         {
           "type": "say",
           "ref": "5.38",
           "who": "Sita",
-          "text": "He loosed that weapon at a crow for my sake. Why does he bear with the one who stole me? Ask after his welfare for me, and Lakshmana's, who honours me as his mother. Say that I shall live one month more, and not beyond."
+          "text": "He loosed that weapon at a crow for my sake. Why does he bear with the one who stole me? Ask after his welfare for me, and Lakshmana's, who honours me as his mother. Say that I shall live one month more, and not beyond.",
+          "faces": {
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "narration",
           "ref": "5.38",
-          "text": "From a knot in her garment she unties a shining jewel, once worn on her head."
+          "text": "From a knot in her garment she unties a shining jewel, once worn on her head.",
+          "look": [
+            "Sita",
+            "Hanuman"
+          ],
+          "faces": {
+            "Sita": "love",
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "act",
@@ -1440,6 +2731,12 @@
           "anim": "kneel"
         },
         {
+          "type": "anim",
+          "ref": "5.38",
+          "who": "Hanuman",
+          "anim": "idle"
+        },
+        {
           "type": "act",
           "ref": "5.38",
           "objective": "Take leave of her with reverence",
@@ -1448,21 +2745,41 @@
           "anim": "bow_down"
         },
         {
+          "type": "anim",
+          "ref": "5.38",
+          "who": "Hanuman",
+          "anim": "idle"
+        },
+        {
           "type": "say",
           "ref": "5.39",
           "who": "Sita",
-          "text": "When Rama sees this jewel he will remember three people at once: my mother, myself, and King Dasharatha."
+          "text": "When Rama sees this jewel he will remember three people at once: my mother, myself, and King Dasharatha.",
+          "faces": {
+            "Hanuman": "love"
+          }
         },
         {
           "type": "narration",
           "ref": "5.39",
-          "text": "She looks at him again and again as he turns to go, and asks him to rest one day in hiding. She doubts that the vanaras, or even Rama and Lakshmana, can cross the sea. Only Garuda, the Wind and Hanuman have that power."
+          "text": "She looks at him again and again as he turns to go, and asks him to rest one day in hiding. She doubts that the vanaras, or even Rama and Lakshmana, can cross the sea. Only Garuda, the Wind and Hanuman have that power.",
+          "look": [
+            "Sita",
+            "Hanuman"
+          ],
+          "faces": {
+            "Sita": "sorrow",
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "say",
           "ref": "5.39",
           "who": "Hanuman",
-          "text": "Do not grieve. Among Sugriva's vanaras there are my equals and my betters, and none less than I. The foremost are not sent on errands; others are. They will come. You will soon see Rama and Lakshmana at the gates of Lanka."
+          "text": "Do not grieve. Among Sugriva's vanaras there are my equals and my betters, and none less than I. The foremost are not sent on errands; others are. They will come. You will soon see Rama and Lakshmana at the gates of Lanka.",
+          "faces": {
+            "Sita": "joy"
+          }
         }
       ]
     },
@@ -1493,7 +2810,10 @@
           "type": "say",
           "ref": "5.41",
           "who": "Hanuman",
-          "text": "I have seen her. A little still remains. Rakshasas will not be moved by gentle words, by gifts or by dissension. Only valour is left. Before I go I must learn the strength of Ravana and his army."
+          "text": "I have seen her. A little still remains. Rakshasas will not be moved by gentle words, by gifts or by dissension. Only valour is left. Before I go I must learn the strength of Ravana and his army.",
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "say",
@@ -1511,26 +2831,147 @@
           "objective": "Enter the pleasure garden"
         },
         {
+          "type": "dress",
+          "ref": "5.41",
+          "who": "Hanuman",
+          "scale": 1.5
+        },
+        {
           "type": "hold",
           "ref": "5.41",
           "objective": "Break the trees of the grove",
           "prompt": "Hold to uproot",
-          "seconds": 4
+          "seconds": 4,
+          "anim": "throw"
         },
         {
           "type": "narration",
           "ref": "5.41",
-          "text": "Trees crash, pools are churned, and the little hills are crushed to powder. Then he takes his stand at the arched gateway, wishing to fight many, alone."
+          "text": "Trees crash, pools are churned, and the little hills are crushed to powder. Then he takes his stand at the arched gateway, wishing to fight many, alone.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "anger"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.42",
+          "actor": {
+            "id": "Sita",
+            "model": "SitaGrove",
+            "at": [
+              5,
+              -12.5
+            ],
+            "face": 0,
+            "name": "Sita"
+          },
+          "faces": {
+            "Sita": "calm"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.42",
+          "who": "Sita",
+          "anim": "sit"
+        },
+        {
+          "type": "enter",
+          "ref": "5.42",
+          "actor": {
+            "id": "Guard1",
+            "model": "RakshasiGuard",
+            "at": [
+              7,
+              -10.6
+            ],
+            "face": -134,
+            "name": "Rakshasi"
+          },
+          "faces": {
+            "Guard1": "fear"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.42",
+          "actor": {
+            "id": "Guard2",
+            "model": "RakshasiGuard",
+            "at": [
+              3,
+              -10.6
+            ],
+            "face": 134,
+            "name": "Rakshasi"
+          },
+          "faces": {
+            "Guard2": "anger"
+          }
         },
         {
           "type": "narration",
           "ref": "5.42",
-          "text": "The rakshasis ask Sita who he is. She does not betray him. Only a snake knows the feet of a snake, she says; they should know their own kind. They see that one place alone is unharmed: the simshapa where she sits."
+          "text": "The rakshasis ask Sita who he is. She does not betray him. Only a snake knows the feet of a snake, she says; they should know their own kind. They see that one place alone is unharmed: the simshapa where she sits.",
+          "look": [
+            "Sita",
+            "Guard1",
+            "Guard2"
+          ]
+        },
+        {
+          "type": "move",
+          "ref": "5.42",
+          "who": "Guard1",
+          "to": [
+            13,
+            -3
+          ],
+          "wait": false,
+          "speed": 4.5
+        },
+        {
+          "type": "move",
+          "ref": "5.42",
+          "who": "Guard2",
+          "to": [
+            12,
+            -5
+          ],
+          "wait": false,
+          "speed": 4.5
         },
         {
           "type": "narration",
           "ref": "5.42",
-          "text": "The rakshasis run to Ravana. His eyes burn like lamps dripping oil. He sends the Kinkaras, eighty thousand strong and his equals in courage, to seize the vanara."
+          "text": "The rakshasis run to Ravana. His eyes burn like lamps dripping oil. He sends the Kinkaras, eighty thousand strong and his equals in courage, to seize the vanara.",
+          "look": [
+            "Guard1",
+            "Guard2"
+          ],
+          "faces": {
+            "Guard1": "fear",
+            "Guard2": "fear",
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "5.42",
+          "who": "Guard1"
+        },
+        {
+          "type": "exit",
+          "ref": "5.42",
+          "who": "Guard2"
+        },
+        {
+          "type": "exit",
+          "ref": "5.42",
+          "who": "Sita"
         },
         {
           "type": "goto",
@@ -1681,26 +3122,102 @@
       ],
       "beats": [
         {
+          "type": "enter",
+          "ref": "5.44",
+          "actor": {
+            "id": "Jambumali",
+            "model": "Prahasta",
+            "at": [
+              0,
+              -9
+            ],
+            "face": 0,
+            "name": "Jambumali, son of Prahasta",
+            "standin": true,
+            "scale": 1.1,
+            "tint": "#a03030",
+            "weapon": "rama_bow"
+          },
+          "faces": {
+            "Jambumali": "anger",
+            "Hanuman": "resolve"
+          }
+        },
+        {
           "type": "narration",
           "ref": "5.44",
-          "text": "Ravana now sends Jambumali, son of Prahasta. He wears red garlands and red robes and rides in a chariot drawn by donkeys. The sound of his bowstring fills the sky."
+          "text": "Ravana now sends Jambumali, son of Prahasta. He wears red garlands and red robes and rides in a chariot drawn by donkeys. The sound of his bowstring fills the sky.",
+          "look": [
+            "Jambumali"
+          ]
         },
         {
           "type": "act",
           "ref": "5.44",
           "objective": "Greet the challenger from the gateway",
           "prompt": "Roar",
-          "anim": "roar"
+          "anim": "roar",
+          "faces": {
+            "Hanuman": "joy"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.44",
+          "who": "Jambumali",
+          "to": [
+            0,
+            -4
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.44",
+          "who": "Jambumali",
+          "to": "Hanuman"
+        },
+        {
+          "type": "anim",
+          "ref": "5.44",
+          "who": "Jambumali",
+          "anim": "bow_shoot"
+        },
+        {
+          "type": "anim",
+          "ref": "5.44",
+          "who": "Hanuman",
+          "anim": "hit"
         },
         {
           "type": "narration",
           "ref": "5.44",
-          "text": "Jambumali strikes first. A crescent-headed arrow wounds Hanuman's face, another his head, and ten pierce his arms. His red face glows like a lotus touched by the autumn sun."
+          "text": "Jambumali strikes first. A crescent-headed arrow wounds Hanuman's face, another his head, and ten pierce his arms. His red face glows like a lotus touched by the autumn sun.",
+          "look": [
+            "Hanuman",
+            "Jambumali"
+          ],
+          "faces": {
+            "Hanuman": "pain"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.44",
+          "who": "Hanuman",
+          "anim": "throw"
         },
         {
           "type": "narration",
           "ref": "5.44",
-          "text": "Hanuman hurls a huge rock, and Jambumali breaks it with ten arrows. He uproots a sal tree and whirls it, and four arrows cut it apart. Then he takes up again the iron bar of the gateway."
+          "text": "Hanuman hurls a huge rock, and Jambumali breaks it with ten arrows. He uproots a sala tree and whirls it, and four arrows cut it apart. Then he takes up again the iron bar of the gateway.",
+          "look": [
+            "Hanuman",
+            "Jambumali"
+          ],
+          "faces": {
+            "Hanuman": "anger",
+            "Jambumali": "scorn"
+          }
         },
         {
           "type": "fight",
@@ -1735,9 +3252,30 @@
           "held": "iron_bar"
         },
         {
+          "type": "set",
+          "ref": "5.44",
+          "props": [
+            {
+              "model": "chariot_wreck",
+              "at": [
+                0,
+                -15
+              ],
+              "face": 30
+            }
+          ]
+        },
+        {
           "type": "narration",
           "ref": "5.44",
-          "text": "When Ravana hears that Prahasta's son and the Kinkaras are dead, his eyes roll red with rage. He orders out the sons of his ministers."
+          "text": "When Ravana hears that Prahasta's son and the Kinkaras are dead, his eyes roll red with rage. He orders out the sons of his ministers.",
+          "look": [
+            "Jambumali"
+          ],
+          "faces": {
+            "Jambumali": "closed",
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "goto",
@@ -1751,12 +3289,24 @@
         {
           "type": "narration",
           "ref": "5.45",
-          "text": "Seven come, bright as fire, masters of the bow, each eager to win before the others. Their chariots are netted with gold and roar like clouds. Their mothers and kin, knowing how the Kinkaras died, are sick with grief."
+          "text": "Seven come, bright as fire, masters of the bow, each eager to win before the others. Their chariots are netted with gold and roar like clouds. Their mothers and kin, knowing how the Kinkaras died, are sick with grief.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "narration",
           "ref": "5.45",
-          "text": "Their arrows hide Hanuman as rain hides a mountain. He slips between the shafts and the rushing chariots in the clear sky, like the Wind at play among the clouds."
+          "text": "Their arrows hide Hanuman as rain hides a mountain. He slips between the shafts and the rushing chariots in the clear sky, like the Wind at play among the clouds.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "fight",
@@ -1800,9 +3350,61 @@
           "end": "defeat"
         },
         {
+          "type": "set",
+          "ref": "5.45",
+          "props": [
+            {
+              "model": "chariot_wreck",
+              "at": [
+                0,
+                -15
+              ],
+              "face": 30
+            },
+            {
+              "model": "chariot_wreck",
+              "at": [
+                -7,
+                -9
+              ],
+              "face": 110
+            },
+            {
+              "model": "chariot_wreck",
+              "at": [
+                6.5,
+                -11
+              ],
+              "face": 200
+            },
+            {
+              "model": "chariot_wreck",
+              "at": [
+                -8.5,
+                1
+              ],
+              "face": 290
+            },
+            {
+              "model": "chariot_wreck",
+              "at": [
+                8,
+                -2
+              ],
+              "face": 70
+            }
+          ]
+        },
+        {
           "type": "narration",
           "ref": "5.45",
-          "text": "Broken chariots, banners and canopies cover the ground, and Lanka echoes with dreadful cries."
+          "text": "Broken chariots, banners and canopies cover the ground, and Lanka echoes with dreadful cries.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "goto",
@@ -1813,6 +3415,42 @@
           ],
           "objective": "Go back to the gateway, ready for more"
         }
+      ],
+      "props": [
+        {
+          "model": "chariot_chassis",
+          "at": [
+            0,
+            -16
+          ],
+          "face": 0
+        },
+        {
+          "model": "royal_chariot_body",
+          "at": [
+            0,
+            -16
+          ],
+          "face": 0
+        },
+        {
+          "model": "horse",
+          "at": [
+            -0.55,
+            -12.4
+          ],
+          "face": 0,
+          "scale": 0.7
+        },
+        {
+          "model": "horse",
+          "at": [
+            0.55,
+            -12.4
+          ],
+          "face": 0,
+          "scale": 0.7
+        }
       ]
     },
     {
@@ -1822,42 +3460,347 @@
         "from": 46,
         "to": 46
       },
-      "environment": "lanka_city",
+      "environment": "lanka_hall",
       "time": "day",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Hanuman",
       "cast": [
         {
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
-            0,
-            8
+            9,
+            30
           ],
-          "face": 180
+          "face": 200
+        },
+        {
+          "id": "Ravana",
+          "model": "Ravana",
+          "at": [
+            0,
+            -5
+          ],
+          "face": 0
+        },
+        {
+          "id": "Virupaksha",
+          "model": "Virupaksha",
+          "at": [
+            -3.2,
+            -1.6
+          ],
+          "face": 137,
+          "name": "Virupaksha",
+          "weapon": "gada"
+        },
+        {
+          "id": "Yupaksha",
+          "model": "PalaceSentinel",
+          "at": [
+            -1.6,
+            -1
+          ],
+          "face": 158,
+          "name": "Yupaksha",
+          "weapon": "gada",
+          "standin": true,
+          "tint": "#3a7a4a"
+        },
+        {
+          "id": "Durdhara",
+          "model": "LankaArcher",
+          "at": [
+            0,
+            -0.7
+          ],
+          "face": 180,
+          "name": "Durdhara",
+          "weapon": "rama_bow",
+          "standin": true,
+          "scale": 1.2,
+          "tint": "#3a5a8a"
+        },
+        {
+          "id": "Praghasa",
+          "model": "RakshasaHeavy",
+          "at": [
+            1.6,
+            -1
+          ],
+          "face": -158,
+          "name": "Praghasa",
+          "weapon": "spear",
+          "standin": true,
+          "tint": "#8a7a3a"
+        },
+        {
+          "id": "Bhasakarna",
+          "model": "PalaceSentinel",
+          "at": [
+            3.2,
+            -1.6
+          ],
+          "face": -137,
+          "name": "Bhasakarna",
+          "weapon": "spear",
+          "standin": true,
+          "scale": 1.1,
+          "tint": "#6a3a7a"
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.46",
-          "text": "Ravana hides his unease and calls five leaders of his army: Virupaksha, Yupaksha, Durdhara, Praghasa and Bhasakarna."
+          "text": "Ravana hides his unease and calls five leaders of his army: Virupaksha, Yupaksha, Durdhara, Praghasa and Bhasakarna.",
+          "look": [
+            "Ravana",
+            "Durdhara",
+            "Virupaksha",
+            "Praghasa"
+          ],
+          "faces": {
+            "Ravana": "fear",
+            "Virupaksha": "resolve",
+            "Yupaksha": "resolve",
+            "Durdhara": "resolve",
+            "Praghasa": "resolve",
+            "Bhasakarna": "resolve"
+          }
         },
         {
           "type": "narration",
           "ref": "5.46",
-          "text": "He tells them that he knows Vali, Sugriva, Jambavan and Nila, and none of them had such power. This is no mere vanara, but some great being that Indra has made against them. Let them take it captive, and guard themselves, for victory is never sure."
+          "text": "He tells them that he knows Vali, Sugriva, Jambavan and Nila, and none of them had such power. This is no mere vanara, but some great being that Indra has made against them. Let them take it captive, and guard themselves, for victory is never sure.",
+          "look": [
+            "Ravana",
+            "Durdhara"
+          ],
+          "faces": {
+            "Ravana": "resolve"
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "5.46",
+          "who": "Ravana"
+        },
+        {
+          "type": "set",
+          "ref": "5.46",
+          "environment": "lanka_city",
+          "weather": "dust",
+          "props": [
+            {
+              "model": "chariot_chassis",
+              "at": [
+                0,
+                -20
+              ],
+              "face": 0
+            },
+            {
+              "model": "royal_chariot_body",
+              "at": [
+                0,
+                -20
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -1.65,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -0.55,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                0.55,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                1.65,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -1.65,
+                -13.5
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -0.55,
+                -13.5
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                0.55,
+                -13.5
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                1.65,
+                -13.5
+              ],
+              "face": 0
+            }
+          ]
+        },
+        {
+          "type": "move",
+          "ref": "5.46",
+          "who": "Virupaksha",
+          "to": [
+            -9,
+            -4
+          ],
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "5.46",
+          "who": "Yupaksha",
+          "to": [
+            9,
+            -4
+          ],
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "5.46",
+          "who": "Durdhara",
+          "to": [
+            0,
+            -6
+          ],
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "5.46",
+          "who": "Praghasa",
+          "to": [
+            -10,
+            3
+          ],
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "5.46",
+          "who": "Bhasakarna",
+          "to": [
+            10,
+            3
+          ],
+          "wait": false
+        },
+        {
+          "type": "goto",
+          "ref": "5.46",
+          "to": [
+            0,
+            8
+          ],
+          "objective": "Take your stand at the gateway"
         },
         {
           "type": "act",
           "ref": "5.46",
           "objective": "Await them at the gateway like the rising sun",
-          "prompt": "Stand ready"
+          "prompt": "Stand ready",
+          "anim": "idle",
+          "faces": {
+            "Hanuman": "resolve",
+            "Virupaksha": "anger",
+            "Yupaksha": "anger",
+            "Durdhara": "anger",
+            "Praghasa": "anger",
+            "Bhasakarna": "anger"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.46",
+          "who": "Virupaksha",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.46",
+          "who": "Yupaksha",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.46",
+          "who": "Durdhara",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.46",
+          "who": "Praghasa",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.46",
+          "who": "Bhasakarna",
+          "to": "Hanuman"
+        },
+        {
+          "type": "anim",
+          "ref": "5.46",
+          "who": "Durdhara",
+          "anim": "bow_shoot"
+        },
+        {
+          "type": "anim",
+          "ref": "5.46",
+          "who": "Hanuman",
+          "anim": "hit"
         },
         {
           "type": "narration",
           "ref": "5.46",
-          "text": "They attack from every side. Durdhara sets five steel arrows in Hanuman's head. Hanuman leaps up roaring, and Durdhara rises after him in his chariot, loosing arrows by the hundred."
+          "text": "They attack from every side. Durdhara sets five steel arrows in Hanuman's head. Hanuman leaps up roaring, and Durdhara rises after him in his chariot, loosing arrows by the hundred.",
+          "look": [
+            "Durdhara",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "pain"
+          }
         },
         {
           "type": "fight",
@@ -1887,12 +3830,46 @@
             "text": "Hanuman grows vast and drops from far above on Durdhara's chariot, like a mass of lightning on a mountain. The eight horses and the pole are crushed, and Durdhara falls lifeless to the earth.",
             "ref": "5.46"
           },
-          "end": "defeat"
+          "end": "defeat",
+          "faces": {
+            "Hanuman": "anger"
+          }
+        },
+        {
+          "type": "set",
+          "ref": "5.46",
+          "props": [
+            {
+              "model": "chariot_wreck",
+              "at": [
+                0,
+                -17
+              ],
+              "face": 30
+            },
+            {
+              "model": "chariot_wreck",
+              "at": [
+                1.4,
+                -19.4
+              ],
+              "face": 150
+            }
+          ]
         },
         {
           "type": "narration",
           "ref": "5.46",
-          "text": "Furious at his fall, Virupaksha and Yupaksha spring into the air and strike Hanuman on the chest with their clubs. He breaks their onrush and comes down to earth again."
+          "text": "Furious at his fall, Virupaksha and Yupaksha spring into the air and strike Hanuman on the chest with their clubs. He breaks their onrush and comes down to earth again.",
+          "look": [
+            "Virupaksha",
+            "Yupaksha",
+            "Hanuman"
+          ],
+          "faces": {
+            "Durdhara": "closed",
+            "Hanuman": "resolve"
+          }
         },
         {
           "type": "fight",
@@ -1937,7 +3914,17 @@
         {
           "type": "narration",
           "ref": "5.46",
-          "text": "Now Praghasa and Bhasakarna come at him from either side, one with a sharp-edged spear and the other with a pike. Blood covers the hair of his body, and he blazes like the young sun."
+          "text": "Now Praghasa and Bhasakarna come at him from either side, one with a sharp-edged spear and the other with a pike. Blood covers the hair of his body, and he blazes like the young sun.",
+          "look": [
+            "Hanuman",
+            "Praghasa",
+            "Bhasakarna"
+          ],
+          "faces": {
+            "Virupaksha": "closed",
+            "Yupaksha": "closed",
+            "Hanuman": "anger"
+          }
         },
         {
           "type": "fight",
@@ -2008,12 +3995,42 @@
             "text": "He destroys horses with horses, elephants with elephants, chariots with chariots and warriors with warriors, until the roads are blocked.",
             "ref": "5.46"
           },
-          "end": "defeat"
+          "end": "defeat",
+          "faces": {
+            "Praghasa": "closed",
+            "Bhasakarna": "closed"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.46",
+          "who": "Hanuman",
+          "to": [
+            0,
+            8
+          ]
         },
         {
           "type": "narration",
           "ref": "5.46",
-          "text": "He goes back to the arched gateway and waits there, like Time at the end of an age."
+          "text": "He goes back to the arched gateway and waits there, like Time at the end of an age.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        }
+      ],
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -2024,42 +4041,248 @@
         "from": 47,
         "to": 47
       },
-      "environment": "lanka_city",
+      "environment": "lanka_hall",
       "time": "day",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Hanuman",
       "cast": [
         {
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
-            0,
-            8
+            9,
+            30
           ],
-          "face": 180
+          "face": 200
+        },
+        {
+          "id": "Ravana",
+          "model": "Ravana",
+          "at": [
+            0,
+            -5
+          ],
+          "face": 0
+        },
+        {
+          "id": "Aksha",
+          "model": "Aksha",
+          "at": [
+            0,
+            -1.6
+          ],
+          "face": 180,
+          "name": "Prince Aksha"
         }
       ],
       "beats": [
         {
-          "type": "narration",
+          "type": "anim",
           "ref": "5.47",
-          "text": "Ravana looks at his son Aksha, who sits before him eager for battle. The young prince springs up like a sacrificial flame fed with offerings, and takes his golden bow."
+          "who": "Aksha",
+          "anim": "sit",
+          "faces": {
+            "Aksha": "resolve",
+            "Ravana": "love"
+          }
         },
         {
           "type": "narration",
           "ref": "5.47",
-          "text": "He comes in a chariot won by many austerities, drawn by eight swift horses and able to travel through the sky. Seeing Hanuman at the gateway, he looks on him with wonder and respect."
+          "text": "Ravana looks at his son Aksha, who sits before him eager for battle. The young prince springs up like a sacrificial flame fed with offerings, and takes his golden bow.",
+          "look": [
+            "Aksha",
+            "Ravana"
+          ]
+        },
+        {
+          "type": "anim",
+          "ref": "5.47",
+          "who": "Aksha",
+          "anim": "idle",
+          "faces": {
+            "Aksha": "joy"
+          }
+        },
+        {
+          "type": "dress",
+          "ref": "5.47",
+          "who": "Aksha",
+          "weapon": "rama_bow"
+        },
+        {
+          "type": "exit",
+          "ref": "5.47",
+          "who": "Ravana"
+        },
+        {
+          "type": "set",
+          "ref": "5.47",
+          "environment": "lanka_city",
+          "weather": "dust",
+          "props": [
+            {
+              "model": "chariot_chassis",
+              "at": [
+                0,
+                -20
+              ],
+              "face": 0
+            },
+            {
+              "model": "royal_chariot_body",
+              "at": [
+                0,
+                -20
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -1.65,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -0.55,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                0.55,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                1.65,
+                -16.4
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -1.65,
+                -13.5
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                -0.55,
+                -13.5
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                0.55,
+                -13.5
+              ],
+              "face": 0
+            },
+            {
+              "model": "horse",
+              "at": [
+                1.65,
+                -13.5
+              ],
+              "face": 0
+            }
+          ]
+        },
+        {
+          "type": "move",
+          "ref": "5.47",
+          "who": "Aksha",
+          "to": [
+            0,
+            -5
+          ],
+          "wait": false
+        },
+        {
+          "type": "goto",
+          "ref": "5.47",
+          "to": [
+            0,
+            8
+          ],
+          "objective": "Stand at the gateway"
+        },
+        {
+          "type": "turn",
+          "ref": "5.47",
+          "who": "Aksha",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.47",
+          "who": "Hanuman",
+          "to": "Aksha"
+        },
+        {
+          "type": "narration",
+          "ref": "5.47",
+          "text": "He comes in a chariot won by many austerities, drawn by eight swift horses and able to travel through the sky. Seeing Hanuman at the gateway, he looks on him with wonder and respect.",
+          "look": [
+            "Aksha",
+            "Hanuman"
+          ],
+          "faces": {
+            "Aksha": "surprise",
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "act",
           "ref": "5.47",
           "objective": "Meet the prince's gaze",
-          "prompt": "Stand firm"
+          "prompt": "Stand firm",
+          "anim": "idle",
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.47",
+          "who": "Aksha",
+          "anim": "bow_shoot",
+          "faces": {
+            "Aksha": "anger"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.47",
+          "who": "Hanuman",
+          "anim": "hit"
         },
         {
           "type": "narration",
           "ref": "5.47",
-          "text": "Three arrows, fierce as serpents, strike Hanuman's head. Blood runs into his eyes, and he shines like the new sun with the shafts for its rays. The earth cries out and the wind falls still."
+          "text": "Three arrows, fierce as serpents, strike Hanuman's head. Blood runs into his eyes, and he shines like the new sun with the shafts for its rays. The earth cries out and the wind falls still.",
+          "look": [
+            "Hanuman",
+            "Aksha"
+          ],
+          "faces": {
+            "Hanuman": "pain"
+          }
         },
         {
           "type": "fight",
@@ -2104,17 +4327,53 @@
             "text": "Hanuman's palms kill the eight horses and break the chariot. Aksha rises into the sky with bow and sword. Hanuman seizes his feet, whirls him round again and again, and dashes him to the ground. So the prince dies.",
             "ref": "5.47"
           },
-          "end": "defeat"
+          "end": "defeat",
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "set",
+          "ref": "5.47",
+          "props": [
+            {
+              "model": "chariot_wreck",
+              "at": [
+                0,
+                -17
+              ],
+              "face": 30
+            },
+            {
+              "model": "chariot_wreck",
+              "at": [
+                1.4,
+                -19.4
+              ],
+              "face": 150
+            }
+          ]
         },
         {
           "type": "narration",
           "ref": "5.47",
-          "text": "The great sages, the yakshas and nagas, and the gods with Indra look on in wonder that such a prince has been brought down."
+          "text": "The great sages, the yakshas and nagas, and the gods with Indra look on in wonder that such a prince has been brought down.",
+          "look": [
+            "Aksha",
+            "Hanuman"
+          ],
+          "faces": {
+            "Aksha": "closed",
+            "Hanuman": "sorrow"
+          }
         },
         {
           "type": "narration",
           "ref": "5.47",
-          "text": "The news brings great fear to Ravana."
+          "text": "The news brings great fear to Ravana.",
+          "look": [
+            "Aksha"
+          ]
         },
         {
           "type": "goto",
@@ -2125,6 +4384,17 @@
           ],
           "objective": "Return once more to the gateway"
         }
+      ],
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
+        }
       ]
     },
     {
@@ -2134,50 +4404,176 @@
         "from": 48,
         "to": 48
       },
-      "environment": "lanka_city",
+      "environment": "lanka_hall",
       "time": "day",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Hanuman",
       "cast": [
         {
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
-            0,
-            8
+            9,
+            30
           ],
-          "face": 180
+          "face": 200
+        },
+        {
+          "id": "Ravana",
+          "model": "Ravana",
+          "at": [
+            0,
+            -5
+          ],
+          "face": 0
+        },
+        {
+          "id": "Indrajit",
+          "model": "Indrajit",
+          "at": [
+            0,
+            -1.6
+          ],
+          "face": 180,
+          "weapon": "rama_bow"
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.48",
-          "text": "Ravana masters his grief for Aksha and turns to his eldest son, Indrajit, the conqueror of Indra."
-        },
-        {
-          "type": "narration",
-          "ref": "5.48",
-          "text": "He tells him that armies are useless against this vanara, and so is any common weapon. Let him weigh the enemy's strength against his own and trust to his skill with the divine missiles. A father does not send a son gladly, but it is a king's duty."
-        },
-        {
-          "type": "enter",
-          "ref": "5.48",
-          "actor": {
-            "id": "Indrajit",
-            "model": "Indrajit",
-            "at": [
-              0,
-              -12
-            ],
-            "face": 0,
-            "weapon": "rama_bow"
+          "text": "Ravana masters his grief for Aksha and turns to his eldest son, Indrajit, the conqueror of Indra.",
+          "look": [
+            "Ravana",
+            "Indrajit"
+          ],
+          "faces": {
+            "Ravana": "sorrow",
+            "Indrajit": "resolve"
           }
         },
         {
           "type": "narration",
           "ref": "5.48",
-          "text": "Indrajit walks round his father in reverence and drives out in a chariot drawn by four sharp-toothed tigers. The quarters grow dark and the beasts howl. Hanuman hears the bowstring and is filled with delight."
+          "text": "He tells him that armies are useless against this vanara, and so is any common weapon. Let him weigh the enemy's strength against his own and trust to his skill with the divine missiles. A father does not send a son gladly, but it is a king's duty.",
+          "look": [
+            "Ravana",
+            "Indrajit"
+          ],
+          "faces": {
+            "Ravana": "resolve"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": [
+            -2.2,
+            -4.4
+          ],
+          "speed": 3.5
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": [
+            0,
+            -8.2
+          ],
+          "speed": 3.5
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": [
+            2.2,
+            -4.4
+          ],
+          "speed": 3.5
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": [
+            0,
+            -1.6
+          ],
+          "wait": false,
+          "speed": 3.5
+        },
+        {
+          "type": "narration",
+          "ref": "5.48",
+          "text": "Indrajit walks round his father in reverence.",
+          "look": [
+            "Indrajit",
+            "Ravana"
+          ]
+        },
+        {
+          "type": "exit",
+          "ref": "5.48",
+          "who": "Ravana"
+        },
+        {
+          "type": "set",
+          "ref": "5.48",
+          "environment": "lanka_city",
+          "weather": "dust"
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": [
+            0,
+            -8
+          ],
+          "wait": false
+        },
+        {
+          "type": "goto",
+          "ref": "5.48",
+          "to": [
+            0,
+            8
+          ],
+          "objective": "Await him at the gateway"
+        },
+        {
+          "type": "turn",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.48",
+          "who": "Hanuman",
+          "to": "Indrajit"
+        },
+        {
+          "type": "narration",
+          "ref": "5.48",
+          "text": "He drives out in a chariot drawn by four sharp-toothed tigers. The quarters grow dark and the beasts howl. Hanuman hears the bowstring and is filled with delight.",
+          "look": [
+            "Indrajit",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "joy",
+            "Indrajit": "anger"
+          }
+        },
+        {
+          "type": "dress",
+          "ref": "5.48",
+          "who": "Hanuman",
+          "scale": 1.4
         },
         {
           "type": "act",
@@ -2185,11 +4581,6 @@
           "objective": "Answer his challenge",
           "prompt": "Roar and grow in size",
           "anim": "roar"
-        },
-        {
-          "type": "exit",
-          "ref": "5.48",
-          "who": "Indrajit"
         },
         {
           "type": "fight",
@@ -2211,26 +4602,59 @@
               "weapon": "rama_bow"
             }
           ],
-          "end": "fall"
+          "end": "fall",
+          "faces": {
+            "Hanuman": "resolve"
+          }
         },
         {
-          "type": "enter",
+          "type": "move",
           "ref": "5.48",
-          "actor": {
-            "id": "Indrajit",
-            "model": "Indrajit",
-            "at": [
-              0,
-              -1
-            ],
-            "face": 0,
-            "weapon": "rama_bow"
-          }
+          "who": "Hanuman",
+          "to": [
+            0,
+            6
+          ],
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": [
+            0,
+            -2
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.48",
+          "who": "Hanuman",
+          "to": "Indrajit"
+        },
+        {
+          "type": "anim",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "anim": "bow_draw"
         },
         {
           "type": "narration",
           "ref": "5.48",
-          "text": "Neither finds the other's weakness. When even his unfailing arrows miss, Indrajit sees that this foe cannot be slain and resolves to capture him. He sets Brahma's own missile to his bow."
+          "text": "Neither finds the other's weakness. When even his unfailing arrows miss, Indrajit sees that this foe cannot be slain and resolves to capture him. He sets Brahma's own missile to his bow.",
+          "look": [
+            "Indrajit",
+            "Hanuman"
+          ],
+          "faces": {
+            "Indrajit": "resolve"
+          }
         },
         {
           "type": "anim",
@@ -2242,17 +4666,28 @@
           "type": "anim",
           "ref": "5.48",
           "who": "Hanuman",
-          "anim": "fall"
+          "anim": "fall",
+          "faces": {
+            "Hanuman": "pain"
+          }
         },
         {
           "type": "narration",
           "ref": "5.48",
-          "text": "The weapon binds Hanuman, and he falls motionless to the ground. He knows whose missile it is, and remembers the boon that Brahma gave him."
+          "text": "The weapon binds Hanuman, and he falls motionless to the ground. He knows whose missile it is, and remembers the boon that Brahma gave him.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "calm",
+            "Indrajit": "joy"
+          }
         },
         {
           "type": "say",
           "ref": "5.48",
           "who": "Hanuman",
+          "to": "",
           "text": "This bond is Brahma's, and I must honour it. I have no fear, for Brahma, Indra and the Wind protect me. And there is gain in being taken: I shall speak with Ravana. Let them seize me."
         },
         {
@@ -2262,20 +4697,202 @@
           "prompt": "Lie still"
         },
         {
+          "type": "enter",
+          "ref": "5.48",
+          "actor": {
+            "id": "Soldier1",
+            "model": "RakshasaSoldier",
+            "at": [
+              -7,
+              2
+            ],
+            "face": 60,
+            "name": "Rakshasa soldier"
+          },
+          "faces": {
+            "Soldier1": "anger"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.48",
+          "actor": {
+            "id": "Soldier2",
+            "model": "RakshasaSoldier",
+            "at": [
+              7,
+              2
+            ],
+            "face": -60,
+            "name": "Rakshasa soldier"
+          },
+          "faces": {
+            "Soldier2": "anger"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Soldier1",
+          "to": [
+            -1.2,
+            6.6
+          ],
+          "wait": false,
+          "speed": 4
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Soldier2",
+          "to": [
+            1.2,
+            6.6
+          ],
+          "speed": 4
+        },
+        {
+          "type": "turn",
+          "ref": "5.48",
+          "who": "Soldier1",
+          "to": [
+            0,
+            6.6
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.48",
+          "who": "Soldier2",
+          "to": [
+            0,
+            6.6
+          ]
+        },
+        {
+          "type": "anim",
+          "ref": "5.48",
+          "who": "Soldier1",
+          "anim": "kneel"
+        },
+        {
+          "type": "anim",
+          "ref": "5.48",
+          "who": "Soldier2",
+          "anim": "kneel"
+        },
+        {
           "type": "narration",
           "ref": "5.48",
-          "text": "The rakshasas tie him with ropes of hemp and bark. At that the divine missile lets him go, for it does not endure any other bond."
+          "text": "The rakshasas tie him with ropes of hemp and bark. At that the divine missile lets him go, for it does not endure any other bond.",
+          "look": [
+            "Hanuman",
+            "Soldier1",
+            "Soldier2"
+          ]
+        },
+        {
+          "type": "anim",
+          "ref": "5.48",
+          "who": "Soldier1",
+          "anim": "idle"
+        },
+        {
+          "type": "anim",
+          "ref": "5.48",
+          "who": "Soldier2",
+          "anim": "idle"
+        },
+        {
+          "type": "turn",
+          "ref": "5.48",
+          "who": "Indrajit",
+          "to": "Soldier1"
         },
         {
           "type": "say",
           "ref": "5.48",
           "who": "Indrajit",
-          "text": "My great deed has been undone! They have bound him without thought for the law of the missile. Once it is released it cannot be used again. Now we are all in danger."
+          "text": "My great deed has been undone! They have bound him without thought for the law of the missile. Once it is released it cannot be used again. Now we are all in danger.",
+          "faces": {
+            "Soldier1": "fear",
+            "Soldier2": "fear"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.48",
+          "who": "Soldier1",
+          "anim": "punch",
+          "faces": {
+            "Soldier1": "anger",
+            "Soldier2": "anger",
+            "Hanuman": "pain"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.48",
+          "who": "Hanuman",
+          "anim": "idle"
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Soldier1",
+          "to": [
+            5.4,
+            -7.6
+          ],
+          "wait": false,
+          "speed": 1.6
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Soldier2",
+          "to": [
+            8.4,
+            -7.6
+          ],
+          "wait": false,
+          "speed": 1.6
+        },
+        {
+          "type": "move",
+          "ref": "5.48",
+          "who": "Hanuman",
+          "to": [
+            6.9,
+            -7
+          ],
+          "wait": false,
+          "speed": 1.6
         },
         {
           "type": "narration",
           "ref": "5.48",
-          "text": "Hanuman does not notice that the missile has let him go. Beaten with sticks and fists, he lets himself be dragged to the king's palace."
+          "text": "Hanuman does not notice that the missile has let him go. Beaten with sticks and fists, he lets himself be dragged to the king's palace.",
+          "look": [
+            "Hanuman",
+            "Soldier1",
+            "Soldier2"
+          ],
+          "faces": {
+            "Hanuman": "calm",
+            "Indrajit": "fear"
+          }
+        }
+      ],
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -2296,7 +4913,7 @@
           "model": "Hanuman",
           "at": [
             0,
-            3
+            -0.6
           ],
           "face": 180
         },
@@ -2313,33 +4930,100 @@
           "id": "Prahasta",
           "model": "Prahasta",
           "at": [
-            -4,
-            -3
+            -3.2,
+            -4.4
           ],
-          "face": 55,
+          "face": 40,
           "name": "Prahasta"
         },
         {
           "id": "Vibhishana",
           "model": "Vibhishana",
           "at": [
-            4,
-            -3
+            3.2,
+            -4.4
           ],
-          "face": -55
+          "face": -40
+        },
+        {
+          "id": "Guard1",
+          "model": "PalaceSentinel",
+          "at": [
+            -3.4,
+            3.6
+          ],
+          "face": 141,
+          "name": "Rakshasa guard",
+          "weapon": "spear"
+        },
+        {
+          "id": "Guard2",
+          "model": "PalaceSentinel",
+          "at": [
+            3.4,
+            3.6
+          ],
+          "face": -141,
+          "name": "Rakshasa guard",
+          "weapon": "spear"
         }
       ],
       "beats": [
         {
           "type": "narration",
           "ref": "5.49",
-          "text": "Hanuman looks on Ravana, ablaze with gold and gems on a crystal throne, and marvels. What form, what steadiness, what splendour! Were it not for his great unrighteousness, he might have been guardian even of heaven."
+          "text": "Hanuman looks on Ravana, ablaze with gold and gems on a crystal throne, and marvels. What form, what steadiness, what splendour! Were it not for his great unrighteousness, he might have been guardian even of heaven.",
+          "look": [
+            "Ravana",
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "surprise",
+            "Ravana": "anger",
+            "Prahasta": "scorn",
+            "Vibhishana": "calm",
+            "Guard1": "anger",
+            "Guard2": "anger"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.50",
+          "who": "Ravana",
+          "to": "Prahasta"
+        },
+        {
+          "type": "turn",
+          "ref": "5.50",
+          "who": "Prahasta",
+          "to": "Ravana"
         },
         {
           "type": "say",
           "ref": "5.50",
           "who": "Ravana",
-          "text": "Ask this wicked one where he comes from and for what purpose. Why did he destroy the grove and fight my people?"
+          "text": "Ask this wicked one where he comes from and for what purpose. Why did he destroy the grove and fight my people?",
+          "faces": {
+            "Hanuman": "calm"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.50",
+          "who": "Prahasta",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.50",
+          "who": "Hanuman",
+          "to": "Prahasta"
+        },
+        {
+          "type": "turn",
+          "ref": "5.50",
+          "who": "Ravana",
+          "to": "Hanuman"
         },
         {
           "type": "say",
@@ -2351,7 +5035,12 @@
           "type": "say",
           "ref": "5.50",
           "who": "Hanuman",
-          "text": "None of them sent me. I am a vanara by birth. I fought your warriors only to protect my body, and I yielded to the missile because I wished to see the king. Know that I am the messenger of Rama."
+          "to": "Ravana",
+          "text": "None of them sent me. I am a vanara by birth. I fought your warriors only to protect my body, and I yielded to the missile because I wished to see the king. Know that I am the messenger of Rama.",
+          "faces": {
+            "Prahasta": "surprise",
+            "Vibhishana": "surprise"
+          }
         },
         {
           "type": "act",
@@ -2359,69 +5048,133 @@
           "objective": "Deliver the message calmly",
           "prompt": "Speak to the king",
           "target": "Ravana",
-          "anim": "speak"
+          "anim": "speak",
+          "faces": {
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "say",
           "ref": "5.51",
           "who": "Hanuman",
-          "text": "Sugriva, lord of the vanaras, asks after your welfare. He is the friend of Rama, son of Dasharatha, who killed Vali with a single arrow. We have searched the world for Rama's wife, and I have seen her in your house."
+          "to": "Ravana",
+          "text": "Sugriva, lord of the vanaras, asks after your welfare. He is the friend of Rama, son of Dasharatha, who killed Vali with a single arrow. We have searched the world for Rama's wife, and I have seen her in your house.",
+          "faces": {
+            "Ravana": "scorn"
+          }
         },
         {
           "type": "say",
           "ref": "5.51",
           "who": "Hanuman",
-          "text": "You know dharma, and you have done great austerities. You should not hold another man's wife. Give Janaka's daughter back to Rama. She whom you call Sita is the night of doom for Lanka, a noose you have put on your own neck."
+          "to": "Ravana",
+          "text": "You know dharma, and you have done great austerities. You should not hold another man's wife. Give Janaka's daughter back to Rama. She whom you call Sita is the night of doom for Lanka, a noose you have put on your own neck.",
+          "faces": {
+            "Ravana": "anger"
+          }
         },
         {
           "type": "say",
           "ref": "5.51",
           "who": "Hanuman",
-          "text": "Your boon guards you from gods and demons. Sugriva is neither. How will you save your life from him? I could destroy this city alone, but Rama has vowed to do that himself. No god can save the one whom he means to kill."
+          "to": "Ravana",
+          "text": "Your boon guards you from gods and demons. Sugriva is neither. How will you save your life from him? I could destroy this city alone, but Rama has vowed to do that himself. No god can save the one whom he means to kill.",
+          "faces": {
+            "Ravana": "anger",
+            "Vibhishana": "fear",
+            "Prahasta": "anger"
+          }
         },
         {
           "type": "say",
           "ref": "5.52",
           "who": "Ravana",
-          "text": "Put him to death!"
+          "text": "Put him to death!",
+          "faces": {
+            "Vibhishana": "fear",
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "move",
           "ref": "5.52",
           "who": "Vibhishana",
           "to": [
-            3,
-            -1
+            2.2,
+            -2.8
           ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.52",
+          "who": "Vibhishana",
+          "to": "Ravana"
+        },
+        {
+          "type": "turn",
+          "ref": "5.52",
+          "who": "Ravana",
+          "to": "Vibhishana"
         },
         {
           "type": "say",
           "ref": "5.52",
           "who": "Vibhishana",
-          "text": "Be calm, my king, and hear me. Good rulers do not kill an envoy. It is against royal duty, and the world condemns it. You know what is right. Let learning not be wasted by giving way to anger."
+          "text": "Be calm, my king, and hear me. Good rulers do not kill an envoy. It is against royal duty, and the world condemns it. You know what is right. Let learning not be wasted by giving way to anger.",
+          "faces": {
+            "Ravana": "anger"
+          }
         },
         {
           "type": "say",
           "ref": "5.52",
           "who": "Ravana",
-          "text": "There is no sin in killing one who has sinned. This vanara shall die."
+          "text": "There is no sin in killing one who has sinned. This vanara shall die.",
+          "faces": {
+            "Vibhishana": "sorrow"
+          }
         },
         {
           "type": "say",
           "ref": "5.52",
           "who": "Vibhishana",
-          "text": "The wise say that a messenger is never to be killed, in any place or time. He speaks for others and depends on them. There are other penalties: a wounded limb, the whip, a shaven head, a brand. We have never heard of death."
+          "text": "The wise say that a messenger is never to be killed, in any place or time. He speaks for others and depends on them. There are other penalties: a wounded limb, the whip, a shaven head, a brand. We have never heard of death.",
+          "faces": {
+            "Prahasta": "calm"
+          }
         },
         {
           "type": "say",
           "ref": "5.52",
           "who": "Vibhishana",
-          "text": "And if he dies, who else could cross the sea and bring those two princes here to fight you? Punish those who sent him."
+          "text": "And if he dies, who else could cross the sea and bring those two princes here to fight you? Punish those who sent him.",
+          "faces": {
+            "Ravana": "calm"
+          }
         },
         {
           "type": "narration",
           "ref": "5.52",
-          "text": "Ravana weighs his brother's words, and accepts them."
+          "text": "Ravana weighs his brother's words, and accepts them.",
+          "look": [
+            "Ravana",
+            "Vibhishana"
+          ],
+          "faces": {
+            "Ravana": "calm",
+            "Vibhishana": "calm"
+          }
+        }
+      ],
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -2442,7 +5195,7 @@
           "model": "Hanuman",
           "at": [
             0,
-            3
+            -0.6
           ],
           "face": 180
         },
@@ -2459,34 +5212,159 @@
           "id": "Guard1",
           "model": "PalaceSentinel",
           "at": [
-            -3,
-            5
+            -3.4,
+            3.6
           ],
-          "face": 140,
-          "name": "Rakshasa guard"
+          "face": 141,
+          "name": "Rakshasa guard",
+          "weapon": "spear"
         },
         {
           "id": "Guard2",
           "model": "PalaceSentinel",
           "at": [
-            3,
-            5
+            3.4,
+            3.6
           ],
-          "face": -140,
-          "name": "Rakshasa guard"
+          "face": -141,
+          "name": "Rakshasa guard",
+          "weapon": "spear"
+        },
+        {
+          "id": "Prahasta",
+          "model": "Prahasta",
+          "at": [
+            -3.2,
+            -4.4
+          ],
+          "face": 40,
+          "name": "Prahasta"
+        },
+        {
+          "id": "Vibhishana",
+          "model": "Vibhishana",
+          "at": [
+            2.2,
+            -2.8
+          ],
+          "face": -135
         }
       ],
       "beats": [
         {
+          "type": "turn",
+          "ref": "5.53",
+          "who": "Ravana",
+          "to": "Vibhishana",
+          "faces": {
+            "Ravana": "scorn",
+            "Vibhishana": "calm",
+            "Hanuman": "calm",
+            "Guard1": "scorn",
+            "Guard2": "scorn",
+            "Prahasta": "scorn"
+          }
+        },
+        {
           "type": "say",
           "ref": "5.53",
           "who": "Ravana",
-          "text": "You are right that an envoy must not be killed. But a vanara prizes his tail. Set it alight, and lead him through every crossroad of the city. Then let his kinsmen see him go home maimed."
+          "text": "You are right that an envoy must not be killed. But a vanara prizes his tail. Set it alight, and lead him through every crossroad of the city. Then let his kinsmen see him go home maimed.",
+          "faces": {
+            "Vibhishana": "sorrow"
+          }
+        },
+        {
+          "type": "dress",
+          "ref": "5.53",
+          "who": "Guard1",
+          "weapon": ""
+        },
+        {
+          "type": "dress",
+          "ref": "5.53",
+          "who": "Guard2",
+          "weapon": ""
+        },
+        {
+          "type": "move",
+          "ref": "5.53",
+          "who": "Guard1",
+          "to": [
+            -1,
+            0.8
+          ],
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "5.53",
+          "who": "Guard2",
+          "to": [
+            1,
+            0.8
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.53",
+          "who": "Guard1",
+          "to": [
+            0,
+            0.4
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.53",
+          "who": "Guard2",
+          "to": [
+            0,
+            0.4
+          ]
+        },
+        {
+          "type": "anim",
+          "ref": "5.53",
+          "who": "Guard1",
+          "anim": "kneel"
+        },
+        {
+          "type": "anim",
+          "ref": "5.53",
+          "who": "Guard2",
+          "anim": "kneel"
+        },
+        {
+          "type": "dress",
+          "ref": "5.53",
+          "who": "Hanuman",
+          "scale": 1.35
         },
         {
           "type": "narration",
           "ref": "5.53",
-          "text": "They wrap his tail in old cotton rags, soak it with oil and set fire to it. He grows as they wind the cloth. He could break free, but he thinks that by day he will see the defences which he saw only by night."
+          "text": "They wrap his tail in old cotton rags, soak it with oil and set fire to it. He grows as they wind the cloth. He could break free, but he thinks that by day he will see the defences which he saw only by night.",
+          "look": [
+            "Hanuman",
+            "Guard1",
+            "Guard2"
+          ],
+          "faces": {
+            "Hanuman": "anger"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.53",
+          "who": "Guard1",
+          "anim": "idle"
+        },
+        {
+          "type": "anim",
+          "ref": "5.53",
+          "who": "Guard2",
+          "anim": "idle"
         },
         {
           "type": "exit",
@@ -2494,15 +5372,119 @@
           "who": "Ravana"
         },
         {
+          "type": "exit",
+          "ref": "5.53",
+          "who": "Prahasta"
+        },
+        {
+          "type": "exit",
+          "ref": "5.53",
+          "who": "Vibhishana"
+        },
+        {
           "type": "set",
           "ref": "5.53",
           "environment": "lanka_city"
         },
         {
+          "type": "enter",
+          "ref": "5.53",
+          "actor": {
+            "id": "Crowd1",
+            "model": "LankaArcher",
+            "at": [
+              -5,
+              -5
+            ],
+            "face": 90,
+            "name": "Rakshasa"
+          },
+          "faces": {
+            "Crowd1": "scorn"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.53",
+          "actor": {
+            "id": "Crowd2",
+            "model": "RakshasiGuard",
+            "at": [
+              5,
+              -6
+            ],
+            "face": -90,
+            "name": "Rakshasi"
+          },
+          "faces": {
+            "Crowd2": "scorn"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.53",
+          "actor": {
+            "id": "Crowd3",
+            "model": "RakshasiGuard",
+            "at": [
+              -5.4,
+              -9
+            ],
+            "face": 90,
+            "name": "Rakshasi"
+          },
+          "faces": {
+            "Crowd3": "scorn"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.53",
+          "actor": {
+            "id": "Crowd4",
+            "model": "RakshasaHeavy",
+            "at": [
+              5.4,
+              -10
+            ],
+            "face": -90,
+            "name": "Rakshasa"
+          },
+          "faces": {
+            "Crowd4": "scorn"
+          }
+        },
+        {
           "type": "act",
           "ref": "5.53",
           "objective": "Endure it for Rama's sake",
-          "prompt": "Go with the guards"
+          "prompt": "Go with the guards",
+          "anim": "idle",
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.53",
+          "who": "Guard1",
+          "to": [
+            -1.9,
+            -9
+          ],
+          "wait": false,
+          "speed": 2.5
+        },
+        {
+          "type": "move",
+          "ref": "5.53",
+          "who": "Guard2",
+          "to": [
+            1.9,
+            -9
+          ],
+          "wait": false,
+          "speed": 2.5
         },
         {
           "type": "goto",
@@ -2514,46 +5496,44 @@
           "objective": "Walk through the streets and study the city"
         },
         {
-          "type": "narration",
-          "ref": "5.53",
-          "text": "Conches and drums sound, and the crowd cries out that he is a spy. In the grove the rakshasis tell Sita that the red-faced vanara is being led about with his tail on fire."
-        },
-        {
-          "type": "enter",
-          "ref": "5.53",
-          "actor": {
-            "id": "Sita",
-            "model": "SitaGrove",
-            "at": [
-              19,
-              -20
-            ],
-            "face": -45,
-            "name": "Sita"
-          }
-        },
-        {
-          "type": "say",
-          "ref": "5.53",
-          "who": "Sita",
-          "text": "Lord of fire, if I have served my husband, if I have practised austerity, if I have been faithful to him alone, be cool to Hanuman."
-        },
-        {
           "type": "anim",
           "ref": "5.53",
-          "who": "Sita",
-          "anim": "pray"
+          "who": "Crowd2",
+          "anim": "roar"
+        },
+        {
+          "type": "narration",
+          "ref": "5.53",
+          "text": "Conches and drums sound, and the crowd cries out that he is a spy.",
+          "look": [
+            "Hanuman",
+            "Guard1",
+            "Guard2",
+            "Crowd2"
+          ],
+          "faces": {
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "exit",
           "ref": "5.53",
-          "who": "Sita"
+          "who": "Crowd1"
         },
         {
-          "type": "say",
+          "type": "exit",
           "ref": "5.53",
-          "who": "Hanuman",
-          "text": "It blazes on every side, yet it feels like snow on the tip of my tail. This is Sita's kindness, Rama's greatness, and the friendship of Fire for my father."
+          "who": "Crowd2"
+        },
+        {
+          "type": "exit",
+          "ref": "5.53",
+          "who": "Crowd3"
+        },
+        {
+          "type": "exit",
+          "ref": "5.53",
+          "who": "Crowd4"
         },
         {
           "type": "exit",
@@ -2566,11 +5546,130 @@
           "who": "Guard2"
         },
         {
+          "type": "set",
+          "ref": "5.53",
+          "environment": "ashoka_grove"
+        },
+        {
+          "type": "enter",
+          "ref": "5.53",
+          "actor": {
+            "id": "Sita",
+            "model": "SitaGrove",
+            "at": [
+              3,
+              11
+            ],
+            "face": 0,
+            "name": "Sita"
+          },
+          "faces": {
+            "Sita": "fear"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.53",
+          "actor": {
+            "id": "Rakshasi1",
+            "model": "RakshasiGuard",
+            "at": [
+              4.8,
+              12.6
+            ],
+            "face": -132,
+            "name": "Rakshasi"
+          },
+          "faces": {
+            "Rakshasi1": "scorn"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.53",
+          "who": "Sita",
+          "to": "Rakshasi1"
+        },
+        {
+          "type": "narration",
+          "ref": "5.53",
+          "text": "In the grove the rakshasis tell Sita that the red-faced vanara is being led about with his tail on fire.",
+          "look": [
+            "Sita",
+            "Rakshasi1"
+          ],
+          "faces": {
+            "Sita": "weep"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.53",
+          "who": "Sita",
+          "to": [
+            0,
+            20
+          ]
+        },
+        {
+          "type": "anim",
+          "ref": "5.53",
+          "who": "Sita",
+          "anim": "pray"
+        },
+        {
+          "type": "say",
+          "ref": "5.53",
+          "who": "Sita",
+          "to": "",
+          "text": "Lord of fire, if I have served my husband, if I have practised austerity, if I have been faithful to him alone, be cool to Hanuman."
+        },
+        {
+          "type": "exit",
+          "ref": "5.53",
+          "who": "Sita"
+        },
+        {
+          "type": "exit",
+          "ref": "5.53",
+          "who": "Rakshasi1"
+        },
+        {
+          "type": "set",
+          "ref": "5.53",
+          "environment": "lanka_city"
+        },
+        {
+          "type": "say",
+          "ref": "5.53",
+          "who": "Hanuman",
+          "text": "It blazes on every side, yet it feels like snow on the tip of my tail. This is Sita's kindness, Rama's greatness, and the friendship of Fire for my father.",
+          "faces": {
+            "Hanuman": "surprise"
+          }
+        },
+        {
+          "type": "dress",
+          "ref": "5.53",
+          "who": "Hanuman",
+          "scale": 0.55
+        },
+        {
           "type": "hold",
           "ref": "5.53",
           "objective": "Shrink out of the ropes, and grow again",
           "prompt": "Hold to slip your bonds",
-          "seconds": 3
+          "seconds": 3,
+          "anim": "kneel",
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "dress",
+          "ref": "5.53",
+          "who": "Hanuman",
+          "scale": 1.6
         },
         {
           "type": "fight",
@@ -2611,9 +5710,82 @@
           "anim": "leap"
         },
         {
+          "type": "set",
+          "ref": "5.54",
+          "weather": "dust",
+          "props": [
+            {
+              "model": "fire_pit",
+              "at": [
+                -17,
+                -9
+              ],
+              "face": 0,
+              "scale": 8,
+              "y": -4.6
+            },
+            {
+              "model": "fire_pit",
+              "at": [
+                17,
+                -14
+              ],
+              "face": 40,
+              "scale": 9,
+              "y": -5.17
+            },
+            {
+              "model": "fire_pit",
+              "at": [
+                -17,
+                -24
+              ],
+              "face": 80,
+              "scale": 10,
+              "y": -5.75
+            },
+            {
+              "model": "fire_pit",
+              "at": [
+                16.5,
+                3
+              ],
+              "face": 120,
+              "scale": 8,
+              "y": -4.6
+            },
+            {
+              "model": "fire_pit",
+              "at": [
+                -17,
+                12
+              ],
+              "face": 160,
+              "scale": 8,
+              "y": -4.6
+            },
+            {
+              "model": "fire_pit",
+              "at": [
+                17,
+                -27
+              ],
+              "face": 200,
+              "scale": 10,
+              "y": -5.75
+            }
+          ]
+        },
+        {
           "type": "narration",
           "ref": "5.54",
-          "text": "He springs from house to house, from Prahasta's to Mahaparshva's and on to Kumbhakarna's, and then to Ravana's own palace. He passes over only the house of Vibhishana. The wind drives the flames, and gold and gems run molten."
+          "text": "He springs from house to house, from Prahasta's to Mahaparshva's and on to Kumbhakarna's, and then to Ravana's own palace. He passes over only the house of Vibhishana. The wind drives the flames, and gold and gems run molten.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "anger"
+          }
         },
         {
           "type": "say",
@@ -2624,7 +5796,24 @@
         {
           "type": "narration",
           "ref": "5.55",
-          "text": "Then good omens come. Fire does not burn fire, he thinks, and she is guarded by her own virtue. From the sky he hears the charanas say it: all Lanka has burned, and Sita is unharmed."
+          "text": "Then good omens come. Fire does not burn fire, he thinks, and she is guarded by her own virtue. From the sky he hears the charanas say it: all Lanka has burned, and Sita is unharmed.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "joy"
+          }
+        }
+      ],
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -2644,10 +5833,10 @@
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
-            -1,
-            1
+            0.2,
+            -2
           ],
-          "face": 145
+          "face": 138
         },
         {
           "id": "Sita",
@@ -2656,7 +5845,7 @@
             2,
             -4
           ],
-          "face": -35,
+          "face": -42,
           "name": "Sita"
         }
       ],
@@ -2664,7 +5853,15 @@
         {
           "type": "narration",
           "ref": "5.56",
-          "text": "Hanuman goes back to Sita at the foot of the tree and gives thanks that she is unhurt. She asks again that Rama himself should win her back, as is worthy of him. Hanuman promises that Rama will soon come with the vanaras and bears."
+          "text": "Hanuman goes back to Sita at the foot of the tree and gives thanks that she is unhurt. She asks again that Rama himself should win her back, as is worthy of him. Hanuman promises that Rama will soon come with the vanaras and bears.",
+          "look": [
+            "Hanuman",
+            "Sita"
+          ],
+          "faces": {
+            "Hanuman": "joy",
+            "Sita": "love"
+          }
         },
         {
           "type": "act",
@@ -2672,7 +5869,16 @@
           "objective": "Take leave of Sita",
           "prompt": "Bow",
           "target": "Sita",
-          "anim": "bow_down"
+          "anim": "bow_down",
+          "faces": {
+            "Sita": "sorrow"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.56",
+          "who": "Hanuman",
+          "anim": "idle"
         },
         {
           "type": "exit",
@@ -2682,19 +5888,57 @@
         {
           "type": "set",
           "ref": "5.56",
-          "environment": "ocean_sky"
+          "environment": "mountain"
         },
         {
           "type": "hold",
           "ref": "5.56",
           "objective": "Leap from Mount Arishta over the ocean",
           "prompt": "Hold to leap",
-          "seconds": 4
+          "seconds": 4,
+          "anim": "kneel",
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.56",
+          "who": "Hanuman",
+          "anim": "leap"
+        },
+        {
+          "type": "set",
+          "ref": "5.56",
+          "environment": "ocean_sky",
+          "props": [
+            {
+              "model": "mainaka_peak",
+              "at": [
+                0,
+                -14
+              ],
+              "face": 0,
+              "y": -14.5
+            }
+          ]
         },
         {
           "type": "narration",
           "ref": "5.57",
-          "text": "He crosses the sea like a ship on the sky, passing in and out of the clouds like the moon. He touches Mount Mainaka in greeting and flies on like an arrow from the string. When Mahendra comes into sight, he roars."
+          "text": "He crosses the sea like a ship on the sky, passing in and out of the clouds like the moon. He touches Mount Mainaka in greeting and flies on like an arrow from the string. When Mahendra comes into sight, he roars.",
+          "look": [
+            "Hanuman"
+          ],
+          "faces": {
+            "Hanuman": "joy"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.57",
+          "who": "Hanuman",
+          "anim": "roar"
         },
         {
           "type": "set",
@@ -2708,8 +5952,8 @@
             "id": "Jambavan",
             "model": "Jambavan",
             "at": [
-              -3,
-              -4
+              -1.4,
+              -11
             ],
             "face": 0
           }
@@ -2721,17 +5965,79 @@
             "id": "Angada",
             "model": "Angada",
             "at": [
-              3,
-              -4
+              1.4,
+              -11
             ],
             "face": 0
           }
         },
         {
+          "type": "enter",
+          "ref": "5.57",
+          "actor": {
+            "id": "Vanara1",
+            "model": "VanaraFighter",
+            "at": [
+              -3.6,
+              -12
+            ],
+            "face": 15,
+            "name": "Vanara"
+          },
+          "faces": {
+            "Vanara1": "joy"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "5.57",
+          "actor": {
+            "id": "Vanara2",
+            "model": "VanaraThrower",
+            "at": [
+              3.6,
+              -12
+            ],
+            "face": -15,
+            "name": "Vanara"
+          },
+          "faces": {
+            "Vanara2": "joy"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.57",
+          "who": "Jambavan",
+          "to": "Angada"
+        },
+        {
+          "type": "turn",
+          "ref": "5.57",
+          "who": "Angada",
+          "to": "Jambavan"
+        },
+        {
           "type": "say",
           "ref": "5.57",
           "who": "Jambavan",
-          "text": "Hanuman has succeeded in every way. There is no doubt of it. He would not roar like that if his task were undone."
+          "text": "Hanuman has succeeded in every way. There is no doubt of it. He would not roar like that if his task were undone.",
+          "faces": {
+            "Angada": "joy",
+            "Jambavan": "joy"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.57",
+          "who": "Jambavan",
+          "to": "Hanuman"
+        },
+        {
+          "type": "turn",
+          "ref": "5.57",
+          "who": "Angada",
+          "to": "Hanuman"
         },
         {
           "type": "act",
@@ -2739,24 +6045,62 @@
           "objective": "Honour the elders first",
           "prompt": "Bow to Jambavan and Angada",
           "target": "Jambavan",
-          "anim": "bow_down"
+          "anim": "bow_down",
+          "faces": {
+            "Jambavan": "joy",
+            "Hanuman": "joy"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.57",
+          "who": "Hanuman",
+          "anim": "idle"
         },
         {
           "type": "say",
           "ref": "5.57",
           "who": "Hanuman",
-          "text": "I have seen Janaka's daughter. She is in the Ashoka grove, guarded by fearful rakshasis. She wears a single braid, worn thin with fasting, and longs for the sight of Rama."
+          "text": "I have seen Janaka's daughter. She is in the Ashoka grove, guarded by fearful rakshasis. She is worn thin with fasting, wears a single braid, and longs for the sight of Rama.",
+          "faces": {
+            "Angada": "surprise",
+            "Jambavan": "sorrow"
+          }
         },
         {
           "type": "say",
           "ref": "5.57",
           "who": "Angada",
-          "text": "No one is your equal in strength and courage, for you leapt the wide ocean and came back. What devotion to your lord! By good fortune you have seen Sita, and Rama will be freed from his grief."
+          "text": "No one is your equal in strength and courage, for you leapt the wide ocean and came back. What devotion to your lord! By good fortune you have seen Sita, and Rama will be freed from his grief.",
+          "faces": {
+            "Hanuman": "joy",
+            "Jambavan": "joy"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.60",
+          "who": "Angada",
+          "to": "Jambavan"
+        },
+        {
+          "type": "turn",
+          "ref": "5.60",
+          "who": "Jambavan",
+          "to": "Angada"
         },
         {
           "type": "narration",
           "ref": "5.60",
-          "text": "Angada thinks it wrong to go to Rama without Sita, and would bring her back themselves. Jambavan answers that the thought is not beyond them, but they must look to what Rama himself intends."
+          "text": "Angada thinks it wrong to go to Rama without Sita, and would have the vanaras bring her back themselves. Jambavan answers that the deed is not beyond them, but they must look to what Rama himself intends.",
+          "look": [
+            "Angada",
+            "Jambavan"
+          ],
+          "faces": {
+            "Angada": "resolve",
+            "Jambavan": "calm"
+          }
         },
         {
           "type": "set",
@@ -2764,9 +6108,92 @@
           "environment": "forest"
         },
         {
+          "type": "enter",
+          "ref": "5.62",
+          "actor": {
+            "id": "Dadhimukha",
+            "model": "Dadhimukha",
+            "at": [
+              8,
+              -5
+            ],
+            "face": -130,
+            "name": "Dadhimukha"
+          },
+          "faces": {
+            "Dadhimukha": "anger",
+            "Angada": "anger",
+            "Vanara1": "joy",
+            "Vanara2": "joy"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.62",
+          "who": "Dadhimukha",
+          "to": [
+            2.7,
+            -10
+          ],
+          "speed": 4
+        },
+        {
+          "type": "turn",
+          "ref": "5.62",
+          "who": "Angada",
+          "to": "Dadhimukha"
+        },
+        {
+          "type": "anim",
+          "ref": "5.62",
+          "who": "Angada",
+          "anim": "throw"
+        },
+        {
+          "type": "anim",
+          "ref": "5.62",
+          "who": "Dadhimukha",
+          "anim": "fall",
+          "faces": {
+            "Dadhimukha": "pain"
+          }
+        },
+        {
           "type": "narration",
           "ref": "5.62",
-          "text": "At Madhuvana, Sugriva's cherished honey grove, Hanuman and Angada give them leave to drink. The joyful vanaras drive off the guards. Dadhimukha, the keeper, comes at them with a tree, and Angada, flushed with honey, throws him down. He goes to complain to the king."
+          "text": "At Madhuvana, Sugriva's cherished honey grove, Hanuman and Angada give the joyful vanaras leave to drink, and they drive off the guards. Dadhimukha, the keeper, comes with a tree, and Angada, flushed with honey, throws him down. The keeper goes off to complain to the king.",
+          "look": [
+            "Angada",
+            "Dadhimukha",
+            "Vanara2"
+          ],
+          "faces": {
+            "Hanuman": "joy"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.62",
+          "who": "Dadhimukha",
+          "anim": "idle",
+          "faces": {
+            "Dadhimukha": "sorrow"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.62",
+          "who": "Dadhimukha",
+          "to": [
+            11,
+            -3
+          ],
+          "speed": 4
+        },
+        {
+          "type": "exit",
+          "ref": "5.62",
+          "who": "Dadhimukha"
         },
         {
           "type": "enter",
@@ -2775,24 +6202,61 @@
             "id": "Dadhimukha",
             "model": "Dadhimukha",
             "at": [
-              0,
-              -6
+              9,
+              -4
             ],
-            "face": 0,
+            "face": -130,
             "name": "Dadhimukha"
+          },
+          "faces": {
+            "Dadhimukha": "calm"
           }
+        },
+        {
+          "type": "move",
+          "ref": "5.64",
+          "who": "Dadhimukha",
+          "to": [
+            2.9,
+            -9.6
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.64",
+          "who": "Dadhimukha",
+          "to": "Angada"
+        },
+        {
+          "type": "turn",
+          "ref": "5.64",
+          "who": "Angada",
+          "to": "Dadhimukha"
         },
         {
           "type": "say",
           "ref": "5.64",
           "who": "Dadhimukha",
-          "text": "Prince, forgive the guards who hindered you in ignorance. When I told your uncle of this, he was not angry but pleased. He says: send them all to me at once."
+          "text": "Prince, forgive the guards who hindered you in ignorance. When I told your uncle of this, he was not angry but pleased. He says: send them all to me at once.",
+          "faces": {
+            "Angada": "joy"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.64",
+          "who": "Angada",
+          "to": "Hanuman"
         },
         {
           "type": "say",
           "ref": "5.64",
           "who": "Angada",
-          "text": "Then we should not linger, for our work is done. Yet I will not command you who have achieved it, though I am the prince. Tell me what is right and I shall do it."
+          "text": "Then we should not linger, for our work is done. Yet I will not command you who have achieved it, though I am the prince. Tell me what is right and I shall do it.",
+          "faces": {
+            "Hanuman": "joy",
+            "Jambavan": "joy"
+          }
         },
         {
           "type": "act",
@@ -2841,34 +6305,80 @@
             -3
           ],
           "face": 0,
-          "name": "Rama"
+          "name": "Rama",
+          "back": "rama_bow"
         },
         {
           "id": "Lakshmana",
           "model": "LakshmanaForest",
           "at": [
-            3,
-            -4
+            1.9,
+            -3.7
           ],
-          "face": -15,
-          "name": "Lakshmana"
+          "face": -20,
+          "name": "Lakshmana",
+          "back": "lakshmana_bow"
         },
         {
           "id": "Sugriva",
           "model": "Sugriva",
           "at": [
-            -3,
-            -4
+            -2,
+            -3.7
           ],
-          "face": 15
+          "face": 71
         }
       ],
       "beats": [
         {
+          "type": "turn",
+          "ref": "5.64",
+          "who": "Rama",
+          "to": "Sugriva",
+          "faces": {
+            "Rama": "sorrow",
+            "Lakshmana": "sorrow",
+            "Sugriva": "joy",
+            "Hanuman": "joy",
+            "Angada": "joy"
+          }
+        },
+        {
           "type": "say",
           "ref": "5.64",
           "who": "Sugriva",
-          "text": "Take comfort, Rama. Sita has been seen. They would not have dared to touch my forefathers' honey grove if they had failed. And no one but Hanuman can have done this."
+          "text": "Take comfort, Rama. Sita has been seen. They would not have dared to touch my forefathers' honey grove if they had failed. And no one but Hanuman can have done this.",
+          "faces": {
+            "Lakshmana": "joy"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "5.64",
+          "who": "Angada",
+          "to": [
+            -3.8,
+            3
+          ],
+          "wait": false
+        },
+        {
+          "type": "turn",
+          "ref": "5.64",
+          "who": "Rama",
+          "to": [
+            0,
+            12
+          ]
+        },
+        {
+          "type": "turn",
+          "ref": "5.64",
+          "who": "Sugriva",
+          "to": [
+            0,
+            12
+          ]
         },
         {
           "type": "goto",
@@ -2877,7 +6387,11 @@
             0,
             1
           ],
-          "objective": "Go before Rama"
+          "objective": "Go before Rama",
+          "faces": {
+            "Sugriva": "joy",
+            "Rama": "surprise"
+          }
         },
         {
           "type": "act",
@@ -2891,18 +6405,42 @@
           "type": "say",
           "ref": "5.64",
           "who": "Hanuman",
-          "text": "The lady has been seen. She is constant in her devotion to you, and she is unharmed."
+          "to": "Rama",
+          "text": "The lady has been seen. She is constant in her devotion to you, and she is unharmed.",
+          "faces": {
+            "Rama": "joy",
+            "Lakshmana": "joy"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.64",
+          "who": "Hanuman",
+          "anim": "idle"
         },
         {
           "type": "narration",
           "ref": "5.64",
-          "text": "The words are like nectar to Rama and Lakshmana. Rama looks at Hanuman with joy and deep regard."
+          "text": "The words are like nectar to Rama and Lakshmana. Rama looks at Hanuman with joy and deep regard.",
+          "look": [
+            "Rama",
+            "Lakshmana",
+            "Hanuman"
+          ],
+          "faces": {
+            "Rama": "joy",
+            "Lakshmana": "joy",
+            "Hanuman": "joy"
+          }
         },
         {
           "type": "say",
           "ref": "5.65",
           "who": "Rama",
-          "text": "Where is Sita? How does she feel toward me? Tell me everything about her."
+          "text": "Where is Sita? How does she feel toward me? Tell me everything about her.",
+          "faces": {
+            "Hanuman": "calm"
+          }
         },
         {
           "type": "act",
@@ -2912,22 +6450,45 @@
           "anim": "pray"
         },
         {
-          "type": "say",
+          "type": "anim",
           "ref": "5.65",
           "who": "Hanuman",
-          "text": "I crossed a hundred yojanas of sea. In Ravana's grove in Lanka I saw her under a tree, among rakshasis who threaten her. She lies on the bare ground, wears a single braid, and thinks only of you."
+          "anim": "idle"
+        },
+        {
+          "type": "turn",
+          "ref": "5.65",
+          "who": "Hanuman",
+          "to": "Rama"
         },
         {
           "type": "say",
           "ref": "5.65",
           "who": "Hanuman",
-          "text": "She trusted me when I had told her of your house. For a token she bids you remember the crow at Chitrakuta, and the red mineral with which you once painted a mark on her cheek."
+          "text": "I crossed a hundred yojanas of sea. In Ravana's grove in Lanka I saw her under a tree, among rakshasis who threaten her. She lies on the bare ground, wears a single braid, and thinks only of you.",
+          "faces": {
+            "Rama": "sorrow",
+            "Lakshmana": "sorrow"
+          }
         },
         {
           "type": "say",
           "ref": "5.65",
           "who": "Hanuman",
-          "text": "These are her words: I shall live one month more. In the power of the rakshasas, I shall not live beyond that. And she sends you this jewel, which she has guarded with care."
+          "text": "She trusted me when I had told her of your house. For a token she bids you remember the crow at Chitrakuta, and the red mineral with which you once painted a mark on her cheek.",
+          "faces": {
+            "Rama": "love"
+          }
+        },
+        {
+          "type": "say",
+          "ref": "5.65",
+          "who": "Hanuman",
+          "text": "These are her words: I shall live one month more. In the power of the rakshasas, I shall not live beyond that. And she sends you this jewel, which she has guarded with care.",
+          "faces": {
+            "Rama": "sorrow",
+            "Sugriva": "sorrow"
+          }
         },
         {
           "type": "act",
@@ -2941,12 +6502,46 @@
           "type": "anim",
           "ref": "5.66",
           "who": "Rama",
-          "anim": "grieve"
+          "anim": "grieve",
+          "faces": {
+            "Rama": "weep",
+            "Lakshmana": "weep"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "5.66",
+          "who": "Hanuman",
+          "anim": "idle"
+        },
+        {
+          "type": "move",
+          "ref": "5.66",
+          "who": "Lakshmana",
+          "to": [
+            1.2,
+            -3.2
+          ],
+          "speed": 1.3
+        },
+        {
+          "type": "turn",
+          "ref": "5.66",
+          "who": "Lakshmana",
+          "to": "Rama"
         },
         {
           "type": "narration",
           "ref": "5.66",
-          "text": "Rama presses the jewel to his heart and weeps, with Lakshmana beside him."
+          "text": "Rama presses the jewel to his heart and weeps, with Lakshmana beside him.",
+          "look": [
+            "Rama",
+            "Lakshmana"
+          ],
+          "faces": {
+            "Hanuman": "sorrow",
+            "Angada": "sorrow"
+          }
         },
         {
           "type": "say",
@@ -2955,15 +6550,43 @@
           "text": "My heart melts at the sight of it, as a loving cow's milk flows for her calf. Janaka gave Sita this jewel at our wedding, and Indra had given it to him. Seeing it, I seem to see my father, and Janaka, and Sita herself."
         },
         {
+          "type": "anim",
+          "ref": "5.66",
+          "who": "Rama",
+          "anim": "idle",
+          "faces": {
+            "Rama": "resolve"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "5.66",
+          "who": "Rama",
+          "to": "Hanuman"
+        },
+        {
           "type": "say",
           "ref": "5.66",
           "who": "Rama",
-          "text": "Tell me again what she said, as one gives water to the thirsty. Take me to the place where she was seen. Now that I know, I cannot stay even a moment."
+          "text": "Tell me again what she said, as one gives water to the thirsty. Take me to the place where she was seen. Now that I know, I cannot stay even a moment.",
+          "faces": {
+            "Hanuman": "love",
+            "Lakshmana": "resolve"
+          }
         },
         {
           "type": "narration",
           "ref": "5.68",
-          "text": "Hanuman tells him the rest: her doubt that any host could cross the sea, her wish that Rama himself should win her back, and how she found peace when he promised that Rama and Lakshmana would soon stand at the gates of Lanka."
+          "text": "Hanuman tells him the rest: her doubt that any host could cross the sea, her wish that Rama himself should win her back, and how she found peace when he promised that Rama and Lakshmana would soon stand at the gates of Lanka.",
+          "look": [
+            "Hanuman",
+            "Rama",
+            "Lakshmana"
+          ],
+          "faces": {
+            "Rama": "love",
+            "Hanuman": "resolve"
+          }
         }
       ]
     }

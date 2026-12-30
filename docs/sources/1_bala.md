@@ -29,7 +29,7 @@ Text read: Valmiki Ramayana with English translation at valmikiramayan.net (vulg
 - **Ganga.** Told by Vishvamitra on the road. The player acts Bhagiratha inside the tale. Bharata's model stands in.
 - **The bow.** Sita is not present and there is no contest of assembled kings: earlier suitors had come and failed (66). 2.118 says the bow came from Varuna, while 1.66 traces it from Shiva through Devarata. Each scene follows its own sarga.
 - **The weddings.** Mandavi and Shrutakirti use Urmila's model. Janaka's words to the three younger brothers are gathered into one speech.
-- **Parashurama.** There is no combat in the text, so there is no fight. The page read gives a count for his campaigns against the kshatriyas that differs from the familiar thrice seven, so the script says "again and again". The passing of the bow to Varuna (77) is unread and left out. His weapon in play is Rama's bow mesh.
+- **Parashurama.** There is no combat in the text, so there is no fight. The page read gives a count for his campaigns against the kshatriyas that differs from the familiar thrice seven, so the script says "again and again". Sarga 77 read (prose page): Rama gives the bow into Varuna's hand, tells his father that Parashurama has gone, and Dasharatha embraces him. His weapon in play is Rama's bow mesh.
 
 ## Corrections after the second reading
 
