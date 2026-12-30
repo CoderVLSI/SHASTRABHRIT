@@ -41,7 +41,7 @@ def record(job):
         try:
             data = urllib.request.urlopen(req, timeout=60).read(); break
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 5: return f"{who}: HTTP {e.code} {e.read()[:200]}"
+            if e.code not in (409, 429) or attempt == 5: return f"{who}: HTTP {e.code} {e.read()[:200]}"
             time.sleep(2 ** attempt)
     dest = path_for(who, text)
     with open(dest + ".tmp", "wb") as f: f.write(data)
