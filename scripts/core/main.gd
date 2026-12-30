@@ -487,7 +487,11 @@ func _wide_shot() -> void:
 	var spread := 5.0
 	for actor: Actor in cast.values():
 		spread = maxf(spread, _flat_distance(actor.global_position, centre) + 4.0)
-	spread = minf(spread, 14.0)
+	# A giant needs room: stand far enough back to see over a man's head and up to his.
+	var tallest := 1.8
+	for actor: Actor in cast.values():
+		tallest = maxf(tallest, actor.height)
+	spread = maxf(minf(spread, 14.0), minf(tallest * 2.2, 20.0))
 	var ahead := centre - player.global_position
 	ahead.y = 0.0
 	if ahead.length() < 0.5:
@@ -495,14 +499,14 @@ func _wide_shot() -> void:
 	# Try a ring of angles, the preferred one first, and keep the one with the clearest view.
 	var best := Vector3.ZERO
 	var least := INF
-	for turn: float in [0.38, -0.38, 0.6, -0.6, 0.2, -0.2, 0.85, -0.85]:
+	for turn: float in [0.38, -0.38, 0.6, -0.6, 0.2, -0.2, 0.8, -0.8, 1.0, 0.0]:
 		var side := ahead.normalized().rotated(Vector3.UP, PI * turn)
 		var from := centre + side * spread + Vector3.UP * (1.8 + spread * 0.12)
 		var cost := _blocked(from, centre) + absf(turn) * 0.1
 		if cost < least:
 			least = cost
 			best = from
-	_aim_lens(best, centre + Vector3.UP * 1.1)
+	_aim_lens(best, centre + Vector3.UP * minf(tallest * 0.6, 3.5))
 
 
 ## How much stands close in front of a camera at `from` that looks at `at`.
@@ -513,11 +517,30 @@ func _blocked(from: Vector3, at: Vector3) -> float:
 	var line := Vector2(at.x - from.x, at.z - from.z)
 	var cost := 0.0
 	for thing in things:
-		var reach := 0.9 if thing is Actor else 3.0
+		var reach := 3.0
+		if thing is Actor:
+			reach = 0.5 * maxf(1.8, (thing as Actor).height)
 		var offset := Vector2(thing.global_position.x - from.x, thing.global_position.z - from.z)
 		var along := offset.dot(line.normalized())
 		if along > -reach and along < line.length() * 0.55 and absf(offset.cross(line.normalized())) < reach + along * 0.25:
 			cost += 1.0
+	for actor: Actor in cast.values():
+		var toward := Vector2(actor.global_position.x - from.x, actor.global_position.z - from.z)
+		# Everyone should be in the picture, and a giant should not turn his back on it.
+		if absf(line.angle_to(toward)) > deg_to_rad(32):
+			cost += 0.5
+		if actor.height > 3.0 and Vector2(actor.global_basis.z.x, actor.global_basis.z.z).dot(toward) > 0.0:
+			cost += 0.8
+	# Trunks, pillars and walls: look from the lens to the middle of the group.
+	var ray := PhysicsRayQueryParameters3D.create(from, at + Vector3.UP * 1.5)
+	ray.collide_with_areas = false
+	for actor: Actor in cast.values():
+		if actor is CollisionObject3D:
+			ray.exclude += [(actor as CollisionObject3D).get_rid()]
+	if player is CollisionObject3D:
+		ray.exclude += [(player as CollisionObject3D).get_rid()]
+	if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+		cost += 1.0
 	return cost
 
 
