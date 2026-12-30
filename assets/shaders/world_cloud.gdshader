@@ -31,7 +31,7 @@ void fragment() {
 		float n2 = fbm3(vec3(wp.xz * 0.16 + sun_dir.xz * 0.12 + vec2(0.0, drift * TIME * 0.05), TIME * 0.03));
 		ALBEDO = mix(shade, lit, clamp(0.55 + (n - n2) * 5.0, 0.0, 1.0));
 		float body = smoothstep(0.3, 0.68, n);
-		ALPHA = opacity * mix(0.3, 1.0, body) * smoothstep(38.0, 27.0, r + (n - 0.5) * 14.0);
+		ALPHA = opacity * mix(0.06, 1.0, body) * smoothstep(38.0, 27.0, r + (n - 0.5) * 14.0);
 	} else {
 		vec3 n = normalize(wn);
 		float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);

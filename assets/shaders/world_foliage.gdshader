@@ -7,6 +7,7 @@ uniform float wind = 0.35;
 uniform float wet = 0.0;
 
 varying float height;
+varying vec3 canopy_normal;
 
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -15,13 +16,13 @@ void vertex() {
 	vec3 local = (inverse(mat3(MODEL_MATRIX)) * sway);
 	VERTEX += local * UV2.x * wind;
 	height = w.y;
+	canopy_normal = MODELVIEW_NORMAL_MATRIX * NORMAL;
 }
 
 void fragment() {
-	if (!FRONT_FACING) {
-		NORMAL = -NORMAL; // Leaves carry the canopy's normal on both sides.
-	}
-	vec3 albedo = to_linear(COLOR.rgb) * (0.6 + 0.4 * smoothstep(-0.05, 0.9, height));
+	NORMAL = normalize(canopy_normal); // Both sides of a leaf carry the canopy's normal.
+	// Gentler than true sRGB: leaves pass light and look dull without the lift.
+	vec3 albedo = pow(COLOR.rgb, vec3(1.75)) * (0.8 + 0.2 * smoothstep(-0.05, 0.6, height));
 	ALBEDO = albedo * (1.0 - 0.2 * wet);
 	ROUGHNESS = 0.9;
 	BACKLIGHT = albedo * 0.45;

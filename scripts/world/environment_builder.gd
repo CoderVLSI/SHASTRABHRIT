@@ -108,10 +108,6 @@ func _cloud_deck(stage: WorldStage, opacity: float) -> void:
 	mat.set_shader_parameter("deck", true)
 	mat.set_shader_parameter("opacity", opacity)
 	mat.set_shader_parameter("drift", 9.0)
-	var t: Array = WorldLight.TIMES[time]
-	mat.set_shader_parameter("lit", t[7])
-	mat.set_shader_parameter("shade", (t[8] as Color).lerp(t[1], 0.35))
-	mat.set_shader_parameter("sun_dir", WorldLight.light_direction(time))
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(84.0, 84.0)
 	for layer in 2:

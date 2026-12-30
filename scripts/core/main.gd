@@ -357,8 +357,9 @@ func _play_fight(beat: Dictionary, run: int) -> void:
 	var lead := player.id
 	for id: String in cast:
 		var spec: Dictionary = (specs[id] as Dictionary).duplicate()
-		var at := (cast[id] as Actor).global_position
-		spec["at"] = [at.x, at.z]
+		var standing := cast[id] as Actor
+		spec["at"] = [standing.global_position.x, standing.global_position.z]
+		spec["fallen"] = standing.hp <= 0.0
 		snapshot.append(spec)
 	while run == _run:
 		hud.set_objective(beat["objective"])
@@ -384,6 +385,10 @@ func _play_fight(beat: Dictionary, run: int) -> void:
 		hud.fight_ui(false)
 		hud.hide_line()
 		if outcome[0] == "won":
+			# Enemies who first appeared in this fight stay on stage for later beats.
+			for enemy: Dictionary in beat["enemies"]:
+				if cast.has(enemy["id"]) and not specs.has(enemy["id"]):
+					specs[enemy["id"]] = enemy
 			break
 		await hud.title_card("", "The text does not end here", "Try again", _time(2.5))
 		if run != _run:
@@ -391,6 +396,8 @@ func _play_fight(beat: Dictionary, run: int) -> void:
 		_clear_stage()
 		for spec in snapshot:
 			_spawn(spec)
+			if spec["fallen"]:
+				(cast[spec["id"]] as Actor).play("fall")
 		_take_control(cast[lead])
 	if beat.has("finisher") and run == _run:
 		var finisher: Dictionary = beat["finisher"]

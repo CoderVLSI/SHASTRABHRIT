@@ -258,13 +258,13 @@ func leaves(center: Vector3, radius: Vector3, count: int, leaf: float, dark: Col
 		var lift := dir * leaf * 0.22
 		if rng.randf() < bloom_share * clampf(0.7 + dir.y, 0.2, 1.5):
 			color = bloom.lerp(Color.WHITE, rng.randf() * 0.18)
-			t *= 0.8
-			b *= 1.3
+			t *= 0.62
+			b *= 1.15
 		else:
 			color = dark.lerp(light, clampf(0.5 + 0.42 * dir.y + rng.randf_range(-0.22, 0.22), 0.0, 1.0))
 		tri(p - t, p + b + lift, p + t, n, n, n)
 		tri(p - t, p - b + lift, p + t, n, n, n)
-	color = dark.darkened(0.25)
+	color = dark.lerp(light, 0.22)
 	extra = Vector2(sway * 0.6, 0.0)
 	blob(center, radius * 0.8, rng, 0.08, false, 4, 7)
 

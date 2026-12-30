@@ -55,7 +55,7 @@ void fragment() {
 	vec3 c = mix(shallow, deep, depth);
 	vec3 view = normalize((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz);
 	float fres = pow(1.0 - clamp(dot(view, n), 0.0, 1.0), 4.0);
-	c = mix(c, sky_tint, clamp(fres * 0.85 + 0.05, 0.0, 0.8));
+	c = mix(c, sky_tint, clamp(fres * 0.7 + 0.04, 0.0, 0.58));
 	float foam = smoothstep(0.55, 0.2, abs(d - 0.45)) * smoothstep(0.25, 0.7, noise3(vec3(p * 1.7, TIME * 0.4)) + surf * 0.6);
 	foam += surf * smoothstep(0.93, 1.0, sin(d * 0.9 - TIME * 0.9 + wob)) * smoothstep(9.0, 1.0, d) * smoothstep(0.35, 0.7, noise3(vec3(p * 1.1, TIME * 0.3)));
 	foam += swell * detail * smoothstep(1.02, 1.3, h) * 0.5;

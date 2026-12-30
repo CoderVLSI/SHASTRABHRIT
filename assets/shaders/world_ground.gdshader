@@ -63,11 +63,18 @@ void fragment() {
 			c += 0.05 * mid;
 		}
 	} else {
-		float worn = 1.0 - smoothstep(clearing * 0.45, clearing * 1.35, r + (mid - 0.5) * 12.0);
+		float worn = 1.0 - smoothstep(clearing * 0.35, clearing * 1.0, r + (mid - 0.5) * 14.0);
 		c = mix(color_a, color_b, smoothstep(0.38, 0.66, broad));
 		c = mix(c, color_c, worn * 0.85);
 		c *= 0.8 + 0.4 * mid;
-		c *= mix(1.0, 0.86 + 0.28 * fine, near);
+		float crisp = noise3(vec3(p * 17.0, 4.0));
+		c *= mix(1.0, 0.80 + 0.22 * fine + 0.18 * crisp, near);
+		// Scattered pebbles and leaf litter.
+		vec2 grain = p * 2.3;
+		vec3 id = vec3(floor(grain), 6.0);
+		vec2 spot = fract(grain) - 0.5 - 0.3 * vec2(hash31(id) - 0.5, hash31(id + 3.0) - 0.5);
+		float chip = step(0.72, hash31(id + 9.0)) * smoothstep(0.13, 0.09, length(spot * vec2(1.0, 1.5)));
+		c = mix(c, mix(color_b * 0.62, color_c * 1.12, hash31(id + 5.0)), chip * near * 0.75);
 		if (style == 3) {
 			float ripple = sin((p.y + mid * 3.0) * 3.2 + p.x * 0.5);
 			c *= 1.0 + 0.05 * ripple * near;
@@ -93,6 +100,7 @@ void fragment() {
 		c = mix(c, c * vec3(0.55, 0.52, 0.48), damp_edge);
 		rough = mix(rough, 0.5, damp_edge);
 	}
+	c *= (style == 2 || style == 4) ? 0.74 : 0.78;
 	c *= 1.0 - 0.25 * wet;
 	float puddle = wet * smoothstep(0.56, 0.68, mid);
 	ALBEDO = c * (1.0 - 0.35 * puddle);

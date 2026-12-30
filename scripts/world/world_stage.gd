@@ -25,6 +25,12 @@ var strip := 0.0
 var vista := Vector2(0.0, -1.0)
 var vista_half := 0.0
 
+## Marks beyond the clear radius where data/kandas stands or sends someone; scatter leaves them open.
+const STORY_SPOTS: Array[Vector2] = [
+	Vector2(0, 16), Vector2(0, -20), Vector2(2.5, 12.5), Vector2(5, 13), Vector2(-9, 9), Vector2(-7, 11), Vector2(8, 9), Vector2(4, 14),
+	Vector2(0, 18), Vector2(3, 19), Vector2(11, 9), Vector2(16, 14), Vector2(-8, -24), Vector2(-8, -22), Vector2(6, -16), Vector2(10, 14),
+	Vector2(0, -14), Vector2(14, 14), Vector2(10, 16), Vector2(16, 8), Vector2(14, 5), Vector2(12, 12), Vector2(9, -9), Vector2(19, -20)]
+
 var _placed: Dictionary[String, Array] = {}
 var _taken: Array[Vector3] = []
 
@@ -116,6 +122,9 @@ func scatter(keys: Array[String], count: int, near: float, far: float, gap: floa
 
 
 func _is_free(p: Vector2, gap: float) -> bool:
+	for spot in STORY_SPOTS:
+		if spot.distance_squared_to(p) < 9.0:
+			return false
 	for t in _taken:
 		if Vector2(t.x, t.y).distance_squared_to(p) < pow(gap * 0.5 + t.z, 2.0):
 			return false

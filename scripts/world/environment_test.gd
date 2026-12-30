@@ -1,6 +1,6 @@
 extends Node3D
 ## Development viewer. Left/Right change place, T time, Y weather, drag to orbit, wheel to zoom.
-## Shots: godot --path . scenes/dev/environment_test.tscn -- --shots=<dir> [--env=a,b] [--time=day] [--weather=clear] [--yaw=0] [--from=x,y,z]
+## Shots: godot --path . scenes/dev/environment_test.tscn -- --shots=<dir> [--env=a,b] [--time=day] [--weather=clear] [--yaw=0] [--from=x,y,z --look=x,y,z]
 
 const WEATHERS: Array[String] = ["clear", "dust", "rain", "storm", "mist"]
 
@@ -60,6 +60,9 @@ func _shoot(args: Dictionary) -> void:
 				builder.build(id, t, w)
 				var took := (Time.get_ticks_usec() - began) / 1000.0
 				_frame()
+				if args.has("from"):
+					camera.position = _vector(args["from"])
+					camera.look_at(_vector(args.get("look", "0,1.5,0")))
 				for i in 4:
 					await get_tree().process_frame
 				await RenderingServer.frame_post_draw
@@ -67,6 +70,11 @@ func _shoot(args: Dictionary) -> void:
 				var draws := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
 				print("%s %s %s: %d ms, %d primitives, %d draws in frame" % [id, t, w, took, triangles, draws])
 				get_viewport().get_texture().get_image().save_png("%s/%s_%s_%s.png" % [args["shots"], id, t, w])
+
+
+func _vector(text: String) -> Vector3:
+	var n := text.split_floats(",")
+	return Vector3(n[0], n[1], n[2])
 
 
 func _frame() -> void:

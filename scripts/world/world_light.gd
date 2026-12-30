@@ -4,9 +4,9 @@ extends RefCounted
 
 # top, horizon, light colour, light energy, light direction, ambient colour, ambient energy, cloud lit, cloud shade
 const TIMES: Dictionary[String, Array] = {
-	"dawn": [Color(0.30, 0.46, 0.74), Color(0.98, 0.70, 0.52), Color(1.0, 0.78, 0.58), 1.15, Vector3(0.78, 0.36, 0.42), Color(0.74, 0.68, 0.76), 0.62, Color(1.0, 0.82, 0.70), Color(0.62, 0.55, 0.68)],
-	"day": [Color(0.13, 0.38, 0.78), Color(0.66, 0.83, 0.94), Color(1.0, 0.95, 0.85), 1.3, Vector3(0.45, 0.78, 0.50), Color(0.72, 0.81, 0.94), 0.60, Color(1.0, 0.99, 0.97), Color(0.70, 0.78, 0.88)],
-	"dusk": [Color(0.22, 0.21, 0.48), Color(0.98, 0.50, 0.26), Color(1.0, 0.60, 0.34), 1.1, Vector3(-0.86, 0.30, 0.16), Color(0.66, 0.54, 0.66), 0.62, Color(1.0, 0.62, 0.42), Color(0.44, 0.30, 0.46)],
+	"dawn": [Color(0.30, 0.46, 0.74), Color(0.98, 0.70, 0.52), Color(1.0, 0.78, 0.58), 1.15, Vector3(0.78, 0.36, 0.42), Color(0.74, 0.68, 0.76), 0.50, Color(1.0, 0.82, 0.70), Color(0.62, 0.55, 0.68)],
+	"day": [Color(0.13, 0.38, 0.78), Color(0.66, 0.83, 0.94), Color(1.0, 0.95, 0.85), 1.12, Vector3(0.45, 0.78, 0.50), Color(0.72, 0.81, 0.94), 0.46, Color(1.0, 0.99, 0.97), Color(0.70, 0.78, 0.88)],
+	"dusk": [Color(0.22, 0.21, 0.48), Color(0.95, 0.58, 0.42), Color(1.0, 0.76, 0.55), 1.05, Vector3(-0.86, 0.30, 0.16), Color(0.62, 0.60, 0.80), 0.66, Color(1.0, 0.62, 0.42), Color(0.44, 0.30, 0.46)],
 	"night": [Color(0.030, 0.055, 0.17), Color(0.12, 0.19, 0.37), Color(0.62, 0.74, 1.0), 0.52, Vector3(-0.42, 0.66, 0.40), Color(0.34, 0.44, 0.74), 0.62, Color(0.30, 0.38, 0.58), Color(0.10, 0.14, 0.27)],
 }
 
@@ -77,18 +77,25 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 			fog = fog * 1.5 + 0.0105
 			cover = 0.5
 			halo *= 0.6
+	if night and weather in ["rain", "storm"]:
+		ambient_energy *= 1.35
 	var tint: Color = look.get("tone", Color.WHITE)
 	var shade: float = look.get("shade", 1.0)
 	ambient *= tint
 	horizon = horizon.lerp(horizon * tint, 0.8)
 	energy *= shade
+	if night or time == "dusk":
+		# A fight has to stay legible in low light.
+		var lift: float = look.get("night_lift", 1.0)
+		energy *= lift if night else sqrt(lift)
+		ambient_energy *= lift if night else sqrt(lift)
 	var indoor: bool = look.get("indoor", false)
 	if indoor:
 		# Under a roof the lamps carry the scene and the sun only washes in.
 		tone = tone.lerp(Color(1.0, 0.86, 0.66), 0.45)
 		energy *= 0.5 if look.get("cave", false) else 0.62
 		ambient = ambient.lerp(Color(0.92, 0.76, 0.60), 0.42)
-		ambient_energy *= 0.82 if look.get("cave", false) else 0.95
+		ambient_energy *= 1.25 if look.get("cave", false) else 1.1
 		if night:
 			ambient_energy *= 1.25
 		fog = 0.0012 if weather != "mist" else 0.004
@@ -116,7 +123,7 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.12 if night else 1.0
-	env.tonemap_white = 1.6
+	env.tonemap_white = 3.2
 	env.glow_enabled = true
 	env.glow_intensity = 0.55
 	env.glow_strength = 0.9
@@ -132,6 +139,9 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 	env.adjustment_saturation = 1.12 * float(look.get("saturation", 1.0))
 	env.adjustment_contrast = 1.04
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		# This renderer grades a little flatter than Compatibility; bring the two together.
+		env.adjustment_saturation *= 1.16
+		env.adjustment_contrast = 1.12
 		env.ssao_enabled = true
 		env.ssao_radius = 1.4
 		env.ssao_intensity = 1.6
@@ -145,6 +155,7 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 	sun.light_color = tone
 	sun.light_energy = energy
 	sun.basis = Basis.looking_at(-dir, Vector3.UP)
+	sun.light_specular = 0.22
 	sun.shadow_enabled = true
 	sun.shadow_blur = 1.4
 	sun.shadow_opacity = 0.86
@@ -186,8 +197,16 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 				var base: Color = c if c is Color else (Color(0.25, 0.60, 0.58) if k == "shallow" else Color(0.04, 0.20, 0.34))
 				mat.set_shader_parameter(k, base.lerp(base * horizon, 0.35) * level)
 			if not look.get("cave", false):
-				mat.set_shader_parameter("sky_tint", horizon.lerp(top, 0.35))
+				mat.set_shader_parameter("sky_tint", horizon.lerp(top, 0.62))
 			mat.set_shader_parameter("foam_color", Color(0.95, 0.97, 0.96).lerp(horizon, 0.25) * (0.5 if night else 1.0))
+		elif child is MeshInstance3D and child.name.begins_with("CloudFloor"):
+			var deck := (child as MeshInstance3D).material_override as ShaderMaterial
+			for k: String in ["lit", "shade", "sun_dir"]:
+				deck.set_shader_parameter(k, stage.cloud.get_shader_parameter(k))
+		elif time == "night" and child is MultiMeshInstance3D and (child.name == "Waterfall" or child.name == "Spray"):
+			# Unshaded, so it has to be told that it is dark.
+			var fall := (child as MultiMeshInstance3D).material_override as ShaderMaterial
+			fall.set_shader_parameter("glow", 0.32)
 	_air(stage, look, time, weather, horizon)
 	return sun
 
@@ -200,8 +219,8 @@ static func _air(s: WorldStage, look: Dictionary, time: String, weather: String,
 		match weather:
 			"rain", "storm":
 				var storm := weather == "storm"
-				s.particles("Rain", 2600 if storm else 1500, {
-					"tint": Color(0.78, 0.86, 0.96, 0.34) * Color(dim, dim, dim, 1.0), "box": Vector3(64, 20, 64),
+				s.particles("Rain", 4200 if storm else 2800, {
+					"tint": Color(0.78, 0.86, 0.96, 0.46) * Color(dim, dim, dim, 1.0), "box": Vector3(64, 20, 64),
 					"velocity": Vector3(7.0, -27.0, 2.0) if storm else Vector3(1.4, -21.0, 0.4), "size": Vector2(0.02, 0.95 if storm else 0.7), "streak": true})
 				s.particles("Splash", 260, {"tint": Color(0.85, 0.92, 1.0, 0.30) * Color(dim, dim, dim, 1.0), "box": Vector3(56, 0.35, 56), "velocity": Vector3(0, 0.7, 0), "size": Vector2(0.11, 0.05), "grow": 1.0})
 			"dust":

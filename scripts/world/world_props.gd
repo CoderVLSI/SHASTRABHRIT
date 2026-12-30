@@ -6,7 +6,7 @@ const P := WorldMesh.Pattern
 
 const PLASTER := Color(0.90, 0.85, 0.74)
 const WHITE := Color(0.95, 0.94, 0.90)
-const GOLD := Color(0.93, 0.66, 0.20)
+const GOLD := Color(0.93, 0.70, 0.27)
 const TEAK := Color(0.42, 0.25, 0.14)
 const DARKWOOD := Color(0.28, 0.17, 0.10)
 const BAMBOO := Color(0.74, 0.60, 0.32)
@@ -25,6 +25,8 @@ const LAMPLIGHT := Color(1.0, 0.72, 0.32)
 var solid: ShaderMaterial
 var foliage: ShaderMaterial
 var flame: ShaderMaterial
+## Set while building the distant version of a prop.
+var _plain := false
 var _cache: Dictionary[String, ArrayMesh] = {}
 
 # dark, light, blossom, share of blossom, height, spread, trunk
@@ -108,7 +110,7 @@ func _tree(out: ArrayMesh, kind: String, variant: int, rng: RandomNumberGenerato
 	var h: float = d[4] * rng.randf_range(0.88, 1.14)
 	var spread: float = d[5]
 	var m := WorldMesh.new()
-	var trunk: Color = d[6]
+	var trunk: Color = (d[6] as Color).lightened(0.24)
 	var lean := Vector3(rng.randf_range(-0.5, 0.5), 0.0, rng.randf_range(-0.5, 0.5))
 	var girth := 0.045 * h * (1.3 if spread > 5.0 else 1.0)
 	var fork := h * (0.42 if kind != "sala" else 0.6)
@@ -133,7 +135,7 @@ func _tree(out: ArrayMesh, kind: String, variant: int, rng: RandomNumberGenerato
 	var canopy := top + Vector3.UP * h * 0.2
 	for c: Array in clusters:
 		var r: float = c[1]
-		m.leaves(c[0], Vector3(r, r * 0.72, r), 16 if far else int(34 + 20 * r), 0.95 if far else 0.42 + 0.03 * spread, d[0], d[1], d[2], d[3], rng, 0.16, canopy)
+		m.leaves(c[0], Vector3(r, r * 0.72, r), 18 if far else int(52 + 30 * r), 0.9 if far else 0.33 + 0.02 * spread, d[0], d[1], d[2], d[3], rng, 0.16, canopy)
 	m.commit(out, foliage)
 
 
@@ -571,6 +573,9 @@ func _opening(m: WorldMesh, p: Vector3, size: Vector2, trim: Color, rich: float,
 	m.box(Vector3(0, -0.06, 0), Vector3(size.x + 0.3, size.y + 0.2, 0.14))
 	m.paint(LAMPLIGHT.darkened(0.55), P.PLAIN, 0.0, 0.85)
 	m.box(Vector3(0, 0.02, 0.05), Vector3(size.x, size.y, 0.09))
+	if _plain:
+		m.xf = keep
+		return
 	m.paint(trim.darkened(0.15), P.PLAIN, rich)
 	for i in 3:
 		m.box(Vector3((i - 1) * size.x * 0.3, 0.02, 0.12), Vector3(0.05, size.y, 0.05))
@@ -588,6 +593,13 @@ func _house(out: ArrayMesh, variant: int, rng: RandomNumberGenerator) -> void:
 ## Lanka's houses stand white and close, golden at window and door (Sundara 2).
 func _mansion(out: ArrayMesh, variant: int, rng: RandomNumberGenerator) -> void:
 	_building(out, 3 + variant % 3, WHITE, GOLD, [GOLD, CORAL.darkened(0.1), GOLD][variant % 3], 1.0, rng)
+
+
+## The same mansion for the far terraces, without its window bars.
+func _tower(out: ArrayMesh, variant: int, rng: RandomNumberGenerator) -> void:
+	_plain = true
+	_mansion(out, variant, rng)
+	_plain = false
 
 
 func _wall(out: ArrayMesh, gold: bool) -> void:
@@ -608,13 +620,15 @@ func _wall(out: ArrayMesh, gold: bool) -> void:
 		var x := (i - 2) * 2.0
 		m.box(Vector3(x, 8.0, 0.9), Vector3(1.4, 0.7, 0.6))
 		m.box(Vector3(x, 8.7, 0.9), Vector3(0.8, 0.5, 0.6))
-		if gold:
+		if gold and not _plain:
 			_finial(m, Vector3(x, 9.2, 0.9), 0.6)
 	m.commit(out, solid)
 
 
-func _rampart(out: ArrayMesh, _variant: int, _rng: RandomNumberGenerator) -> void:
+func _rampart(out: ArrayMesh, variant: int, _rng: RandomNumberGenerator) -> void:
+	_plain = variant == 1
 	_wall(out, true)
+	_plain = false
 
 
 func _citywall(out: ArrayMesh, _variant: int, _rng: RandomNumberGenerator) -> void:
@@ -843,7 +857,7 @@ func _eagle_altar(out: ArrayMesh, _variant: int, rng: RandomNumberGenerator) -> 
 	for i in 70:
 		var x := rng.randf_range(-7.0, 7.0)
 		var z := rng.randf_range(-1.2, 1.2) + 0.4 - maxf(absf(x) - 2.7, 0.0) * 0.32
-		m.box(Vector3(x, 0.735, z), Vector3(0.18, 0.03, 0.12))
+		m.box(Vector3(x, 0.735, z), Vector3(0.30, 0.05, 0.20))
 	m.paint(Color(0.14, 0.09, 0.07))
 	m.box(Vector3(0, 0.72, 0), Vector3(1.9, 0.08, 1.9))
 	m.paint(Color(0.45, 0.30, 0.18), P.WOOD)
@@ -1272,13 +1286,13 @@ func _shed(out: ArrayMesh, _variant: int, _rng: RandomNumberGenerator) -> void:
 
 
 ## Stepped golden seat built round the shimshapa's trunk.
-func _tree_terrace(out: ArrayMesh, _variant: int, _rng: RandomNumberGenerator) -> void:
+func _terrace_ring(out: ArrayMesh, _variant: int, _rng: RandomNumberGenerator) -> void:
 	var m := WorldMesh.new()
 	for i in 2:
 		var r := 3.6 - i * 0.9
-		m.paint(GOLD, P.MASONRY, 0.8)
+		m.paint(CORAL, P.MASONRY)
 		m.lathe(Vector3(0, i * 0.35, 0), PackedVector2Array([Vector2(r, 0), Vector2(r, 0.28)]), 24)
-		m.paint(CORAL)
+		m.paint(GOLD, P.PLAIN, 0.7)
 		m.lathe(Vector3(0, i * 0.35, 0), PackedVector2Array([Vector2(r + 0.06, 0.27), Vector2(r + 0.06, 0.35), Vector2(r - 1.0 if i == 0 else 0.0, 0.35)]), 24)
 	m.commit(out, solid)
 
@@ -1302,4 +1316,29 @@ func _nest_of_rocks(out: ArrayMesh, _variant: int, rng: RandomNumberGenerator) -
 		var r := rng.randf_range(0.6, 1.5)
 		m.paint(STONE.lerp(Color(0.48, 0.40, 0.34), rng.randf()), P.ROCK)
 		m.blob(Vector3(cos(a) * 1.9, r * 0.2, sin(a) * 1.9), Vector3(r * 1.2, r * 0.8, r), rng, 0.18, true, 5, 7)
+	m.commit(out, solid)
+
+
+func _laid_trunk(out: ArrayMesh, _variant: int, rng: RandomNumberGenerator) -> void:
+	# Mostly buried: only its back stands 5 cm proud of the roadway.
+	var m := WorldMesh.new()
+	m.paint(Color(0.78, 0.55, 0.35).lerp(Color(0.92, 0.74, 0.52), rng.randf()), P.WOOD)
+	var r := rng.randf_range(0.7, 1.0)
+	m.tube(PackedVector3Array([Vector3(-5.2, 0.045 - r * 0.8, 0), Vector3(0, 0.055 - r, rng.randf_range(-0.2, 0.2)), Vector3(5.4, 0.04 - r * 0.7, 0)]), PackedFloat32Array([r * 0.8, r, r * 0.7]), 12)
+	m.commit(out, solid)
+
+
+func _laid_slab(out: ArrayMesh, _variant: int, rng: RandomNumberGenerator) -> void:
+	var m := WorldMesh.new()
+	m.paint(Color(0.80, 0.76, 0.68).lerp(Color(0.95, 0.90, 0.80), rng.randf()), P.PLASTER)
+	var top: Array[Vector3] = []
+	for i in 6:
+		var a := TAU * (i + rng.randf() * 0.6) / 6.0
+		top.append(Vector3(cos(a) * rng.randf_range(0.55, 0.9), rng.randf_range(0.015, 0.045), sin(a) * rng.randf_range(0.45, 0.7)))
+	for i in 6:
+		var p := top[i]
+		var q := top[(i + 1) % 6]
+		m.tri(Vector3(0, 0.05, 0), p, q, Vector3.UP, Vector3.UP, Vector3.UP)
+		var n := Vector3(p.x + q.x, 0.6, p.z + q.z).normalized()
+		m.quad(p, q, Vector3(q.x * 1.1, -0.1, q.z * 1.1), Vector3(p.x * 1.1, -0.1, p.z * 1.1), n)
 	m.commit(out, solid)

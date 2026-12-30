@@ -57,8 +57,10 @@ static func _green_soil(s: WorldStage) -> void:
 
 
 static func _meadow(s: WorldStage, amount: int, dry := false) -> void:
-	var kinds: Array[String] = ["grass:2", "grass:3"] if dry else ["grass:0", "grass:1"]
-	s.scatter(kinds, amount, 5.0, 52.0, 0.0, Vector2(0.8, 1.7), 0.12, false)
+	var kinds: Array[String] = ["grass:0", "grass:1"]
+	if dry:
+		kinds = ["grass:2", "grass:3"]
+	s.scatter(kinds, int(amount * 1.5), 2.5, 52.0, 0.0, Vector2(0.7, 1.35), 0.12, false)
 	if not dry:
 		s.scatter(["flowers:0", "flowers:1", "flowers:2", "flowers:3"], amount / 8, 6.0, 40.0, 0.0, Vector2(0.9, 1.5), 0.05, false)
 
@@ -80,12 +82,12 @@ static func _row(s: WorldStage, key: String, a: Vector3, b: Vector3, count: int,
 static func _ashram(s: WorldStage) -> Dictionary:
 	s.hills = 14.0
 	s.vista_half = 6.0
-	_soil(s, Color(0.38, 0.50, 0.18), Color(0.50, 0.53, 0.22), Color(0.74, 0.58, 0.38), {"clearing": 24.0})
+	_soil(s, Color(0.38, 0.50, 0.18), Color(0.50, 0.53, 0.22), Color(0.74, 0.58, 0.38), {"clearing": 19.0})
 	s.build_ground()
 	s.ridge(210.0, 14.0, 46.0, Color(0.38, 0.46, 0.34))
-	s.place("altar", Vector3(0, 0, -15.0))
-	s.light(Vector3(0, 1.8, -15.0), Color(1.0, 0.58, 0.22), 2.4, 12.0)
-	s.place("hut_long", Vector3(-10.5, 0, -22.0), 0.35)
+	s.place("altar", Vector3(-5.2, 0, -14.6))
+	s.light(Vector3(-5.2, 1.8, -14.6), Color(1.0, 0.58, 0.22), 2.4, 12.0)
+	s.place("hut_long", Vector3(-14.5, 0, -22.0), 0.45)
 	s.place("hut_round", Vector3(11.5, 0, -22.5), -0.4)
 	s.place("hut_round:1", Vector3(-22.5, 0, -6.0), 1.25)
 	s.place("hut_long:1", Vector3(23.0, 0, -5.0), -1.3)
@@ -95,8 +97,8 @@ static func _ashram(s: WorldStage) -> Dictionary:
 	s.place("firewood", Vector3(-4.6, 0, -20.0), 1.2)
 	for i in 5:
 		var a := PI * (0.12 + 0.19 * i)
-		s.place("mat", Vector3(cos(a) * 3.4, 0.0, -15.0 - sin(a) * 2.6), a, 1.0)
-	for p: Vector3 in [Vector3(1.9, 0, -14.2), Vector3(-1.8, 0, -14.4), Vector3(8.6, 0, -19.4), Vector3(-7.2, 0, -18.9)]:
+		s.place("mat", Vector3(-5.2 + cos(a) * 2.6, 0.0, -14.6 - sin(a) * 2.2), a, 1.0)
+	for p: Vector3 in [Vector3(-3.6, 0, -14.2), Vector3(-6.8, 0, -14.2), Vector3(8.6, 0, -19.4), Vector3(-7.2, 0, -18.9)]:
 		s.place("pot", p)
 	for p: Vector3 in [Vector3(-15.8, 0, -25.5), Vector3(16.8, 0, -26.0), Vector3(-27.0, 0, -10.0), Vector3(27.5, 0, 0.0), Vector3(-24.5, 0, 14.0)]:
 		s.place("plantain", p, p.x)
@@ -104,7 +106,7 @@ static func _ashram(s: WorldStage) -> Dictionary:
 	_woods(s, ["tree_mango:0", "tree_sala:0", "tree_champaka:0", "tree_kadamba:0", "tree_mango:1"], FAR_MIXED, 15, 90)
 	s.scatter(["shrub:0", "shrub:2", "fern", "shrub:1"], 42, 16.0, 46.0, 2.4, Vector2(0.8, 1.3), 0.08, false)
 	_meadow(s, 1500)
-	return {"fireflies": true, "smoke": Vector3(0, 1.4, -15.0), "petals": Color(0.99, 0.92, 0.72)}
+	return {"fireflies": true, "smoke": Vector3(-5.2, 1.4, -14.6), "petals": Color(0.99, 0.92, 0.72)}
 
 
 static func _forest(s: WorldStage) -> Dictionary:
@@ -146,7 +148,7 @@ static func _forest_dark(s: WorldStage) -> Dictionary:
 	s.scatter(["boulder:0", "boulder:1", "rock:0", "rock:1"], 14, 15.0, 42.0, 3.0, Vector2(0.6, 1.1), 0.1)
 	s.scatter(["fern:0", "fern:1", "shrub:0"], 110, 9.0, 46.0, 1.6, Vector2(0.9, 1.7), 0.1, false)
 	s.scatter(["grass:0", "grass:2"], 900, 6.0, 45.0, 0.0, Vector2(0.9, 1.9), 0.15, false)
-	return {"fireflies": true, "shade": 0.72, "fog": 0.011, "tone": Color(0.62, 0.78, 0.68), "mist": 0.5, "wind": 0.25}
+	return {"fireflies": true, "shade": 0.8, "night_lift": 2.5, "fog": 0.008, "tone": Color(0.62, 0.78, 0.68), "mist": 0.5, "wind": 0.25}
 
 
 static func _river(s: WorldStage) -> Dictionary:
@@ -253,14 +255,14 @@ static func _trikuta(s: WorldStage, at: Vector3, size: float, crowd: int) -> voi
 		for i in count:
 			var a := PI * (0.04 + 0.92 * (i + 0.5) / count)
 			var out := Vector3(cos(a), 0, sin(a))
-			s.place("mansion:%d" % ((i + tier) % 3), at + out * r + Vector3.UP * (y - at.y), atan2(out.x, out.z), size * (1.0 + 0.14 * tier), Color.WHITE, false)
+			s.place("tower:%d" % ((i + tier) % 3), at + out * r + Vector3.UP * (y - at.y), atan2(out.x, out.z), size * (1.0 + 0.14 * tier), Color.WHITE, false)
 		# Golden wall along each terrace edge.
 		var wall_r := (61.0 - tier * 19.0) * size
 		var walls := int(PI * wall_r / (10.0 * size)) + 1
 		for i in walls:
 			var a := PI * (i + 0.5) / walls
 			var out := Vector3(cos(a), 0, sin(a))
-			s.place("rampart", at + out * wall_r + Vector3.UP * (y - at.y - 0.3 * size), atan2(out.x, out.z), size * 0.98, Color.WHITE, false)
+			s.place("rampart:1", at + out * wall_r + Vector3.UP * (y - at.y - 0.3 * size), atan2(out.x, out.z), size * 0.98, Color.WHITE, false)
 	s.place("chaitya", at + Vector3(0, 35.0 * size, 0), 0.0, size * 0.85, Color.WHITE, false)
 
 
@@ -278,28 +280,34 @@ static func _ocean_sky(s: WorldStage) -> Dictionary:
 		var a := s.rng.randf() * TAU
 		var r := s.rng.randf_range(75.0, 210.0)
 		s.place("puff:%d" % (i % 3), Vector3(cos(a) * r, s.rng.randf_range(-42.0, 34.0), sin(a) * r), s.rng.randf() * TAU, s.rng.randf_range(1.2, 3.4), Color.WHITE, false)
-	return {"deck": 0.72, "drift": 9.0, "fog": 0.0014, "aloft": true, "no_ground": true}
+	return {"deck": 0.6, "drift": 9.0, "fog": 0.0014, "aloft": true, "no_ground": true}
 
 
 static func _causeway(s: WorldStage) -> Dictionary:
 	s.hills = 0.0
 	s.shore_dir = Vector2(1.0, 0.0)
-	s.strip = 25.0
-	_soil(s, Color(0.60, 0.53, 0.43), Color(0.52, 0.45, 0.35), Color(0.70, 0.61, 0.47), {"style": 0, "clearing": 12.0})
+	s.strip = 14.5
+	_soil(s, Color(0.47, 0.40, 0.31), Color(0.40, 0.34, 0.26), Color(0.52, 0.44, 0.33), {"style": 0, "clearing": 6.0})
 	s.build_ground(420.0)
-	s.water({"flow": Vector2(0.2, 0.6), "surf": 0.55, "swell": 1.2, "shallow": Color(0.20, 0.62, 0.64), "deep": Color(0.03, 0.22, 0.40)})
+	s.water({"flow": Vector2(0.2, 0.6), "surf": 0.55, "swell": 1.2, "shallow": Color(0.12, 0.52, 0.58), "deep": Color(0.02, 0.18, 0.36)})
+	# The roadway: trunks laid across it, with slabs wedged between, sunk level so feet walk clean.
+	for i in 210:
+		var z := 48.0 - i * 1.1
+		if i % 4 != 3:
+			s.place("laid_trunk:%d" % (i % 4), Vector3(s.rng.randf_range(-7.5, 7.5), 0, z), s.rng.randf_range(-0.10, 0.10) + PI * float(i % 2), s.rng.randf_range(0.92, 1.08), Color.WHITE.lerp(Color(0.82, 0.72, 0.62), s.rng.randf()))
+		for k in 3:
+			s.place("laid_slab:%d" % ((i + k) % 4), Vector3(s.rng.randf_range(-13.5, 13.5), 0, z + s.rng.randf_range(-0.7, 0.7)), s.rng.randf() * TAU, s.rng.randf_range(0.8, 1.5), Color.WHITE.lerp(Color(0.78, 0.74, 0.70), s.rng.randf()))
 	for side: float in [-1.0, 1.0]:
-		for i in 54:
-			var z := 62.0 - i * 5.2
-			var x := side * (24.6 + s.rng.randf_range(-1.6, 1.8))
-			s.place("nest_of_rocks:%d" % (i % 3), Vector3(x, -0.25, z), s.rng.randf() * TAU, s.rng.randf_range(0.9, 1.45), Color.WHITE.lerp(Color(0.86, 0.78, 0.72), s.rng.randf()))
+		for i in 72:
+			var z := 62.0 - i * 4.0
+			var x := side * (15.6 + s.rng.randf_range(-1.0, 1.4))
+			s.place("nest_of_rocks:%d" % (i % 3), Vector3(x, -0.3, z), s.rng.randf() * TAU, s.rng.randf_range(0.7, 1.15), Color.WHITE.lerp(Color(0.86, 0.78, 0.72), s.rng.randf()))
 			if i % 3 == 0:
-				s.place("felled_tree:%d" % (i % 2), Vector3(side * (19.5 + s.rng.randf() * 2.5), 0, z), PI * 0.5 + s.rng.randf_range(-0.5, 0.5), s.rng.randf_range(0.9, 1.2))
-			if i % 7 == 2:
-				s.place("boulder:%d" % (i % 2), Vector3(side * (26.5 + s.rng.randf() * 3.0), -0.9, z), s.rng.randf() * TAU, 1.1)
-	for p: Vector3 in [Vector3(-15.0, 0, -15.0), Vector3(16.0, 0, -9.0), Vector3(-16.5, 0, 12.0), Vector3(17.0, 0, 19.0)]:
-		s.place("logs:%d" % (int(absf(p.x)) % 2), p, p.z)
-	s.scatter(["rock:0", "rock:1", "rock:2"], 16, 14.0, 26.0, 2.6, Vector2(0.35, 0.8))
+				s.place("felled_tree:%d" % (i % 2), Vector3(side * (15.0 + s.rng.randf() * 1.5), 0.1, z + 1.5), s.rng.randf_range(-0.7, 0.7) + (0.0 if side > 0.0 else PI), s.rng.randf_range(0.9, 1.25))
+			if i % 8 == 2:
+				s.place("boulder:%d" % (i % 2), Vector3(side * (18.5 + s.rng.randf() * 3.0), -0.9, z), s.rng.randf() * TAU, 1.0)
+	for p: Vector3 in [Vector3(-12.6, 0, -15.0), Vector3(12.8, 0, 14.0)]:
+		s.place("logs:%d" % (int(absf(p.x)) % 2), p, 1.4)
 	_trikuta(s, Vector3(0, -14.0, -330.0), 1.0, 14)
 	return {"wind": 0.6, "fog": 0.0014}
 
@@ -508,7 +516,7 @@ static func _lanka_city(s: WorldStage) -> Dictionary:
 	_soil(s, Color(0.40, 0.44, 0.22), Color(0.48, 0.44, 0.27), Color(0.86, 0.84, 0.80), {"style": 1, "road_half": 11.0, "line_color": Color(0.93, 0.66, 0.2)})
 	s.build_ground()
 	s.ridge(300.0, 40.0, 110.0, Color(0.36, 0.42, 0.36), Vector2(0, -1), 0.8)
-	_trikuta(s, Vector3(0, 0, -150.0), 1.35, 15)
+	_trikuta(s, Vector3(0, 0, -150.0), 1.35, 13)
 	s.place("torana:1", Vector3(0, 0, -39.5), 0.0, 1.4)
 	for side: float in [-1.0, 1.0]:
 		for i in 4:
@@ -527,7 +535,7 @@ static func _lanka_city(s: WorldStage) -> Dictionary:
 		var p := Vector3(cos(a), 0, sin(a)) * (48.0 + 9.0 * (i % 2))
 		if absf(p.x) < 14.0:
 			continue
-		s.place("mansion:%d" % (i % 3), p, WorldStage.inward(p), 1.05)
+		s.place("tower:%d" % (i % 3), p, WorldStage.inward(p), 1.05)
 	s.pool(Vector3(-19.0, 0, 3.0), 3.6)
 	s.place("pool_rim", Vector3(-19.0, 0, 3.0), 0.0, 3.6)
 	for i in 5:
@@ -545,7 +553,7 @@ static func _ashoka_grove(s: WorldStage) -> Dictionary:
 	s.place("chaitya", Vector3(-17.0, 0, -70.0), 0.22, 1.0)
 	var trunk := Vector3(8.5, 0, -17.5)
 	s.place("tree_shimshapa", trunk, 0.6, 1.05)
-	s.place("tree_terrace", trunk)
+	s.place("terrace_ring", trunk)
 	s.cylinder(Transform3D(Basis.IDENTITY, trunk), 2.7, 0.7)
 	s.cylinder(Transform3D(Basis.IDENTITY, trunk), 3.6, 0.35)
 	s.reserve(trunk, 5.0)
@@ -593,13 +601,13 @@ static func _battlefield(s: WorldStage) -> Dictionary:
 	s.scatter(["felled_tree:0", "felled_tree:1"], 9, 17.0, 60.0, 5.0)
 	s.scatter(["dead_tree:0", "dead_tree:1"], 10, 24.0, 66.0, 6.0)
 	s.scatter(["flagpole:3", "flagpole:0"], 12, 18.0, 58.0, 5.0, Vector2(0.55, 0.8))
-	s.scatter(FAR_GREEN, 70, 70.0, 150.0, 4.5, Vector2(1.0, 1.5))
+	s.scatter(FAR_GREEN, 60, 70.0, 150.0, 4.5, Vector2(1.0, 1.5))
 	for p: Vector3 in [Vector3(-24.0, 0, -24.0), Vector3(29.0, 0, -8.0)]:
 		s.place("firewood", p)
 		s.place("fire", p + Vector3(0, 0.15, 0), 0.0, 1.1)
 		s.light(p + Vector3(0, 1.6, 0), Color(1.0, 0.5, 0.18), 2.4, 12.0)
 	_meadow(s, 800, true)
-	return {"smoke": Vector3(-24.0, 1.0, -24.0), "embers": Vector3(-24.0, 0.5, -24.0), "fog": 0.0026, "tone": Color(1.0, 0.92, 0.84), "haze": true}
+	return {"smoke": Vector3(-24.0, 1.0, -24.0), "embers": Vector3(-24.0, 0.5, -24.0), "night_lift": 1.8, "fog": 0.0026, "tone": Color(1.0, 0.92, 0.84), "haze": true}
 
 
 # --- interiors ----------------------------------------------------------------------------------
@@ -651,7 +659,7 @@ static func _shell(s: WorldStage, wall: Color, dado: Color, beam: Color, roof_he
 			s.place("curtain:%d" % drape, out * (r - 0.55), yaw, 1.05)
 	m.at(Vector3.ZERO)
 	# Ceiling of beams and panels.
-	m.paint(beam.lightened(0.12), P.WOOD)
+	m.paint(beam.lightened(0.25), P.WOOD, 0.0, 0.3)
 	for i in bays:
 		var a0 := TAU * i / bays
 		var a1 := TAU * (i + 1) / bays
@@ -659,7 +667,7 @@ static func _shell(s: WorldStage, wall: Color, dado: Color, beam: Color, roof_he
 	for i in 17:
 		var o := (i - 8) * 4.7
 		var reach := sqrt(maxf(0.0, 39.0 * 39.0 - o * o))
-		m.paint(beam, P.WOOD)
+		m.paint(beam.lightened(0.1), P.WOOD, 0.0, 0.25)
 		m.box(Vector3(0, roof_height - 0.42, o), Vector3(reach * 2.0, 0.42, 0.42))
 		m.box(Vector3(o, roof_height - 0.36, 0), Vector3(0.34, 0.34, reach * 2.0))
 		m.paint(trim, P.PLAIN, 1.0)
@@ -713,7 +721,7 @@ static func _palace_hall(s: WorldStage) -> Dictionary:
 	s.build_ground(170.0)
 	_shell(s, Color(0.93, 0.82, 0.62), Color(0.60, 0.17, 0.11), Color(0.44, 0.25, 0.13), 10.4, 0.0, 0)
 	_pillars(s, ["pillar_wood"], 9.0, Color(0.46, 0.18, 0.11))
-	_runner(s, Color(0.66, 0.12, 0.12), 2.2, -23.6, -10.0)
+	_runner(s, Color(0.82, 0.20, 0.16), 2.2, -23.6, -10.0)
 	s.place("throne:0", Vector3(0, 0, -27.5), 0.0, 1.25)
 	s.box(Transform3D(Basis.IDENTITY, Vector3(0, 0, -28.0)), Vector3(10.4, 0.9, 7.0))
 	for side: float in [-1.0, 1.0]:
@@ -758,7 +766,7 @@ static func _palace_chamber(s: WorldStage) -> Dictionary:
 	ring.commit(made, s.props.solid)
 	s.mesh_node("Beams", made).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	s.place("couch", Vector3(0, 0, -16.6), 0.0, 1.25)
-	_runner(s, Color(0.14, 0.34, 0.36), 2.6, -14.8, -9.9)
+	_runner(s, Color(0.22, 0.56, 0.56), 2.6, -14.8, -9.9)
 	s.place("chest", Vector3(-6.4, 0, -17.6), 0.3, 1.1)
 	s.place("chest", Vector3(14.6, 0, -11.0), -0.9, 1.1)
 	for side: float in [-1.0, 1.0]:
@@ -779,7 +787,7 @@ static func _lanka_hall(s: WorldStage) -> Dictionary:
 	s.build_ground(170.0)
 	_shell(s, Color(0.46, 0.14, 0.22), Color(0.10, 0.36, 0.40), Color(0.34, 0.12, 0.12), 12.6, 1.0, 2)
 	_pillars(s, ["pillar_gold", "pillar_crystal"], 11.0, Color(0.36, 0.10, 0.16))
-	_runner(s, Color(0.40, 0.06, 0.16), 2.4, -23.0, -10.0)
+	_runner(s, Color(0.70, 0.16, 0.32), 2.4, -23.0, -10.0)
 	s.place("throne:1", Vector3(0, 0, -27.5), 0.0, 1.5)
 	s.box(Transform3D(Basis.IDENTITY, Vector3(0, 0, -28.2)), Vector3(12.4, 1.1, 8.4))
 	for side: float in [-1.0, 1.0]:
@@ -804,8 +812,8 @@ static func _cave(s: WorldStage) -> Dictionary:
 	# Rock dome, open toward -Z where the light and the forest come in.
 	var m := WorldMesh.new()
 	m.paint(Color(0.50, 0.42, 0.35), P.ROCK)
-	var rows := 13
-	var cols := 56
+	var rows := 20
+	var cols := 84
 	var grid: Array[PackedVector3Array] = []
 	for i in rows + 1:
 		var lat := PI * 0.5 * float(i) / rows
@@ -813,22 +821,27 @@ static func _cave(s: WorldStage) -> Dictionary:
 		for k in cols:
 			var a := TAU * k / cols
 			var dir := Vector3(cos(lat) * cos(a), sin(lat), cos(lat) * sin(a))
-			var n := s.noise.get_noise_3dv(dir * 130.0) + 0.5 * s.noise.get_noise_3dv(dir * 420.0)
-			var bulge := 1.0 + maxf(n * 0.26, -0.05)
-			row.append(Vector3(dir.x * 41.0 * bulge, dir.y * 21.0 * (1.0 + n * 0.3) - (0.8 if i == 0 else 0.0), dir.z * 41.0 * bulge))
+			var n := s.noise.get_noise_3dv(dir * 75.0) + 0.45 * s.noise.get_noise_3dv(dir * 260.0)
+			# Lifts the rock into a rough arch over the mouth.
+			var off := absf(angle_difference(a, -PI * 0.5)) / (0.62 + n * 0.25)
+			var arch := 11.0 * sqrt(maxf(0.0, 1.0 - off * off))
+			var y := dir.y * 21.0 * (1.0 + n * 0.22) - (0.8 if i == 0 else 0.0)
+			y = lerpf(arch, 22.0, clampf(y / 21.0, 0.0, 1.0)) if arch > 0.0 else y
+			var out := 41.0 * maxf(1.0 + n * 0.14, 0.985)
+			row.append(Vector3(dir.x * out, y, dir.z * out))
 		row.append(row[0])
 		grid.append(row)
 	for i in rows:
 		for k in cols:
-			var a := TAU * (k + 0.5) / cols
-			var from_mouth := absf(angle_difference(a, -PI * 0.5))
-			if from_mouth < 0.42 - 0.035 * i and i < 7:
-				continue
 			var p := [grid[i][k], grid[i][k + 1], grid[i + 1][k + 1], grid[i + 1][k]]
-			var n: Vector3 = (p[1] - p[0]).cross(p[2] - p[0]).normalized() if i < rows - 1 else (p[1] - p[0]).cross(p[3] - p[0]).normalized()
-			if n.dot(p[0] - Vector3(0, 6, 0)) > 0.0:
-				n = -n
-			m.quad(p[0], p[1], p[2], p[3], n)
+			for t: Array in [[p[0], p[1], p[2]], [p[0], p[2], p[3]]]:
+				var n: Vector3 = (t[1] - t[0]).cross(t[2] - t[0])
+				if n.length_squared() < 0.00001:
+					continue
+				n = n.normalized()
+				if n.dot(t[0] - Vector3(0, 6, 0)) > 0.0:
+					n = -n
+				m.tri(t[0], t[1], t[2], n, n, n)
 	var made := ArrayMesh.new()
 	m.commit(made, s.props.solid)
 	s.mesh_node("Dome", made).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -847,13 +860,14 @@ static func _cave(s: WorldStage) -> Dictionary:
 	for i in 17:
 		var a := TAU * i / 17.0
 		s.place("rock:%d" % (i % 3), pond + Vector3(cos(a), -0.05, sin(a)) * 5.9, a, 0.55, Color(0.8, 0.74, 0.68), false)
-	s.scatter(["stalagmite:0", "stalagmite:1", "stalagmite:2"], 20, 16.0, 36.0, 3.6, Vector2(0.8, 1.6))
-	s.scatter(["boulder:0", "boulder:1", "rock:0", "rock:1"], 18, 18.0, 37.0, 3.2, Vector2(0.6, 1.1), 0.08)
-	s.scatter(["fern:0", "fern:1"], 22, 22.0, 38.0, 1.8, Vector2(0.7, 1.1), 0.1, false)
 	for p: Vector3 in [Vector3(14.0, 0, -8.5), Vector3(15.0, 0, 11.0), Vector3(-14.5, 0, 13.0)]:
+		s.reserve(p, 3.0)
 		s.place("firewood", p, p.x)
 		s.place("fire", p + Vector3(0, 0.2, 0), 0.0, 0.95)
 		s.light(p + Vector3(0, 2.2, 0), Color(1.0, 0.56, 0.24), 3.6, 21.0)
+	s.scatter(["stalagmite:0", "stalagmite:1", "stalagmite:2"], 20, 16.0, 36.0, 3.6, Vector2(0.8, 1.6))
+	s.scatter(["boulder:0", "boulder:1", "rock:0", "rock:1"], 18, 18.0, 37.0, 3.2, Vector2(0.6, 1.1), 0.08)
+	s.scatter(["fern:0", "fern:1"], 22, 22.0, 38.0, 1.8, Vector2(0.7, 1.1), 0.1, false)
 	s.light(Vector3(0, 9.0, -30.0), Color(0.75, 0.88, 1.0), 4.5, 34.0)
 	s.scatter(["tree_mango:0", "tree_kadamba:0", "tree_sala:0"], 26, 46.0, 66.0, 5.0)
 	s.scatter(FAR_GREEN, 60, 64.0, 120.0, 4.0, Vector2(1.0, 1.5))
