@@ -4,7 +4,7 @@
     "Narrator": "KlhjbO6ojVZPbMdaYohO",
     "Rama": "HqRQSXEwwdjbY3dgUSzb",
     "Lakshmana": "QO77Jm7ZRjzxGeGXwFuo",
-    "Sita": "OnEBeQazKx29cIsjC5EQ",
+    "Sita": "AfGQOwNTk8JotVVaad3o",
     "Hanuman": "8WmSvG0bwxybNvWVamWH",
     "Ravana": "VBv8HlWLOm4a3AlDyI0b",
     "Vishvamitra": "BWV4IRlW1UOtjFu9XL20",
@@ -21,7 +21,14 @@
     "Vasistha": "IIOE45USi5crFJ4BAoJh",
     "Parashurama": "DDavU0DewxVhl2DCyu3L",
     "Prajapatya": "8WmSvG0bwxybNvWVamWH",
-    "Rishi": "mTX2MaBD2CZR41Db9iDg"
+    "Rishi": "mTX2MaBD2CZR41Db9iDg",
+    "Guha": "Ovo9zk6HP23ctuW9isov",
+    "Sumantra": "vKnhz1CSirDNQVFqLbul",
+    "Hermit": "ybsn8GUgoNB8oDLyFqwG",
+    "Kaikeyi": "OUx0z7RTt92glw2BYS4R",
+    "Manthara": "EepygQ226FRlWBO9b5wa",
+    "Kaushalya": "ezeAwLRjAfnEJDChFnOB",
+    "Anasuya": "OljDH0BriIbeRtEsMUaA"
   },
   "fallback": {
     "male": "uMLEXQ5wQsPNBV2zP5Gz",
@@ -47,5 +54,8 @@
     "Lanka",
     "Svayamprabha",
     "Sarama"
-  ]
+  ],
+  "models": {
+    "AfGQOwNTk8JotVVaad3o": "eleven_v4"
+  }
 }

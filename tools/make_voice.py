@@ -30,9 +30,12 @@ def voice_for(who):
 
 def record(job):
     who, text = job
-    body = json.dumps({"text": text, "model_id": CAST["model"],
-                       "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.25}}).encode()
-    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_for(who)}?output_format=mp3_44100_128",
+    voice = voice_for(who)
+    model = CAST["models"].get(voice, CAST["model"])  # some voices are trained for one model only
+    settings = {"stability": 0.5, "similarity_boost": 0.8}
+    if model == "eleven_multilingual_v2": settings["style"] = 0.25
+    body = json.dumps({"text": text, "model_id": model, "voice_settings": settings}).encode()
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
         body, {"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", ""), "Content-Type": "application/json"})
     for attempt in range(6):
         try:
@@ -53,7 +56,7 @@ def level(path):
     os.replace(path + ".tmp", path)
     return True
 
-ap = argparse.ArgumentParser(); ap.add_argument("--level", action="store_true"); ap.add_argument("--scene", action="append"); ap.add_argument("--kanda")
+ap = argparse.ArgumentParser(); ap.add_argument("--level", action="store_true"); ap.add_argument("--scene", action="append"); ap.add_argument("--kanda"); ap.add_argument("--hold", default="", help="speakers to leave out, joined by commas")
 ap.add_argument("--go", action="store_true"); ap.add_argument("--prune", action="store_true")
 a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
 scenes = [(k["id"], s) for p in sorted(glob.glob(ROOT + "/data/kandas/*.json")) for k in [json.load(open(p))] for s in k["scenes"]]
@@ -72,11 +75,11 @@ if a.prune:
 todo, total = {}, 0
 for kid, s in scenes:
     if (a.scene and s["id"] not in a.scene) or (a.kanda and kid != a.kanda): continue
-    new = [l for l in lines(s) if l not in todo and not os.path.exists(path_for(*l))]
+    new = [l for l in lines(s) if l not in todo and l[0] not in a.hold.split(",") and not os.path.exists(path_for(*l))]
     chars = sum(len(t) for _, t in new); total += chars
     todo.update(dict.fromkeys(new))
     if new: print(f"{s['id']:<34}{len(new):>4} lines {chars:>7} characters")
 print(f"Total: {len(todo)} lines, {total} characters")
 if a.go and todo:
-    with ThreadPoolExecutor(3) as pool: bad = [e for e in pool.map(record, todo) if e]
+    with ThreadPoolExecutor(4) as pool: bad = [e for e in pool.map(record, todo) if e]
     print(f"Recorded {len(todo) - len(bad)}"); print(*bad, sep="\n"); sys.exit(bool(bad))
