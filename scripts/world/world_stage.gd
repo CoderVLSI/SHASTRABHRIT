@@ -4,6 +4,8 @@ extends RefCounted
 
 const PLAY_RADIUS := 35.0
 const CLEAR_RADIUS := 12.0
+## Metres from the camera at which a tree changes to its light version.
+const TREE_REACH := 32.0
 
 var props: WorldProps
 var root: Node3D
@@ -29,7 +31,8 @@ var vista_half := 0.0
 const STORY_SPOTS: Array[Vector2] = [
 	Vector2(0, 16), Vector2(0, -20), Vector2(2.5, 12.5), Vector2(5, 13), Vector2(-9, 9), Vector2(-7, 11), Vector2(8, 9), Vector2(4, 14),
 	Vector2(0, 18), Vector2(3, 19), Vector2(11, 9), Vector2(16, 14), Vector2(-8, -24), Vector2(-8, -22), Vector2(6, -16), Vector2(10, 14),
-	Vector2(0, -14), Vector2(14, 14), Vector2(10, 16), Vector2(16, 8), Vector2(14, 5), Vector2(12, 12), Vector2(9, -9), Vector2(19, -20)]
+	Vector2(0, -14), Vector2(14, 14), Vector2(10, 16), Vector2(16, 8), Vector2(14, 5), Vector2(12, 12), Vector2(9, -9), Vector2(19, -20),
+	Vector2(-18, -19), Vector2(-18, -15), Vector2(17, -10), Vector2(16, 12), Vector2(2, 16), Vector2(2, 19), Vector2(9, 12), Vector2(10, 15), Vector2(-10, -14), Vector2(-3, -14)]
 
 var _placed: Dictionary[String, Array] = {}
 var _taken: Array[Vector3] = []
@@ -51,6 +54,8 @@ func _init(p: WorldProps, parent: Node3D, seed_text: String) -> void:
 # --- placement ----------------------------------------------------------------------------------
 
 func place(key: String, pos: Vector3, yaw := 0.0, size := 1.0, tint := Color.WHITE, solid := true) -> void:
+	if key.begins_with("@"):
+		size *= WorldModels.size(key)
 	put(key, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * size), pos), tint, solid)
 
 
@@ -228,6 +233,15 @@ func ridge(radius: float, low: float, high: float, tone: Color, open_dir := Vect
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
+## Ring of mountains from the ridge model, set back by fog.
+func peaks(radius: float, size: float, count: int, tint := Color.WHITE) -> void:
+	for i in count:
+		var a := TAU * (i + rng.randf() * 0.35) / count
+		var p := Vector3(cos(a), 0, sin(a)) * radius * rng.randf_range(0.95, 1.12)
+		var turn := Basis(Vector3.UP, inward(p) + (PI if i % 2 else 0.0)).scaled_local(Vector3(TAU * radius / count / 78.0, size * rng.randf_range(0.8, 1.2), size))
+		put("@mountain_ridge", Transform3D(turn, p + Vector3.DOWN * 2.0), tint, false)
+
+
 func water(params: Dictionary, y := 0.07, reach := 420.0) -> MeshInstance3D:
 	var mat := WorldProps._material("world_water")
 	mat.set_shader_parameter("shore_dir", shore_dir)
@@ -310,6 +324,9 @@ func particles(label: String, count: int, params: Dictionary, origin := Vector3.
 ## Turns everything placed into one MultiMesh per kind of prop.
 func finish(shadow_reach := 95.0) -> void:
 	for key in _placed:
+		if key.begins_with("@"):
+			_models(key, _placed[key])
+			continue
 		var near: Array = []
 		var far: Array = []
 		for item: Array in _placed[key]:
@@ -341,3 +358,78 @@ func _multimesh(key: String, items: Array, shadows: bool) -> void:
 	var soft := key.begins_with("grass") or key.begins_with("flowers") or key.begins_with("lotus") or key.begins_with("far_") or key.begins_with("fire")
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows and not soft else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(node, true)
+
+
+## Trees stand alone so each can change to its light version with distance. Everything else is one MultiMesh per kind and,
+## for scattered things, per eighth of the ground, so what is behind or far away costs little.
+func _models(key: String, items: Array) -> void:
+	var file := WorldModels.base(key)
+	if not file in WorldModels.TREES:
+		_batch(key, items)
+		return
+	var far := key.replace(file, file + "_far")
+	var distant: Array = []
+	for item: Array in items:
+		var xf: Transform3D = item[0]
+		if Vector2(xf.origin.x, xf.origin.z).length() < TREE_REACH + PLAY_RADIUS - 8.0:
+			# One box for both, as the distance is taken to its middle: otherwise neither or both would show.
+			var bounds: AABB = props.models.pieces(key)[0][0].get_aabb()
+			_tree(key, xf, 0.0, TREE_REACH, bounds)
+			_tree(far, xf, TREE_REACH, 0.0, bounds)
+		else:
+			distant.append(item)
+	_batch(far, distant)
+
+
+func _batch(key: String, items: Array) -> void:
+	var file := WorldModels.base(key)
+	var reach: float = WorldModels.REACH.get(file, 0.0)
+	var spread := reach > 0.0 or items.size() > 11 and WorldModels.SWAY.has(file.trim_suffix("_far"))
+	var groups: Dictionary[int, Array] = {}
+	for item: Array in items:
+		var o: Vector3 = item[0].origin
+		var sector := int((atan2(o.z, o.x) + PI) / TAU * 7.99) + (8 * int(Vector2(o.x, o.z).length() / 22.0) if reach > 0.0 else 0) if spread else 0
+		if not groups.has(sector):
+			groups[sector] = []
+		groups[sector].append(item)
+	for group: Array in groups.values():
+		for piece: Array in props.models.pieces(key):
+			var middle := Vector3.ZERO
+			for item: Array in group:
+				middle += (item[0] as Transform3D).origin / group.size()
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_colors = true
+			mm.mesh = piece[0]
+			mm.instance_count = group.size()
+			for i in group.size():
+				var xf: Transform3D = group[i][0] * (piece[1] as Transform3D)
+				xf.origin -= middle
+				mm.set_instance_transform(i, xf)
+				mm.set_instance_color(i, group[i][1])
+			var node := MultiMeshInstance3D.new()
+			node.name = key.trim_prefix("@").replace(":", "_").replace("/", "_")
+			node.multimesh = mm
+			node.position = middle
+			node.lod_bias = 0.6
+			if reach > 0.0:
+				node.visibility_range_end = reach
+				node.visibility_range_end_margin = 3.0
+			if middle.length() > 110.0 or file in ["grass_clump", "lotus_cluster", "mountain_ridge"] or file.ends_with("_far"):
+				node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(node, true)
+
+
+func _tree(key: String, xf: Transform3D, from: float, to: float, bounds: AABB) -> void:
+	for piece: Array in props.models.pieces(key):
+		var node := MeshInstance3D.new()
+		node.name = key.trim_prefix("@").replace(":", "_")
+		node.mesh = piece[0]
+		node.transform = xf * (piece[1] as Transform3D)
+		node.lod_bias = 0.6
+		node.visibility_range_begin = from
+		node.visibility_range_end = to
+		node.custom_aabb = bounds
+		if from > 0.0:
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(node, true)

@@ -14,6 +14,7 @@ uniform float glow = 1.0;
 uniform float spread = 1.0;
 
 varying float fade;
+varying float ground;
 
 void vertex() {
 	vec4 s = INSTANCE_CUSTOM;
@@ -23,7 +24,7 @@ void vertex() {
 	vec3 f = fract(p / box);
 	p = f * box - vec3(box.x * 0.5, 0.0, box.z * 0.5);
 	p.xz *= mix(1.0, spread, f.y);
-	fade = smoothstep(0.0, 0.12, f.y) * smoothstep(1.0, 0.72, f.y);
+	fade = smoothstep(0.0, 0.12, f.y) * (1.0 - smoothstep(0.72, 1.0, f.y));
 	fade *= mix(1.0, 0.5 + 0.5 * sin(TIME * (1.5 + 2.0 * s.w) + s.x * 50.0), twinkle);
 	vec3 centre = (VIEW_MATRIX * MODEL_MATRIX * vec4(p, 1.0)).xyz;
 	vec2 q = VERTEX.xy * size * (0.6 + 0.8 * s.w) * (1.0 + grow * f.y);
@@ -35,12 +36,16 @@ void vertex() {
 		float a = s.y * 6.28;
 		VERTEX = centre + vec3(cos(a) * q.x - sin(a) * q.y, sin(a) * q.x + cos(a) * q.y, 0.0);
 	}
+	// Big soft sheets thin out toward the floor instead of being cut by it.
+	ground = size.y > 2.0 ? (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y : 100.0;
 	fade *= smoothstep(0.6, 2.5, -centre.z);
 	NORMAL = vec3(0.0, 0.0, 1.0);
 }
 
 void fragment() {
-	float r = length(UV - 0.5) * 2.0;
+	vec2 q = UV * 2.0 - 1.0;
+	// The small number keeps the centre pixel of a quad from turning invalid, which the glow would spread.
+	float r = sqrt(dot(q, q) + 0.0001);
 	ALBEDO = tint.rgb * glow;
-	ALPHA = tint.a * fade * smoothstep(1.0, 0.1, r);
+	ALPHA = clamp(tint.a * fade * smoothstep(0.0, 1.6, ground) * (1.0 - smoothstep(0.1, 1.0, r)), 0.0, 1.0);
 }

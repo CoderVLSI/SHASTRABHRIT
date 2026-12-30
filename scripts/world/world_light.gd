@@ -13,6 +13,14 @@ const TIMES: Dictionary[String, Array] = {
 const LAMPS: Dictionary[String, float] = {"dawn": 0.7, "day": 0.35, "dusk": 0.9, "night": 1.25}
 
 
+## Keeps the brightness of a light but not all of its hue, so skin and cloth stay close to their own colours.
+## Fog and sky keep the full hue and carry the mood.
+static func gentle(c: Color, most: float) -> Color:
+	var grey := c.get_luminance()
+	var s := c.s
+	return c if s <= most else Color(grey, grey, grey).lerp(c, most / s)
+
+
 static func light_direction(time: String) -> Vector3:
 	var d: Vector3 = TIMES[time][4]
 	return d.normalized()
@@ -100,6 +108,8 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 			ambient_energy *= 1.25
 		fog = 0.0012 if weather != "mist" else 0.004
 	var dir := light_direction(time)
+	tone = gentle(tone, 0.24 if night else 0.20)
+	ambient = gentle(ambient, 0.27 if night else 0.16)
 
 	var sky_mat := WorldProps._material("world_sky")
 	var disc: Color = Color(0.93, 0.95, 1.0) if night else tone.lightened(0.35)
@@ -121,9 +131,7 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 	env.ambient_light_color = ambient
 	env.ambient_light_energy = ambient_energy
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 1.12 if night else 1.0
-	env.tonemap_white = 3.2
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	env.glow_enabled = true
 	env.glow_intensity = 0.55
 	env.glow_strength = 0.9
@@ -136,12 +144,9 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 	env.fog_sky_affect = 0.0
 	env.fog_sun_scatter = 0.0 if night or weather in ["rain", "storm"] else 0.12
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.12 * float(look.get("saturation", 1.0))
-	env.adjustment_contrast = 1.04
+	env.adjustment_saturation = 1.04 * float(look.get("saturation", 1.0))
+	env.adjustment_contrast = 1.0
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
-		# This renderer grades a little flatter than Compatibility; bring the two together.
-		env.adjustment_saturation *= 1.16
-		env.adjustment_contrast = 1.12
 		env.ssao_enabled = true
 		env.ssao_radius = 1.4
 		env.ssao_intensity = 1.6
@@ -161,6 +166,7 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 	sun.shadow_opacity = 0.86
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = 85.0
+	sun.directional_shadow_blend_splits = true
 	sun.directional_shadow_split_1 = 0.12
 	sun.directional_shadow_split_2 = 0.27
 	sun.directional_shadow_split_3 = 0.54
@@ -177,6 +183,7 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 	props.foliage.set_shader_parameter("wind", float(look.get("wind", 0.35)) * (gust[weather] if not indoor else 1.0))
 	props.foliage.set_shader_parameter("wet", wet)
 	props.flame.set_shader_parameter("strength", 0.85 if time == "day" else 1.0)
+	props.models.weather({"wind": float(look.get("wind", 0.35)) * (gust[weather] if not indoor else 1.0), "wet": wet, "lamp": LAMPS[time]})
 	stage.ground.set_shader_parameter("wet", wet)
 	stage.cloud.set_shader_parameter("lit", cloud_lit)
 	stage.cloud.set_shader_parameter("shade", cloud_shade.lerp(horizon, 0.3))
@@ -203,7 +210,7 @@ static func apply(root: Node3D, stage: WorldStage, look: Dictionary, time: Strin
 			var deck := (child as MeshInstance3D).material_override as ShaderMaterial
 			for k: String in ["lit", "shade", "sun_dir"]:
 				deck.set_shader_parameter(k, stage.cloud.get_shader_parameter(k))
-		elif time == "night" and child is MultiMeshInstance3D and (child.name == "Waterfall" or child.name == "Spray"):
+		elif time == "night" and child is MultiMeshInstance3D and (child.name == "Spray"):
 			# Unshaded, so it has to be told that it is dark.
 			var fall := (child as MultiMeshInstance3D).material_override as ShaderMaterial
 			fall.set_shader_parameter("glow", 0.32)

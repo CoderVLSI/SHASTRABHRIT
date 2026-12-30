@@ -20,9 +20,9 @@ void vertex() {
 }
 
 void fragment() {
-	NORMAL = normalize(canopy_normal); // Both sides of a leaf carry the canopy's normal.
+	NORMAL = normalize(canopy_normal + vec3(0.0, 0.0001, 0.0)); // Both sides of a leaf carry the canopy's normal.
 	// Gentler than true sRGB: leaves pass light and look dull without the lift.
-	vec3 albedo = pow(COLOR.rgb, vec3(1.75)) * (0.8 + 0.2 * smoothstep(-0.05, 0.6, height));
+	vec3 albedo = pow(max(COLOR.rgb, vec3(0.0001)), vec3(1.75)) * (0.8 + 0.2 * smoothstep(-0.05, 0.6, height));
 	ALBEDO = albedo * (1.0 - 0.2 * wet);
 	ROUGHNESS = 0.9;
 	BACKLIGHT = albedo * 0.45;

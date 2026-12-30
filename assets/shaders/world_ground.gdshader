@@ -9,6 +9,8 @@ uniform vec3 line_color : source_color = vec3(0.9, 0.7, 0.25);
 uniform int style = 0;
 uniform float road_half = 9.0;
 uniform float clearing = 14.0;
+// Half width of a sandy footpath that winds through the grass along z; 0 for none.
+uniform float path = 0.0;
 uniform float wet = 0.0;
 uniform float shine = 0.0;
 uniform vec2 shore_dir = vec2(0.0, -1.0);
@@ -65,7 +67,12 @@ void fragment() {
 	} else {
 		float worn = 1.0 - smoothstep(clearing * 0.35, clearing * 1.0, r + (mid - 0.5) * 14.0);
 		c = mix(color_a, color_b, smoothstep(0.38, 0.66, broad));
-		c = mix(c, color_c, worn * 0.85);
+		if (path > 0.0) {
+			float middle = 2.2 * sin(p.y * 0.11) + 1.2 * sin(p.y * 0.23 + 1.0) - 0.8;
+			float edge = abs(p.x - middle) - path * (1.0 + 0.45 * smoothstep(10.0, 0.0, r)) + (mid - 0.5) * 2.4;
+			worn = max(worn * 0.55, (1.0 - smoothstep(-0.25, 0.25, edge)) * (1.0 - smoothstep(34.0, 58.0, r + (mid - 0.5) * 20.0)));
+		}
+		c = mix(c, color_c, worn * 0.88);
 		c *= 0.8 + 0.4 * mid;
 		float crisp = noise3(vec3(p * 17.0, 4.0));
 		c *= mix(1.0, 0.80 + 0.22 * fine + 0.18 * crisp, near);

@@ -22,6 +22,7 @@ const PLUM := Color(0.40, 0.10, 0.28)
 const STONE := Color(0.62, 0.57, 0.50)
 const LAMPLIGHT := Color(1.0, 0.72, 0.32)
 
+var models := WorldModels.new()
 var solid: ShaderMaterial
 var foliage: ShaderMaterial
 var flame: ShaderMaterial
@@ -76,6 +77,8 @@ func mesh(key: String) -> ArrayMesh:
 
 ## Simple collider for a prop: Vector2(radius, height), Vector3 box size, or null when it is soft or low.
 func collider(key: String) -> Variant:
+	if key.begins_with("@"):
+		return WorldModels.collider(key)
 	match key.get_slice(":", 0):
 		"tree_shimshapa": return Vector2(0.95, 5.0)
 		"tree_gloom": return Vector2(0.6, 5.0)

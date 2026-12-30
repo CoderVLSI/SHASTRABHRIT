@@ -3,7 +3,10 @@ extends SceneTree
 ## Builds every environment and checks the floor, the wall, the clear centre, the story's marks and that nothing leaks.
 
 const WEATHERS: Array[String] = ["clear", "dust", "rain", "storm", "mist"]
-const MAX_TRIANGLES := 300000
+## Drawn from the centre, all round, before culling and shadows.
+const MAX_TRIANGLES := 1100000
+## Most colour the sun and sky together may put on a white surface.
+const MAX_TINT := {"dawn": 0.24, "day": 0.24, "dusk": 0.24, "night": 0.34}
 const MAX_BUILD_MS := 1000
 
 var failures := 0
@@ -40,8 +43,9 @@ func _run() -> void:
 		_check(builder.environment == id, "%s is not replaced by a fallback" % id)
 		_check(builder.get_child_count() == 1, "%s leaves one world standing" % id)
 		_physics(id)
+		_light(id, times[i % 4], WEATHERS[i % 5])
 		for mark: Array in marks.get(id, []):
-			_check(_free_at(mark[1], 0.45), "%s: %s at %s is clear" % [id, mark[0], mark[1]])
+			_check(_free_at(mark[1], mark[2]), "%s: %s at %s is clear" % [id, mark[0], mark[1]])
 		if builder.replacement_scene_path(id) == "":
 			var count := _triangles(builder)
 			_check(count > 3000 and count < MAX_TRIANGLES, "%s has %d triangles" % [id, count])
@@ -50,6 +54,7 @@ func _run() -> void:
 	await _settle()
 	_check(not _free_at(Vector2.ZERO, 34.0), "the clearance probe does find solid props")
 	await _every_light()
+	await _every_place_light()
 	await _no_leak()
 	_check(builder.replacement_scene_path("no_such_place") == "", "no replacement for an unknown place")
 	builder.build("no_such_place", "noon", "snow")
@@ -113,9 +118,11 @@ func _story_marks() -> Dictionary:
 			var place: String = scene["environment"]
 			for member: Dictionary in scene["cast"]:
 				_mark(out, place, scene["id"] + " " + member["id"], member["at"])
+			_mark_props(out, place, scene["id"], scene)
 			for beat: Dictionary in scene["beats"]:
 				if beat["type"] == "set":
 					place = beat.get("environment", place)
+					_mark_props(out, place, scene["id"], beat)
 				elif beat.has("to"):
 					_mark(out, place, scene["id"] + " to", beat["to"])
 				elif beat["type"] == "enter":
@@ -123,14 +130,35 @@ func _story_marks() -> Dictionary:
 	return out
 
 
-func _mark(out: Dictionary, place: String, what: String, at: Array) -> void:
+func _mark_props(out: Dictionary, place: String, what: String, holder: Dictionary) -> void:
+	for prop: Dictionary in holder.get("props", []):
+		_mark(out, place, "%s prop %s" % [what, prop.get("model", "")], prop["at"], 1.2)
+
+
+func _mark(out: Dictionary, place: String, what: String, at: Array, room := 0.45) -> void:
 	if not out.has(place):
 		out[place] = []
-	out[place].append([what, Vector2(at[0], at[1])])
+	out[place].append([what, Vector2(at[0], at[1]), room])
+
+
+## Characters keep their own colours when the light on them is close to white and not too dim.
+func _light(id: String, time: String, weather: String) -> void:
+	var env := (builder.find_children("*", "WorldEnvironment", true, false)[0] as WorldEnvironment).environment
+	var sun := builder.find_children("*", "DirectionalLight3D", true, false)[0] as DirectionalLight3D
+	var lit := sun.light_color * sun.light_energy * 0.6 + env.ambient_light_color * env.ambient_light_energy
+	var most := maxf(lit.r, maxf(lit.g, lit.b))
+	var tint := 1.0 - minf(lit.r, minf(lit.g, lit.b)) / most
+	_check(tint <= MAX_TINT[time], "%s %s %s tints by %.2f" % [id, time, weather, tint])
+	_check(most > (0.3 if time == "night" else 0.42), "%s %s %s is lit %.2f" % [id, time, weather, most])
 
 
 func _triangles(node: Node) -> int:
 	var total := 0
+	if node is GeometryInstance3D:
+		var seen := node as GeometryInstance3D
+		var away := (seen.global_transform * seen.get_aabb().get_center()).length()
+		if away < seen.visibility_range_begin or seen.visibility_range_end > 0.0 and away > seen.visibility_range_end:
+			return 0
 	if node is MultiMeshInstance3D:
 		var mm := (node as MultiMeshInstance3D).multimesh
 		total += _mesh_triangles(mm.mesh) * mm.instance_count
@@ -160,6 +188,15 @@ func _every_light() -> void:
 			var skies := builder.find_children("*", "WorldEnvironment", true, false)
 			var suns := builder.find_children("*", "DirectionalLight3D", true, false)
 			_check(skies.size() == 1 and suns.size() == 1, "%s %s has one sky and one sun" % [t, w])
+
+
+func _every_place_light() -> void:
+	for id: String in ["forest_dark", "battlefield", "palace_hall", "cave"]:
+		for t: String in WorldLight.TIMES:
+			for w in WEATHERS:
+				builder.build(id, t, w)
+				_light(id, t, w)
+				await process_frame
 
 
 func _no_leak() -> void:

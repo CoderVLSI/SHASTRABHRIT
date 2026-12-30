@@ -1,6 +1,6 @@
 extends Node3D
 ## Development viewer. Left/Right change place, T time, Y weather, drag to orbit, wheel to zoom.
-## Shots: godot --path . scenes/dev/environment_test.tscn -- --shots=<dir> [--env=a,b] [--time=day] [--weather=clear] [--yaw=0] [--from=x,y,z --look=x,y,z]
+## Shots: godot --path . scenes/dev/environment_test.tscn -- --shots=<dir> [--env=a,b] [--time=day] [--weather=clear] [--yaw=0] [--who=Rama] [--from=x,y,z --look=x,y,z]
 
 const WEATHERS: Array[String] = ["clear", "dust", "rain", "storm", "mist"]
 
@@ -21,7 +21,8 @@ func _ready() -> void:
 	camera.far = 1200.0
 	add_child(camera)
 	camera.make_current()
-	var figure: PackedScene = load("res://assets/characters/Rama.glb")
+	var args := _arguments()
+	var figure: PackedScene = load("res://assets/characters/%s.glb" % args.get("who", "Rama"))
 	if figure != null:
 		var rama := figure.instantiate() as Node3D
 		rama.rotation.y = PI
@@ -29,7 +30,6 @@ func _ready() -> void:
 		var player := rama.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if player != null and not player.get_animation_list().is_empty():
 			player.play(player.get_animation_list()[0])
-	var args := _arguments()
 	if args.has("shots"):
 		await _shoot(args)
 		get_tree().quit()
@@ -53,6 +53,8 @@ func _shoot(args: Dictionary) -> void:
 	yaw = deg_to_rad(float(args.get("yaw", "0")))
 	pitch = float(args.get("pitch", "0.16"))
 	distance = float(args.get("distance", "6"))
+	# Drawing costs most of the time without a GPU, so it is off except around a capture. Run with --fixed-fps 60.
+	RenderingServer.render_loop_enabled = false
 	for id: String in ids:
 		for t: String in times:
 			for w: String in weathers:
@@ -63,13 +65,14 @@ func _shoot(args: Dictionary) -> void:
 				if args.has("from"):
 					camera.position = _vector(args["from"])
 					camera.look_at(_vector(args.get("look", "0,1.5,0")))
-				for i in 4:
-					await get_tree().process_frame
-				await RenderingServer.frame_post_draw
+				RenderingServer.render_loop_enabled = true
+				for i in 3:
+					await RenderingServer.frame_post_draw
 				var triangles := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
 				var draws := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
 				print("%s %s %s: %d ms, %d primitives, %d draws in frame" % [id, t, w, took, triangles, draws])
 				get_viewport().get_texture().get_image().save_png("%s/%s_%s_%s.png" % [args["shots"], id, t, w])
+				RenderingServer.render_loop_enabled = false
 
 
 func _vector(text: String) -> Vector3:
