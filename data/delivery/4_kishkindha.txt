@@ -1,24 +1,127 @@
 Narrator | [hushed, solemn] Vali lies on the ground, but Indra's golden garland still holds his life and his splendour.
-Vali | [in pain, breathing hard, accusing] You are a famous prince. What merit have you won by striking one who was not facing you? [indignant] I was fighting another man when your arrow found me.
-Vali | [bitter, wounded] I thought: he will not strike me while I fight another and am off my guard. [with rising anger] I did not know you for a well covered with grass, a wrongdoer in the dress of the good, like fire under ash.
-Vali | [strained, pained] I did no harm in your land or your city. I live in the forest on fruit and roots. My skin, my bones, my flesh are forbidden to men like you. [anguished] Why have you killed me?
-Vali | [proud, fierce] Had you fought me face to face, you would be dead today! [scornful] I was killed by one unseen, as a snake bites a sleeping man. Was it to please Sugriva? [bitter, weakening] I could have brought Maithili back to you in one day.
-Vali | [labored breathing, stern] That Sugriva should have the kingdom when I am gone is right. That you killed me against dharma is not right. [demanding, exhausted] Think, and give me a fitting answer.
+Vali | [in pain, breathing hard, slow] You are a famous prince... What merit have you won by striking one who was not facing you? [indignant, slow] I was fighting another man... when your arrow found me.
+Vali | [bitter, wounded, very slow] I thought... he will not strike me... while I fight another... and am off my guard. [long pause] [slowly, with rising anger] I did not know you... for a well covered with grass... a wrongdoer... in the dress of the good... like fire... under ash.
+Vali | [strained, pained, slow] I did no harm in your land... or your city. I live in the forest on fruit and roots. My skin, my bones, my flesh... are forbidden to men like you. [anguished] Why... have you killed me?
+Vali | [proud, fierce, slow] Had you fought me face to face... you would be dead today! [scornful] I was killed by one unseen... as a snake bites a sleeping man. Was it to please Sugriva? [bitter, weakening] I could have brought Maithili back to you... in one day.
+Vali | [labored breathing, stern, slow] That Sugriva should have the kingdom when I am gone... is right. That you killed me against dharma... is not right. [demanding, exhausted] Think... and give me a fitting answer.
 Rama | [calm, grave] You blame me without knowing dharma. [firm] This earth, with its woods and hills, belongs to the Ikshvakus, who may punish and spare. Bharata rules it, and we carry out his law.
 Rama | [stern] While great Sugriva lives you have taken Ruma, his wife, who should be as a daughter-in-law to you. [gravely] For one who takes a daughter, a sister, or a younger brother's wife, the law lays down death.
 Rama | [steadfast, sincere] Sugriva is to me as Lakshmana is. Before the vanaras I gave him my promise; how can I break it? [gentler] Manu says that one whom the king has punished is made pure, and goes to heaven like the good.
 Rama | [measured, unyielding] And hear this also. Men take beasts with snares and hidden traps, watchful or not, even those facing away. Royal sages hunt. You are a creature of the branches; so I shot you, fighting me or not.
-Vali | [humbled, weak] What you say is so, best of men; I doubt it no more. Forgive the harsh words I spoke in pain. [voice breaking, tearful] I grieve not for myself, but for Angada, my only son. [pleading softly] Guard him. Look on him and Sugriva alike.
+Vali | [humbled, weak, slow] What you say is so, best of men... I doubt it no more. Forgive the harsh words I spoke in pain. [voice breaking, tearful] I grieve not for myself... but for Angada... my only son. [pleading softly] Guard him... Look on him and Sugriva alike.
 Rama | [compassionate, gentle] Do not grieve for them, nor for yourself. You have borne your punishment, and are free of the stain. [promising, warmly] Angada will be to Sugriva, and to me, as he was to you.
 Narrator | [sorrowful, quiet] Tara comes to where her husband lies struck by Rama's arrow. She puts her arms about him, and the vanara women weep around Angada.
 Tara | [weeping, pleading] Rise, my lord; the bare ground is no bed for a king. [voice breaking] Why do you not speak to me? [grieving, bitter] You took Sugriva's wife and drove him out, and this is its fruit.
 Tara | [crying, reproachful] I told you what was for your good, and you brushed me aside. [despairing] What will become of my Angada now?
 Tara | [angry through tears] Rama killed you while you were fighting another. It was a deed to be blamed, [bitter] and he feels no sorrow for it.
-Vali | [dying, weak, tender] Sugriva, do not hold my faults against me. [regretful] Fate did not give us brotherhood and kingdom together. Take the realm, and this golden garland. [pleading] Care for Angada as your own, and trust Tara's counsel.
-Vali | [whispering, fading, loving] Angada, know the time and the place. Bear what is pleasant and what is not, [breathing weakly] and be obedient to Sugriva.
+Vali | [dying, weak, tender, slow] Sugriva... do not hold my faults against me. [regretful] Fate did not give us brotherhood and kingdom together... Take the realm, and this golden garland. [pleading] Care for Angada as your own... and trust Tara's counsel.
+Vali | [whispering, fading, loving, very slow] Angada... know the time and the place. Bear what is pleasant... and what is not... [breathing weakly] and be obedient... to Sugriva.
 Narrator | [mournful, slow] Then Vali dies. The vanaras cry out, and Tara falls with her arms about her lord.
 Sugriva | [weeping with remorse] You have done as you promised, Rama, but my heart turns from the kingdom. He would say, [voice breaking] "I do not wish to kill you; go." That was worthy of him. [ashamed, sobbing] To have him killed was my part. Let me enter the fire.
 Narrator | [moved, quiet] Hearing this, Rama is troubled, and for a while his eyes are filled with tears. Then he looks toward Tara.
 Tara | [hollow, broken with grief] You are beyond measure, master of yourself, and patient as the earth. [begging, sobbing] With the arrow that killed my husband, kill me too. He will have no joy in heaven without me.
 Rama | [soft, deeply compassionate] Wife of a hero, do not let your mind go astray. The Creator has ordered all this world, and joy and sorrow in it. [consoling] Your son will be heir to the kingdom. The wives of heroes do not mourn so.
 Narrator | [gentle, calm] Comforted by Rama, Tara ceases her lament.
+Hanuman | [gracious, courteous, curious] You look like royal sages, or gods, though you wear the bark of ascetics. Your bows shine like Indra's. [gently inquiring] What brings you to this forest, brave ones?
+Hanuman | [gentle, puzzled] I speak to you, and you do not answer. [sympathetic] A righteous chief of the vanaras, Sugriva, wanders in sorrow, driven out by his brother.
+Hanuman | [open, warm, humble] He has sent me. I am Hanuman, a vanara, son of the Wind and his minister. He wishes for your friendship.
+Rama | [quietly pleased, hopeful] This is the minister of the very Sugriva I am looking for. Answer him kindly, Lakshmana.
+Rama | [admiring, impressed] No one speaks so who has not studied the Rig, Yajur and Sama Vedas. He has heard all of grammar; in so many words there was not one fault.
+Rama | [appreciative, warm] Nothing in his face or brow was amiss. He was neither long nor halting, loud nor faint. Such speech would turn the heart of an enemy with sword raised.
+Lakshmana | [courteous, dignified] We know of Sugriva's virtues, learned one, and it is he whom we seek. What you say on his behalf, we shall do.
+Hanuman | [kind, curious] Why have you come to this hard forest, with your younger brother?
+Lakshmana | [proud] This is Rama, eldest son of Dasharatha. [sorrowful, indignant] He left his kingdom to keep his father's word, and a rakshasa has stolen his wife. [hopeful] Danu told us that Sugriva may know who did it.
+Lakshmana | [moved, humble] He in whom all the world once found refuge now comes for refuge to Sugriva.
+Hanuman | [sympathetic] Sugriva too has lost his kingdom and his wife. He and all of us will help you search for Sita. [eager, encouraging] Come, let us go to him.
+Hanuman | [announcing, respectful] This is Rama, true in valour. While he lived in the forest a rakshasa stole his wife, and he has come to you for shelter. [warm] Receive these brothers with honour.
+Sugriva | [moved, joyful] It is my honour and my gain that you wish for friendship with a vanara. If it pleases you, here is my arm held out. [earnest] Take my hand, and let the bond be firm.
+Sugriva | [heartfelt, joyful] You are the friend of my heart. Our joy and our sorrow are one.
+Sugriva | [hurt, fearful] My brother wronged me and drove me out. He took my wife. I live on this mountain in fear of Vali. [pleading] Free me from that fear.
+Rama | [steady, sincere] I know that the fruit of friendship is help. [resolute, fierce] I will kill that Vali who took your wife. These arrows do not fail. You will see him lie on the ground like a mountain split apart.
+Sugriva | [comforting, earnest] Give up your grief. Whether she is in the world below or in heaven, I will bring your wife back to you. [solemn] This word of mine is true.
+Sugriva | [remembering, sorrowful] We were five on this peak when I saw a rakshasa carry a woman through the sky. [pained] She was writhing, and crying "Rama! Lakshmana!" She let fall her upper cloth and ornaments. [gentle] We have kept them.
+Rama | [choking back tears, trembling] Lakshmana, look. This is Sita's upper cloth, and these are her ornaments. She dropped them as she was carried away.
+Lakshmana | [soft, reverent] I do not know the armlets, nor the earrings. [tearful] I know the anklets, for I bowed at her feet every day.
+Rama | [grief turning to anger] Tell me, Sugriva, where does that rakshasa live? [cold, fierce] By stealing her he has opened the door of his own death.
+Sugriva | [sad, fond, remembering] Vali was the elder. Our father loved him, and so did I. When our father died the ministers made him king, and I stood by him, bowed like a servant.
+Sugriva | [storytelling, tense] He had an old quarrel over a woman with the demon Mayavi. One night, as the city slept, Mayavi came roaring to our gate. [urgent] Vali rushed out, and I with him. The demon fled from us by moonlight into a hole hidden in the grass.
+Vali | [commanding, stern, slow] Stay here at the mouth of the hole, Sugriva... and keep watch... [fierce, slow] until I have killed the enemy... and come back.
+Sugriva | [haunted, low] More than a year went by. Then blood came out, with foam. [pained] I heard the demon roar, but never my brother's voice. [grieving] I believed that he was dead.
+Sugriva | [sorrowful, ashamed] I offered water for him, in grief, and went home. I tried to hide it, but the ministers drew the truth from me, and together they crowned me.
+Sugriva | [relieved, humble] By good fortune you have killed the enemy and come home safe. I did not want this crown; they gave it to me so that the realm should not be without a king. [pleading, sincere] You are the king, and I am what I was. Forgive me.
+Vali | [furious, brooding, slow] You all know how I went in after Mayavi... A year I searched... and I killed him with all his kin. The way out was shut. [wounded, calling out] I called... "Sugriva! Sugriva!"... [bitter, slow] and no one answered. [long pause] I broke the rock with my foot. [accusing, cold, slow] He shut me in... to have my kingdom.
+Sugriva | [bitter, tearful] He drove me out with one cloth on my body, and he took my wife. In fear of him I have wandered the whole earth, and only on this mountain can he not reach me. [anguished] I had done no wrong.
+Rama | [determined, fierce] These arrows are bright as the sun, and they will fall on Vali. He who took your wife lives only until I see him. [compassionate, sincere] I know this sea of grief that you are in. [promising warmly] I will bring you across it, and all that you lost shall be yours again.
+Sugriva | [awed, uneasy] Hear first of Vali's strength. Before the sun is up he goes from ocean to ocean and is not tired. He tosses mountain peaks like balls.
+Sugriva | [dramatic, fearful awe] The buffalo demon Dundubhi came roaring to Kishkindha. Vali, wearing Indra's golden garland, killed him and hurled the body a yojana away.
+Sugriva | [hushed, ominous] Its blood fell on Matanga's hermitage. The sage laid a curse: if Vali enters here, he dies. [wry, relieved] That is why I am safe on Rishyamuka.
+Lakshmana | [challenging, amused] What deed would make you believe that Rama can kill Vali?
+Sugriva | [doubtful, testing] Vali has often pierced these sala trees. Let Rama split one with a single arrow, and send these buffalo bones two hundred bow-lengths with his foot.
+Sugriva | [hesitant, apologetic] When my brother threw it, it was fresh and heavy with flesh, and he was weary. Now it is dry as grass. I mean no slight. [eager, anxious] Pierce one sala tree, and I shall know.
+Sugriva | [astonished, elated] You could strike down the gods with Indra at their head; what then is Vali? [joyful] My grief is gone. [fierce, pleading] For my sake, kill today that enemy who is called my brother.
+Rama | [calm, resolute] Let us go to Kishkindha now. Go ahead of us, Sugriva, and challenge him who is a brother only in name.
+Vali | [roaring, scornful] You are spared!
+Sugriva | [hurt, breathless, angry] You showed me your strength and told me to challenge him. Then you let my enemy beat me. [bitter, reproachful] You should have told me truly that you would not kill Vali. I would not have gone.
+Rama | [gentle, apologetic] Do not be angry; hear why I held my arrow. In ornament, dress, height and step, in voice and glance, you were the same. [earnest] I feared to kill the very friend I had promised to protect.
+Rama | [encouraging, firm] Fight him once more, and wear a sign by which I can know you. Lakshmana, put this flowering gajapushpi creeper round his neck.
+Sugriva | [eager, tense] We have come to Kishkindha. Now make good the promise you gave me, as the season brings fruit to a vine.
+Rama | [reassuring, confident] The garland marks you out. Today with one arrow I will free you from fear and from this enmity. [solemn] I have never spoken an untruth, even in hardship. [rousing] Now give the cry that will bring Vali out.
+Tara | [frightened, pleading] Do not go in this anger. He was beaten, and he has come back so soon. [worried, urgent] He must have a helper. Angada has heard that Rama, son of Dasharatha, is now his friend.
+Tara | [begging, tearful] Put away this quarrel. Make Sugriva your heir, and make peace with Rama. He is your brother. [tender] I say this for your good.
+Vali | [proud, angry, slow] How should I bear his roaring challenge? [calmer, dismissive] Do not fear Rama for my sake. He knows dharma; how would he do a wrong? Go back. [firm, slow] I will break Sugriva's pride, but I will not kill him.
+Vali | [roaring, savage] This fist, tightly closed, will take your life away!
+Rama | [compassionate, grave] The dead gain nothing from our grief. You have wept, as custom asks; now do what must be done next. Fate rules all, and no strength or kinship holds it back. [honouring, warm] Vali kept a warrior's dharma, and he has won heaven.
+Lakshmana | [gentle, steadying] Rise, Sugriva. With Tara and Angada, see to the rites. Have dry wood brought, and sandalwood, garlands, cloth and oil. [kind] Comfort Angada. Do not let your own heart sink.
+Tara | [weeping, hollow with grief] Look at me, my lord. Your face is bright still, like the sky when the sun has set. [bitter, voice breaking] Death came in the form of Rama and dragged you away, and one arrow has made widows of us all. [sobbing] Do you not see us, or Sugriva here?
+Hanuman | [joyful, grateful] By your grace, Rama, Sugriva has the kingdom of his fathers. Let him go into the city and be anointed. [warm, inviting] Come with us to Kishkindha; he wishes to honour you with garlands and gems.
+Rama | [kind, firm] I keep my father's command, gentle Hanuman, and I may not enter a village or a city. Let Sugriva go in and be made king. [warm, commanding] And you, Sugriva, crown this brave Angada as your heir.
+Rama | [patient, wistful] The four months of the rains have begun, and this is no time to set out. Go to your city. I will stay on this mountain with Lakshmana. [resolute, serious] When the month of Kartika comes, make ready to destroy Ravana. That is our agreement.
+Lakshmana | [gentle, encouraging] Why give way to sorrow, noble one? Hold your mind steady, and turn to the work. [firm, proud] With you as her lord, Janaka's daughter cannot be won by another; she is a flame that burns whoever comes near.
+Rama | [aching, weary] Four months of rain have been like a hundred years to me. It is the season when kings march, and I see no effort from Sugriva. [hurt, bitter] He has gained his end, and forgets the time he himself set.
+Rama | [cold with anger] Go to Kishkindha and tell him: the road by which Vali went is not closed. Keep your word, Sugriva. [quiet, menacing] Vali I killed alone; you I will kill with all your kin if you leave the truth.
+Tara | [soft, soothing] Prince, what has made you angry? Who has not obeyed your word?
+Lakshmana | [cold, furious] Your husband is lost in drink and pleasure. The four months are over and he does not know it. [disgusted] He forgets dharma, and he forgets the friends who helped him.
+Tara | [soothing, persuasive] This is not the time for anger. Forgive him as you would a brother. [reassuring] Long ago he gave the order, and vanaras are coming in hundreds, thousands and millions. Come in.
+Lakshmana | [stern, burning with anger] A king who breaks his word to friends who helped him is the cruelest of men. For other sins the good have named an atonement; [scathing] for ingratitude there is none.
+Lakshmana | [scathing, furious] Rama did not know you for a serpent that croaks like a frog. [warning, low] Keep to your pledge, Sugriva. Do not follow the path of Vali.
+Sugriva | [humbled, remorseful] My fortune, my fame and my kingdom were lost, and by Rama's grace I have them again. Who could repay him? [sincere, admiring] He will win Sita by his own might; I shall only follow. [pleading, ashamed] If I have crossed a line, from trust or from affection, forgive a servant.
+Lakshmana | [softened, warm] With you, my brother has a protector. Come out with me now and comfort your friend. [apologetic] And forgive the hard words that I spoke when I saw Rama's grief.
+Sugriva | [commanding, energetic] Angada shall lead you: Hanuman, Jambavan, Nila and others of proven strength. Search the Vindhya, the Godavari, the Kaveri, and Mahendra by the sea.
+Sugriva | [serious, urgent] Beyond the shore is an island a hundred yojanas wide. Search there above all for Sita. [grim] It is the home of Ravana, who has earned his death.
+Sugriva | [rousing, promising] Whoever comes back within the month and says "Sita is seen" shall share my fortune, and be dearer to me than life.
+Sugriva | [admiring, confident] Hanuman, I see nothing that can stop you, on earth or in the sky or in water. You have your father's speed. No being on earth is your equal in splendour.
+Sugriva | [sincere, hopeful] In you there are strength and wisdom and courage, and the knowledge of time and place. Think how Sita may be found.
+Rama | [tender, full of longing] Take this ring, marked with my name. By it Janaka's daughter will know that you come from me, and she will look on you without fear.
+Rama | [quietly hopeful] Your resolve, your courage and Sugriva's charge tell me that you will succeed.
+Rama | [heartfelt, pleading] I rely on your strength, son of the Wind. Do all that you can, so that Sita may be found.
+Hanuman | [weary, thirsty] We have searched the whole mountain country of the south, and we have not seen Sita. [brightening, hopeful] But water birds come from this cave, and the trees at its mouth are green. There must be a well in it, or a pool.
+Svayamprabha | [serene, mysterious] Maya, the craftsman of the demons, made this golden forest by his art. [wistful] He lived here in joy, until Indra killed him with the thunderbolt when he was with the apsara Hema. Then Brahma gave it all to her.
+Svayamprabha | [gentle, serene] Hema is my dear friend, and I guard her house. I am Svayamprabha, daughter of Merusavarni. [kind, hospitable] Eat these fruits and roots, and drink. Then tell me why you have come to this hard forest.
+Hanuman | [respectful, sorrowful] Rama, son of Dasharatha, came to the Dandaka forest with his brother Lakshmana and his wife Sita. Ravana carried her off by force from Janasthana.
+Hanuman | [earnest] Rama's friend, King Sugriva, sent us with Angada at our head to search the south for Sita, and for Ravana. [grateful, relieved] We were nearly dead of hunger, and you have saved us. Tell us what we can do for you in return.
+Svayamprabha | [serene, smiling] I am pleased with you all. I follow my dharma, and there is nothing I need from anyone.
+Hanuman | [humble, anxious] Then we ask your shelter. The time Sugriva set for us has passed while we were in this cave, and our work is not done. Please bring us out of it.
+Svayamprabha | [grave, mysterious] It is hard for one who enters here to leave alive. By the power of my penance I will bring you all out. [calm, commanding] Close your eyes; no one can go out with eyes open.
+Svayamprabha | [serene] There is the Vindhya with its trees, there is Prasravana, and there is the great ocean. [blessing, gentle] May all be well with you. I go to my home.
+Sampati | [old, hoarse, hungry, slow] Fate brings each creature its due. After so long, food has come to me of itself. [menacing] I will eat these vanaras one after another.
+Angada | [despairing, bitter] Look, Hanuman: Death himself has come in the shape of a vulture. We have done neither Rama's work nor our king's command.
+Angada | [mournful, admiring] Even the birds and beasts give up their lives to please Rama. Jatayu was the fortunate one. He was killed by Ravana for Sita's sake, and went to the highest place.
+Sampati | [shocked, trembling, old] Who speaks of the death of Jatayu, my brother, dearer to me than life? [grieving] It shakes my heart. The sun has burned my wings. [pleading] Help me down from this mountain; I wish to hear it.
+Sampati | [old, sorrowful, slow] He was my younger brother. I must hear this and bear it, for I am old and have no wings. [remembering, wistful] Long ago we two flew toward the sun, each to outdo the other.
+Sampati | [pained, tender] When the noon sun was scorching him I covered him with my wings. [grieving, slow] They were burned, and I fell here on the Vindhya. I never had news of him until now.
+Angada | [urgent, hopeful] If you are Jatayu's brother, tell us: do you know where that rakshasa lives, near or far?
+Sampati | [old, solemn, remembering] I saw a young woman carried off by Ravana. She was crying "Rama! Lakshmana!" and throwing down her ornaments. [certain] By that name I know her for Sita.
+Sampati | [grave, slow] He is the son of Vishravas and the brother of Kubera. A hundred yojanas from here, on an island in the sea, is Lanka, built by Vishvakarma.
+Sampati | [intense, hushed] Sita is there, in Ravana's inner rooms, guarded by rakshasis. We of the eagle's line see far; from here I see Ravana and Janaki. [urging] Find a way to cross the salt sea.
+Sampati | [patient, reverent] The sage Nishakara bade me wait for you. More than a hundred years have gone by, and I have kept his words in my heart.
+Sampati | [exultant, overjoyed] Make every effort. You will surely find Sita. [triumphant] Let these wings of mine be your proof.
+Angada | [brave, then doubtful] I could cross the hundred yojanas. Whether I could come back, I am not sure.
+Jambavan | [wise, fatherly] You are our leader, and the root of this work; you are to be guarded, not sent. [knowing, warm] I will rouse the one who can do it.
+Jambavan | [warm, gently chiding] Hanuman, hero of the vanara people, why do you sit alone and silent? [rousing] You are the equal of Sugriva, and of Rama and Lakshmana, in splendour and strength.
+Jambavan | [storytelling, tender] Your mother is Anjana, wife of Kesari, once an apsara. The god of the Wind gave you to her, and promised her a son who would equal him in leaping.
+Jambavan | [fond, amused] As a child you saw the rising sun, thought it a fruit, and sprang into the sky. [dramatic] Indra's thunderbolt broke your left jaw; so you are called Hanuman.
+Jambavan | [awed, solemn] Then the Wind ceased to blow, until the gods made peace with him. Brahma granted that no weapon should kill you; Indra, that death should come only when you wish it.
+Jambavan | [wistful] I am old now. [building excitement] You are in the fullness of your powers. The whole vanara host longs to see your might. [shouting, triumphant] Arise, lion of the vanaras! Leap over the great ocean!
+Hanuman | [exultant, powerful, voice rising] I am the son of the Wind, and his equal in leaping. I could circle Meru a thousand times. [certain, joyful] My mind tells me that I shall see Vaidehi. [shouting joyfully] Rejoice, vanaras!
+Jambavan | [overjoyed, moved] Son, you have ended the great grief of your people. [blessing] With the blessing of the sages and our elders, leap the ocean. We shall stand on one foot until you return.
+Hanuman | [powerful, eager] The earth here will not bear the force of my leap. The firm peaks of Mahendra will.
