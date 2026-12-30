@@ -26,6 +26,18 @@ var _flash := 0.0
 ## bed of the palace chamber.
 func piece_of(file: String) -> Node3D:
 	var made := Node3D.new()
+	if file == "flames":
+		for i in 9:
+			var fire := MeshInstance3D.new()
+			fire.mesh = _props.mesh("fire")
+			fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			fire.extra_cull_margin = 2.0
+			# Highest in the middle, licking lower at the edges.
+			var out := absf(i - 4.0) / 4.0
+			fire.position = Vector3((i - 4.0) * 0.17, 0, 0.3 * sin(i * 2.4))
+			fire.scale = Vector3.ONE * (0.95 - 0.5 * out + 0.18 * sin(i * 3.7))
+			made.add_child(fire)
+		return made
 	for piece: Array in _props.models.pieces("@royal_chamber/Couch" if file == "couch" else "@" + file):
 		var node := MeshInstance3D.new()
 		node.mesh = piece[0]

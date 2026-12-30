@@ -5395,7 +5395,8 @@
           "type": "dress",
           "ref": "5.53",
           "who": "Hanuman",
-          "scale": 1.35
+          "scale": 1.35,
+          "blaze": true
         },
         {
           "type": "narration",
@@ -5771,64 +5772,104 @@
           "weather": "dust",
           "props": [
             {
-              "model": "fire_pit",
+              "model": "flames",
               "at": [
-                -17,
+                -14.5,
                 -9
               ],
-              "face": 0,
-              "scale": 8,
-              "y": -4.6
+              "y": 0,
+              "scale": 4.6,
+              "face": 90
             },
             {
-              "model": "fire_pit",
+              "model": "flames",
               "at": [
-                17,
+                -17,
+                -11
+              ],
+              "y": 5.5,
+              "scale": 4.3,
+              "face": 90
+            },
+            {
+              "model": "flames",
+              "at": [
+                14.5,
                 -14
               ],
-              "face": 40,
-              "scale": 9,
-              "y": -5.17
+              "y": 0,
+              "scale": 5.1,
+              "face": 90
             },
             {
-              "model": "fire_pit",
-              "at": [
-                -17,
-                -24
-              ],
-              "face": 80,
-              "scale": 10,
-              "y": -5.75
-            },
-            {
-              "model": "fire_pit",
-              "at": [
-                16.5,
-                3
-              ],
-              "face": 120,
-              "scale": 8,
-              "y": -4.6
-            },
-            {
-              "model": "fire_pit",
-              "at": [
-                -17,
-                12
-              ],
-              "face": 160,
-              "scale": 8,
-              "y": -4.6
-            },
-            {
-              "model": "fire_pit",
+              "model": "flames",
               "at": [
                 17,
+                -12
+              ],
+              "y": 5.8,
+              "scale": 4.1,
+              "face": 90
+            },
+            {
+              "model": "flames",
+              "at": [
+                -14.5,
+                -24
+              ],
+              "y": 0,
+              "scale": 5.4,
+              "face": 90
+            },
+            {
+              "model": "flames",
+              "at": [
+                14.2,
+                3
+              ],
+              "y": 0,
+              "scale": 4.6,
+              "face": 90
+            },
+            {
+              "model": "flames",
+              "at": [
+                17,
+                1
+              ],
+              "y": 5.5,
+              "scale": 4.1,
+              "face": 90
+            },
+            {
+              "model": "flames",
+              "at": [
+                -14.5,
+                12
+              ],
+              "y": 0,
+              "scale": 4.6,
+              "face": 90
+            },
+            {
+              "model": "flames",
+              "at": [
+                -17,
+                14
+              ],
+              "y": 5.5,
+              "scale": 4.1,
+              "face": 90
+            },
+            {
+              "model": "flames",
+              "at": [
+                14.5,
                 -27
               ],
-              "face": 200,
-              "scale": 10,
-              "y": -5.75
+              "y": 0,
+              "scale": 5.4,
+              "face": 90
             }
           ]
         },

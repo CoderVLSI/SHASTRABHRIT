@@ -35,7 +35,7 @@ A character without a model uses the closest model with `standin`:true plus `nam
 Models: every GLB in assets/characters. docs/CASTING.md says who wears what, and why.
 Weapons: rama_bow lakshmana_bow gada sword spear parashu fists. Optional `back`: one of these slung on the back.
 
-Props, on a scene or a `set` beat: `"props":[{"model":"indra_chariot","at":[x,z],"face":0,"scale":1,"y":0}]` (the player bumps into anything 0.7 m high or more, unless it has `"solid":false`), from
+Props, on a scene or a `set` beat: `"props":[{"model":"indra_chariot","at":[x,z],"face":0,"scale":1,"y":0}]` (the player bumps into anything 0.7 m high or more, unless it has `"solid":false`; `coat` gives a horse another colour; `flames` is moving fire), from
 assets/props. They are scenery for that scene only.
 
 ### Beats (each has `type` and `ref`)
@@ -51,7 +51,7 @@ assets/props. They are scenery for that scene only.
 | enter | a cast entry in `actor` |
 | exit | `who` |
 | anim | `who`, `anim` |
-| dress | `who`, and any of `model`, `scale` (they grow or shrink before our eyes), `carry` ([] empties the arms), `weapon` ("" empties the hand), `back` : the same person changes costume or form, or what they carry, where they stand |
+| dress | `who`, and any of `model`, `scale` (they grow or shrink before our eyes), `carry` ([] empties the arms), `weapon` ("" empties the hand), `back`, `blaze` (true sets the end of a tail on fire) : the same person changes costume or form, or what they carry, where they stand |
 | set | any of `environment`, `time`, `weather`, `props` (a new environment clears the old props); `place`: {id: {"at", "face"}} moves people while the screen is dark; `lead`: the cast id the player goes on as |
 | fight | below |
 

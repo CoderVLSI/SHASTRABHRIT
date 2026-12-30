@@ -988,14 +988,14 @@
           "type": "anim",
           "ref": "6.21",
           "who": "Rama",
-          "anim": "pray"
+          "anim": "sleep"
         },
         {
           "type": "narration",
           "ref": "6.21",
           "text": "Three nights pass. Rama has honoured the lord of rivers as is right, and the lord of rivers does not come.",
           "faces": {
-            "Rama": "calm",
+            "Rama": "closed",
             "Lakshmana": "sorrow",
             "Sugriva": "sorrow"
           },
@@ -1647,6 +1647,17 @@
           "objective": "Ravana turns to sorcery. Leave him baffled",
           "prompt": "Spring into the sky",
           "anim": "leap"
+        },
+        {
+          "type": "move",
+          "ref": "6.40",
+          "who": "Sugriva",
+          "to": [
+            0,
+            16
+          ],
+          "speed": 9,
+          "wait": false
         },
         {
           "type": "narration",
@@ -3088,13 +3099,86 @@
           "anim": "grieve"
         },
         {
+          "type": "set",
+          "ref": "6.47",
+          "props": [
+            {
+              "model": "pushpaka",
+              "at": [
+                0,
+                -9
+              ],
+              "y": 8.0,
+              "face": 0,
+              "solid": false
+            }
+          ]
+        },
+        {
+          "type": "enter",
+          "ref": "6.47",
+          "actor": {
+            "id": "Sita",
+            "model": "SitaGrove",
+            "at": [
+              -0.941,
+              -8.028
+            ],
+            "y": 9.738,
+            "face": 10,
+            "name": "Sita"
+          },
+          "faces": {
+            "Sita": "weep"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.47",
+          "actor": {
+            "id": "Trijata",
+            "model": "Trijata",
+            "at": [
+              0.941,
+              -8.028
+            ],
+            "y": 9.738,
+            "face": 290,
+            "name": "Trijata"
+          },
+          "faces": {
+            "Trijata": "love"
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.48",
           "text": "Sita is brought above the field in the Pushpaka and sees them lying there. She weeps, and most of all for Kausalya, who waits for them to come home. The rakshasi Trijata, who loves her, bids her look: their faces keep their light. They are not dead.",
           "look": [
+            "Sita",
+            "Trijata",
             "Rama",
             "Lakshmana"
-          ]
+          ],
+          "faces": {
+            "Sita": "weep",
+            "Trijata": "love"
+          }
+        },
+        {
+          "type": "set",
+          "ref": "6.49",
+          "props": []
+        },
+        {
+          "type": "exit",
+          "ref": "6.49",
+          "who": "Sita"
+        },
+        {
+          "type": "exit",
+          "ref": "6.49",
+          "who": "Trijata"
         },
         {
           "type": "move",
@@ -3401,40 +3485,105 @@
         "from": 51,
         "to": 52
       },
-      "environment": "battlefield",
       "time": "day",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Hanuman",
       "cast": [
         {
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
+            9,
+            30
+          ],
+          "face": 180
+        },
+        {
+          "id": "Ravana",
+          "model": "Ravana",
+          "at": [
             0,
-            4
+            -4.4
           ],
-          "face": 180
+          "face": 0
         },
         {
-          "id": "Sugriva",
-          "model": "Sugriva",
+          "id": "Captain",
+          "model": "Dhumraksha",
           "at": [
-            -3.2,
-            4.6
+            0,
+            -1
           ],
-          "face": 180
-        },
-        {
-          "id": "Angada",
-          "model": "Angada",
-          "at": [
-            3.2,
-            4.6
-          ],
-          "face": 180
+          "face": 180,
+          "name": "Dhumraksha",
+          "weapon": "lakshmana_bow"
         }
       ],
       "beats": [
+        {
+          "type": "narration",
+          "ref": "6.51",
+          "text": "Ravana hears the joy of the vanaras and learns that Rama and Lakshmana are free. His face grows pale. He sends out Dhumraksha.",
+          "look": [
+            "Ravana",
+            "Captain"
+          ],
+          "faces": {
+            "Ravana": "fear",
+            "Captain": "resolve"
+          }
+        },
+        {
+          "type": "set",
+          "ref": "6.51",
+          "environment": "battlefield",
+          "weather": "dust",
+          "place": {
+            "Hanuman": {
+              "at": [
+                0,
+                4
+              ],
+              "face": 180
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.51",
+          "who": "Ravana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.51",
+          "who": "Captain"
+        },
+        {
+          "type": "enter",
+          "ref": "6.51",
+          "actor": {
+            "id": "Sugriva",
+            "model": "Sugriva",
+            "at": [
+              -3.2,
+              4.6
+            ],
+            "face": 180
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.51",
+          "actor": {
+            "id": "Angada",
+            "model": "Angada",
+            "at": [
+              3.2,
+              4.6
+            ],
+            "face": 180
+          }
+        },
         {
           "type": "enter",
           "ref": "6.51",
@@ -3455,7 +3604,7 @@
         {
           "type": "narration",
           "ref": "6.51",
-          "text": "Ravana hears the joy of the vanaras and learns that Rama and Lakshmana are free. His face grows pale. He sends out Dhumraksha, who comes laughing by the western gate, where Hanuman stands. A vulture settles on his chariot, and the sky rains blood.",
+          "text": "Dhumraksha comes laughing by the western gate, where Hanuman stands. A vulture settles on his chariot, and the sky rains blood.",
           "faces": {
             "Hanuman": "resolve",
             "Sugriva": "resolve",
@@ -3637,6 +3786,18 @@
             "Sugriva",
             "Angada"
           ]
+        }
+      ],
+      "environment": "lanka_hall",
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -3990,16 +4151,6 @@
       ],
       "beats": [
         {
-          "type": "narration",
-          "ref": "6.55",
-          "text": "Then comes Akampana, whom not even the gods could shake in battle. The two armies raise so thick a red dust that no one can see banner or shield, and vanara strikes vanara, and rakshasa strikes rakshasa, until blood lays the dust again.",
-          "faces": {
-            "Hanuman": "calm",
-            "Nila": "anger",
-            "Sugriva": "anger"
-          }
-        },
-        {
           "type": "enter",
           "ref": "6.56",
           "actor": {
@@ -4016,6 +4167,21 @@
           "faces": {
             "Akampana": "scorn"
           }
+        },
+        {
+          "type": "narration",
+          "ref": "6.55",
+          "text": "Then comes Akampana, whom not even the gods could shake in battle. The two armies raise so thick a red dust that no one can see banner or shield, and vanara strikes vanara, and rakshasa strikes rakshasa, until blood lays the dust again.",
+          "faces": {
+            "Hanuman": "calm",
+            "Nila": "anger",
+            "Sugriva": "anger"
+          },
+          "look": [
+            "Akampana",
+            "Hanuman",
+            "Nila"
+          ]
         },
         {
           "type": "narration",
@@ -4339,60 +4505,39 @@
         "from": 57,
         "to": 58
       },
-      "environment": "battlefield",
       "time": "day",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Nila",
       "cast": [
         {
           "id": "Nila",
           "model": "Nila",
           "at": [
-            0.6,
-            3
+            9,
+            30
           ],
           "face": 180
         },
         {
-          "id": "Rama",
-          "model": "RamaForest",
+          "id": "Ravana",
+          "model": "Ravana",
           "at": [
             0,
-            -0.8
+            -4.4
           ],
-          "weapon": "rama_bow",
+          "face": 0
+        },
+        {
+          "id": "General",
+          "model": "Prahasta",
+          "at": [
+            0,
+            -1
+          ],
           "face": 180,
-          "name": "Rama"
-        },
-        {
-          "id": "Vibhishana",
-          "model": "Vibhishana",
-          "at": [
-            2.4,
-            -0.8
-          ],
-          "weapon": "gada",
-          "face": 270
-        },
-        {
-          "id": "Jambavan",
-          "model": "Jambavan",
-          "at": [
-            -3.2,
-            3.6
-          ],
-          "face": 180
-        },
-        {
-          "id": "Lakshmana",
-          "model": "LakshmanaForest",
-          "at": [
-            -2.2,
-            -0.4
-          ],
-          "name": "Lakshmana",
+          "name": "Prahasta",
           "weapon": "lakshmana_bow",
-          "face": 180
+          "scale": 1.15
         }
       ],
       "beats": [
@@ -4401,11 +4546,106 @@
           "ref": "6.57",
           "text": "Ravana turns to Prahasta, general of all his armies. Prahasta reminds him that he too had counselled the return of Sita, and had foreseen this war. Yet the king has always honoured him, and he will give his life for him. He goes out by the eastern gate.",
           "faces": {
-            "Rama": "calm",
-            "Lakshmana": "calm",
-            "Nila": "calm",
-            "Jambavan": "calm",
+            "Ravana": "sorrow",
+            "General": "love"
+          },
+          "look": [
+            "Ravana",
+            "General"
+          ]
+        },
+        {
+          "type": "set",
+          "ref": "6.57",
+          "environment": "battlefield",
+          "weather": "dust",
+          "place": {
+            "Nila": {
+              "at": [
+                0.6,
+                3
+              ],
+              "face": 180
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.57",
+          "who": "Ravana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.57",
+          "who": "General"
+        },
+        {
+          "type": "enter",
+          "ref": "6.57",
+          "actor": {
+            "id": "Rama",
+            "model": "RamaForest",
+            "at": [
+              0,
+              -0.8
+            ],
+            "weapon": "rama_bow",
+            "face": 180,
+            "name": "Rama"
+          },
+          "faces": {
+            "Rama": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.57",
+          "actor": {
+            "id": "Vibhishana",
+            "model": "Vibhishana",
+            "at": [
+              2.4,
+              -0.8
+            ],
+            "weapon": "gada",
+            "face": 270
+          },
+          "faces": {
             "Vibhishana": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.57",
+          "actor": {
+            "id": "Jambavan",
+            "model": "Jambavan",
+            "at": [
+              -3.2,
+              3.6
+            ],
+            "face": 180
+          },
+          "faces": {
+            "Jambavan": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.57",
+          "actor": {
+            "id": "Lakshmana",
+            "model": "LakshmanaForest",
+            "at": [
+              -2.2,
+              -0.4
+            ],
+            "name": "Lakshmana",
+            "weapon": "lakshmana_bow",
+            "face": 180
+          },
+          "faces": {
+            "Lakshmana": "calm"
           }
         },
         {
@@ -4628,6 +4868,18 @@
             "Lakshmana"
           ]
         }
+      ],
+      "environment": "lanka_hall",
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
+        }
       ]
     },
     {
@@ -4680,6 +4932,24 @@
           "at": [
             -4,
             2.2
+          ],
+          "face": 180
+        },
+        {
+          "id": "Sugriva",
+          "model": "Sugriva",
+          "at": [
+            5.4,
+            -2.4
+          ],
+          "face": 180
+        },
+        {
+          "id": "Nila",
+          "model": "Nila",
+          "at": [
+            -5.6,
+            -1
           ],
           "face": 180
         }
@@ -4735,6 +5005,36 @@
           }
         },
         {
+          "type": "turn",
+          "ref": "6.59",
+          "who": "Sugriva",
+          "to": "Ravana"
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Sugriva",
+          "anim": "throw",
+          "faces": {
+            "Sugriva": "anger"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Ravana",
+          "anim": "bow_shoot"
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Sugriva",
+          "anim": "fall",
+          "faces": {
+            "Sugriva": "pain"
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.59",
           "text": "Sugriva hurls a mountain top and is struck down senseless by an arrow. Captain after captain falls, and the vanaras run to Rama for refuge.",
@@ -4743,11 +5043,12 @@
             "Rama": "anger",
             "Lakshmana": "anger",
             "Hanuman": "anger",
-            "Vibhishana": "sorrow"
+            "Vibhishana": "sorrow",
+            "Sugriva": "closed"
           },
           "look": [
+            "Sugriva",
             "Ravana",
-            "Hanuman",
             "Rama"
           ]
         },
@@ -4834,7 +5135,7 @@
         {
           "type": "narration",
           "ref": "6.59",
-          "text": "Hanuman goes first. He and Ravana trade blows, and each is made to reel. Nila leaps on Ravana's banner, his bow, his very crown, until the weapon of fire throws him down.",
+          "text": "Hanuman goes first. He and Ravana trade blows, and each is made to reel.",
           "faces": {
             "Hanuman": "anger",
             "Ravana": "anger",
@@ -4842,6 +5143,65 @@
           },
           "look": [
             "Hanuman",
+            "Ravana"
+          ]
+        },
+        {
+          "type": "move",
+          "ref": "6.59",
+          "who": "Nila",
+          "to": [
+            -1.9,
+            -11.6
+          ],
+          "speed": 6
+        },
+        {
+          "type": "turn",
+          "ref": "6.59",
+          "who": "Nila",
+          "to": "Ravana"
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Nila",
+          "anim": "leap",
+          "faces": {
+            "Nila": "anger"
+          }
+        },
+        {
+          "type": "turn",
+          "ref": "6.59",
+          "who": "Ravana",
+          "to": "Nila"
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Ravana",
+          "anim": "bow_shoot"
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Nila",
+          "anim": "fall",
+          "faces": {
+            "Nila": "pain"
+          }
+        },
+        {
+          "type": "narration",
+          "ref": "6.59",
+          "text": "Nila leaps on Ravana's banner, his bow, his very crown, until the weapon of fire throws him down.",
+          "faces": {
+            "Nila": "closed",
+            "Ravana": "anger"
+          },
+          "look": [
+            "Nila",
             "Ravana"
           ]
         },
@@ -4860,8 +5220,8 @@
           "ref": "6.59",
           "who": "Lakshmana",
           "to": [
-            -2,
-            -8
+            0.4,
+            -7
           ]
         },
         {
@@ -4958,8 +5318,8 @@
           "ref": "6.59",
           "who": "Hanuman",
           "to": [
-            -1.2,
-            -8
+            1.9,
+            -7
           ],
           "speed": 5
         },
@@ -4996,6 +5356,46 @@
           "faces": {
             "Lakshmana": "calm"
           }
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Sugriva",
+          "anim": "idle",
+          "faces": {
+            "Sugriva": "resolve"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "6.59",
+          "who": "Nila",
+          "anim": "idle",
+          "faces": {
+            "Nila": "resolve"
+          }
+        },
+        {
+          "type": "move",
+          "ref": "6.59",
+          "who": "Nila",
+          "to": [
+            -5.6,
+            3
+          ],
+          "speed": 4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "ref": "6.59",
+          "who": "Sugriva",
+          "to": [
+            5.4,
+            3.4
+          ],
+          "speed": 4,
+          "wait": false
         },
         {
           "type": "move",
@@ -6056,66 +6456,251 @@
         "from": 68,
         "to": 69
       },
-      "environment": "battlefield",
       "time": "day",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Angada",
       "cast": [
         {
           "id": "Angada",
           "model": "Angada",
           "at": [
-            0,
-            3
+            9,
+            30
           ],
           "face": 180
         },
         {
-          "id": "Sugriva",
-          "model": "Sugriva",
+          "id": "Ravana",
+          "model": "Ravana",
           "at": [
             0,
-            -0.4
+            -4.2
           ],
           "face": 0
         },
         {
-          "id": "Nila",
-          "model": "Nila",
+          "id": "Trishiras",
+          "model": "Trishiras",
           "at": [
-            -3,
-            3.4
+            -1.4,
+            -0.6
           ],
-          "face": 180
+          "face": 160,
+          "weapon": "sword",
+          "scale": 0.9
         },
         {
-          "id": "Rama",
-          "model": "RamaForest",
+          "id": "Atikaya",
+          "model": "Atikaya",
           "at": [
-            3,
-            5.4
+            1.4,
+            -0.6
           ],
-          "name": "Rama",
-          "weapon": "rama_bow",
-          "face": 180
+          "face": 200
+        },
+        {
+          "id": "Devantaka",
+          "model": "RakshasaHeavy",
+          "at": [
+            -3.6,
+            -1.4
+          ],
+          "face": 130,
+          "name": "Devantaka",
+          "standin": true,
+          "tint": "#7a4a2a"
+        },
+        {
+          "id": "Son",
+          "model": "Aksha",
+          "at": [
+            3.6,
+            -1.4
+          ],
+          "face": 230,
+          "name": "Narantaka",
+          "standin": true,
+          "tint": "#8a8a96"
+        },
+        {
+          "id": "Mahodara",
+          "model": "Mahodara",
+          "at": [
+            -5.2,
+            -3
+          ],
+          "face": 110
+        },
+        {
+          "id": "Mahaparshva",
+          "model": "Mahaparshva",
+          "at": [
+            5.2,
+            -3
+          ],
+          "face": 250
         }
       ],
       "beats": [
+        {
+          "type": "anim",
+          "ref": "6.68",
+          "who": "Ravana",
+          "anim": "fall"
+        },
         {
           "type": "narration",
           "ref": "6.68",
           "text": "Ravana hears that Kumbhakarna is dead and falls down fainting. His right arm is gone, he says; what are the kingdom and Sita to him now? He remembers Vibhishana, whose good advice he threw away, and is ashamed.",
           "faces": {
-            "Rama": "calm",
-            "Sugriva": "calm",
-            "Angada": "calm",
-            "Nila": "calm"
-          }
+            "Ravana": "closed",
+            "Trishiras": "sorrow",
+            "Atikaya": "sorrow",
+            "Son": "sorrow",
+            "Devantaka": "sorrow"
+          },
+          "look": [
+            "Ravana",
+            "Trishiras",
+            "Atikaya"
+          ]
+        },
+        {
+          "type": "anim",
+          "ref": "6.69",
+          "who": "Ravana",
+          "anim": "idle"
         },
         {
           "type": "narration",
           "ref": "6.69",
-          "text": "His son Trishiras asks to go out in his place, and Devantaka, Narantaka and Atikaya cry out to go with him. Ravana embraces his sons, blesses them, and sends his brothers Mahodara and Mahaparshva to guard them."
+          "text": "His son Trishiras asks to go out in his place, and Devantaka, Narantaka and Atikaya cry out to go with him. Ravana embraces his sons, blesses them, and sends his brothers Mahodara and Mahaparshva to guard them.",
+          "faces": {
+            "Ravana": "love",
+            "Trishiras": "resolve",
+            "Atikaya": "resolve",
+            "Son": "resolve",
+            "Devantaka": "resolve",
+            "Mahodara": "resolve",
+            "Mahaparshva": "resolve"
+          },
+          "look": [
+            "Ravana",
+            "Trishiras",
+            "Atikaya",
+            "Son"
+          ]
+        },
+        {
+          "type": "set",
+          "ref": "6.69",
+          "environment": "battlefield",
+          "weather": "dust",
+          "place": {
+            "Angada": {
+              "at": [
+                0,
+                3
+              ],
+              "face": 180
+            }
+          },
+          "props": [
+            {
+              "model": "horse",
+              "at": [
+                1.5,
+                -17
+              ],
+              "face": 0,
+              "coat": "#f2efe6"
+            }
+          ]
+        },
+        {
+          "type": "exit",
+          "ref": "6.69",
+          "who": "Ravana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.69",
+          "who": "Trishiras"
+        },
+        {
+          "type": "exit",
+          "ref": "6.69",
+          "who": "Atikaya"
+        },
+        {
+          "type": "exit",
+          "ref": "6.69",
+          "who": "Devantaka"
+        },
+        {
+          "type": "exit",
+          "ref": "6.69",
+          "who": "Son"
+        },
+        {
+          "type": "exit",
+          "ref": "6.69",
+          "who": "Mahodara"
+        },
+        {
+          "type": "exit",
+          "ref": "6.69",
+          "who": "Mahaparshva"
+        },
+        {
+          "type": "enter",
+          "ref": "6.69",
+          "actor": {
+            "id": "Sugriva",
+            "model": "Sugriva",
+            "at": [
+              0,
+              -0.4
+            ],
+            "face": 0
+          },
+          "faces": {
+            "Sugriva": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.69",
+          "actor": {
+            "id": "Nila",
+            "model": "Nila",
+            "at": [
+              -3,
+              3.4
+            ],
+            "face": 180
+          },
+          "faces": {
+            "Nila": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.69",
+          "actor": {
+            "id": "Rama",
+            "model": "RamaForest",
+            "at": [
+              3,
+              5.4
+            ],
+            "name": "Rama",
+            "weapon": "rama_bow",
+            "face": 180
+          },
+          "faces": {
+            "Rama": "calm"
+          }
         },
         {
           "type": "enter",
@@ -6360,14 +6945,16 @@
           ]
         }
       ],
+      "environment": "lanka_hall",
       "props": [
         {
-          "model": "horse",
+          "model": "throne",
           "at": [
-            1.5,
-            -17
+            0,
+            -6.6
           ],
-          "face": 0
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -7157,16 +7744,27 @@
           ]
         },
         {
+          "type": "move",
+          "ref": "6.71",
+          "who": "Vibhishana",
+          "to": [
+            4.6,
+            1.4
+          ],
+          "speed": 4,
+          "wait": false
+        },
+        {
           "type": "enter",
           "ref": "6.71",
           "actor": {
             "id": "Vayu",
             "model": "Vayu",
             "at": [
-              1.8,
-              1.4
+              -1.9,
+              4.6
             ],
-            "face": 325
+            "face": 100
           },
           "faces": {
             "Vayu": "calm"
@@ -7308,59 +7906,38 @@
         "from": 73,
         "to": 74
       },
-      "environment": "battlefield",
       "time": "dusk",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Hanuman",
       "cast": [
         {
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
+            9,
+            30
+          ],
+          "face": 180
+        },
+        {
+          "id": "Ravana",
+          "model": "Ravana",
+          "at": [
             0,
-            4
+            -4.4
           ],
-          "face": 180
+          "face": 0
         },
         {
-          "id": "Rama",
-          "model": "RamaForest",
+          "id": "Prince",
+          "model": "IndrajitArmour",
           "at": [
-            -3,
-            4.4
+            0,
+            -1
           ],
-          "weapon": "rama_bow",
           "face": 180,
-          "name": "Rama"
-        },
-        {
-          "id": "Lakshmana",
-          "model": "LakshmanaForest",
-          "at": [
-            -5,
-            4.6
-          ],
-          "weapon": "lakshmana_bow",
-          "face": 180,
-          "name": "Lakshmana"
-        },
-        {
-          "id": "Sugriva",
-          "model": "Sugriva",
-          "at": [
-            3,
-            4.8
-          ],
-          "face": 180
-        },
-        {
-          "id": "Angada",
-          "model": "Angada",
-          "at": [
-            4.8,
-            3.8
-          ],
-          "face": 180
+          "name": "Indrajit",
+          "weapon": "lakshmana_bow"
         }
       ],
       "beats": [
@@ -7369,10 +7946,104 @@
           "ref": "6.73",
           "text": "Ravana weeps for his sons. Indrajit bids him take heart, goes out to the field and there makes offerings to the fire. He calls up the weapon of Brahma, and with chariot, horses and bow he passes out of sight.",
           "faces": {
-            "Rama": "resolve",
-            "Lakshmana": "resolve",
-            "Hanuman": "resolve",
-            "Sugriva": "resolve",
+            "Ravana": "weep",
+            "Prince": "resolve"
+          },
+          "look": [
+            "Ravana",
+            "Prince"
+          ]
+        },
+        {
+          "type": "set",
+          "ref": "6.73",
+          "environment": "battlefield",
+          "weather": "dust",
+          "place": {
+            "Hanuman": {
+              "at": [
+                0,
+                4
+              ],
+              "face": 180
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.73",
+          "who": "Ravana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.73",
+          "who": "Prince"
+        },
+        {
+          "type": "enter",
+          "ref": "6.73",
+          "actor": {
+            "id": "Rama",
+            "model": "RamaForest",
+            "at": [
+              -3,
+              4.4
+            ],
+            "weapon": "rama_bow",
+            "face": 180,
+            "name": "Rama"
+          },
+          "faces": {
+            "Rama": "resolve"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.73",
+          "actor": {
+            "id": "Lakshmana",
+            "model": "LakshmanaForest",
+            "at": [
+              -5,
+              4.6
+            ],
+            "weapon": "lakshmana_bow",
+            "face": 180,
+            "name": "Lakshmana"
+          },
+          "faces": {
+            "Lakshmana": "resolve"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.73",
+          "actor": {
+            "id": "Sugriva",
+            "model": "Sugriva",
+            "at": [
+              3,
+              4.8
+            ],
+            "face": 180
+          },
+          "faces": {
+            "Sugriva": "resolve"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.73",
+          "actor": {
+            "id": "Angada",
+            "model": "Angada",
+            "at": [
+              4.8,
+              3.8
+            ],
+            "face": 180
+          },
+          "faces": {
             "Angada": "resolve"
           }
         },
@@ -7628,6 +8299,18 @@
             "Hanuman": "resolve",
             "Vibhishana": "joy"
           }
+        }
+      ],
+      "environment": "lanka_hall",
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -8003,7 +8686,7 @@
         "from": 75,
         "to": 76
       },
-      "environment": "battlefield",
+      "environment": "lanka_city",
       "time": "night",
       "weather": "dust",
       "player": "Sugriva",
@@ -8013,7 +8696,7 @@
           "model": "Sugriva",
           "at": [
             0,
-            3
+            2.6
           ],
           "face": 180
         },
@@ -8021,17 +8704,17 @@
           "id": "Angada",
           "model": "Angada",
           "at": [
-            -3,
-            -4
+            -2.4,
+            -1.5
           ],
-          "face": 180
+          "face": 200
         },
         {
           "id": "Jambavan",
           "model": "Jambavan",
           "at": [
-            3.4,
-            3.6
+            4.2,
+            3
           ],
           "face": 180
         },
@@ -8039,28 +8722,28 @@
           "id": "Hanuman",
           "model": "Hanuman",
           "at": [
-            -3.4,
-            3.8
+            -3.8,
+            2.4
           ],
-          "face": 180
+          "face": 170
         },
         {
           "id": "Dvivida",
           "model": "Dvivida",
           "at": [
-            -1.2,
-            -6
+            -5,
+            -4
           ],
-          "face": 180
+          "face": 240
         },
         {
           "id": "Mainda",
           "model": "Mainda",
           "at": [
-            1.8,
-            -5.4
+            3,
+            -2.4
           ],
-          "face": 180
+          "face": 150
         }
       ],
       "beats": [
@@ -8081,6 +8764,55 @@
             "Hanuman",
             "Angada"
           ]
+        },
+        {
+          "type": "set",
+          "ref": "6.75",
+          "environment": "battlefield",
+          "place": {
+            "Sugriva": {
+              "at": [
+                0,
+                3
+              ],
+              "face": 180
+            },
+            "Angada": {
+              "at": [
+                -3,
+                -4
+              ],
+              "face": 180
+            },
+            "Jambavan": {
+              "at": [
+                3.4,
+                3.6
+              ],
+              "face": 180
+            },
+            "Hanuman": {
+              "at": [
+                -3.4,
+                3.8
+              ],
+              "face": 180
+            },
+            "Dvivida": {
+              "at": [
+                -1.2,
+                -6
+              ],
+              "face": 180
+            },
+            "Mainda": {
+              "at": [
+                1.8,
+                -5.4
+              ],
+              "face": 180
+            }
+          }
         },
         {
           "type": "narration",
@@ -8305,6 +9037,108 @@
             "Sugriva",
             "Hanuman"
           ]
+        }
+      ],
+      "props": [
+        {
+          "model": "flames",
+          "at": [
+            -14.5,
+            -9
+          ],
+          "y": 0,
+          "scale": 4.6,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            -17,
+            -11
+          ],
+          "y": 5.5,
+          "scale": 4.3,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            14.5,
+            -14
+          ],
+          "y": 0,
+          "scale": 5.1,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            17,
+            -12
+          ],
+          "y": 5.8,
+          "scale": 4.1,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            -14.5,
+            -24
+          ],
+          "y": 0,
+          "scale": 5.4,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            14.2,
+            3
+          ],
+          "y": 0,
+          "scale": 4.6,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            17,
+            1
+          ],
+          "y": 5.5,
+          "scale": 4.1,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            -14.5,
+            12
+          ],
+          "y": 0,
+          "scale": 4.6,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            -17,
+            14
+          ],
+          "y": 5.5,
+          "scale": 4.1,
+          "face": 90
+        },
+        {
+          "model": "flames",
+          "at": [
+            14.5,
+            -27
+          ],
+          "y": 0,
+          "scale": 5.4,
+          "face": 90
         }
       ]
     },
@@ -8834,6 +9668,28 @@
             4.8
           ],
           "face": 180
+        },
+        {
+          "id": "Rama",
+          "model": "RamaForest",
+          "at": [
+            -0.9,
+            1
+          ],
+          "name": "Rama",
+          "weapon": "rama_bow",
+          "face": 70
+        },
+        {
+          "id": "Lakshmana",
+          "model": "LakshmanaForest",
+          "at": [
+            1.3,
+            0.4
+          ],
+          "name": "Lakshmana",
+          "weapon": "lakshmana_bow",
+          "face": 255
         }
       ],
       "beats": [
@@ -8844,13 +9700,28 @@
           "faces": {
             "Hanuman": "anger",
             "Angada": "sorrow",
-            "Nila": "sorrow"
-          }
+            "Nila": "sorrow",
+            "Rama": "calm",
+            "Lakshmana": "anger"
+          },
+          "look": [
+            "Lakshmana",
+            "Rama",
+            "Hanuman"
+          ]
         },
         {
           "type": "narration",
           "ref": "6.80",
-          "text": "Rama forbids it. For the sake of one, he says, you must not kill them all, nor one who does not fight, nor one who hides, or flees, or comes with joined palms. We shall seek out Indrajit alone."
+          "text": "Rama forbids it. For the sake of one, he says, you must not kill them all, nor one who does not fight, nor one who hides, or flees, or comes with joined palms. We shall seek out Indrajit alone.",
+          "look": [
+            "Rama",
+            "Lakshmana"
+          ],
+          "faces": {
+            "Rama": "calm",
+            "Lakshmana": "calm"
+          }
         },
         {
           "type": "set",
@@ -8881,6 +9752,16 @@
               "face": 0
             }
           ]
+        },
+        {
+          "type": "exit",
+          "ref": "6.81",
+          "who": "Rama"
+        },
+        {
+          "type": "exit",
+          "ref": "6.81",
+          "who": "Lakshmana"
         },
         {
           "type": "enter",
@@ -9596,8 +10477,8 @@
           "ref": "6.90",
           "who": "Indrajit",
           "to": [
-            0,
-            -22
+            9.5,
+            -13
           ],
           "wait": false,
           "speed": 5
@@ -9873,7 +10754,7 @@
           "text": "Drums sound in heaven and flowers fall. Vibhishana, Hanuman and Jambavan praise him, and the vanaras dance about him, lashing their tails and crying, 'Victory to Lakshmana!'",
           "faces": {
             "Indrajit": "closed",
-            "Lakshmana": "calm",
+            "Lakshmana": "joy",
             "Vibhishana": "joy",
             "Hanuman": "joy",
             "Jambavan": "joy"
@@ -9904,60 +10785,161 @@
         "from": 93,
         "to": 94
       },
-      "environment": "battlefield",
+      "environment": "lanka_hall",
       "time": "dawn",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Rama",
       "cast": [
         {
           "id": "Rama",
           "model": "RamaForest",
           "at": [
-            0,
-            5
+            9,
+            30
           ],
           "weapon": "rama_bow",
           "face": 180,
           "name": "Rama"
         },
         {
-          "id": "Sugriva",
-          "model": "Sugriva",
+          "id": "Ravana",
+          "model": "Ravana",
           "at": [
-            2.6,
-            4.4
+            0,
+            -4.6
+          ],
+          "face": 0
+        },
+        {
+          "id": "Virupaksha",
+          "model": "Virupaksha",
+          "at": [
+            -2.2,
+            -0.8
+          ],
+          "face": 155
+        },
+        {
+          "id": "Mahodara",
+          "model": "Mahodara",
+          "at": [
+            0,
+            -0.4
           ],
           "face": 180
         },
         {
-          "id": "Hanuman",
-          "model": "Hanuman",
+          "id": "Mahaparshva",
+          "model": "Mahaparshva",
           "at": [
-            -2.6,
-            4.4
+            2.2,
+            -0.8
           ],
-          "face": 180
-        },
-        {
-          "id": "Vibhishana",
-          "model": "Vibhishana",
-          "at": [
-            4.6,
-            5.4
-          ],
-          "weapon": "gada",
-          "face": 180
+          "face": 205
         }
       ],
       "beats": [
+        {
+          "type": "anim",
+          "ref": "6.93",
+          "who": "Ravana",
+          "anim": "pray"
+        },
         {
           "type": "narration",
           "ref": "6.93",
           "text": "Worn thin by grief for his son, Ravana sits in his hall and joins his palms before the captains who are left. He commands them to surround Rama, and Rama alone, with every elephant, horse and chariot they have.",
           "faces": {
-            "Rama": "calm",
-            "Sugriva": "resolve",
-            "Hanuman": "resolve",
+            "Ravana": "sorrow"
+          },
+          "look": [
+            "Ravana",
+            "Virupaksha",
+            "Mahodara",
+            "Mahaparshva"
+          ]
+        },
+        {
+          "type": "set",
+          "ref": "6.93",
+          "environment": "battlefield",
+          "weather": "dust",
+          "place": {
+            "Rama": {
+              "at": [
+                0,
+                5
+              ],
+              "face": 180
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.93",
+          "who": "Ravana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.93",
+          "who": "Virupaksha"
+        },
+        {
+          "type": "exit",
+          "ref": "6.93",
+          "who": "Mahodara"
+        },
+        {
+          "type": "exit",
+          "ref": "6.93",
+          "who": "Mahaparshva"
+        },
+        {
+          "type": "enter",
+          "ref": "6.93",
+          "actor": {
+            "id": "Sugriva",
+            "model": "Sugriva",
+            "at": [
+              2.6,
+              4.4
+            ],
+            "face": 180
+          },
+          "faces": {
+            "Sugriva": "resolve"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.93",
+          "actor": {
+            "id": "Hanuman",
+            "model": "Hanuman",
+            "at": [
+              -2.6,
+              4.4
+            ],
+            "face": 180
+          },
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.93",
+          "actor": {
+            "id": "Vibhishana",
+            "model": "Vibhishana",
+            "at": [
+              4.6,
+              5.4
+            ],
+            "weapon": "gada",
+            "face": 180
+          },
+          "faces": {
             "Vibhishana": "resolve"
           }
         },
@@ -10109,17 +11091,124 @@
           ]
         },
         {
+          "type": "set",
+          "ref": "6.94",
+          "environment": "lanka_city",
+          "time": "night",
+          "weather": "clear",
+          "place": {
+            "Rama": {
+              "at": [
+                0,
+                27
+              ],
+              "face": 0
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.94",
+          "who": "Sugriva"
+        },
+        {
+          "type": "exit",
+          "ref": "6.94",
+          "who": "Hanuman"
+        },
+        {
+          "type": "exit",
+          "ref": "6.94",
+          "who": "Vibhishana"
+        },
+        {
+          "type": "enter",
+          "ref": "6.94",
+          "actor": {
+            "id": "WomanA",
+            "model": "RakshasiGuard",
+            "name": "A woman of Lanka",
+            "at": [
+              -0.5,
+              0
+            ],
+            "face": 95,
+            "standin": true,
+            "tint": "#8a5a6a"
+          },
+          "faces": {
+            "WomanA": "weep"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.94",
+          "actor": {
+            "id": "WomanB",
+            "model": "RakshasiGuard",
+            "name": "A woman of Lanka",
+            "at": [
+              0.6,
+              0.1
+            ],
+            "face": 265,
+            "standin": true,
+            "tint": "#5a6a8a"
+          },
+          "faces": {
+            "WomanB": "weep"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.94",
+          "actor": {
+            "id": "WomanC",
+            "model": "RakshasiGuard",
+            "name": "A woman of Lanka",
+            "at": [
+              1.9,
+              -1
+            ],
+            "face": 300,
+            "standin": true,
+            "tint": "#7a6a4a"
+          },
+          "faces": {
+            "WomanC": "weep"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "6.94",
+          "who": "WomanC",
+          "anim": "grieve"
+        },
+        {
           "type": "narration",
           "ref": "6.94",
           "text": "In Lanka the women who have lost husbands and sons hold one another and weep. They curse Shurpanakha, and they say that if Ravana had listened to Vibhishana, this city would not be a burial ground.",
           "faces": {
-            "Vibhishana": "sorrow",
-            "Rama": "calm"
+            "WomanA": "weep",
+            "WomanB": "weep",
+            "WomanC": "weep"
           },
           "look": [
-            "Vibhishana",
-            "Rama"
+            "WomanA",
+            "WomanB",
+            "WomanC"
           ]
+        }
+      ],
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
         }
       ]
     },
@@ -10130,49 +11219,55 @@
         "from": 95,
         "to": 97
       },
-      "environment": "battlefield",
       "time": "day",
-      "weather": "dust",
+      "weather": "clear",
       "player": "Sugriva",
       "cast": [
         {
           "id": "Sugriva",
           "model": "Sugriva",
           "at": [
-            0,
-            2.6
+            9,
+            30
           ],
           "face": 180
         },
         {
-          "id": "Sushena",
-          "model": "Sushena",
+          "id": "Ravana",
+          "model": "RavanaArmour",
           "at": [
             0,
-            -1
+            -4.6
           ],
-          "name": "Sushena",
-          "face": 0
+          "face": 0,
+          "name": "Ravana"
         },
         {
-          "id": "Angada",
-          "model": "Angada",
+          "id": "Virupaksha",
+          "model": "Virupaksha",
           "at": [
-            -3,
-            3.6
+            -2.4,
+            -0.8
+          ],
+          "face": 150
+        },
+        {
+          "id": "Mahodara",
+          "model": "Mahodara",
+          "at": [
+            0,
+            -0.4
           ],
           "face": 180
         },
         {
-          "id": "Rama",
-          "model": "RamaForest",
+          "id": "Mahaparshva",
+          "model": "Mahaparshva",
           "at": [
-            3.4,
-            5.4
+            2.4,
+            -0.8
           ],
-          "weapon": "rama_bow",
-          "face": 180,
-          "name": "Rama"
+          "face": 210
         }
       ],
       "beats": [
@@ -10181,10 +11276,117 @@
           "ref": "6.95",
           "text": "Ravana hears the weeping from every house in Lanka. He bites his lips and calls for his chariot, and he comes out with Mahodara, Mahaparshva and Virupaksha. The sun grows dark, his left eye throbs and his left arm trembles. He does not heed it.",
           "faces": {
-            "Sugriva": "resolve",
-            "Sushena": "calm",
-            "Angada": "resolve",
+            "Ravana": "anger"
+          },
+          "look": [
+            "Ravana",
+            "Virupaksha",
+            "Mahodara",
+            "Mahaparshva"
+          ]
+        },
+        {
+          "type": "set",
+          "ref": "6.95",
+          "environment": "battlefield",
+          "weather": "dust",
+          "place": {
+            "Sugriva": {
+              "at": [
+                0,
+                2.6
+              ],
+              "face": 180
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.95",
+          "who": "Ravana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.95",
+          "who": "Virupaksha"
+        },
+        {
+          "type": "exit",
+          "ref": "6.95",
+          "who": "Mahodara"
+        },
+        {
+          "type": "exit",
+          "ref": "6.95",
+          "who": "Mahaparshva"
+        },
+        {
+          "type": "enter",
+          "ref": "6.95",
+          "actor": {
+            "id": "Sushena",
+            "model": "Sushena",
+            "at": [
+              0,
+              -1
+            ],
+            "name": "Sushena",
+            "face": 0
+          },
+          "faces": {
+            "Sushena": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.95",
+          "actor": {
+            "id": "Angada",
+            "model": "Angada",
+            "at": [
+              -3,
+              3.6
+            ],
+            "face": 180
+          },
+          "faces": {
+            "Angada": "resolve"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.95",
+          "actor": {
+            "id": "Rama",
+            "model": "RamaForest",
+            "at": [
+              3.4,
+              5.4
+            ],
+            "weapon": "rama_bow",
+            "face": 180,
+            "name": "Rama"
+          },
+          "faces": {
             "Rama": "resolve"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.96",
+          "actor": {
+            "id": "Ravana2",
+            "model": "RavanaArmour",
+            "at": [
+              0,
+              -13
+            ],
+            "name": "Ravana",
+            "weapon": "rama_bow",
+            "face": 0
+          },
+          "faces": {
+            "Ravana2": "scorn"
           }
         },
         {
@@ -10194,13 +11396,19 @@
           "faces": {
             "Angada": "fear",
             "Sugriva": "anger",
-            "Rama": "resolve"
+            "Rama": "resolve",
+            "Ravana2": "scorn"
           },
           "look": [
+            "Ravana2",
             "Rama",
-            "Angada",
-            "Sugriva"
+            "Angada"
           ]
+        },
+        {
+          "type": "exit",
+          "ref": "6.96",
+          "who": "Ravana2"
         },
         {
           "type": "act",
@@ -10519,6 +11727,18 @@
             "Angada"
           ]
         }
+      ],
+      "environment": "lanka_hall",
+      "props": [
+        {
+          "model": "throne",
+          "at": [
+            0,
+            -6.6
+          ],
+          "face": 0,
+          "scale": 1.5
+        }
       ]
     },
     {
@@ -10821,17 +12041,68 @@
           ]
         },
         {
+          "type": "set",
+          "ref": "6.98",
+          "environment": "lanka_hall",
+          "weather": "clear",
+          "props": [
+            {
+              "model": "throne",
+              "at": [
+                0,
+                -6.6
+              ],
+              "face": 0,
+              "scale": 1.5
+            }
+          ],
+          "place": {
+            "Angada": {
+              "at": [
+                9,
+                30
+              ],
+              "face": 200
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.98",
+          "who": "Jambavan"
+        },
+        {
+          "type": "exit",
+          "ref": "6.98",
+          "who": "Gavaksha"
+        },
+        {
+          "type": "enter",
+          "ref": "6.98",
+          "actor": {
+            "id": "Ravana",
+            "model": "RavanaArmour",
+            "at": [
+              0,
+              -4.6
+            ],
+            "face": 0,
+            "name": "Ravana",
+            "weapon": "rama_bow"
+          },
+          "faces": {
+            "Ravana": "anger"
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.98",
           "text": "Ravana hears it. He stands ready for battle again.",
           "faces": {
-            "Angada": "resolve",
-            "Jambavan": "resolve",
-            "Gavaksha": "resolve"
+            "Ravana": "anger"
           },
           "look": [
-            "Angada",
-            "Jambavan"
+            "Ravana"
           ]
         }
       ]
@@ -11345,17 +12616,81 @@
           "who": "Hanuman"
         },
         {
+          "type": "set",
+          "ref": "6.101",
+          "environment": "mountain",
+          "props": [
+            {
+              "model": "herb_mountain",
+              "at": [
+                0,
+                -11
+              ],
+              "face": 0
+            }
+          ],
+          "place": {
+            "Rama": {
+              "at": [
+                0,
+                33
+              ],
+              "face": 0
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.101",
+          "who": "Lakshmana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.101",
+          "who": "Sushena"
+        },
+        {
+          "type": "exit",
+          "ref": "6.101",
+          "who": "Vibhishana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.101",
+          "who": "Sugriva"
+        },
+        {
+          "type": "enter",
+          "ref": "6.101",
+          "actor": {
+            "id": "Hanuman",
+            "model": "Hanuman",
+            "at": [
+              0,
+              -3
+            ],
+            "face": 0
+          },
+          "faces": {
+            "Hanuman": "resolve"
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.101",
           "text": "Hanuman reaches the mountain and cannot tell which herbs are meant. Lest time be lost, he lifts the whole peak and brings it back through the sky.",
           "faces": {
-            "Rama": "sorrow"
+            "Hanuman": "resolve"
           },
           "look": [
-            "Rama",
-            "Lakshmana",
-            "Sushena"
+            "Hanuman"
           ]
+        },
+        {
+          "type": "anim",
+          "ref": "6.101",
+          "who": "Hanuman",
+          "anim": "throw"
         },
         {
           "type": "set",
@@ -11369,7 +12704,110 @@
               ],
               "face": 0
             }
-          ]
+          ],
+          "environment": "battlefield",
+          "place": {
+            "Rama": {
+              "at": [
+                -0.3,
+                -2.4
+              ],
+              "face": -132
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.101",
+          "who": "Hanuman"
+        },
+        {
+          "type": "enter",
+          "ref": "6.101",
+          "actor": {
+            "id": "Lakshmana",
+            "model": "LakshmanaForest",
+            "at": [
+              -1.4,
+              -3.4
+            ],
+            "weapon": "lakshmana_bow",
+            "face": 180,
+            "name": "Lakshmana"
+          },
+          "faces": {
+            "Lakshmana": "closed"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.101",
+          "actor": {
+            "id": "Sushena",
+            "model": "Sushena",
+            "at": [
+              -3,
+              -4.1
+            ],
+            "face": 66
+          },
+          "faces": {
+            "Sushena": "calm"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.101",
+          "actor": {
+            "id": "Vibhishana",
+            "model": "Vibhishana",
+            "at": [
+              -1.6,
+              -1.4
+            ],
+            "weapon": "gada",
+            "face": 174
+          },
+          "faces": {
+            "Vibhishana": "sorrow"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.101",
+          "actor": {
+            "id": "Sugriva",
+            "model": "Sugriva",
+            "at": [
+              0.8,
+              -1.2
+            ],
+            "face": -135
+          },
+          "faces": {
+            "Sugriva": "sorrow"
+          }
+        },
+        {
+          "type": "anim",
+          "ref": "6.101",
+          "who": "Lakshmana",
+          "anim": "fall"
+        },
+        {
+          "type": "anim",
+          "ref": "6.101",
+          "who": "Sushena",
+          "anim": "kneel"
+        },
+        {
+          "type": "anim",
+          "ref": "6.101",
+          "who": "Rama",
+          "anim": "grieve",
+          "faces": {
+            "Rama": "weep"
+          }
         },
         {
           "type": "enter",
@@ -11969,13 +13407,88 @@
           ]
         },
         {
+          "type": "set",
+          "ref": "6.104",
+          "environment": "lanka_city",
+          "props": [],
+          "place": {
+            "Rama": {
+              "at": [
+                0,
+                27
+              ],
+              "face": 0
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.104",
+          "who": "Lakshmana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.104",
+          "who": "Vibhishana"
+        },
+        {
+          "type": "exit",
+          "ref": "6.104",
+          "who": "Matali"
+        },
+        {
+          "type": "exit",
+          "ref": "6.104",
+          "who": "Ravana"
+        },
+        {
+          "type": "enter",
+          "ref": "6.104",
+          "actor": {
+            "id": "Ravana",
+            "model": "RavanaTwentyArms",
+            "name": "Ravana",
+            "at": [
+              -1.6,
+              -6
+            ],
+            "face": 80,
+            "weapon": "rama_bow"
+          },
+          "faces": {
+            "Ravana": "anger"
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.104",
+          "actor": {
+            "id": "Driver",
+            "model": "PalaceSentinel",
+            "name": "The charioteer",
+            "at": [
+              1.8,
+              -5.6
+            ],
+            "face": 265,
+            "standin": true
+          },
+          "faces": {
+            "Driver": "sorrow"
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.104",
           "text": "Ravana reviles the man for shaming him before his enemy. The charioteer answers that the horses were spent and the signs evil, and that he did it for love of his master. Ravana is content. He gives him an ornament from his own hand and orders him back to Rama.",
           "faces": {
-            "Rama": "calm",
-            "Lakshmana": "resolve"
-          }
+            "Ravana": "anger",
+            "Driver": "sorrow"
+          },
+          "look": [
+            "Ravana",
+            "Driver"
+          ]
         }
       ]
     },
@@ -14077,8 +15590,8 @@
             "Vibhishana": "fear"
           },
           "look": [
-            "Rama",
             "Sita",
+            "Rama",
             "Lakshmana",
             "Hanuman"
           ]

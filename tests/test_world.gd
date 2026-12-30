@@ -117,17 +117,25 @@ func _story_marks() -> Dictionary:
 		for scene: Dictionary in kanda["scenes"]:
 			var place: String = scene["environment"]
 			for member: Dictionary in scene["cast"]:
-				_mark(out, place, scene["id"] + " " + member["id"], member["at"])
+				_mark_actor(out, place, scene["id"], member["id"], member)
 			_mark_props(out, place, scene["id"], scene)
 			for beat: Dictionary in scene["beats"]:
 				if beat["type"] == "set":
 					place = beat.get("environment", place)
 					_mark_props(out, place, scene["id"], beat)
-				elif beat.has("to"):
+					for id: String in beat.get("place", {}):
+						_mark_actor(out, place, scene["id"], id, beat["place"][id])
+				elif beat.get("to") is Array and beat["type"] != "turn":
 					_mark(out, place, scene["id"] + " to", beat["to"])
 				elif beat["type"] == "enter":
-					_mark(out, place, scene["id"] + " " + beat["actor"]["id"], beat["actor"]["at"])
+					_mark_actor(out, place, scene["id"], beat["actor"]["id"], beat["actor"])
 	return out
+
+
+## Someone up in a tree, on a bed or in the air may be over something solid.
+func _mark_actor(out: Dictionary, place: String, scene: String, id: String, spec: Dictionary) -> void:
+	if float(spec.get("y", 0.0)) <= 0.0:
+		_mark(out, place, scene + " " + id, spec["at"])
 
 
 func _mark_props(out: Dictionary, place: String, what: String, holder: Dictionary) -> void:

@@ -37,6 +37,8 @@ var turn_speed := 11.0
 var height := 1.9
 ## How far the body, its wings or many arms reach to either side.
 var breadth := 0.3
+## The same with all that spreads above the shoulders, for the camera.
+var span := 0.3
 var radius := 0.35
 ## Lying on something raised, such as a couch: nothing pulls them to the ground.
 var perched := false
@@ -66,6 +68,10 @@ var _reported := true
 var _loop := ""
 var _lower_clip := ""
 var _upper_clip := ""
+## Set while a fight is on, which keeps its own distances.
+static var brawling := false
+
+var _flames: Array[Node3D] = []
 var _sockets := {}
 var _held: Array[Node3D] = []
 ## True while both hands bear something from assets/props.
@@ -112,6 +118,7 @@ func _setup(spec: Dictionary) -> void:
 	var box := _mesh.get_aabb()
 	height = box.end.y * factor
 	breadth = height * float({"RavanaTwentyArms": 0.42, "Jatayu": 0.45, "JatayuInjured": 0.45, "Sampati": 0.45, "Garuda": 0.45, "GoldenDeer": 0.4}.get(model, 0.158))
+	span = maxf(breadth, height * (0.32 if model.begins_with("Ravana") else 0.0))
 	var imported: AnimationPlayer = _visual.get_node("AnimationPlayer")
 	_creature = skeleton.find_bone("Hips") < 0
 	if _creature:
@@ -149,6 +156,7 @@ func _setup(spec: Dictionary) -> void:
 	equip(str(spec["weapon"]) if spec.get("weapon") != null else "")
 	sling(str(spec.get("back", "")))
 	bear(spec.get("carry", []))
+	blaze(bool(spec.get("blaze", false)))
 	_animate()
 
 
@@ -453,6 +461,38 @@ func sling(what: String) -> void:
 	_socket("BackSocket").add_child(_slung)
 
 
+## Sets the end of the tail on fire, or puts it out (Sundara 53).
+func blaze(on: bool) -> void:
+	for flame in _flames:
+		flame.free()
+	_flames.clear()
+	if not on:
+		return
+	for i in 3:
+		var bone := "Tail%d" % (8 - i)
+		if skeleton.find_bone(bone) < 0:
+			return
+		var quad := QuadMesh.new()
+		quad.size = Vector2(0.34, 0.62) * (1.0 - 0.18 * i)
+		quad.center_offset = Vector3(0, quad.size.y * 0.4, 0)
+		var fire := ShaderMaterial.new()
+		fire.shader = load("res://assets/shaders/world_flame.gdshader")
+		quad.material = fire
+		var flame := MeshInstance3D.new()
+		flame.mesh = quad
+		# The shader turns the quad to the camera and stands it upright.
+		flame.extra_cull_margin = 1.0
+		flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_socket(bone).add_child(flame)
+		_flames.append(flame)
+	var glow := OmniLight3D.new()
+	glow.light_color = Color(1.0, 0.55, 0.2)
+	glow.light_energy = 1.4
+	glow.omni_range = 2.5
+	_socket("Tail8").add_child(glow)
+	_flames.append(glow)
+
+
 func _add_quiver() -> void:
 	var quiver := WeaponRack.model("quiver")
 	# Opening up and toward the right shoulder.
@@ -603,13 +643,77 @@ func turn_now() -> void:
 		rotation.y = atan2(facing.x, facing.z)
 
 
+## Those one would bump into: everyone who is on their feet, seated or kneeling.
+func _others() -> Array[Actor]:
+	var out: Array[Actor] = []
+	for child in get_parent().get_children():
+		var other := child as Actor
+		if other and other != self and not other.perched and other.is_model_visible() and not other._action in ["fall", "sleep"]:
+			out.append(other)
+	return out
+
+
+func _room_with(other: Actor) -> float:
+	return 0.21 * (height + other.height)
+
+
+## The way to walk to reach a point `to` metres off without passing through anyone.
+func _way_round(to: Vector3) -> Vector3:
+	var ahead := to.normalized()
+	var side := ahead.cross(Vector3.UP)
+	# Whoever stands ahead, as [how far on, left edge, right edge].
+	var blocks: Array[Vector3] = []
+	var first := minf(3.0, to.length())
+	var block := Vector3.ZERO
+	for other in _others():
+		var gap := other.global_position - global_position
+		gap.y = 0.0
+		var room := _room_with(other)
+		var depth := gap.dot(ahead)
+		# Someone at the goal is being gone to; someone on the same road is walked behind.
+		if depth <= 0.0 or (to - gap).length() < room or (other.is_walking() and other.facing.dot(ahead) > 0.5):
+			continue
+		var off := gap.dot(side)
+		var here := Vector3(depth, off - room, off + room)
+		blocks.append(here)
+		if depth < first and here.y < 0.0 and here.z > 0.0:
+			first = depth
+			block = here
+	if block == Vector3.ZERO:
+		return ahead
+	# People close together are gone round as one.
+	for i in blocks.size():
+		for next in blocks:
+			if absf(next.x - block.x) < 0.8 and next.y < block.z and next.z > block.y:
+				block.y = minf(block.y, next.y)
+				block.z = maxf(block.z, next.z)
+	var past := ahead * block.x + side * (block.y if -block.y <= block.z else block.z)
+	return past.normalized()
+
+
+## The player slides round people, never through them.
+func _shoulder_past(wish: Vector3) -> Vector3:
+	if wish.length_squared() < 0.01:
+		return wish
+	for other in _others():
+		var gap := other.global_position - global_position
+		gap.y = 0.0
+		var into := wish.dot(gap.normalized())
+		if gap.length() < 0.05 or gap.length() > _room_with(other) * 0.85 or into <= 0.0:
+			continue
+		var across := gap.normalized().cross(Vector3.UP)
+		var slide := wish - gap.normalized() * into
+		wish = slide + across * into * (1.0 if slide.dot(across) >= 0.0 else -1.0)
+	return wish
+
+
 func _physics_process(delta: float) -> void:
 	invulnerable = maxf(0.0, invulnerable - delta)
 	if _flash > 0.0:
 		_flash -= delta
 		if _flash <= 0.0:
 			_mesh.material_overlay = null
-	var wanted := drive
+	var wanted := drive if brawling else _shoulder_past(drive)
 	if _walk_goal != Vector3.INF:
 		var to := _walk_goal - global_position
 		to.y = 0.0
@@ -619,7 +723,7 @@ func _physics_process(delta: float) -> void:
 			arrived.emit()
 			wanted = Vector3.ZERO
 		else:
-			wanted = to.normalized() * _walk_speed
+			wanted = _way_round(to) * _walk_speed
 			facing = wanted.normalized()
 	if facing != Vector3.ZERO:
 		rotation.y = lerp_angle(rotation.y, atan2(facing.x, facing.z), 1.0 - exp(-turn_speed * delta))

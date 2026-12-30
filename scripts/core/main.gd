@@ -193,6 +193,7 @@ func _clear_stage() -> void:
 	if is_instance_valid(_fight):
 		_fight.free()
 	_fight = null
+	Actor.brawling = false
 	controller.enabled = false
 	player = null
 	_dress_stage([])
@@ -244,7 +245,7 @@ func _play_scene(scene: Dictionary, run: int) -> void:
 		return
 	var beats: Array = scene["beats"]
 	var ready := _prepare(beats, 0)
-	_group_shot(_company(player, 9.0, 12), 1.15)
+	_group_shot(_first_seen(beats, ready), 1.15)
 	_opening = true
 	await hud.fade(0.0, _time(0.8))
 	for i in beats.size():
@@ -258,10 +259,20 @@ func _play_scene(scene: Dictionary, run: int) -> void:
 			if beats[i]["type"] == "set":
 				ready = _prepare(beats, i + 1)
 				_opening = true
-				_group_shot(_company(player, 9.0, 12), 1.15)
+				_group_shot(_first_seen(beats, ready), 1.15)
 				_opening = true
 				await hud.fade(0.0, _time(0.5))
 	controller.enabled = false
+
+
+## Whom to show when the screen lights up: the company of the player, unless the story begins with others
+## while the player is far off.
+func _first_seen(beats: Array, at: int) -> Array[Actor]:
+	if at < beats.size() and beats[at].has("look"):
+		var seen := _subjects(beats[at])
+		if seen.all(func(a: Actor) -> bool: return _flat_distance(a.global_position, player.global_position) > 9.0):
+			return _company(seen[0], 7.0, 8)
+	return _company(player, 9.0, 12)
 
 
 ## Does, while the screen is dark, the beats from `at` on that only arrange the stage, so that nobody is seen
@@ -339,10 +350,13 @@ func _redress(beat: Dictionary) -> void:
 			old.sling(str(beat["back"]))
 		if beat.has("carry"):
 			old.bear(beat["carry"])
+		if beat.has("blaze"):
+			specs[id] = (specs[id] as Dictionary).merged({"blaze": beat["blaze"]}, true)
+			old.blaze(beat["blaze"])
 		return
 	var spec: Dictionary = (specs[id] as Dictionary).duplicate()
 	var size_before := float(spec.get("scale", 1.0))
-	for key: String in ["model", "scale", "weapon", "back", "carry"]:
+	for key: String in ["model", "scale", "weapon", "back", "carry", "blaze"]:
 		if beat.has(key):
 			spec[key] = beat[key]
 	if old.face:
@@ -370,12 +384,40 @@ func _dress_stage(props: Array) -> void:
 		prop.rotation_degrees.y = spec.get("face", 0.0)
 		prop.scale = Vector3.ONE * float(spec.get("scale", 1.0))
 		_props.add_child(prop)
-		if spec.get("solid", true):
+		if spec.has("coat"):
+			_recoat(prop, Color.html(spec["coat"]))
+		var carved := prop.find_child("Flame", true, false) as Node3D
+		if carved:
+			# Fire that moves in place of a carved one.
+			carved.hide()
+			var fire: Node3D = world.piece_of("flames")
+			fire.position = carved.position + Vector3.DOWN * 0.08
+			fire.scale = Vector3.ONE * 0.6
+			prop.add_child(fire)
+		if spec.get("solid", spec["model"] != "flames"):
 			_make_solid(prop)
 		var motion := prop.get_node_or_null("AnimationPlayer") as AnimationPlayer
 		if motion and motion.has_animation("Idle"):
 			motion.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
 			motion.play("Idle")
+
+
+## Gives a horse another coat; its mane, hooves and harness stay as they are.
+func _recoat(prop: Node3D, coat: Color) -> void:
+	var shade := coat.srgb_to_linear()
+	for shape: MeshInstance3D in prop.find_children("*", "MeshInstance3D", true, false):
+		var made := ArrayMesh.new()
+		for i in shape.mesh.get_surface_count():
+			var arrays := shape.mesh.surface_get_arrays(i)
+			var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+			for j in colours.size():
+				var c := colours[j]
+				if c.r > 0.22 and c.r < 0.6 and c.g < 0.5 * c.r:
+					colours[j] = shade
+			arrays[Mesh.ARRAY_COLOR] = colours
+			made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			made.surface_set_material(i, shape.mesh.surface_get_material(i))
+		shape.mesh = made
 
 
 func _make_solid(prop: Node3D) -> void:
@@ -487,6 +529,8 @@ func _play_beat(beat: Dictionary, run: int) -> void:
 			doer.play(beat["anim"])
 			if lay and beat["anim"] not in LYING:
 				doer.step_down()
+			if beat["anim"] == "fall" and not autopilot:
+				_step_off_the_fallen(true)
 			if beat["anim"] != "idle":
 				_opening = false
 				var partners: Array[Actor] = [doer]
@@ -742,6 +786,7 @@ func _play_fight(beat: Dictionary, run: int) -> void:
 		hud.set_objective(beat["objective"])
 		hud.fight_ui(true)
 		_fight = FightController.new()
+		Actor.brawling = true
 		add_child(_fight)
 		_fight.line.connect(_on_fight_line)
 		_fight.status.connect(_on_fight_status)
@@ -761,6 +806,7 @@ func _play_fight(beat: Dictionary, run: int) -> void:
 			await get_tree().process_frame
 		if run != _run:
 			return
+		Actor.brawling = false
 		_fight.queue_free()
 		_fight = null
 		_end_task()
@@ -781,10 +827,44 @@ func _play_fight(beat: Dictionary, run: int) -> void:
 			if spec["fallen"]:
 				(cast[spec["id"]] as Actor).play("fall")
 		_take_control(cast[lead])
+	if run == _run:
+		_step_off_the_fallen()
 	if beat.has("finisher") and run == _run:
 		var finisher: Dictionary = beat["finisher"]
 		_narrate(finisher, _length_of("Narrator", finisher["text"]))
 		await _line("Narrator", "", finisher["text"], finisher["ref"], run)
+
+
+## No one is left standing on a body when a fight ends, or `walking` clear when someone falls in the story.
+func _step_off_the_fallen(walking := false) -> void:
+	for standing: Actor in cast.values():
+		if standing.hp <= 0.0 or standing.action() in LYING or standing.perched:
+			continue
+		for fallen: Actor in cast.values():
+			if fallen == standing or fallen.action() != "fall":
+				continue
+			# They fall on their backs.
+			var along := fallen.global_basis.z.normalized() * 0.5 * fallen.height
+			var feet := fallen.global_position + along
+			var head := fallen.global_position - along
+			var here := standing.global_position
+			feet.y = here.y
+			head.y = here.y
+			var nearest := Geometry3D.get_closest_point_to_segment(here, feet, head)
+			var room := standing.radius + 0.3 * fallen.height
+			if here.distance_to(nearest) >= room:
+				continue
+			var away := here - nearest
+			if away.length() < 0.05:
+				away = (head - feet).cross(Vector3.UP)
+			var clear := nearest + away.normalized() * room
+			if walking:
+				if standing.action() == "" and not standing.is_walking():
+					standing.walk_to(clear, 2.0)
+				continue
+			standing.move_and_collide(clear - here)
+			standing.face_point(nearest)
+			standing.turn_now()
 
 
 func _on_fight_status(data: Dictionary) -> void:
@@ -901,7 +981,8 @@ func _group_shot(group: Array[Actor], room := 1.0, headroom := 0.0) -> void:
 	var lying := group.any(func(a: Actor) -> bool: return a.action() in LYING)
 	var radius := 0.0
 	for actor in group:
-		radius = maxf(radius, _flat_distance(actor.global_position, centre) + 0.35 * _stature(actor) / 1.9)
+		var half := 0.5 * actor.height if actor.action() in LYING else 0.35 * _stature(actor) / 1.9
+		radius = maxf(radius, _flat_distance(actor.global_position, centre) + half)
 	var lens := tan(deg_to_rad(_lens.fov * 0.5))
 	var away := clampf(maxf(radius / (lens * 1.5) + radius * 0.35, tallest * 1.45) * room, 2.4, maxf(13.0, tallest * 3.0))
 	var best := Vector3.ZERO
@@ -1026,6 +1107,11 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 	# A camera inside a trunk sees nothing.
 	ray.hit_from_inside = true
 	var space := get_world_3d().direct_space_state
+	# Nor does it hang over a pyre or an altar, in the flames.
+	var below := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 4.0, 1)
+	var under := space.intersect_ray(below)
+	if under and under["position"].y > group[0].global_position.y + 0.7:
+		cost += 4.0
 	for i in group.size():
 		var actor := group[i]
 		var weight := 1.0 if i == 0 else 1.0 / group.size()
@@ -1042,7 +1128,8 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 				continue
 			var offset := Vector2(other.global_position.x - from.x, other.global_position.z - from.z)
 			var depth := offset.dot(along)
-			var wide := other.breadth
+			# In a picture of two, neither may hide the other.
+			var wide := other.span * (1.3 if group.has(other) else 1.0)
 			if depth > -wide and depth < length - 0.25 and absf(offset.cross(along)) < wide:
 				cost += 1.9 * weight
 			if other.is_walking():
