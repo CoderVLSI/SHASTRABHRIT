@@ -47,6 +47,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 	# Automated runs set autopilot before this node enters the tree, or pass the argument.
+	Options.restore(get_viewport())
 	var start := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--autopilot":
@@ -64,6 +65,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and _playing and not get_tree().paused:
 		get_viewport().set_input_as_handled()
 		_pause()
+	elif event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_F11:
+		Options.change("fullscreen", get_viewport())
 
 
 # --- Menus ---
@@ -81,6 +84,7 @@ func _title_screen() -> void:
 		entries.append({"label": "Continue: " + str(Story.scenes[Story.current]["title"]), "action": "play", "value": Story.current})
 	entries.append({"label": "Begin the Ramayana", "action": "play", "value": 0, "disabled": Story.scenes.is_empty()})
 	entries.append({"label": "Kandas", "action": "kandas"})
+	entries.append({"label": "Settings", "action": "settings"})
 	entries.append({"label": "Quit", "action": "quit"})
 	hud.open_menu("SHASTRABHRIT", "The Ramayana of Valmiki", entries, 0.15)
 	hud.fade(0.0, 1.0)
@@ -92,8 +96,15 @@ func _pause() -> void:
 	hud.open_menu("Paused", str(Story.scenes[Story.current]["title"]), [
 		{"label": "Resume", "action": "resume"},
 		{"label": "Restart scene", "action": "play", "value": Story.current},
+		{"label": "Settings", "action": "settings"},
 		{"label": "Title screen", "action": "title"},
 	])
+
+
+func _settings() -> void:
+	var entries := Options.entries()
+	entries.append({"label": "Back", "action": "pause" if get_tree().paused else "title"})
+	hud.open_menu("Settings", "", entries)
 
 
 func _on_menu(action: String, value: int) -> void:
@@ -106,6 +117,13 @@ func _on_menu(action: String, value: int) -> void:
 			controller.enabled = controller.enabled
 		"title":
 			_title_screen()
+		"settings":
+			_settings()
+		"pause":
+			_pause()
+		"fullscreen", "graphics":
+			Options.change(action, get_viewport())
+			_settings()
 		"kandas":
 			var entries: Array[Dictionary] = []
 			for i in Story.kandas.size():

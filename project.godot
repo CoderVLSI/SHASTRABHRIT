@@ -5,6 +5,11 @@ config_version=5
 config/name="SHASTRABHRIT"
 config/description="The Valmiki Ramayana, scene by scene."
 run/main_scene="res://scenes/main.tscn"
+config/version="0.4.0"
+boot_splash/bg_color=Color(0.06, 0.03, 0.05, 1)
+boot_splash/image="res://icon.png"
+boot_splash/stretch_mode=0
+config/icon="res://icon.png"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
 [autoload]
@@ -72,4 +77,5 @@ pause={
 
 [rendering]
 
+textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=2
