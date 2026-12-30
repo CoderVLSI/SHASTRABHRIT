@@ -44,7 +44,7 @@ func _run() -> void:
 	var lens := Camera3D.new()
 	stage.add_child(lens)
 	lens.fov = 30
-	lens.look_at_from_position(Vector3(0, 5.5, 27), Vector3(0, 2.3, 0))
+	lens.look_at_from_position(Vector3(0, 4.2, 21), Vector3(0, 1.7, 0))
 	if close:
 		lens.look_at_from_position(Vector3(-5.2, 2, 14), Vector3(-5.2, 1.1, 0))
 	if tonemap != "":  # mode,white,saturation,contrast

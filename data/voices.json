@@ -16,8 +16,36 @@
     "Sugriva": "ZKLMo7Hivg10TWXRJJCi",
     "Vali": "HaMFsXI8UkXH6YBJ1YXy",
     "Jambavan": "IIOE45USi5crFJ4BAoJh",
-    "Jatayu": "IIOE45USi5crFJ4BAoJh"
+    "Jatayu": "IIOE45USi5crFJ4BAoJh",
+    "Janaka": "uMLEXQ5wQsPNBV2zP5Gz",
+    "Vasistha": "IIOE45USi5crFJ4BAoJh",
+    "Parashurama": "DDavU0DewxVhl2DCyu3L",
+    "Prajapatya": "8WmSvG0bwxybNvWVamWH",
+    "Rishi": "mTX2MaBD2CZR41Db9iDg"
   },
-  "fallback": {"male": "uMLEXQ5wQsPNBV2zP5Gz", "female": "QCzL5yD6UcwZgNMhRj6G"},
-  "female": ["Sita", "Kaikeyi", "Kaushalya", "Sumitra", "Manthara", "Tataka", "Ahalya", "Shurpanakha", "Shabari", "Tara", "Mandodari", "Trijata", "Urmila", "Anasuya", "Surasa", "Simhika", "Lanka", "Svayamprabha", "Sarama"]
+  "fallback": {
+    "male": "uMLEXQ5wQsPNBV2zP5Gz",
+    "female": "QCzL5yD6UcwZgNMhRj6G"
+  },
+  "female": [
+    "Sita",
+    "Kaikeyi",
+    "Kaushalya",
+    "Sumitra",
+    "Manthara",
+    "Tataka",
+    "Ahalya",
+    "Shurpanakha",
+    "Shabari",
+    "Tara",
+    "Mandodari",
+    "Trijata",
+    "Urmila",
+    "Anasuya",
+    "Surasa",
+    "Simhika",
+    "Lanka",
+    "Svayamprabha",
+    "Sarama"
+  ]
 }

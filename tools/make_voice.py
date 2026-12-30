@@ -4,9 +4,10 @@
   python3 tools/make_voice.py                          estimate every missing line, spend nothing
   python3 tools/make_voice.py --scene bala_tataka --go record that scene's missing lines
   python3 tools/make_voice.py --prune --go             delete recordings of lines no longer in the story
+  python3 tools/make_voice.py --level                  bring every recording to the same loudness (needs ffmpeg)
 
 The key is read from ELEVENLABS_API_KEY and is never stored in the project."""
-import argparse, glob, hashlib, json, os, sys, time, urllib.error, urllib.request
+import argparse, glob, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = ROOT + "/assets/audio/voice"
@@ -33,20 +34,32 @@ def record(job):
                        "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.25}}).encode()
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_for(who)}?output_format=mp3_44100_128",
         body, {"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", ""), "Content-Type": "application/json"})
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             data = urllib.request.urlopen(req, timeout=60).read(); break
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 3: return f"{who}: HTTP {e.code} {e.read()[:200]}"
+            if e.code != 429 or attempt == 5: return f"{who}: HTTP {e.code} {e.read()[:200]}"
             time.sleep(2 ** attempt)
     dest = path_for(who, text)
     with open(dest + ".tmp", "wb") as f: f.write(data)
     os.replace(dest + ".tmp", dest)
 
-ap = argparse.ArgumentParser(); ap.add_argument("--scene", action="append"); ap.add_argument("--kanda")
+def level(path):
+    """The voices differ by 10 dB. Raise or lower a file to -19 LUFS, holding peaks below -1.5 dB."""
+    def ffmpeg(*args): return subprocess.run(["ffmpeg", "-hide_banner", "-y", "-i", path, *args], capture_output=True, text=True, check=True).stderr
+    gain = -19 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", ffmpeg("-af", "ebur128", "-f", "null", "-"))[-1])
+    if abs(gain) < 1: return False
+    ffmpeg("-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", path + ".tmp")
+    os.replace(path + ".tmp", path)
+    return True
+
+ap = argparse.ArgumentParser(); ap.add_argument("--level", action="store_true"); ap.add_argument("--scene", action="append"); ap.add_argument("--kanda")
 ap.add_argument("--go", action="store_true"); ap.add_argument("--prune", action="store_true")
 a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
 scenes = [(k["id"], s) for p in sorted(glob.glob(ROOT + "/data/kandas/*.json")) for k in [json.load(open(p))] for s in k["scenes"]]
+if a.level:
+    with ThreadPoolExecutor(4) as pool: print(sum(pool.map(level, glob.glob(OUT + "/*.mp3"))), "recordings levelled")
+    sys.exit()
 if a.prune:
     keep = {path_for(*l) for _, s in scenes for l in lines(s)}
     old = [p for p in glob.glob(OUT + "/*.mp3") if p not in keep]

@@ -1608,7 +1608,7 @@
      "type": "say",
      "ref": "1.30",
      "who": "Rishi",
-     "text": "The sage has taken his vow and will keep silence. Guard the sacrifice, princes, for six days and nights from today."
+     "text": "The sage has taken his vow and will keep silence. From today, sons of Dasharatha, guard the sacrifice for six days and nights."
     },
     {
      "type": "goto",
