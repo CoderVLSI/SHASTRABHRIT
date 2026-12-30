@@ -1744,19 +1744,23 @@
      "weather": "mist"
     },
     {
+     "type": "dress",
+     "ref": "2.63",
+     "who": "Dasharatha",
+     "model": "YoungDasharatha"
+    },
+    {
      "type": "enter",
      "ref": "2.63",
      "actor": {
       "id": "Hermit",
-      "model": "HermitSage",
+      "model": "BlindHermit",
       "at": [
        -1,
        -10
       ],
       "face": 4,
-      "name": "The Blind Hermit",
-      "standin": true,
-      "tint": "#cfc6b8"
+      "name": "The Blind Hermit"
      }
     },
     {
@@ -1764,15 +1768,13 @@
      "ref": "2.63",
      "actor": {
       "id": "HermitWife",
-      "model": "Shabari",
+      "model": "HermitWife",
       "at": [
        1.5,
        -10
       ],
       "face": 353,
-      "name": "The Hermit's Wife",
-      "standin": true,
-      "tint": "#cfc6b8"
+      "name": "The Hermit's Wife"
      }
     },
     {
@@ -1811,9 +1813,46 @@
      "text": "Because you came and told this yourself, and because you did it unknowing, you still live. Take us to him. As I now grieve for my son, so you too, king, will die of grief for yours."
     },
     {
+     "type": "enter",
+     "ref": "2.64",
+     "actor": {
+      "id": "HermitSon",
+      "model": "HermitSon",
+      "at": [
+       2.6,
+       -7
+      ],
+      "face": 300,
+      "name": "The Hermit's Son"
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "2.64",
+     "actor": {
+      "id": "Indra",
+      "model": "Indra",
+      "at": [
+       4,
+       -8
+      ],
+      "face": 300
+     }
+    },
+    {
      "type": "narration",
      "ref": "2.64",
      "text": "He led them to the boy. They touched him, wept, and offered water for him, and saw him rise to heaven with Indra. Then the old couple laid their bodies on a pyre."
+    },
+    {
+     "type": "exit",
+     "ref": "2.64",
+     "who": "HermitSon"
+    },
+    {
+     "type": "exit",
+     "ref": "2.64",
+     "who": "Indra"
     },
     {
      "type": "set",
@@ -1821,6 +1860,12 @@
      "environment": "palace_chamber",
      "time": "night",
      "weather": "clear"
+    },
+    {
+     "type": "dress",
+     "ref": "2.64",
+     "who": "Dasharatha",
+     "model": "Dasharatha"
     },
     {
      "type": "exit",
@@ -2816,6 +2861,19 @@
      "text": "When he married your mother, our father promised her father the kingdom. Later he gave her two boons. Free him from his debt. Let the white canopy shade your head, and the trees of the forest will shade mine. Shatrughna is your helper, and Lakshmana is mine."
     },
     {
+     "type": "enter",
+     "ref": "2.108",
+     "actor": {
+      "id": "Jabali",
+      "model": "Jabali",
+      "at": [
+       -3,
+       -3.4
+      ],
+      "face": 140
+     }
+    },
+    {
      "type": "narration",
      "ref": "2.109",
      "text": "When the Brahman Jabali argues that he should set his promise aside, Rama answers him."
@@ -2825,6 +2883,11 @@
      "ref": "2.109",
      "who": "Rama",
      "text": "As kings act, so do their people. The world rests upon truth. Truth is the root of all things, and there is nothing higher. I gave my promise before my father. Not greed, nor delusion, nor pride will make me break that bond."
+    },
+    {
+     "type": "exit",
+     "ref": "2.109",
+     "who": "Jabali"
     },
     {
      "type": "act",
@@ -3077,15 +3140,13 @@
     },
     {
      "id": "Anasuya",
-     "model": "Shabari",
+     "model": "Anasuya",
      "at": [
       0,
       -1
      ],
      "face": 0,
-     "name": "Anasuya",
-     "standin": true,
-     "tint": "#efe6d2"
+     "name": "Anasuya"
     },
     {
      "id": "Rama",
@@ -3107,6 +3168,15 @@
      "face": 231,
      "weapon": "lakshmana_bow",
      "name": "Lakshmana"
+    },
+    {
+     "id": "Atri",
+     "model": "Atri",
+     "at": [
+      7,
+      6
+     ],
+     "face": 48
     }
    ],
    "beats": [

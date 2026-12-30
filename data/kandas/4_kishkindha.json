@@ -2366,6 +2366,60 @@
       2
      ],
      "face": 20
+    },
+    {
+     "id": "Gaja",
+     "model": "Gaja",
+     "at": [
+      -3.2,
+      1
+     ],
+     "face": 30
+    },
+    {
+     "id": "Gavaksha",
+     "model": "Gavaksha",
+     "at": [
+      -4.8,
+      2.2
+     ],
+     "face": 45
+    },
+    {
+     "id": "Sharabha",
+     "model": "Sharabha",
+     "at": [
+      3.6,
+      1
+     ],
+     "face": 5
+    },
+    {
+     "id": "Gandhamadana",
+     "model": "Gandhamadana",
+     "at": [
+      -2,
+      -0.8
+     ],
+     "face": 20
+    },
+    {
+     "id": "Mainda",
+     "model": "Mainda",
+     "at": [
+      0.4,
+      -1
+     ],
+     "face": 15
+    },
+    {
+     "id": "Dvivida",
+     "model": "Dvivida",
+     "at": [
+      2.6,
+      -0.9
+     ],
+     "face": 10
     }
    ],
    "beats": [

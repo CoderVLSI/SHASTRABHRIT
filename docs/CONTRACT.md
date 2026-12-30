@@ -30,7 +30,7 @@ Files: 1_bala, 2_ayodhya, 3_aranya, 4_kishkindha, 5_sundara, 6_yuddha.
 ```
 Cast entry: `id`, `model` (a file in assets/characters without .glb), `at` [x,z] metres (play area is a disc of
 radius 35 around the origin), `face` degrees (0 looks toward +Z, 180 toward -Z).
-Optional: `name` (display), `weapon`, `scale`, `tint` "#rrggbb", `standin`: true.
+Optional: `name` (display), `weapon`, `scale`, `tint` "#rrggbb", `standin`: true, `carry`: up to two names from assets/props, held in both hands.
 A character without a model uses the closest model with `standin`:true plus `name`, and scale/tint.
 Models: every GLB in assets/characters. docs/CASTING.md says who wears what, and why.
 Weapons: rama_bow lakshmana_bow gada sword spear fists
@@ -50,7 +50,7 @@ assets/props. They are scenery for that scene only, without collision.
 | enter | a cast entry in `actor` |
 | exit | `who` |
 | anim | `who`, `anim` |
-| dress | `who`, `model` : the same person changes costume or form where they stand |
+| dress | `who`, `model`, optional `carry` : the same person changes costume or form, or what they carry, where they stand |
 | set | any of `environment`, `time`, `weather`, `props` (a new environment clears the old props) |
 | fight | below |
 

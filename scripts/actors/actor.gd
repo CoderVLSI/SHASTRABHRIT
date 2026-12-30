@@ -54,6 +54,8 @@ var _lower_clip := ""
 var _upper_clip := ""
 var _sockets := {}
 var _held: Array[Node3D] = []
+## True while both hands bear something from assets/props.
+var _bearing := false
 var _bow_mesh: MeshInstance3D
 var _nocked: Node3D
 var _nocked_kind := ""
@@ -120,6 +122,7 @@ func _setup(spec: Dictionary) -> void:
 		position = Vector3(float(spec["at"][0]), 0, float(spec["at"][1]))
 	rotation.y = deg_to_rad(float(spec.get("face", 0.0)))
 	equip(str(spec["weapon"]) if spec.get("weapon") != null else "")
+	_bear(spec.get("carry", []))
 	_animate()
 
 
@@ -246,6 +249,8 @@ func _animate() -> void:
 	var moving := gait != "idle"
 	var legs := _action if _action != "" and (not moving or _action in FULL_BODY) else carried
 	var arms := _action if _action != "" else carried
+	if _bearing:
+		arms = "carry"
 	_start(_lower, legs, true)
 	_start(_upper, arms, false)
 	var tempo := 1.0
@@ -313,6 +318,20 @@ func equip(to: String) -> void:
 	_set_draw(0.0)
 	_lower_clip = ""
 	_upper_clip = ""
+
+
+## A vessel or a child held before the chest in both hands; two go side by side.
+func _bear(things: Array) -> void:
+	_bearing = not things.is_empty() and not _creature
+	if not _bearing:
+		return
+	for i in things.size():
+		var thing := (load("res://assets/props/%s.glb" % things[i]) as PackedScene).instantiate() as Node3D
+		var bounds := (thing.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_aabb()
+		var aside := (i - (things.size() - 1) * 0.5) * bounds.size.x
+		thing.position = (PoseLibrary.CARRY + Vector3(aside, -0.03 - bounds.position.y, 0)) * _poses.size
+		thing.scale = Vector3.ONE * _poses.size
+		_socket("Chest").add_child(thing)
 
 
 func _add_quiver() -> void:

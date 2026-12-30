@@ -128,6 +128,19 @@
      "time": "day"
     },
     {
+     "type": "enter",
+     "ref": "1.2",
+     "actor": {
+      "id": "Brahma",
+      "model": "Brahma",
+      "at": [
+       0,
+       -1
+      ],
+      "face": 0
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.2",
      "text": "At the hermitage his thoughts keep returning to the bird. Then Brahma, the four-faced maker of the worlds, comes to him of his own will. Valmiki rises in wonder and stands with joined palms."
@@ -137,7 +150,8 @@
      "ref": "1.2",
      "objective": "Honour Brahma with water and a seat",
      "prompt": "Bow to Brahma",
-     "anim": "bow_down"
+     "anim": "bow_down",
+     "target": "Brahma"
     },
     {
      "type": "narration",
@@ -148,6 +162,11 @@
      "type": "narration",
      "ref": "1.2",
      "text": "While mountains stand and rivers run on the earth, Brahma promises, the story of Rama will be told among people. Then he is gone, and the pupils sing the verse again and again."
+    },
+    {
+     "type": "exit",
+     "ref": "1.2",
+     "who": "Brahma"
     },
     {
      "type": "hold",
@@ -377,9 +396,63 @@
    ],
    "beats": [
     {
+     "type": "enter",
+     "ref": "1.15",
+     "actor": {
+      "id": "Vishnu",
+      "model": "Vishnu",
+      "at": [
+       0,
+       1.4
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "1.15",
+     "actor": {
+      "id": "Brahma",
+      "model": "Brahma",
+      "at": [
+       -2.4,
+       2.4
+      ],
+      "face": 50
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "1.15",
+     "actor": {
+      "id": "Indra",
+      "model": "Indra",
+      "at": [
+       2.4,
+       2.4
+      ],
+      "face": 310
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.15",
      "text": "Brahma's boon guards Ravana, tormentor of the worlds, from every being but man, whom he scorned to name. The gods beg Vishnu to be born a man and slay him. He chooses as father Dasharatha, a king without a son, who at that hour is sacrificing to obtain sons."
+    },
+    {
+     "type": "exit",
+     "ref": "1.15",
+     "who": "Vishnu"
+    },
+    {
+     "type": "exit",
+     "ref": "1.15",
+     "who": "Brahma"
+    },
+    {
+     "type": "exit",
+     "ref": "1.15",
+     "who": "Indra"
     },
     {
      "type": "goto",
@@ -402,16 +475,17 @@
      "ref": "1.16",
      "actor": {
       "id": "Prajapatya",
-      "model": "Janaka",
+      "model": "PrajapatyaPurusha",
       "at": [
        0,
        0
       ],
       "face": 0,
       "name": "The Being from the Fire",
-      "standin": true,
       "scale": 1.5,
-      "tint": "#c0392b"
+      "carry": [
+       "payasa_vessel"
+      ]
      }
     },
     {
@@ -432,6 +506,22 @@
      "prompt": "Take the vessel",
      "anim": "bow_down",
      "target": "Prajapatya"
+    },
+    {
+     "type": "dress",
+     "ref": "1.16",
+     "who": "Prajapatya",
+     "model": "PrajapatyaPurusha",
+     "carry": []
+    },
+    {
+     "type": "dress",
+     "ref": "1.16",
+     "who": "Dasharatha",
+     "model": "Dasharatha",
+     "carry": [
+      "payasa_vessel"
+     ]
     },
     {
      "type": "hold",
@@ -535,6 +625,13 @@
      "target": "Sumitra"
     },
     {
+     "type": "dress",
+     "ref": "1.16",
+     "who": "Dasharatha",
+     "model": "Dasharatha",
+     "carry": []
+    },
+    {
      "type": "narration",
      "ref": "1.16",
      "text": "The queens rejoice in the honour, and soon each carries a child bright as fire and the sun. The king's heart is whole again."
@@ -570,7 +667,10 @@
       0
      ],
      "face": 23,
-     "name": "Kausalya"
+     "name": "Kausalya",
+     "carry": [
+      "infant_rama"
+     ]
     },
     {
      "id": "Kaikeyi",
@@ -623,6 +723,25 @@
      "prompt": "Greet Kausalya",
      "anim": "bow_down",
      "target": "Kaushalya"
+    },
+    {
+     "type": "dress",
+     "ref": "1.18",
+     "who": "Kaikeyi",
+     "model": "Kaikeyi",
+     "carry": [
+      "infant_bharata"
+     ]
+    },
+    {
+     "type": "dress",
+     "ref": "1.18",
+     "who": "Sumitra",
+     "model": "Sumitra",
+     "carry": [
+      "infant_lakshmana",
+      "infant_shatrughna"
+     ]
     },
     {
      "type": "narration",
@@ -1353,9 +1472,27 @@
      "weather": "clear"
     },
     {
+     "type": "enter",
+     "ref": "1.26",
+     "actor": {
+      "id": "Indra",
+      "model": "Indra",
+      "at": [
+       0,
+       3
+      ],
+      "face": 0
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.26",
      "text": "Indra and the gods praise Rama. They ask Vishvamitra to give him the divine weapons, for this prince has a great work of the gods to accomplish."
+    },
+    {
+     "type": "exit",
+     "ref": "1.26",
+     "who": "Indra"
     },
     {
      "type": "goto",
@@ -1816,15 +1953,13 @@
    "cast": [
     {
      "id": "Bhagiratha",
-     "model": "Bharata",
+     "model": "Bhagiratha",
      "at": [
       0,
       8
      ],
      "face": 180,
-     "name": "Bhagiratha",
-     "standin": true,
-     "tint": "#c9a66b"
+     "name": "Bhagiratha"
     }
    ],
    "beats": [
@@ -1834,9 +1969,27 @@
      "text": "On the road Vishvamitra tells Rama of his forefather Bhagiratha, who gave his kingdom into the care of his ministers and did penance for long ages, to bring Ganga down from heaven upon the ashes of the sons of Sagara."
     },
     {
+     "type": "enter",
+     "ref": "1.42",
+     "actor": {
+      "id": "Brahma",
+      "model": "Brahma",
+      "at": [
+       2.2,
+       4.4
+      ],
+      "face": 325
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.42",
      "text": "Brahma was pleased and granted his prayer. But the earth, he said, cannot bear the fall of Ganga. I see no one who can hold her except Shiva, bearer of the trident. Ask him."
+    },
+    {
+     "type": "exit",
+     "ref": "1.42",
+     "who": "Brahma"
     },
     {
      "type": "goto",
@@ -1855,9 +2008,27 @@
      "seconds": 5
     },
     {
+     "type": "enter",
+     "ref": "1.43",
+     "actor": {
+      "id": "Shiva",
+      "model": "Shiva",
+      "at": [
+       -1.8,
+       -1.6
+      ],
+      "face": 25
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.43",
      "text": "The year ends, and Shiva appears before the king. He is pleased, and promises to bear the daughter of the Himalaya upon his own head."
+    },
+    {
+     "type": "exit",
+     "ref": "1.43",
+     "who": "Shiva"
     },
     {
      "type": "set",
@@ -2454,6 +2625,15 @@
       -6
      ],
      "face": 315
+    },
+    {
+     "id": "Shatananda",
+     "model": "Shatananda",
+     "at": [
+      4.5,
+      -3.5
+     ],
+     "face": 320
     }
    ],
    "beats": [
@@ -2796,9 +2976,45 @@
      "text": "You are a Brahman, and kin to Vishvamitra, so I will not loose this deadly arrow at your life. But Vishnu's arrow never flies in vain. Which shall I destroy: your power to move at will, or the matchless worlds won by your penance?"
     },
     {
+     "type": "enter",
+     "ref": "1.76",
+     "actor": {
+      "id": "Brahma",
+      "model": "Brahma",
+      "at": [
+       -3.4,
+       -5
+      ],
+      "face": 60
+     }
+    },
+    {
+     "type": "enter",
+     "ref": "1.76",
+     "actor": {
+      "id": "Indra",
+      "model": "Indra",
+      "at": [
+       -4.6,
+       -3.2
+      ],
+      "face": 75
+     }
+    },
+    {
      "type": "narration",
      "ref": "1.76",
      "text": "Brahma and the gods gather to watch. The worlds stand stunned, and the son of Jamadagni, his power gone from him, gazes at Rama."
+    },
+    {
+     "type": "exit",
+     "ref": "1.76",
+     "who": "Brahma"
+    },
+    {
+     "type": "exit",
+     "ref": "1.76",
+     "who": "Indra"
     },
     {
      "type": "say",

@@ -207,6 +207,8 @@ func _redress(beat: Dictionary) -> void:
 	var old := cast[id] as Actor
 	var spec: Dictionary = (specs[id] as Dictionary).duplicate()
 	spec["model"] = beat["model"]
+	if beat.has("carry"):
+		spec["carry"] = beat["carry"]
 	spec["at"] = [old.global_position.x, old.global_position.z]
 	spec["face"] = rad_to_deg(old.rotation.y)
 	old.free()
@@ -531,6 +533,9 @@ func _blocked(from: Vector3, at: Vector3) -> float:
 			cost += 0.5
 		if actor.height > 3.0 and Vector2(actor.global_basis.z.x, actor.global_basis.z.z).dot(toward) > 0.0:
 			cost += 0.8
+		# All else being equal, see the faces of those the player is with.
+		elif actor != player and Vector2(actor.global_basis.z.x, actor.global_basis.z.z).normalized().dot(line.normalized()) > 0.5:
+			cost += 0.6 / cast.size()
 	# Trunks, pillars and walls: look from the lens to the middle of the group.
 	var ray := PhysicsRayQueryParameters3D.create(from, at + Vector3.UP * 1.5)
 	ray.collide_with_areas = false

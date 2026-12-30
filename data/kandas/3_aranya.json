@@ -276,15 +276,22 @@
     },
     {
      "id": "Sharabhanga",
-     "model": "HermitSage",
+     "model": "Sharabhanga",
      "at": [
       0,
       0
      ],
      "face": 0,
-     "name": "Sharabhanga",
-     "standin": true,
-     "tint": "#f2e6d0"
+     "name": "Sharabhanga"
+    },
+    {
+     "id": "Indra",
+     "model": "Indra",
+     "at": [
+      1.6,
+      0.6
+     ],
+     "face": 250
     }
    ],
    "beats": [
@@ -292,6 +299,16 @@
      "type": "narration",
      "ref": "3.5",
      "text": "Near Sharabhanga's hermitage Rama sees Indra, shining, his chariot standing above the ground, in talk with the sage. The god departs as Rama draws near."
+    },
+    {
+     "type": "exit",
+     "ref": "3.5",
+     "who": "Indra"
+    },
+    {
+     "type": "set",
+     "ref": "3.5",
+     "props": []
     },
     {
      "type": "goto",
@@ -410,6 +427,17 @@
      "type": "narration",
      "ref": "3.6",
      "text": "Having given his word to the sages, Rama sets out with them, with Lakshmana and Sita, for the hermitage of Sutikshna."
+    }
+   ],
+   "props": [
+    {
+     "model": "indra_chariot",
+     "at": [
+      4.5,
+      -3
+     ],
+     "face": 300,
+     "y": 0.6
     }
    ]
   },

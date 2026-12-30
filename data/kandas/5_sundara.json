@@ -120,16 +120,14 @@
           "ref": "5.1",
           "actor": {
             "id": "Mainaka",
-            "model": "Janaka",
+            "model": "Mainaka",
             "at": [
               0,
               -14
             ],
             "face": 0,
             "name": "Mount Mainaka",
-            "scale": 1.6,
-            "tint": "#e8b84a",
-            "standin": true
+            "scale": 1.6
           }
         },
         {
@@ -992,15 +990,13 @@
           "ref": "5.22",
           "actor": {
             "id": "Dhanyamalini",
-            "model": "Mandodari",
+            "model": "Dhanyamalini",
             "at": [
               5,
               2
             ],
             "face": -90,
-            "name": "Dhanyamalini",
-            "tint": "#b07a8a",
-            "standin": true
+            "name": "Dhanyamalini"
           }
         },
         {
@@ -1909,9 +1905,7 @@
             {
               "id": "Virupaksha",
               "name": "Virupaksha",
-              "model": "RakshasaHeavy",
-              "standin": true,
-              "tint": "#7a3a3a",
+              "model": "Virupaksha",
               "count": 1,
               "hp": 220,
               "speed": 4,
@@ -2779,15 +2773,13 @@
           "ref": "5.64",
           "actor": {
             "id": "Dadhimukha",
-            "model": "Sushena",
+            "model": "Dadhimukha",
             "at": [
               0,
               -6
             ],
             "face": 0,
-            "name": "Dadhimukha",
-            "tint": "#c8c0b0",
-            "standin": true
+            "name": "Dadhimukha"
           }
         },
         {

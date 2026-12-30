@@ -8,9 +8,11 @@ extends RefCounted
 
 const RATE := 24.0
 const LOOPS: Array[String] = ["idle", "idle_bow", "idle_armed", "walk", "walk_bow", "walk_armed",
-	"run", "run_bow", "run_armed", "strafe", "strafe_bow", "strafe_armed", "bound"]
+	"run", "run_bow", "run_armed", "strafe", "strafe_bow", "strafe_armed", "bound", "carry"]
 ## Poses that stay until something else is played.
 const HOLDS: Array[String] = ["bow_draw", "fall", "kneel", "sit", "pray", "grieve"]
+## Where both hands meet beneath a carried thing, from the chest joint, on Rama.
+const CARRY := Vector3(0, -0.02, 0.3)
 ## The moment inside a one-shot when the blow lands or the missile leaves.
 const IMPACT := {"mace_swing": 0.42, "slash": 0.3, "punch": 0.2, "punch_l": 0.2, "throw": 0.62, "bow_shoot": 0.02}
 
@@ -478,6 +480,10 @@ static func _clips() -> Dictionary:
 		[1.0, {"arm_r": open_wide, "head": Vector3(-2, -4, 0), "arm_l": half_raised}],
 		[1.5, {"arm_r": open_hand, "head": Vector3(5, 3, 0), "arm_l": half_raised}],
 		[2.0, {"arm_r": open_wide}], [2.6, stand]]}
+
+	var under := {"reach": CARRY + Vector3(0.1, 0, 0), "pole": Vector3(1, -0.8, -0.2), "fingers": Vector3(-0.5, 0.1, 1), "index": Vector3(1, 0, 0.5)}
+	var bearing := {"arm_l": under, "arm_r": under, "head": Vector3(8, 0, 0)}
+	_table["carry"] = {"length": 3.6, "keys": [[0.0, bearing], [1.8, _with(bearing, {"chest": Vector3(-1.5, 0, 0)})], [3.6, bearing]]}
 
 	var arm_back := {"upper": Vector3(0.4, -0.8, -0.7), "fore": Vector3(0.2, -1, -0.2)}
 	var squat := [Vector3(0.25, -0.5, 0.85), Vector3(0.06, -0.75, -0.7), 0.0]

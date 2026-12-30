@@ -50,6 +50,8 @@ def check(path):
         def actor(a, w):
             if a.get("model") not in MODELS: err(w, f"unknown model {a.get('model')}")
             if a.get("weapon", "fists") not in HELD: err(w, f"unknown held weapon {a['weapon']}")
+            for x in a.get("carry", []):
+                if x not in PROPS: err(w, f"unknown prop {x}")
             if a.get("model") != a.get("id") and "name" not in a: err(w, f"{a.get('id')} needs a display name")
         def props(x, w):
             for a in x.get("props", []):
@@ -74,6 +76,8 @@ def check(path):
             if t == "exit": cast.discard(b.get("who"))
             if t == "set": envcheck(b, w); props(b, w)
             if t == "dress" and b.get("model") not in MODELS: err(w, f"unknown model {b.get('model')}")
+            for x in b.get("carry", []):
+                if x not in PROPS: err(w, f"unknown prop {x}")
             limit = {"narration": 320, "say": 280}.get(t)
             if limit and len(b.get("text", "")) > limit: err(w, f"text is {len(b['text'])} chars, max {limit}")
             if t == "fight":

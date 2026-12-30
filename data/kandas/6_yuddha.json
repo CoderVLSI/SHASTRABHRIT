@@ -73,6 +73,60 @@
             2
           ],
           "face": 281
+        },
+        {
+          "id": "Gaja",
+          "model": "Gaja",
+          "at": [
+            -1.8,
+            -5
+          ],
+          "face": 15
+        },
+        {
+          "id": "Gavaya",
+          "model": "Gavaya",
+          "at": [
+            0.3,
+            -5.3
+          ],
+          "face": 0
+        },
+        {
+          "id": "Gavaksha",
+          "model": "Gavaksha",
+          "at": [
+            2.4,
+            -5
+          ],
+          "face": 345
+        },
+        {
+          "id": "Gandhamadana",
+          "model": "Gandhamadana",
+          "at": [
+            -5,
+            -2
+          ],
+          "face": 55
+        },
+        {
+          "id": "Panasa",
+          "model": "Panasa",
+          "at": [
+            5.4,
+            -3
+          ],
+          "face": 315
+        },
+        {
+          "id": "Shatabali",
+          "model": "Shatabali",
+          "at": [
+            -5.2,
+            0.6
+          ],
+          "face": 75
         }
       ],
       "beats": [
@@ -1142,9 +1196,45 @@
           "text": "Lakshmana covers Virupaksha with arrows and slays him with a single shaft. Sugriva kills Praghasa with a saptaparna tree."
         },
         {
+          "type": "enter",
+          "ref": "6.43",
+          "actor": {
+            "id": "Mainda",
+            "model": "Mainda",
+            "at": [
+              -1,
+              -8
+            ],
+            "face": 90
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.43",
+          "actor": {
+            "id": "Vajramushti",
+            "model": "Vajramushti",
+            "at": [
+              1,
+              -8
+            ],
+            "face": 270
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.43",
           "text": "Nila cuts off the head of Nikumbha's charioteer with the wheel of Nikumbha's own chariot. Mainda strikes down Vajramushti with his fist, and Sushena crushes Vidyunmali beneath a great rock."
+        },
+        {
+          "type": "exit",
+          "ref": "6.43",
+          "who": "Mainda"
+        },
+        {
+          "type": "exit",
+          "ref": "6.43",
+          "who": "Vajramushti"
         },
         {
           "type": "fight",
@@ -1521,15 +1611,13 @@
             {
               "id": "Dhumraksha",
               "name": "Dhumraksha",
-              "model": "RakshasaHeavy",
+              "model": "Dhumraksha",
               "count": 1,
               "hp": 320,
               "speed": 4,
               "damage": 11,
               "attack": "melee",
-              "weapon": "gada",
-              "standin": true,
-              "tint": "#6a6a6a"
+              "weapon": "gada"
             }
           ],
           "end": "defeat",
@@ -1652,15 +1740,13 @@
             {
               "id": "Vajradamshtra",
               "name": "Vajradamshtra",
-              "model": "PalaceSentinel",
+              "model": "Vajradamshtra",
               "count": 1,
               "hp": 300,
               "speed": 3.5,
               "damage": 10,
               "attack": "ranged",
-              "weapon": "lakshmana_bow",
-              "standin": true,
-              "tint": "#7a5a3a"
+              "weapon": "lakshmana_bow"
             }
           ],
           "end": "subdue",
@@ -1694,15 +1780,13 @@
             {
               "id": "Vajradamshtra",
               "name": "Vajradamshtra",
-              "model": "PalaceSentinel",
+              "model": "Vajradamshtra",
               "count": 1,
               "hp": 120,
               "speed": 3.5,
               "damage": 11,
               "attack": "melee",
-              "weapon": "sword",
-              "standin": true,
-              "tint": "#7a5a3a"
+              "weapon": "sword"
             }
           ],
           "end": "defeat",
@@ -3040,9 +3124,27 @@
           "text": "Fire met the weapon of the sun, and both burned to ash. Indra's weapon broke Tvashtar's, and Vayu's broke Yama's. But every arrow that reaches Atikaya shatters on his armour."
         },
         {
+          "type": "enter",
+          "ref": "6.71",
+          "actor": {
+            "id": "Vayu",
+            "model": "Vayu",
+            "at": [
+              1.8,
+              1.4
+            ],
+            "face": 325
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.71",
           "text": "Then the god of wind comes to Lakshmana and tells him: Brahma's gift has made that armour whole. Split it with the weapon of Brahma. Nothing else can kill him."
+        },
+        {
+          "type": "exit",
+          "ref": "6.71",
+          "who": "Vayu"
         },
         {
           "type": "hold",
@@ -3467,6 +3569,24 @@
             5
           ],
           "face": 180
+        },
+        {
+          "id": "Dvivida",
+          "model": "Dvivida",
+          "at": [
+            -1.4,
+            -5.5
+          ],
+          "face": 180
+        },
+        {
+          "id": "Mainda",
+          "model": "Mainda",
+          "at": [
+            1.6,
+            -5.2
+          ],
+          "face": 180
         }
       ],
       "beats": [
@@ -3486,9 +3606,31 @@
           "text": "Angada kills Kampana, then Prajangha with a blow of his fist. Dvivida slays Shonitaksha, and Mainda crushes Yupaksha in his arms."
         },
         {
+          "type": "anim",
+          "ref": "6.76",
+          "who": "Dvivida",
+          "anim": "fall"
+        },
+        {
+          "type": "anim",
+          "ref": "6.76",
+          "who": "Mainda",
+          "anim": "fall"
+        },
+        {
           "type": "narration",
           "ref": "6.76",
           "text": "Then Kumbha takes up his bow. Dvivida and Mainda fall, and Angada, blood running into his eyes, throws one last tree and sinks down fainting."
+        },
+        {
+          "type": "exit",
+          "ref": "6.76",
+          "who": "Dvivida"
+        },
+        {
+          "type": "exit",
+          "ref": "6.76",
+          "who": "Mainda"
         },
         {
           "type": "goto",
@@ -3768,15 +3910,13 @@
           "ref": "6.79",
           "actor": {
             "id": "Makaraksha",
-            "model": "Khara",
+            "model": "Makaraksha",
             "at": [
               0,
               -6
             ],
             "name": "Makaraksha",
-            "standin": true,
             "weapon": "lakshmana_bow",
-            "tint": "#2f5a4a",
             "face": 0
           }
         },
@@ -3804,15 +3944,13 @@
             {
               "id": "Makaraksha",
               "name": "Makaraksha",
-              "model": "Khara",
+              "model": "Makaraksha",
               "count": 1,
               "hp": 420,
               "speed": 4,
               "damage": 12,
               "attack": "ranged",
-              "weapon": "lakshmana_bow",
-              "standin": true,
-              "tint": "#2f5a4a"
+              "weapon": "lakshmana_bow"
             }
           ],
           "end": "defeat",
@@ -4600,15 +4738,13 @@
             {
               "id": "Virupaksha",
               "name": "Virupaksha",
-              "model": "RakshasaHeavy",
+              "model": "Virupaksha",
               "count": 1,
               "hp": 340,
               "speed": 4,
               "damage": 12,
               "attack": "melee",
-              "weapon": "sword",
-              "standin": true,
-              "tint": "#7a2a2a"
+              "weapon": "sword"
             }
           ],
           "end": "defeat",
@@ -4733,14 +4869,12 @@
         },
         {
           "id": "Gavaksha",
-          "model": "VanaraFighter",
+          "model": "Gavaksha",
           "at": [
             4,
             4
           ],
           "name": "Gavaksha",
-          "standin": true,
-          "tint": "#8a6a4a",
           "face": 180
         }
       ],
@@ -4782,15 +4916,13 @@
             {
               "id": "Mahaparshva",
               "name": "Mahaparshva",
-              "model": "Mahodara",
+              "model": "Mahaparshva",
               "count": 1,
               "hp": 260,
               "speed": 3.8,
               "damage": 12,
               "attack": "ranged",
-              "weapon": "lakshmana_bow",
-              "standin": true,
-              "tint": "#5a2a3a"
+              "weapon": "lakshmana_bow"
             }
           ],
           "end": "subdue",
@@ -4816,15 +4948,13 @@
             {
               "id": "Mahaparshva",
               "name": "Mahaparshva",
-              "model": "Mahodara",
+              "model": "Mahaparshva",
               "count": 1,
               "hp": 160,
               "speed": 4,
               "damage": 13,
               "attack": "melee",
-              "weapon": "fists",
-              "standin": true,
-              "tint": "#5a2a3a"
+              "weapon": "fists"
             }
           ],
           "end": "defeat",
@@ -5486,9 +5616,27 @@
           "text": "A great joy comes to him. He takes up his bow, looks on Ravana, and sets his whole heart upon the victory."
         },
         {
+          "type": "enter",
+          "ref": "6.105",
+          "actor": {
+            "id": "Surya",
+            "model": "Surya",
+            "at": [
+              0,
+              -5
+            ],
+            "face": 0
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.105",
           "text": "In the midst of the gods the Sun looks down on Rama, glad at heart, and says: 'Make haste.'"
+        },
+        {
+          "type": "exit",
+          "ref": "6.105",
+          "who": "Surya"
         },
         {
           "type": "act",
@@ -6352,6 +6500,84 @@
           "text": "Without fear she goes into the flames. A great cry goes up from every vanara and rakshasa who sees it."
         },
         {
+          "type": "enter",
+          "ref": "6.117",
+          "actor": {
+            "id": "Kubera",
+            "model": "Kubera",
+            "at": [
+              -5,
+              7
+            ],
+            "face": 150
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.117",
+          "actor": {
+            "id": "Yama",
+            "model": "Yama",
+            "at": [
+              -3,
+              7.8
+            ],
+            "face": 160
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.117",
+          "actor": {
+            "id": "Indra",
+            "model": "Indra",
+            "at": [
+              -1,
+              8.2
+            ],
+            "face": 172
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.117",
+          "actor": {
+            "id": "Brahma",
+            "model": "Brahma",
+            "at": [
+              1,
+              8.2
+            ],
+            "face": 188
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.117",
+          "actor": {
+            "id": "Shiva",
+            "model": "Shiva",
+            "at": [
+              3,
+              7.8
+            ],
+            "face": 200
+          }
+        },
+        {
+          "type": "enter",
+          "ref": "6.117",
+          "actor": {
+            "id": "Varuna",
+            "model": "Varuna",
+            "at": [
+              5,
+              7
+            ],
+            "face": 210
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.117",
           "text": "Rama stands thoughtful, his eyes full of tears. The gods come in chariots bright as the sun. How can you, they ask him, look on while Sita enters the fire, like a common man?"
@@ -6372,14 +6598,12 @@
           "ref": "6.118",
           "actor": {
             "id": "Agni",
-            "model": "Vishvamitra",
+            "model": "Agni",
             "at": [
               0,
               1
             ],
             "name": "Agni, Lord of Fire",
-            "standin": true,
-            "tint": "#e2632a",
             "face": 180
           }
         },
