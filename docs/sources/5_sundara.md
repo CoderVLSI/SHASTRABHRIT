@@ -9,11 +9,11 @@ Not opened and not represented: 5, 7, 8, 25, 32, 58, 59, 61, 63, 67.
 
 | Scene | Sargas | Variants and interpretive choices |
 |---|---|---|
-| sundara_leap | 1 | Mainaka in human form uses the Janaka model. The Ocean speaks only in narration. |
-| sundara_surasa_simhika | 1 | Surasa is a test, not a fight. Simhika is killed from inside with his nails (weapon: fists). The sizes in the Surasa exchange follow the page; only the last pair is stated. |
+| sundara_leap | 1 | The Ocean speaks only in narration. |
+| sundara_surasa_simhika | 1 | Surasa is a test, not a fight. Simhika is killed from inside with his nails (weapon: fists). The sizes in the Surasa exchange follow the page; only the last pair is stated. Hanuman visibly grows, but not to the full measure of the text, which no camera could hold. |
 | sundara_lanka_gate | 2, 3 | The guardian strikes first and falls to one restrained blow of his left fist. The fight has only 60 hp to keep to that; it ends in `subdue`. The text calls her Lanka; "Lankini" is only our internal id. |
-| sundara_search | 4, 6, 9-12 | Ravana and Mandodari are asleep in the text. There is no sleep animation, so they use `sit`. |
-| sundara_grove | 13-17 |  |
+| sundara_search | 4, 6, 9-12 | Ravana and Mandodari are asleep in the text. They lie asleep on the floor of the hall, with two of the sleeping women. |
+| sundara_grove | 13-17 | Hanuman sits up among the leaves of the simshapa, and stays there until he comes down to speak to Sita. |
 | sundara_threat | 18-22 | Ravana's flattery in 20 is cut to its offer, without the descriptions of Sita's body. |
 | sundara_trijata | 23, 24, 26-29 | Sita's despair in 28 is told in one restrained narration and is not playable. Sarga 25 is not represented. |
 | sundara_ring | 30, 31, 33-36 | Sarga 32 is not represented. Dawn is an inference from Ravana's visit at the end of the night. |
@@ -23,8 +23,8 @@ Not opened and not represented: 5, 7, 8, 25, 32, 58, 59, 61, 63, 67.
 | sundara_generals | 46 | Four fights. Durdhara: crushed as Hanuman drops on his chariot. Virupaksha and Yupaksha: a sala tree. Praghasa and Bhasakarna: a mountain peak. Then the army. |
 | sundara_aksha | 47 | Killed by being whirled by the feet and dashed down. A line about fire from Hanuman's eyes burning Aksha is read as imagery, because Aksha goes on fighting. |
 | sundara_indrajit | 48 | `fall` fight. The binding by Brahma's weapon is staged in the beats after it, so it happens whichever way the fight ends. |
-| sundara_ravana_hall | 49-52 | Prahasta is a stand-in model. |
-| sundara_fire | 53-55 | Gate guards: iron bar. Sita's prayer happens in the grove; for lack of a split stage she appears briefly at the edge of the city set. |
+| sundara_ravana_hall | 49-52 | Hanuman is held by two guards; the ropes on him are told and not shown. |
+| sundara_fire | 53-55 | Gate guards: iron bar. The tail burns with moving flames. Sita's prayer is shown in the grove, and the burning city by night. |
 | sundara_return | 56, 57, 60, 62, 64 | The scuffle with Dadhimukha is narrated, not fought: the opponents are kin and guards of their own king. Sargas 58, 59, 61 and 63 are not represented. |
 | sundara_report | 64-66, 68 | Sarga 67 is not represented. |
 

@@ -14,7 +14,8 @@ Every sarga cited by a beat was opened. No beat rests on an unopened one.
 - **Fights ending `subdue`** break a duel into the text's own stages, or leave the killing blow for the next beat. Health falling to zero there does not mean death.
 - **Repeated names.** This edition kills several captains twice: Virupaksha (Lakshmana 6.43, Sugriva 6.96), Mahodara (Nila 6.70, Sugriva 6.97), Mahaparshva (Rishabha 6.70, Angada 6.98), Narantaka (Dvivida 6.58, Angada 6.69), Prajangha (Sampati 6.43, Angada 6.76). They are kept as found.
 - **Weapons outside the game's list** (Garuda, Gandharva, Raudra, mountain peaks, trees) are named in the text and played with the nearest slot. Two fights carry `"held":"iron_bar"` (6.97, 6.98).
-- **Stand-ins.** Garuda, Samudra, Agni, Matali, Agastya, Sushena, Rishabha, Gavaksha and most rakshasas have no model of their own and are marked `standin`, told apart by scale and tint. Only Ravana uses the Ravana model.
+- **Stand-ins.** Bharadvaja, Rishabha, Devantaka, Narantaka and Yupaksha, the four of 6.43, Ravana's charioteer and the weeping women have no model of their own and are marked `standin`, told apart by scale and tint. Only Ravana uses the Ravana model.
+- **Scenes away from the player.** Where the text leaves the field, the game goes there too, and the player's figure waits out of sight: Ravana's hall (Dhumraksha, Prahasta, Narantaka, Jambavan, the Host, Virupaksha, Mahaparshva), the burning city (Kumbha), the weeping women (the Host), Sita above the field in the Pushpaka (the Serpent Arrows), the mountain of herbs (the Spear), and Ravana with his charioteer (the Chariot of Indra). What is said there is still told in narration.
 - **Left out as later tradition:** Angada's planted foot, the squirrel, a secret of Ravana's body, the underworld abduction, and a false Sita before the abduction.
 
 ## Scenes

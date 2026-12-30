@@ -3608,7 +3608,8 @@
           "faces": {
             "Hanuman": "resolve",
             "Sugriva": "resolve",
-            "Angada": "resolve"
+            "Angada": "resolve",
+            "Dhumraksha": "joy"
           },
           "look": [
             "Dhumraksha",
@@ -4803,7 +4804,7 @@
         {
           "type": "narration",
           "ref": "6.58",
-          "text": "As a bull stands with closed eyes in a sudden autumn rain, so Nila bore those arrows. He killed the horses with a sala tree and broke the bow, and the two generals fought face to face until the end.",
+          "text": "As a bull stands with closed eyes in a sudden autumn rain, so Nila bears those arrows. He kills the horses with a sala tree and breaks the bow, and the two generals fight face to face until the end.",
           "faces": {
             "Prahasta": "closed",
             "Nila": "calm"
@@ -6330,7 +6331,7 @@
         {
           "type": "narration",
           "ref": "6.67",
-          "text": "The weapon of Vayu took the arm that held the hammer. The weapon of Indra took the other, with the tree it had torn up. Two crescent arrows cut away his feet. Still he came on, his mouth wide open, and Rama filled it with arrows.",
+          "text": "The weapon of Vayu takes the arm that holds the hammer. The weapon of Indra takes the other, with the tree it has torn up. Two crescent arrows cut away his feet. Still he comes on, his mouth wide open, and Rama fills it with arrows.",
           "faces": {
             "Kumbhakarna": "closed"
           },
@@ -7274,7 +7275,7 @@
         {
           "type": "narration",
           "ref": "6.70",
-          "text": "Hanuman tore apart the horses and broke the spear in the air. Trishiras drove a sword into his breast, and Hanuman struck him senseless with his palm and took that same sword from his hand.",
+          "text": "Hanuman tears apart the horses and breaks the spear in the air. Trishiras drives a sword into his breast, and Hanuman strikes him senseless with his palm and takes that same sword from his hand.",
           "faces": {
             "Trishiras": "pain",
             "Hanuman": "anger"
@@ -7733,7 +7734,7 @@
         {
           "type": "narration",
           "ref": "6.71",
-          "text": "Fire met the weapon of the sun, and both burned to ash. Indra's weapon broke Tvashtar's, and Vayu's broke Yama's. But every arrow that reaches Atikaya shatters on his armour.",
+          "text": "Fire meets the weapon of the sun, and both burn to ash. Indra's weapon breaks Tvashtar's, and Vayu's breaks Yama's. But every arrow that reaches Atikaya shatters on his armour.",
           "faces": {
             "Lakshmana": "sorrow",
             "Atikaya": "scorn"
@@ -8815,9 +8816,37 @@
           }
         },
         {
+          "type": "enter",
+          "ref": "6.75",
+          "actor": {
+            "id": "Kumbha",
+            "model": "Kumbha",
+            "at": [
+              0,
+              -15
+            ],
+            "weapon": "lakshmana_bow",
+            "scale": 1.15,
+            "face": 0
+          },
+          "faces": {
+            "Kumbha": "anger"
+          }
+        },
+        {
           "type": "narration",
           "ref": "6.75",
-          "text": "Rama's arrows bring down the great gate. In fury Ravana sends out Kumbha and Nikumbha, the two sons of Kumbhakarna, and four captains with them."
+          "text": "Rama's arrows bring down the great gate. In fury Ravana sends out Kumbha and Nikumbha, the two sons of Kumbhakarna, and four captains with them.",
+          "look": [
+            "Kumbha"
+          ],
+          "faces": {
+            "Kumbha": "anger",
+            "Angada": "resolve",
+            "Dvivida": "resolve",
+            "Mainda": "resolve",
+            "Sugriva": "resolve"
+          }
         },
         {
           "type": "narration",
@@ -8833,24 +8862,6 @@
             "Dvivida",
             "Mainda"
           ]
-        },
-        {
-          "type": "enter",
-          "ref": "6.76",
-          "actor": {
-            "id": "Kumbha",
-            "model": "Kumbha",
-            "at": [
-              0,
-              -15
-            ],
-            "weapon": "lakshmana_bow",
-            "scale": 1.15,
-            "face": 0
-          },
-          "faces": {
-            "Kumbha": "anger"
-          }
         },
         {
           "type": "anim",
@@ -9594,7 +9605,7 @@
         {
           "type": "narration",
           "ref": "6.79",
-          "text": "When his bow and chariot were broken he had hurled the burning spike that Rudra gave him, and the gods themselves drew back in fear. Rama broke it in the air with four arrows, and the beings of the sky cried, 'Well done!'",
+          "text": "When his bow and chariot are broken he hurls the burning spike that Rudra gave him, and the gods themselves draw back in fear. Rama breaks it in the air with four arrows, and the beings of the sky cry, 'Well done!'",
           "faces": {
             "Makaraksha": "closed",
             "Rama": "calm"
@@ -11011,7 +11022,7 @@
         {
           "type": "narration",
           "ref": "6.93",
-          "text": "They could not see him, any more than one sees the wind in a forest. They saw only what he did. His bow turned in a circle like the Wheel of Time, its spokes arrows, its edge the power of his weapons.",
+          "text": "They cannot see him, any more than one sees the wind in a forest. They see only what he does. His bow turns in a circle like the Wheel of Time, its spokes arrows, its edge the power of his weapons.",
           "faces": {
             "Rama": "resolve"
           },
@@ -15628,7 +15639,7 @@
         {
           "type": "narration",
           "ref": "6.115",
-          "text": "His own heart was torn as he spoke, for he feared what the people would say. Sita hears these words in the midst of that great crowd. She trembles like a creeper struck by an elephant, and weeps.",
+          "text": "His own heart is torn as he speaks, for he fears what the people will say. Sita hears these words in the midst of that great crowd. She trembles like a creeper struck by an elephant, and weeps.",
           "faces": {
             "Rama": "sorrow",
             "Sita": "weep"
