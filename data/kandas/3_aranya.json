@@ -163,6 +163,40 @@
      "end": "survive"
     },
     {
+     "type": "set",
+     "ref": "3.3",
+     "place": {
+      "Viradha": {
+       "at": [
+        0,
+        -2
+       ],
+       "face": 0
+      },
+      "Rama": {
+       "at": [
+        1.4,
+        0.6
+       ],
+       "face": 180
+      },
+      "Lakshmana": {
+       "at": [
+        -1.4,
+        0.6
+       ],
+       "face": 180
+      },
+      "Sita": {
+       "at": [
+        -5,
+        -3
+       ],
+       "face": 60
+      }
+     }
+    },
+    {
      "type": "dress",
      "ref": "3.3",
      "who": "Viradha",
@@ -244,6 +278,40 @@
       "Viradha": "anger",
       "Rama": "resolve",
       "Lakshmana": "resolve"
+     }
+    },
+    {
+     "type": "set",
+     "ref": "3.4",
+     "place": {
+      "Viradha": {
+       "at": [
+        0,
+        -1.5
+       ],
+       "face": 0
+      },
+      "Rama": {
+       "at": [
+        1.6,
+        2.2
+       ],
+       "face": 180
+      },
+      "Lakshmana": {
+       "at": [
+        -1.8,
+        1.8
+       ],
+       "face": 180
+      },
+      "Sita": {
+       "at": [
+        -5,
+        1
+       ],
+       "face": 60
+      }
      }
     },
     {

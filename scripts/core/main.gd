@@ -482,6 +482,11 @@ func _play_beat(beat: Dictionary, run: int) -> void:
 		"move":
 			var walker: Actor = cast[beat["who"]]
 			var goal := _beside(cast[beat["to"]], walker) if beat["to"] is String else Vector3(beat["to"][0], 0, beat["to"][1])
+			for other: Actor in cast.values():
+				# The player may have stopped on the very spot.
+				if beat["to"] is Array and other != walker and not other.is_walking() and not other.action() in LYING \
+						and _flat_distance(other.global_position, goal) < 0.55:
+					goal = _beside(other, walker)
 			_turned.erase(beat["who"])
 			walker.perched = false
 			if autopilot:
@@ -732,7 +737,7 @@ func _embrace(one: Actor, other: Actor) -> void:
 		await get_tree().process_frame
 		return
 	create_tween().tween_property(one, "global_position", near, 0.8).set_trans(Tween.TRANS_SINE)
-	_group_shot([one, other], 0.95)
+	_group_shot([one, other], 0.95, 0.0, way)
 	await _pause_for(2.9)
 	if is_instance_valid(one) and is_instance_valid(other) and not still:
 		near = near + way * 0.7 if bird else other.global_position + way * 1.25 * size
@@ -963,8 +968,9 @@ func _onlookers() -> Array[Actor]:
 
 
 ## One shot that holds all of `group`, from the side where their faces and nothing else is in the way.
-## `headroom` is for a fall or a leap, which needs more than the pose it ends in.
-func _group_shot(group: Array[Actor], room := 1.0, headroom := 0.0) -> void:
+## `headroom` is for a fall or a leap, which needs more than the pose it ends in. `between` is the line
+## from one to the other of two who hold each other, to be seen from the side.
+func _group_shot(group: Array[Actor], room := 1.0, headroom := 0.0, between := Vector3.ZERO) -> void:
 	if group.is_empty():
 		return
 	if group.size() == 1 and group[0].perched and not group[0].action() in LYING:
@@ -987,17 +993,20 @@ func _group_shot(group: Array[Actor], room := 1.0, headroom := 0.0) -> void:
 	var away := clampf(maxf(radius / (lens * 1.5) + radius * 0.35, tallest * 1.45) * room, 2.4, maxf(13.0, tallest * 3.0))
 	var best := Vector3.ZERO
 	var least := INF
-	for i in 24:
+	var aim := centre + Vector3.UP * tallest * (0.36 if lying and headroom == 0.0 else 0.56)
+	for i in 48:
 		var side := Vector3.BACK.rotated(Vector3.UP, TAU * i / 24.0)
-		var from := centre + side * away + Vector3.UP * minf(tallest * 0.82 + away * 0.05 + (0.8 if lying else 0.0), 7.0)
-		var cost := _cost(from, group)
+		# Under trees there may be a clear view only from lower and nearer.
+		var near := i / 24
+		var from := centre + side * away * (1.0 - 0.22 * near) + Vector3.UP * minf(tallest * (0.82 - 0.3 * near) + away * 0.05 + (0.8 if lying else 0.0), 7.0)
+		var cost := _cost(from, group) + 2.5 * _screened(from, aim) + 0.7 * near + 1.5 * absf(side.dot(between))
 		if group[0].action() in LYING:
 			# From the side, not over the soles of the feet.
 			cost += 1.2 * absf(side.dot(group[0].global_basis.z.normalized()))
 		if cost < least:
 			least = cost
 			best = from
-	_aim_lens(best, centre + Vector3.UP * tallest * (0.36 if lying and headroom == 0.0 else 0.56), group)
+	_aim_lens(best, aim, group)
 
 
 ## Head and shoulders of one actor, seen past the listener's shoulder or from the open side.
@@ -1022,16 +1031,16 @@ func _portrait(actor: Actor, listener: Actor) -> void:
 		hand = -1.0
 	_shots += 1
 	var tries: Array[Array] = []
-	for turn: float in [0.45, 0.7, 1.0, 0.2, -0.45, -0.8]:
+	for turn: float in [0.45, 0.7, 1.0, 0.2, -0.45, -0.8, 1.4, -1.3, 1.9, -1.8]:
 		tries.append([head + toward.rotated(Vector3.UP, turn * hand) * (1.75 if _shots % 2 == 0 else 2.15) * size + Vector3.UP * 0.02 * size,
-			0.0 if turn > 0.0 else (0.35 if listener else 0.05)])
+			(0.0 if turn > 0.0 else (0.35 if listener else 0.05)) + maxf(0.0, absf(turn) - 1.0) * 0.6])
 	if listener and apart > 1.2 and apart < 3.6 and _shots % 3 == 1 and absf(head.y - _face_of(listener).y) < 0.45:
 		var beside := toward.cross(Vector3.UP) * -hand
 		tries.push_front([head + toward * (apart + 1.0) + beside * 0.85 + Vector3.UP * 0.12, -0.3])
 	var best := Vector3.ZERO
 	var least := INF
 	for i in tries.size():
-		var cost := _cost(tries[i][0], [actor]) + float(tries[i][1]) + i * 0.04
+		var cost := _cost(tries[i][0], [actor]) + float(tries[i][1]) + i * 0.04 + 1.5 * _screened(tries[i][0], head)
 		if cost < least:
 			least = cost
 			best = tries[i][0]
@@ -1132,6 +1141,14 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 			var wide := other.span * (1.3 if group.has(other) else 1.0)
 			if depth > -wide and depth < length - 0.25 and absf(offset.cross(along)) < wide:
 				cost += 1.9 * weight
+			if _travel != Vector3.ZERO and i == 0 and not other.is_walking():
+				# Nor when the walker is halfway or has arrived, and the camera with them.
+				for part: float in [0.5, 1.0]:
+					var later := offset - Vector2(_travel.x, _travel.z) * part
+					var deep := later.dot(along)
+					# The nearer the lens, the more of the picture they fill.
+					if deep > 0.0 and deep < length - 0.25 and absf(later.cross(along)) < wide + maxf(0.0, length * 0.6 - deep) * 0.3:
+						cost += 1.0
 			if other.is_walking():
 				# Nor may anyone walk into the camera, or stop in front of it.
 				var on := Vector2(other.heading_to().x - from.x, other.heading_to().z - from.z)
@@ -1155,8 +1172,8 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 				for box in armed.arms():
 					if box.grow(0.45).has_point(from):
 						cost += 2.0 * weight
-					elif armed != actor and box.intersects_segment(from, head):
-						cost += 0.5 * weight
+					elif box.intersects_segment(from, head):
+						cost += (0.5 if armed != actor else 0.3) * weight
 		for prop: Node3D in _props.get_children():
 			var box := _bounds(prop)
 			if box.grow(0.3).has_point(from):
@@ -1171,6 +1188,20 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 		if not space.intersect_ray(ray).is_empty():
 			cost += 2.0 * weight
 	return cost
+
+
+## How much of the edge of the picture is filled by leaves, a trunk or a wall close before the lens, from 0 to 1.
+func _screened(from: Vector3, at: Vector3) -> float:
+	var view := Basis.looking_at(at - from)
+	var reach := from.distance_to(at) * 0.6
+	var high := tan(deg_to_rad(_lens.fov * 0.5)) * 0.8
+	var space := get_world_3d().direct_space_state
+	var hidden := 0
+	for corner: Vector2 in [Vector2(-1.7, 1), Vector2(0, 1), Vector2(1.7, 1), Vector2(-1.7, 0), Vector2(1.7, 0), Vector2(-1.7, -0.5), Vector2(1.7, -0.5)]:
+		var to := from + view * Vector3(corner.x * high, corner.y * high, -1.0) * reach
+		if world.leaf_between(from, to) or not space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1)).is_empty():
+			hidden += 1
+	return hidden / 7.0
 
 
 ## The box in the world that a prop fills.
@@ -1282,6 +1313,13 @@ func _aim_lens(from: Vector3, at: Vector3, group: Array[Actor] = []) -> void:
 	_lens.global_position = from
 	_lens.look_at(at)
 	_lens.make_current()
+	# At a cut no one sees it: bushes give way before the lens and where people stand or stop.
+	world.part(from, 1.3)
+	for actor: Actor in cast.values():
+		if actor.is_model_visible():
+			world.part(actor.global_position, 0.5 + actor.span)
+			if actor.is_walking():
+				world.part(actor.heading_to(), 0.5 + actor.span)
 
 
 func _middle(group: Array[Actor]) -> Vector3:

@@ -109,7 +109,28 @@ func flatten(at: Vector3, radius: float) -> void:
 		var xf := node.multimesh.get_instance_transform(plant[1])
 		var spot := node.position + xf.origin
 		if Vector2(spot.x - at.x, spot.z - at.z).length() < radius:
-			node.multimesh.set_instance_transform(plant[1], xf.scaled_local(Vector3(0.6, 0.02, 0.6)))
+			_press(plant)
+
+
+## Clears the bushes and ferns, but not the grass, from where someone stands.
+func part(at: Vector3, radius: float) -> void:
+	for plant in _soft:
+		var node: MultiMeshInstance3D = plant[0]
+		if node.name.begins_with("grass"):
+			continue
+		var xf := node.multimesh.get_instance_transform(plant[1])
+		var spot := node.position + xf.origin
+		# A great bush reaches further than a fern.
+		var reach := radius + (xf.basis.x.length() if node.name.begins_with("shrub") else 0.3)
+		if Vector2(spot.x - at.x, spot.z - at.z).length() < reach:
+			_press(plant)
+
+
+func _press(plant: Array) -> void:
+	var mesh: MultiMesh = (plant[0] as MultiMeshInstance3D).multimesh
+	var xf := mesh.get_instance_transform(plant[1])
+	if xf.basis.y.length() > 0.1:
+		mesh.set_instance_transform(plant[1], xf.scaled_local(Vector3(0.6, 0.02, 0.6)))
 
 
 func clear() -> void:
