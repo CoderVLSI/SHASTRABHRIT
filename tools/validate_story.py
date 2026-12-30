@@ -88,6 +88,7 @@ def check(path):
             if t == "exit": cast.discard(b.get("who"))
             if t == "set":
                 envcheck(b, w); props(b, w)
+                if b.get("lead", next(iter(cast))) not in cast: err(w, f"lead {b['lead']} is not on stage")
                 for x, p in b.get("place", {}).items():
                     if x not in cast: err(w, f"{x} is placed but not on stage")
                     pos(p.get("at"), w)

@@ -483,8 +483,9 @@ func _play_beat(beat: Dictionary, run: int) -> void:
 					if held.action() != "embrace" and doer.action() != "embrace":
 						await _embrace(doer, held)
 					return
+			var lay := doer.action() in LYING
 			doer.play(beat["anim"])
-			if beat["anim"] not in LYING:
+			if lay and beat["anim"] not in LYING:
 				doer.step_down()
 			if beat["anim"] != "idle":
 				_opening = false
@@ -509,6 +510,8 @@ func _play_beat(beat: Dictionary, run: int) -> void:
 			for id: String in beat.get("place", {}):
 				(cast[id] as Actor).put(beat["place"][id])
 				_turned.erase(id)
+			if beat.has("lead"):
+				_take_control(cast[beat["lead"]])
 			# _play_scene lights the screen again when the stage has been arranged.
 		"dress":
 			_redress(beat)
@@ -884,6 +887,10 @@ func _onlookers() -> Array[Actor]:
 func _group_shot(group: Array[Actor], room := 1.0, headroom := 0.0) -> void:
 	if group.is_empty():
 		return
+	if group.size() == 1 and group[0].perched and not group[0].action() in LYING:
+		# Up among the leaves there is only room for a near camera.
+		_portrait(group[0], null)
+		return
 	var centre := Vector3.ZERO
 	var tallest := 0.0
 	for actor in group:
@@ -963,9 +970,8 @@ func _lying_portrait(actor: Actor, head: Vector3, size: float) -> void:
 		var from := head + (side * (1.55 - 0.1 * low) + Vector3.UP * (1.25 - 0.4 * low)) * size
 		# From beside the head, not along the legs.
 		var cost := 1.5 * absf(side.dot(body.normalized()) - 0.15) + 0.4 * low
-		for crown in world.canopies:
-			if crown.has_point(from) or crown.intersects_segment(from, head) and not crown.has_point(head):
-				cost += 3.0
+		if world.leaf_between(from, head):
+			cost += 3.0
 		for other: Actor in cast.values():
 			if other != actor and other.is_model_visible() and _flat_distance(other.global_position, from) < 0.7 * other.height / 1.9:
 				cost += 2.0
@@ -1017,6 +1023,8 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 	var ray := PhysicsRayQueryParameters3D.new()
 	ray.collision_mask = 1
 	ray.from = from
+	# A camera inside a trunk sees nothing.
+	ray.hit_from_inside = true
 	var space := get_world_3d().direct_space_state
 	for i in group.size():
 		var actor := group[i]
@@ -1037,6 +1045,14 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 			var wide := other.breadth
 			if depth > -wide and depth < length - 0.25 and absf(offset.cross(along)) < wide:
 				cost += 1.9 * weight
+			if other.is_walking():
+				# Nor may anyone walk into the camera, or stop in front of it.
+				var on := Vector2(other.heading_to().x - from.x, other.heading_to().z - from.z)
+				if Geometry2D.get_closest_point_to_segment(Vector2.ZERO, offset, on).length() < wide + 0.5:
+					cost += 4.0
+				var ahead := on.dot(along)
+				if ahead > 0.0 and ahead < length - 0.25 and absf(on.cross(along)) < wide:
+					cost += 1.0 * weight
 			if offset.length() < wide + 0.35:
 				cost += 5.0
 			elif _travel != Vector3.ZERO:
@@ -1060,11 +1076,10 @@ func _cost(from: Vector3, group: Array[Actor]) -> float:
 				cost += 4.0
 			elif box.size.y > 0.7 and box.intersects_segment(from, head) and not box.grow(0.2).has_point(head):
 				cost += 1.5 * weight
-		for crown in world.canopies:
-			if crown.has_point(from):
-				cost += 3.0 * weight
-			elif crown.intersects_segment(from, head) and not crown.has_point(head):
-				cost += 1.5 * weight
+		if world.leaf_between(from, head):
+			cost += 3.0 * weight
+		elif world.leaf_between(from, head + Vector3.DOWN * 0.3 * actor.height):
+			cost += 0.8 * weight
 		ray.to = head
 		if not space.intersect_ray(ray).is_empty():
 			cost += 2.0 * weight

@@ -13347,24 +13347,35 @@
         {
           "type": "set",
           "ref": "6.112",
-          "environment": "battlefield",
+          "environment": "lanka_hall",
           "time": "day",
-          "props": [
-            {
-              "model": "throne",
+          "lead": "Lakshmana",
+          "place": {
+            "Vibhishana": {
               "at": [
                 0,
-                -14.6
+                -5
               ],
-              "face": 0,
-              "scale": 1.4
+              "face": 0
+            },
+            "Lakshmana": {
+              "at": [
+                -1.6,
+                -3
+              ],
+              "face": 90
             }
-          ]
+          }
         },
         {
           "type": "exit",
           "ref": "6.112",
           "who": "Mandodari"
+        },
+        {
+          "type": "exit",
+          "ref": "6.112",
+          "who": "Rama"
         },
         {
           "type": "enter",
@@ -13373,13 +13384,10 @@
             "id": "Sugriva",
             "model": "Sugriva",
             "at": [
-              3.4,
-              -10.4
+              2.6,
+              -1.6
             ],
-            "face": 233
-          },
-          "faces": {
-            "Sugriva": "joy"
+            "face": 218
           }
         },
         {
@@ -13390,15 +13398,12 @@
             "model": "Hanuman",
             "at": [
               -3.4,
-              -10.4
+              -1.4
             ],
             "carry": [
               "payasa_vessel"
             ],
-            "face": 127
-          },
-          "faces": {
-            "Hanuman": "joy"
+            "face": 136
           }
         },
         {
@@ -13408,14 +13413,11 @@
             "id": "RakshasaA",
             "model": "PalaceSentinel",
             "at": [
-              3.2,
-              -13.4
+              3.6,
+              -4.4
             ],
             "name": "Rakshasa of Lanka",
-            "face": 277
-          },
-          "faces": {
-            "RakshasaA": "joy"
+            "face": 260
           }
         },
         {
@@ -13425,24 +13427,12 @@
             "id": "RakshasaB",
             "model": "PalaceSentinel",
             "at": [
-              -3.2,
-              -13.4
+              -3.6,
+              -4.4
             ],
             "name": "Rakshasa of Lanka",
-            "face": 83
-          },
-          "faces": {
-            "RakshasaB": "joy"
+            "face": 100
           }
-        },
-        {
-          "type": "move",
-          "ref": "6.112",
-          "who": "Vibhishana",
-          "to": [
-            0,
-            -13
-          ]
         },
         {
           "type": "turn",
@@ -13450,17 +13440,14 @@
           "who": "Vibhishana",
           "to": [
             0,
-            0
+            2
           ]
         },
         {
-          "type": "move",
+          "type": "turn",
           "ref": "6.112",
           "who": "Lakshmana",
-          "to": [
-            -1.3,
-            -11.6
-          ]
+          "to": "Vibhishana"
         },
         {
           "type": "dress",
@@ -13477,12 +13464,6 @@
           ]
         },
         {
-          "type": "turn",
-          "ref": "6.112",
-          "who": "Lakshmana",
-          "to": "Vibhishana"
-        },
-        {
           "type": "anim",
           "ref": "6.112",
           "who": "Vibhishana",
@@ -13494,37 +13475,80 @@
           "text": "The vanaras bring water from the sea in golden jars, swift as thought. Lakshmana seats Vibhishana on the throne and consecrates him king of Lanka before his own people, and they are glad.",
           "faces": {
             "Vibhishana": "love",
-            "Rama": "joy",
             "Lakshmana": "joy"
           },
           "look": [
             "Vibhishana",
             "Lakshmana",
             "RakshasaA",
-            "Rama"
+            "RakshasaB"
           ]
         },
         {
-          "type": "anim",
+          "type": "set",
           "ref": "6.112",
-          "who": "Vibhishana",
-          "anim": "idle"
+          "environment": "battlefield",
+          "time": "day",
+          "place": {
+            "Vibhishana": {
+              "at": [
+                0.4,
+                -6
+              ],
+              "face": 0
+            },
+            "Lakshmana": {
+              "at": [
+                -1.8,
+                -0.2
+              ],
+              "face": 90
+            },
+            "Hanuman": {
+              "at": [
+                -3,
+                -1.6
+              ],
+              "face": 90
+            },
+            "Sugriva": {
+              "at": [
+                2.8,
+                -0.6
+              ],
+              "face": 270
+            }
+          }
+        },
+        {
+          "type": "exit",
+          "ref": "6.112",
+          "who": "RakshasaA"
+        },
+        {
+          "type": "exit",
+          "ref": "6.112",
+          "who": "RakshasaB"
+        },
+        {
+          "type": "enter",
+          "ref": "6.112",
+          "actor": {
+            "id": "Rama",
+            "model": "RamaForest",
+            "at": [
+              0.2,
+              -0.6
+            ],
+            "face": 180,
+            "name": "Rama"
+          }
         },
         {
           "type": "dress",
           "ref": "6.112",
           "who": "Lakshmana",
           "carry": []
-        },
-        {
-          "type": "move",
-          "ref": "6.112",
-          "who": "Lakshmana",
-          "to": [
-            -1.8,
-            -8.2
-          ],
-          "wait": false
         },
         {
           "type": "dress",
@@ -13535,12 +13559,36 @@
           ]
         },
         {
+          "type": "turn",
+          "ref": "6.112",
+          "who": "Sugriva",
+          "to": "Rama"
+        },
+        {
+          "type": "turn",
+          "ref": "6.112",
+          "who": "Hanuman",
+          "to": "Rama"
+        },
+        {
+          "type": "turn",
+          "ref": "6.112",
+          "who": "Lakshmana",
+          "to": "Vibhishana"
+        },
+        {
+          "type": "anim",
+          "ref": "6.112",
+          "who": "Vibhishana",
+          "anim": "idle"
+        },
+        {
           "type": "move",
           "ref": "6.112",
           "who": "Vibhishana",
           "to": [
             0.4,
-            -10.8
+            -2.6
           ]
         },
         {
@@ -13580,7 +13628,7 @@
           "who": "Hanuman",
           "to": [
             -1.2,
-            -10.8
+            -2.4
           ]
         },
         {

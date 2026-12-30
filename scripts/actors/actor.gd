@@ -554,6 +554,11 @@ func arms() -> Array[AABB]:
 
 
 ## Set while the story, not the player, moves this actor.
+## Where someone is walking to, or where they stand.
+func heading_to() -> Vector3:
+	return _walk_goal if _walk_goal != Vector3.INF else global_position
+
+
 func is_walking() -> bool:
 	return _walk_goal != Vector3.INF
 

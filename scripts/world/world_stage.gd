@@ -10,6 +10,8 @@ const TREE_REACH := 32.0
 var props: WorldProps
 ## Boxes round the leaves of the trees near the stage, for a camera to keep out of.
 var canopies: Array[AABB] = []
+## The mesh of each crown, and the way from the world into it.
+var leaves: Array[Array] = []
 ## Low plants near the stage that a body can lie on, each as [MultiMeshInstance3D, index].
 var soft: Array[Array] = []
 var root: Node3D
@@ -377,6 +379,7 @@ func _models(key: String, items: Array) -> void:
 		var xf: Transform3D = item[0]
 		if Vector2(xf.origin.x, xf.origin.z).length() < PLAY_RADIUS + 12.0:
 			for piece: Array in props.models.pieces(key):
+				leaves.append([piece[0], (xf * (piece[1] as Transform3D)).affine_inverse()])
 				var crown: AABB = xf * ((piece[1] as Transform3D) * (piece[0] as Mesh).get_aabb())
 				var trim := Vector3(crown.size.x * 0.1, 0, crown.size.z * 0.1)
 				canopies.append(AABB(crown.position + trim + Vector3.UP * crown.size.y * 0.4, Vector3(crown.size.x * 0.8, crown.size.y * 0.6, crown.size.z * 0.8)))

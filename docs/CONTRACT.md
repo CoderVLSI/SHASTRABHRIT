@@ -52,7 +52,7 @@ assets/props. They are scenery for that scene only.
 | exit | `who` |
 | anim | `who`, `anim` |
 | dress | `who`, and any of `model`, `scale` (they grow or shrink before our eyes), `carry` ([] empties the arms), `weapon` ("" empties the hand), `back` : the same person changes costume or form, or what they carry, where they stand |
-| set | any of `environment`, `time`, `weather`, `props` (a new environment clears the old props) |
+| set | any of `environment`, `time`, `weather`, `props` (a new environment clears the old props); `place`: {id: {"at", "face"}} moves people while the screen is dark; `lead`: the cast id the player goes on as |
 | fight | below |
 
 Any beat may have `faces`: {"cast id": mood}. A mood stays on that face until it is changed.

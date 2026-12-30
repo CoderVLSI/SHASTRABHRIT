@@ -12,6 +12,7 @@ var weather := ""
 
 var _props: WorldProps
 var canopies: Array[AABB] = []
+var _leaves: Array[Array] = []
 var _soft: Array[Array] = []
 var _root: Node3D
 var _sun: DirectionalLight3D
@@ -43,6 +44,7 @@ func build(p_environment: String, p_time: String, p_weather: String) -> void:
 		_props = WorldProps.new()
 	var seed_text := "shastrabhrit/" + environment
 	canopies = []
+	_leaves = []
 	_soft = []
 	_root = Node3D.new()
 	_root.name = "World"
@@ -63,6 +65,7 @@ func build(p_environment: String, p_time: String, p_weather: String) -> void:
 			_cloud_deck(stage, look["deck"])
 		stage.finish()
 		canopies = stage.canopies
+		_leaves = stage.leaves
 		_soft = stage.soft
 	_floor_and_wall(stage.body)
 	_sun = null
@@ -158,3 +161,13 @@ func _process(delta: float) -> void:
 			_next_flash = _clock + randf_range(7.0, 15.0)
 		_flash = maxf(0.0, _flash - delta * 1.8)
 		_sun.light_energy = float(_sun.get_meta("energy", 1.0)) + 1.0 * _flash * _flash
+
+
+## Whether a branch or the leaves of a tree hide one point from another.
+func leaf_between(from: Vector3, to: Vector3) -> bool:
+	for i in canopies.size():
+		if canopies[i].grow(0.6).intersects_segment(from, to) or canopies[i].has_point(from):
+			var into: Transform3D = _leaves[i][1]
+			if not (_leaves[i][0] as Mesh).generate_triangle_mesh().intersect_segment(into * from, into * to).is_empty():
+				return true
+	return false

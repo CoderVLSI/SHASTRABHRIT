@@ -3758,8 +3758,8 @@
      "ref": "3.44",
      "who": "GoldenDeer",
      "to": [
-      6,
-      -16
+      3,
+      -14.5
      ],
      "wait": false,
      "speed": 6
@@ -3787,8 +3787,8 @@
      "ref": "3.44",
      "who": "GoldenDeer",
      "to": [
-      -6,
-      -14
+      -1.6,
+      -11.6
      ],
      "speed": 7
     },
@@ -3826,11 +3826,11 @@
       "id": "Maricha",
       "model": "Maricha",
       "at": [
-       -6,
-       -14
+       -1.6,
+       -11.6
       ],
       "face": 60,
-      "scale": 1.6,
+      "scale": 2.0,
       "name": "Maricha"
      }
     },
@@ -3858,8 +3858,8 @@
      "ref": "3.44",
      "who": "Rama",
      "to": [
-      -3.4,
-      -11.8
+      1.4,
+      -9.2
      ],
      "wait": false,
      "speed": 5
