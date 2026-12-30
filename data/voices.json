@@ -1,5 +1,5 @@
 {
-  "model": "eleven_multilingual_v2",
+  "model": "eleven_v4",
   "voices": {
     "Narrator": "KlhjbO6ojVZPbMdaYohO",
     "Rama": "HqRQSXEwwdjbY3dgUSzb",
@@ -74,7 +74,8 @@
     "Svayamprabha",
     "Sarama"
   ],
-  "models": {
-    "AfGQOwNTk8JotVVaad3o": "eleven_v4"
-  }
+  "denoise": [
+    "Sita",
+    "Sampati"
+  ]
 }
