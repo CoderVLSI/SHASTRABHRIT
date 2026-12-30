@@ -2,6 +2,8 @@
 
 Text read: Valmiki Ramayana with English translation at valmikiramayan.net (vulgate). Everything in the script is in our own words. The pages read carry no reliable verse numbers, so refs name the sarga only.
 
+The pages for 25 and 40 are missing at that site. Those two sargas were read in R. T. H. Griffith's public-domain verse translation at sacred-texts.com, whose numbering agrees here with the vulgate. Being in verse, it is looser than prose, so little detail is taken from it.
+
 "Unread" means the sarga was not opened for this work. No beat cites an unread sarga.
 
 | Scene | Read and cited | Unread within the range | Notes |
@@ -11,10 +13,11 @@ Text read: Valmiki Ramayana with English translation at valmikiramayan.net (vulg
 | aranya_agastya | 12, 14, 15 | 13 | Agastya's advice to go to Panchavati is known here only through Rama's words in 15. |
 | aranya_shurpanakha | 17, 18 | | |
 | aranya_fourteen | 20 | | |
-| aranya_khara_army | 24, 26 | 25 | The page for 25 was not found (three addresses tried). |
+| aranya_khara_army | 22, 23, 24, 25, 26 | | 25 from Griffith. |
 | aranya_dushana_trishiras | 26, 27 | | |
 | aranya_khara | 28, 29, 30 | | |
-| aranya_maricha | 36, 37, 41 | 38, 39, 40 | The page for 40 was not found. |
+| aranya_ravana_news | 31, 32, 33, 34 | | The critical edition leaves out 31. |
+| aranya_maricha | 35, 36, 37, 38, 39, 40, 41 | | 40 from Griffith. |
 | aranya_golden_deer | 43, 44 | | |
 | aranya_sita_lakshmana | 45 | | |
 | aranya_abduction | 46, 47, 49 | 48 | |
@@ -25,21 +28,24 @@ Text read: Valmiki Ramayana with English translation at valmikiramayan.net (vulg
 | aranya_kabandha | 69, 70, 71, 72 | | |
 | aranya_shabari | 74 | | |
 
-Nothing is scripted from a sarga's title or from memory alone, with one exception: Maricha's meeting with Ravana is set at a hermitage. That comes from 35, which was not opened, and only the environment depends on it.
+Nothing is scripted from a sarga's title or from memory alone. Maricha's hermitage, his bark and his matted hair come from 35.
 
 ## Left out because unread
 
 - 13: Agastya's praise of Sita and his directions.
-- 19, 22, 23: Khara's first anger, the mustering of the army and the omens on its march.
-- 25: the first clash. The player's first fight against the host rests on 26, which opens with Dushana's force already shattered and closes by saying that Rama alone, on foot, destroyed the fourteen thousand.
-- 31 to 35: Akampana's report, and Shurpanakha's rebuke of Ravana in Lanka. How Ravana came to know of Sita is therefore not shown.
-- 38 to 40: Maricha's memory of Rama's arrow, and Ravana's threat to kill him.
+- 19: Shurpanakha's first report to Khara, and his first anger.
 - 42: Maricha taking the deer's form. 43 begins with Sita seeing it.
 - 48: Ravana's boast about Kubera and Sita's reply.
 - 73: Kabandha's directions to the Pampa.
-- 1, 2, 7 to 11, 16, 21, 32, 53, 55 to 59, 61 to 63, 66 and 75 were not opened either.
+- 1, 2, 7 to 11, 16, 21, 53, 55 to 59, 61 to 63, 66 and 75 were not opened either.
 
 ## Choices and variants
+
+- **Akampana (31).** The critical edition leaves out this sarga, so there Ravana first hears the news from Shurpanakha. The vulgate has both, and a first visit to Maricha, and so does the script. Maricha's question in 35, why Ravana has come again so soon, depends on it.
+- **Shurpanakha's claim (34).** She tells Ravana that she was maimed while trying to bring him Sita. The narration says that it did not happen so, following 17 and 18.
+- **Ravana as player (31 to 34).** The player only asks questions. The choice to abduct Sita is not a player action.
+- **Rama's age.** In 38 Maricha tells of a beardless boy under twelve. Bala Kanda gives another age. The script says only that he had no beard yet.
+- **Khara on the march (23).** He is seen from Rama's side, far off, so that the player need not change.
 
 - **Later traditions kept out.** There is no line drawn by Lakshmana in 45, no shadow Sita, and Shabari does not taste the food she offers (74).
 - **Sita's words to Lakshmana (45).** Her accusation that he wants her is kept.
@@ -64,3 +70,9 @@ Nothing is scripted from a sarga's title or from memory alone, with one exceptio
 - aranya_maricha: advice about being content with his own wives was removed, since it is not in 37. The counsel in 37 and 41 now follows the text.
 - aranya_agastya: Rama chooses the site himself, after Lakshmana asks him to (15).
 - aranya_search: Lakshmana's plea in 65 now follows his argument there: one fighter's marks, no army, search first.
+
+### Second round
+
+- aranya_khara_army now opens with the mustering (22) and the omens (23). Its fight is cited to 25 instead of 26, and ends with the Gandharva weapon named there.
+- aranya_ravana_news is new.
+- aranya_maricha now begins at 35. Maricha's two memories of Rama's arrows (38, 39) and Ravana's threat and offer of half his kingdom (40) were added. The advice about his own wives is back, cited to 38, where it stands.

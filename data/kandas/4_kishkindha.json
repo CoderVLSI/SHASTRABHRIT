@@ -316,6 +316,179 @@
    ]
   },
   {
+   "id": "kishkindha_sugriva_account",
+   "title": "Sugriva's Account of the Quarrel",
+   "source": {
+    "from": 8,
+    "to": 10
+   },
+   "environment": "forest_dark",
+   "time": "night",
+   "weather": "mist",
+   "player": "Sugriva",
+   "cast": [
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      0,
+      4
+     ],
+     "face": 180
+    },
+    {
+     "id": "Vali",
+     "model": "Vali",
+     "at": [
+      0,
+      0
+     ],
+     "face": 0
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "4.8",
+     "text": "On the mountain Rama asks Sugriva how the enmity with his brother began. He will hear it truly, and weigh its cause. This is what Sugriva tells him."
+    },
+    {
+     "type": "say",
+     "ref": "4.9",
+     "who": "Sugriva",
+     "text": "Vali was the elder. Our father loved him, and so did I. When our father died the ministers made him king, and I stood by him, bowed like a servant."
+    },
+    {
+     "type": "say",
+     "ref": "4.9",
+     "who": "Sugriva",
+     "text": "He had an old quarrel over a woman with the demon Mayavi. One night, as the city slept, Mayavi came roaring to our gate. Vali rushed out, and I with him. The demon fled from us by moonlight into a hole hidden in the grass."
+    },
+    {
+     "type": "say",
+     "ref": "4.9",
+     "who": "Vali",
+     "text": "Stay here at the mouth of the hole, Sugriva, and keep watch, until I have killed the enemy and come back."
+    },
+    {
+     "type": "act",
+     "ref": "4.9",
+     "objective": "You asked to go in with him, and he will not have it",
+     "prompt": "Swear at your brother's feet",
+     "anim": "bow_down",
+     "target": "Vali"
+    },
+    {
+     "type": "exit",
+     "ref": "4.9",
+     "who": "Vali"
+    },
+    {
+     "type": "hold",
+     "ref": "4.9",
+     "objective": "Keep watch at the mouth of the cave",
+     "prompt": "Wait for Vali",
+     "seconds": 6
+    },
+    {
+     "type": "say",
+     "ref": "4.9",
+     "who": "Sugriva",
+     "text": "More than a year went by. Then blood came out, with foam. I heard the demon roar, but never my brother's voice. I believed that he was dead."
+    },
+    {
+     "type": "act",
+     "ref": "4.9",
+     "objective": "Close the cave",
+     "prompt": "Set a rock like a hill over its mouth",
+     "anim": "throw"
+    },
+    {
+     "type": "say",
+     "ref": "4.9",
+     "who": "Sugriva",
+     "text": "I offered water for him, in grief, and went home. I tried to hide it, but the ministers drew the truth from me, and together they crowned me."
+    },
+    {
+     "type": "set",
+     "ref": "4.9",
+     "environment": "palace_hall",
+     "time": "day",
+     "weather": "clear"
+    },
+    {
+     "type": "enter",
+     "ref": "4.9",
+     "actor": {
+      "id": "Vali",
+      "model": "Vali",
+      "at": [
+       0,
+       -1
+      ],
+      "face": 0
+     }
+    },
+    {
+     "type": "act",
+     "ref": "4.9",
+     "objective": "Vali has come back, his eyes red with anger",
+     "prompt": "Bow, and touch his feet with your crown",
+     "anim": "bow_down",
+     "target": "Vali"
+    },
+    {
+     "type": "say",
+     "ref": "4.10",
+     "who": "Sugriva",
+     "text": "By good fortune you have killed the enemy and come home safe. I did not want this crown; they gave it to me so that the realm should not be without a king. You are the king, and I am what I was. Forgive me."
+    },
+    {
+     "type": "say",
+     "ref": "4.10",
+     "who": "Vali",
+     "text": "You all know how I went in after Mayavi. A year I searched, and I killed him with all his kin. The way out was shut. I called \"Sugriva! Sugriva!\" and no one answered. I broke the rock with my foot. He shut me in, to have my kingdom."
+    },
+    {
+     "type": "say",
+     "ref": "4.10",
+     "who": "Sugriva",
+     "text": "He drove me out with one cloth on my body, and he took my wife. In fear of him I have wandered the whole earth, and only on this mountain can he not reach me. I had done no wrong."
+    },
+    {
+     "type": "exit",
+     "ref": "4.10",
+     "who": "Vali"
+    },
+    {
+     "type": "set",
+     "ref": "4.10",
+     "environment": "mountain",
+     "time": "day"
+    },
+    {
+     "type": "enter",
+     "ref": "4.10",
+     "actor": {
+      "id": "Rama",
+      "model": "Rama",
+      "at": [
+       0,
+       0
+      ],
+      "face": 0,
+      "weapon": "rama_bow"
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.10",
+     "who": "Rama",
+     "text": "These arrows are bright as the sun, and they will fall on Vali. He who took your wife lives only until I see him. I know this sea of grief that you are in. I will bring you across it, and all that you lost shall be yours again."
+    }
+   ]
+  },
+  {
    "id": "kishkindha_proof_of_strength",
    "title": "The Bones of Dundubhi and the Sala Trees",
    "source": {
@@ -1209,6 +1382,202 @@
    ]
   },
   {
+   "id": "kishkindha_funeral_and_crowning",
+   "title": "The Rites of Vali and the Crowning of Sugriva",
+   "source": {
+    "from": 25,
+    "to": 26
+   },
+   "environment": "cremation_ground",
+   "time": "dusk",
+   "weather": "clear",
+   "player": "Sugriva",
+   "cast": [
+    {
+     "id": "Sugriva",
+     "model": "Sugriva",
+     "at": [
+      -3,
+      2
+     ],
+     "face": 110
+    },
+    {
+     "id": "Vali",
+     "model": "Vali",
+     "at": [
+      0,
+      -1
+     ],
+     "face": 0
+    },
+    {
+     "id": "Tara",
+     "model": "Tara",
+     "at": [
+      2,
+      -2
+     ],
+     "face": -60
+    },
+    {
+     "id": "Angada",
+     "model": "Angada",
+     "at": [
+      3,
+      0
+     ],
+     "face": -80
+    },
+    {
+     "id": "Rama",
+     "model": "Rama",
+     "at": [
+      1,
+      6
+     ],
+     "face": 180,
+     "weapon": "rama_bow"
+    },
+    {
+     "id": "Lakshmana",
+     "model": "Lakshmana",
+     "at": [
+      3.5,
+      6
+     ],
+     "face": 195,
+     "weapon": "lakshmana_bow"
+    }
+   ],
+   "beats": [
+    {
+     "type": "anim",
+     "ref": "4.25",
+     "who": "Vali",
+     "anim": "fall"
+    },
+    {
+     "type": "say",
+     "ref": "4.25",
+     "who": "Rama",
+     "text": "The dead gain nothing from our grief. You have wept, as custom asks; now do what must be done next. Fate rules all, and no strength or kinship holds it back. Vali kept a warrior's dharma, and he has won heaven."
+    },
+    {
+     "type": "say",
+     "ref": "4.25",
+     "who": "Lakshmana",
+     "text": "Rise, Sugriva. With Tara and Angada, see to the rites. Have dry wood brought, and sandalwood, garlands, cloth and oil. Comfort Angada. Do not let your own heart sink."
+    },
+    {
+     "type": "act",
+     "ref": "4.25",
+     "objective": "A litter made like a chariot of the gods is brought from the city",
+     "prompt": "Lay Vali upon it, with Angada",
+     "target": "Vali"
+    },
+    {
+     "type": "narration",
+     "ref": "4.25",
+     "text": "The vanaras carry him, scattering jewels before him, as is done for great kings. The women follow, crying \"My lord!\", and forest and hill cry back. The pyre is built on the sand by a mountain stream."
+    },
+    {
+     "type": "say",
+     "ref": "4.25",
+     "who": "Tara",
+     "text": "Look at me, my lord. Your face is bright still, like the sky when the sun has set. Death came in the form of Rama and dragged you away, and one arrow has made widows of us all. Do you not see us, or Sugriva here?"
+    },
+    {
+     "type": "act",
+     "ref": "4.25",
+     "objective": "The women raise Tara from the ground",
+     "prompt": "Help Angada lay his father on the pyre",
+     "anim": "grieve",
+     "target": "Angada"
+    },
+    {
+     "type": "narration",
+     "ref": "4.25",
+     "text": "Angada lights the fire and walks round it, weeping. Then, with Angada in front, Sugriva, Tara and the vanaras go to the river and pour out water for Vali."
+    },
+    {
+     "type": "exit",
+     "ref": "4.25",
+     "who": "Vali"
+    },
+    {
+     "type": "set",
+     "ref": "4.26",
+     "environment": "mountain",
+     "time": "day"
+    },
+    {
+     "type": "enter",
+     "ref": "4.26",
+     "actor": {
+      "id": "Hanuman",
+      "model": "Hanuman",
+      "at": [
+       -1,
+       4
+      ],
+      "face": 150
+     }
+    },
+    {
+     "type": "say",
+     "ref": "4.26",
+     "who": "Hanuman",
+     "text": "By your grace, Rama, Sugriva has the kingdom of his fathers. Let him go into the city and be anointed. Come with us to Kishkindha; he wishes to honour you with garlands and gems."
+    },
+    {
+     "type": "say",
+     "ref": "4.26",
+     "who": "Rama",
+     "text": "I keep my father's command, gentle Hanuman, and I may not enter a village or a city. Let Sugriva go in and be made king. And you, Sugriva, crown this brave Angada as your heir."
+    },
+    {
+     "type": "say",
+     "ref": "4.26",
+     "who": "Rama",
+     "text": "The four months of the rains have begun, and this is no time to set out. Go to your city. I will stay on this mountain with Lakshmana. When the month of Kartika comes, make ready to destroy Ravana. That is our agreement."
+    },
+    {
+     "type": "set",
+     "ref": "4.26",
+     "environment": "palace_hall"
+    },
+    {
+     "type": "exit",
+     "ref": "4.26",
+     "who": "Rama"
+    },
+    {
+     "type": "exit",
+     "ref": "4.26",
+     "who": "Lakshmana"
+    },
+    {
+     "type": "narration",
+     "ref": "4.26",
+     "text": "Sugriva is seated facing east on a golden throne. With water from the rivers and all the oceans, poured from golden vessels, the vanara chiefs anoint him as the gods anointed Indra."
+    },
+    {
+     "type": "act",
+     "ref": "4.26",
+     "objective": "Do as Rama asked",
+     "prompt": "Embrace Angada and anoint him as your heir",
+     "anim": "embrace",
+     "target": "Angada"
+    },
+    {
+     "type": "narration",
+     "ref": "4.26",
+     "text": "\"Well done!\" cry the vanaras, who had grieved for Angada. Sugriva has his wife Ruma again, and his kingdom, and he sends word of it to Rama."
+    }
+   ]
+  },
+  {
    "id": "kishkindha_rains_and_anger",
    "title": "The End of the Rains and Lakshmana's Anger",
    "source": {
@@ -1301,6 +1670,11 @@
      }
     },
     {
+     "type": "narration",
+     "ref": "4.33",
+     "text": "Tara comes to him unsteady with drink. Before a woman Lakshmana lowers his face, and his anger draws back."
+    },
+    {
      "type": "say",
      "ref": "4.33",
      "who": "Tara",
@@ -1352,13 +1726,7 @@
      "type": "say",
      "ref": "4.36",
      "who": "Sugriva",
-     "text": "My fortune, my fame and my kingdom were lost, and by Rama's grace I have them again. Who could repay him? He will win Sita by his own might; I shall only follow."
-    },
-    {
-     "type": "say",
-     "ref": "4.36",
-     "who": "Sugriva",
-     "text": "If I have crossed a line, from trust or from affection, forgive a servant. There is no one who does no wrong."
+     "text": "My fortune, my fame and my kingdom were lost, and by Rama's grace I have them again. Who could repay him? He will win Sita by his own might; I shall only follow. If I have crossed a line, from trust or from affection, forgive a servant."
     },
     {
      "type": "say",
@@ -1548,10 +1916,10 @@
    "id": "kishkindha_svayamprabha",
    "title": "The Cave of Svayamprabha",
    "source": {
-    "from": 52,
+    "from": 50,
     "to": 52
    },
-   "environment": "cave",
+   "environment": "mountain",
    "time": "day",
    "weather": "clear",
    "player": "Hanuman",
@@ -1582,39 +1950,72 @@
       5
      ],
      "face": 190
-    },
-    {
-     "id": "Svayamprabha",
-     "model": "Shabari",
-     "at": [
-      0,
-      -2
-     ],
-     "face": 0,
-     "name": "Svayamprabha",
-     "standin": true,
-     "tint": "#ffe6b8"
     }
    ],
    "beats": [
     {
      "type": "narration",
-     "ref": "4.52",
-     "text": "The southern party is deep inside a dark cave. The holy woman Svayamprabha, who lives there in penance, has given them fruit and roots, and they have rested."
+     "ref": "4.50",
+     "text": "The southern party has searched the caves and forests of the Vindhya. Tired, hungry and thirsty, they come to a great dark cave, hung with creepers. Birds fly out of it, wet, and dusted with lotus pollen."
     },
     {
      "type": "say",
-     "ref": "4.52",
-     "who": "Svayamprabha",
-     "text": "If the fruit has taken away your weariness, vanaras, and if I may hear it, I wish to know your story."
+     "ref": "4.50",
+     "who": "Hanuman",
+     "text": "We have searched the whole mountain country of the south, and we have not seen Sita. But water birds come from this cave, and the trees at its mouth are green. There must be a well in it, or a pool."
+    },
+    {
+     "type": "set",
+     "ref": "4.50",
+     "environment": "cave"
+    },
+    {
+     "type": "hold",
+     "ref": "4.50",
+     "objective": "Go in where there is neither sun nor moon",
+     "prompt": "Hold the next hand, and walk on into the dark",
+     "seconds": 4
+    },
+    {
+     "type": "narration",
+     "ref": "4.50",
+     "text": "They have lost hope of life when they see a light. There are trees of gold, clear lotus pools, and houses of gold and silver. And there is a woman in the dress of an ascetic, shining with her penance."
+    },
+    {
+     "type": "enter",
+     "ref": "4.50",
+     "actor": {
+      "id": "Svayamprabha",
+      "model": "Shabari",
+      "at": [
+       0,
+       -2
+      ],
+      "face": 0,
+      "name": "Svayamprabha",
+      "standin": true,
+      "tint": "#ffe6b8"
+     }
     },
     {
      "type": "act",
-     "ref": "4.52",
-     "objective": "Answer her truly",
+     "ref": "4.50",
+     "objective": "Ask who she is, and whose cave this is",
      "prompt": "Join your palms",
      "anim": "pray",
      "target": "Svayamprabha"
+    },
+    {
+     "type": "say",
+     "ref": "4.51",
+     "who": "Svayamprabha",
+     "text": "Maya, the craftsman of the demons, made this golden forest by his art. He lived here in joy, until Indra killed him with the thunderbolt when he was with the apsara Hema. Then Brahma gave it all to her."
+    },
+    {
+     "type": "say",
+     "ref": "4.51",
+     "who": "Svayamprabha",
+     "text": "Hema is my dear friend, and I guard her house. I am Svayamprabha, daughter of Merusavarni. Eat these fruits and roots, and drink. Then tell me why you have come to this hard forest."
     },
     {
      "type": "say",
@@ -1626,19 +2027,7 @@
      "type": "say",
      "ref": "4.52",
      "who": "Hanuman",
-     "text": "Rama's friend, King Sugriva, sent us with Angada at our head to search the south for Sita, and for Ravana. We searched it all, and sat down under a tree, starving and lost in care."
-    },
-    {
-     "type": "say",
-     "ref": "4.52",
-     "who": "Hanuman",
-     "text": "Then we saw this cave, covered with creepers and dark. Swans and cranes came out of it with water on their wings. I said, \"Let us go in.\" We held one another by the hand and came down into the darkness."
-    },
-    {
-     "type": "say",
-     "ref": "4.52",
-     "who": "Hanuman",
-     "text": "We were nearly dead of hunger, and you have saved us. Tell us what the vanaras can do for you in return."
+     "text": "Rama's friend, King Sugriva, sent us with Angada at our head to search the south for Sita, and for Ravana. We were nearly dead of hunger, and you have saved us. Tell us what we can do for you in return."
     },
     {
      "type": "say",

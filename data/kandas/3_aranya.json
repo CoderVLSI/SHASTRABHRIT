@@ -938,7 +938,7 @@
    "id": "aranya_khara_army",
    "title": "The March of the Fourteen Thousand",
    "source": {
-    "from": 24,
+    "from": 22,
     "to": 26
    },
    "environment": "battlefield",
@@ -979,8 +979,47 @@
    "beats": [
     {
      "type": "narration",
+     "ref": "3.22",
+     "text": "Stung by his sister's reproach, Khara promises her Rama's red blood to drink. Dushana musters fourteen thousand who never turn back, and they leave Janasthana roaring. Khara's golden chariot follows."
+    },
+    {
+     "type": "narration",
+     "ref": "3.23",
+     "text": "A cloud rains blood on the host. Khara's horses stumble on a level road, a vulture settles on his standard, and jackals howl, breathing flame. His left arm throbs and his voice falters, but he does not turn back."
+    },
+    {
+     "type": "enter",
+     "ref": "3.23",
+     "actor": {
+      "id": "Khara",
+      "model": "Indrajit",
+      "at": [
+       0,
+       -20
+      ],
+      "face": 0,
+      "name": "Khara",
+      "standin": true,
+      "weapon": "rama_bow",
+      "scale": 1.35,
+      "tint": "#8a2f22"
+     }
+    },
+    {
+     "type": "say",
+     "ref": "3.23",
+     "who": "Khara",
+     "text": "I care nothing for these omens, as the strong care nothing for the weak. In my anger I could give Death himself to death. I will not go back until I have killed Rama and Lakshmana."
+    },
+    {
+     "type": "exit",
+     "ref": "3.23",
+     "who": "Khara"
+    },
+    {
+     "type": "narration",
      "ref": "3.24",
-     "text": "Khara comes against Rama's hermitage with the army of Janasthana. War drums and the roar of rakshasas are heard, and dreadful omens fill the sky."
+     "text": "At the hermitage war drums and the roar of rakshasas are heard, and Rama too sees the dreadful signs."
     },
     {
      "type": "say",
@@ -1054,8 +1093,13 @@
      "text": "Gods, gandharvas and sages gather in the sky. Fourteen thousand on one side, Rama alone on the other: how will this battle go?"
     },
     {
+     "type": "narration",
+     "ref": "3.25",
+     "text": "Khara drives at him and looses a thousand arrows. The host closes in from every side. Rama is wounded in many places and red with blood, but he does not waver."
+    },
+    {
      "type": "fight",
-     "ref": "3.26",
+     "ref": "3.25",
      "objective": "Stand alone against the army of Janasthana",
      "allies": [],
      "weapons": [
@@ -1093,8 +1137,8 @@
      ],
      "finisher": {
       "weapon": "bow",
-      "text": "Rama's arrows strike from every side, and the front of the army is broken.",
-      "ref": "3.26"
+      "text": "With a great shout Rama looses the Gandharva weapon. Arrows fill the four quarters and hide the sun, and no one can see him draw or let go.",
+      "ref": "3.25"
      },
      "end": "defeat"
     },
@@ -1620,10 +1664,154 @@
    ]
   },
   {
+   "id": "aranya_ravana_news",
+   "title": "The News Reaches Lanka",
+   "source": {
+    "from": 31,
+    "to": 34
+   },
+   "environment": "lanka_hall",
+   "time": "day",
+   "weather": "clear",
+   "player": "Ravana",
+   "cast": [
+    {
+     "id": "Ravana",
+     "model": "Ravana",
+     "at": [
+      0,
+      -3
+     ],
+     "face": 0,
+     "weapon": "sword"
+    },
+    {
+     "id": "Akampana",
+     "model": "Maricha",
+     "at": [
+      0,
+      2
+     ],
+     "face": 180,
+     "name": "Akampana",
+     "standin": true,
+     "tint": "#6e5a48"
+    }
+   ],
+   "beats": [
+    {
+     "type": "narration",
+     "ref": "3.31",
+     "text": "Akampana has escaped from Janasthana. He hurries to Lanka, and stands before Ravana."
+    },
+    {
+     "type": "say",
+     "ref": "3.31",
+     "who": "Akampana",
+     "text": "The rakshasas who lived in Janasthana are killed, O king, and Khara is killed in battle. I came away with my life, I hardly know how."
+    },
+    {
+     "type": "act",
+     "ref": "3.31",
+     "objective": "Learn who has done this",
+     "prompt": "Question Akampana",
+     "target": "Akampana"
+    },
+    {
+     "type": "say",
+     "ref": "3.31",
+     "who": "Akampana",
+     "text": "Rama, the young son of Dasharatha, killed them, with no gods to help him. His brother Lakshmana is to him as wind to fire. Wherever the rakshasas fled in fear, they saw Rama standing before them."
+    },
+    {
+     "type": "say",
+     "ref": "3.31",
+     "who": "Ravana",
+     "text": "Then I will go to Janasthana and kill Rama and Lakshmana."
+    },
+    {
+     "type": "say",
+     "ref": "3.31",
+     "who": "Akampana",
+     "text": "No force can beat him. Not all the gods and asuras together could kill him. But he has a wife, Sita, and no woman is her equal. Carry her off. Parted from her, he will not live."
+    },
+    {
+     "type": "narration",
+     "ref": "3.31",
+     "text": "At dawn Ravana goes alone to Maricha and asks his help. Maricha tells him not to wake that sleeping lion: go home, be happy with your own wives, and leave Rama to his. Ravana goes back to Lanka."
+    },
+    {
+     "type": "exit",
+     "ref": "3.31",
+     "who": "Akampana"
+    },
+    {
+     "type": "narration",
+     "ref": "3.32",
+     "text": "But Shurpanakha has seen the fourteen thousand fall. She comes to Lanka, where Ravana sits on a golden throne among his ministers, ten-faced and twenty-armed, marked with scars from his wars with the gods."
+    },
+    {
+     "type": "enter",
+     "ref": "3.32",
+     "actor": {
+      "id": "Shurpanakha",
+      "model": "Shurpanakha",
+      "at": [
+       0,
+       3
+      ],
+      "face": 180
+     }
+    },
+    {
+     "type": "say",
+     "ref": "3.33",
+     "who": "Shurpanakha",
+     "text": "You are drunk with pleasure and under no one's rein, and you do not see the danger that has come. People shun such a king as they shun the fire of a burning ground."
+    },
+    {
+     "type": "say",
+     "ref": "3.33",
+     "who": "Shurpanakha",
+     "text": "Kings are called far-seeing because they see through their spies. You have none worth the name. Janasthana is destroyed, and you did not know it. One man, Rama, killed Khara, Dushana and fourteen thousand."
+    },
+    {
+     "type": "act",
+     "ref": "3.34",
+     "objective": "Learn who Rama is",
+     "prompt": "Ask his strength, his weapons, and who maimed her",
+     "target": "Shurpanakha"
+    },
+    {
+     "type": "say",
+     "ref": "3.34",
+     "who": "Shurpanakha",
+     "text": "He wears bark and black deerskin, and his bow is like Indra's. I never saw him draw or loose. I saw only the army falling, like crops under hail. He was alone, on foot. Me alone he let go, and in shame."
+    },
+    {
+     "type": "say",
+     "ref": "3.34",
+     "who": "Shurpanakha",
+     "text": "His brother Lakshmana is his right arm, his own life walking outside him. And his wife is Sita of Videha. I have seen no goddess and no woman on earth like her."
+    },
+    {
+     "type": "narration",
+     "ref": "3.34",
+     "text": "Then she says that she had gone to bring Sita to be Ravana's wife, and that Lakshmana maimed her for it. That is not how it happened."
+    },
+    {
+     "type": "say",
+     "ref": "3.34",
+     "who": "Shurpanakha",
+     "text": "If you would have her as your wife, set out at once. Avenge Khara and Dushana."
+    }
+   ]
+  },
+  {
    "id": "aranya_maricha",
    "title": "Ravana and Maricha",
    "source": {
-    "from": 36,
+    "from": 35,
     "to": 41
    },
    "environment": "ashram",
@@ -1654,8 +1842,26 @@
    "beats": [
     {
      "type": "narration",
-     "ref": "3.36",
-     "text": "Ravana, king of the rakshasas, has come to Maricha to ask for his help."
+     "ref": "3.35",
+     "text": "Ravana sends his ministers away, weighs the matter, and makes up his mind. In secret he has his golden chariot yoked, and flies over the ocean to a lonely hermitage in the forest."
+    },
+    {
+     "type": "narration",
+     "ref": "3.35",
+     "text": "There Maricha lives as an ascetic, in black deerskin and bark, with matted hair, eating little."
+    },
+    {
+     "type": "act",
+     "ref": "3.35",
+     "objective": "Honour your guest",
+     "prompt": "Offer Ravana food and water",
+     "target": "Ravana"
+    },
+    {
+     "type": "say",
+     "ref": "3.35",
+     "who": "Maricha",
+     "text": "Is all well in Lanka, O king? Why have you come here again so soon?"
     },
     {
      "type": "say",
@@ -1675,14 +1881,6 @@
      "text": "At the name of Rama, Maricha's mouth goes dry. He stares without blinking, like one half dead."
     },
     {
-     "type": "act",
-     "ref": "3.36",
-     "objective": "Speak for his good and your own",
-     "prompt": "Join your palms before Ravana",
-     "anim": "pray",
-     "target": "Ravana"
-    },
-    {
      "type": "say",
      "ref": "3.37",
      "who": "Maricha",
@@ -1692,7 +1890,7 @@
      "type": "say",
      "ref": "3.37",
      "who": "Maricha",
-     "text": "Rama is dharma in a body, good, and true in valour. He is king of all the world, as Indra is of the gods. Do not walk into the blazing fire that is Rama."
+     "text": "Rama is dharma in a body, good, and true in valour. Do not walk into the blazing fire that is Rama. Take counsel with your ministers, with Vibhishana at their head."
     },
     {
      "type": "act",
@@ -1704,14 +1902,33 @@
     },
     {
      "type": "say",
-     "ref": "3.37",
+     "ref": "3.38",
      "who": "Maricha",
-     "text": "If you wish to keep your life, your joys and your kingdom, do nothing against him. Take counsel with your ministers, with Vibhishana at their head."
+     "text": "Once I was strong as a thousand elephants, and ate the flesh of sages. A boy with no beard yet stood guard over Vishvamitra's rite. I took him for a child. One arrow threw me a hundred yojanas into the sea. He did not wish to kill me."
     },
     {
-     "type": "narration",
-     "ref": "3.41",
-     "text": "Ravana will not hear it. Perverse, and speaking as a king, he orders Maricha to do the deed."
+     "type": "say",
+     "ref": "3.38",
+     "who": "Maricha",
+     "text": "There is no greater sin than to touch another man's wife. You have wives in thousands; be content with them. Else you will see Lanka in flames, and the innocent dying for the sins of others, like fish in a lake of snakes."
+    },
+    {
+     "type": "say",
+     "ref": "3.39",
+     "who": "Maricha",
+     "text": "Later I ran at him in Dandaka as a horned beast, with two others, thinking him a mere ascetic. Three arrows came. The two died and I fled, and since then I have lived here in penance."
+    },
+    {
+     "type": "say",
+     "ref": "3.39",
+     "who": "Maricha",
+     "text": "Now I see Rama in every tree, bow in hand, like Death with his noose. Even words that begin with his first letter frighten me. Fight him or forgive him, but do not speak of him to me."
+    },
+    {
+     "type": "say",
+     "ref": "3.40",
+     "who": "Ravana",
+     "text": "Your words are seed thrown on barren ground. I did not ask you to weigh my strength. Cry out in Rama's voice, \"Ah, Lakshmana!\" and then go where you please, with half my kingdom. Refuse, and you die today by my hand."
     },
     {
      "type": "act",
@@ -1730,13 +1947,13 @@
      "type": "say",
      "ref": "3.41",
      "who": "Maricha",
-     "text": "Rama will kill me, and soon after he will kill you. Better that I die by an enemy's hand than by yours. The moment he sees me, count me dead."
+     "text": "The moment Rama sees me, count me dead, and soon after he will kill you. Better to die by an enemy's hand than by yours. If you bring Sita away, you will not remain, nor I, nor Lanka, nor the rakshasas."
     },
     {
      "type": "say",
      "ref": "3.41",
      "who": "Maricha",
-     "text": "If you bring Sita away, you will not remain, nor I, nor Lanka, nor the rakshasas. I hold you back because I wish you well."
+     "text": "I hold you back because I wish you well."
     },
     {
      "type": "narration",
